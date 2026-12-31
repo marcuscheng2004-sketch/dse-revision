@@ -2317,7 +2317,7 @@
         const giveUpMatchBtn = document.createElement('button');
         giveUpMatchBtn.type = 'button';
         giveUpMatchBtn.className = 'giveup-btn';
-        giveUpMatchBtn.textContent = '🏳 Give Up & Show Answer';
+        giveUpMatchBtn.textContent = '🏳️ White Flag';
         giveUpMatchBtn.addEventListener('click', function () {
           if (state.waitingNext || state.exploding) return;
           unlockAudio();
@@ -2401,7 +2401,7 @@
           const giveUpOrderBtn = document.createElement('button');
           giveUpOrderBtn.type = 'button';
           giveUpOrderBtn.className = 'giveup-btn';
-          giveUpOrderBtn.textContent = '🏳 Give Up';
+          giveUpOrderBtn.textContent = '🏳️ White Flag';
           giveUpOrderBtn.disabled = state.waitingNext;
           giveUpOrderBtn.addEventListener('click', function () {
             if (state.waitingNext || state.exploding) return;
