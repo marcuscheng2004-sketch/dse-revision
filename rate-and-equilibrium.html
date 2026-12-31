@@ -424,7 +424,7 @@
 
     .footer-note { margin-top: auto; padding-top: 20px; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
   </style>
-  <link rel="stylesheet" href="rewards.css" />
+  <link rel="stylesheet" href="rewards.css?v=2" />
 </head>
 <body data-part="part1">
   <div class="app-shell">
@@ -642,7 +642,7 @@
     </div>
   </div>
 
-  <script src="rewards.js"></script>
+  <script src="rewards.js?v=2"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       'use strict';
@@ -718,6 +718,39 @@
       // ===================================================================
       // EMBEDDED DARK-MODE SVG DIAGRAMS (4 HIGH-YIELD GRAPHS)
       // ===================================================================
+      const SVG_MASS_LOSS =
+        '<svg viewBox="0 0 360 205" style="width:100%;max-width:340px;height:auto;margin:10px auto 0;display:block;" aria-label="Mass Loss Apparatus on Electronic Balance">' +
+          '<rect x="0" y="0" width="360" height="205" rx="12" fill="#070b14" stroke="#24324d" stroke-width="1.5"/>' +
+          '<rect x="78" y="150" width="164" height="36" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>' +
+          '<rect x="108" y="158" width="104" height="20" rx="4" fill="#090d16" stroke="#334155" stroke-width="1.2"/>' +
+          '<text x="160" y="172" text-anchor="middle" fill="#22d3ee" font-size="11.5" font-weight="800" font-family="ui-monospace,monospace">125.42 g</text>' +
+          '<rect x="116" y="143" width="88" height="7" rx="3" fill="#64748b"/>' +
+          '<path d="M 145 58 L 145 84 L 116 135 Q 113 142 121 142 L 199 142 Q 207 142 204 135 L 175 84 L 175 58" fill="rgba(56,189,248,0.06)" stroke="#cbd5e1" stroke-width="2.2" stroke-linejoin="round"/>' +
+          '<path d="M 129 113 L 191 113 L 202 135 Q 205 141 198 141 L 122 141 Q 115 141 118 135 Z" fill="rgba(34,211,238,0.22)" stroke="#38bdf8" stroke-width="1.2"/>' +
+          '<polygon points="134,139 142,133 149,139" fill="#e2e8f0"/>' +
+          '<polygon points="154,139 162,131 171,139" fill="#cbd5e1"/>' +
+          '<polygon points="175,139 183,134 189,139" fill="#e2e8f0"/>' +
+          '<circle cx="148" cy="124" r="2.2" fill="#a5f3fc"/>' +
+          '<circle cx="163" cy="119" r="2.6" fill="#a5f3fc"/>' +
+          '<circle cx="171" cy="127" r="2" fill="#a5f3fc"/>' +
+          '<ellipse cx="160" cy="58" rx="14" ry="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>' +
+          '<circle cx="152" cy="55" r="5" fill="#f8fafc"/>' +
+          '<circle cx="167" cy="55" r="5" fill="#f8fafc"/>' +
+          '<circle cx="160" cy="51" r="6" fill="#ffffff"/>' +
+          '<line x1="154" y1="40" x2="154" y2="23" stroke="#f59e0b" stroke-width="1.8"/>' +
+          '<polygon points="150,25 154,17 158,25" fill="#f59e0b"/>' +
+          '<line x1="166" y1="40" x2="166" y2="23" stroke="#f59e0b" stroke-width="1.8"/>' +
+          '<polygon points="162,25 166,17 170,25" fill="#f59e0b"/>' +
+          '<text x="160" y="13" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="800" font-family="system-ui,sans-serif">CO₂(g) escapes</text>' +
+          '<line x1="178" y1="54" x2="228" y2="48" stroke="#94a3b8" stroke-width="1.2"/>' +
+          '<text x="233" y="51" fill="#f8fafc" font-size="10.5" font-weight="800" font-family="system-ui,sans-serif">Cotton wool plug</text>' +
+          '<line x1="196" y1="122" x2="230" y2="112" stroke="#94a3b8" stroke-width="1.2"/>' +
+          '<text x="234" y="115" fill="#bae6fd" font-size="10" font-weight="700" font-family="system-ui,sans-serif">Dilute HCl(aq)</text>' +
+          '<line x1="190" y1="136" x2="230" y2="136" stroke="#94a3b8" stroke-width="1.2"/>' +
+          '<text x="234" y="139" fill="#e2e8f0" font-size="10" font-weight="700" font-family="system-ui,sans-serif">CaCO₃(s) chips</text>' +
+          '<text x="160" y="198" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui,sans-serif">Electronic balance</text>' +
+        '</svg>';
+
       const SVG_RATE_TANGENT =
         '<svg viewBox="0 0 360 185" style="width:100%;max-width:340px;height:auto;margin:10px auto 0;display:block;" aria-label="Gas Volume vs Time Rate Graph">' +
           '<rect x="0" y="0" width="360" height="185" rx="12" fill="#070b14" stroke="#24324d" stroke-width="1.5"/>' +
@@ -829,7 +862,7 @@
         },
         {
           lead: 'Mass-Loss Method Apparatus',
-          promptHTML: '<div class="tile-question">When following CaCO<sub>3</sub>(s) + 2HCl(aq) by measuring mass loss on an electronic balance, what is the purpose of the <strong>cotton wool plug</strong> in the neck of the conical flask?</div>',
+          promptHTML: '<div class="tile-question">When following CaCO<sub>3</sub>(s) + 2HCl(aq) by measuring mass loss on an electronic balance, what is the purpose of the <strong>cotton wool plug</strong> in the neck of the conical flask?</div>' + SVG_MASS_LOSS,
           summary: 'Purpose of cotton wool plug',
           answer: 'Allows CO₂(g) to escape while preventing acid spray droplets from escaping',
           answerHTML: 'Allows CO<sub>2</sub>(g) to escape while preventing acid spray droplets from escaping',
@@ -864,7 +897,7 @@
             { label: 'Absorbance stays constant because CO₂ is colourless', html: 'Absorbance stays constant because CO<sub>2</sub> is colourless' },
             { label: 'Colorimeter cannot be used unless a solid precipitate forms' }
           ],
-          fact: 'Higher concentration of a coloured species → more light absorbed → higher absorbance. Here Br₂(aq) is the only coloured species (reddish-brown), so absorbance drops as [Br₂] falls.'
+          fact: 'Hint: The higher the colour intensity, the higher the absorbance. Here reddish-brown Br₂(aq) is the only coloured species, so as Br₂(aq) is consumed, colour intensity and absorbance both decrease with time.'
         },
         {
           lead: 'Colorimeter vs Titrimetric Analysis',
@@ -989,22 +1022,9 @@
           fact: 'A catalyst DOES take part in the reaction (via an alternative lower-energy pathway) and is regenerated chemically unchanged — so it is not used up and does NOT increase final yield.'
         },
         {
-          lead: 'Industrial Catalysts (Table 37.2)',
-          promptHTML: '<div class="tile-question">Which set correctly matches the <strong>Haber</strong>, <strong>Contact</strong>, and <strong>CATIVA</strong> processes with their catalysts?</div>',
-          summary: 'Haber, Contact & CATIVA catalysts',
-          answer: 'Haber: Fe • Contact: V₂O₅ • CATIVA: Ir and HI',
-          answerHTML: 'Haber: Fe • Contact: V<sub>2</sub>O<sub>5</sub> • CATIVA: Ir and HI',
-          wrongs: [
-            { label: 'Haber: V₂O₅ • Contact: Fe • CATIVA: MnO₂', html: 'Haber: V<sub>2</sub>O<sub>5</sub> • Contact: Fe • CATIVA: MnO<sub>2</sub>' },
-            { label: 'Haber: Pt/Rh • Contact: Al₂O₃ • CATIVA: Fe', html: 'Haber: Pt/Rh • Contact: Al<sub>2</sub>O<sub>3</sub> • CATIVA: Fe' },
-            { label: 'Haber: MnO₂ • Contact: Ni • CATIVA: V₂O₅', html: 'Haber: MnO<sub>2</sub> • Contact: Ni • CATIVA: V<sub>2</sub>O<sub>5</sub>' }
-          ],
-          fact: 'Rote memorisation: Haber (NH₃) → finely divided Fe; Contact (SO₃) → V₂O₅; CATIVA (CH₃COOH from CH₃OH + CO) → Ir & HI; H₂O₂ decomposition → MnO₂.'
-        },
-        {
           lead: 'Biological Catalysts (Enzymes)',
-          promptHTML: '<div class="tile-question">In an enzyme-catalysed reaction (e.g. yeast zymase fermenting glucose), why does the rate <strong>drop sharply above ~40 °C</strong>?</div>',
-          summary: 'Why enzyme rate drops above 40 °C',
+          promptHTML: '<div class="tile-question">In an enzyme-catalysed reaction (e.g. yeast zymase fermenting glucose), why does the <strong>reaction rate</strong> drop sharply above ~40 °C?</div>',
+          summary: 'Why enzyme reaction rate drops above 40 °C',
           answer: 'Enzymes are proteins that become denatured by excessive heat, losing catalytic activity',
           wrongs: [
             { label: 'Particles stop colliding above 40 °C' },
@@ -1073,14 +1093,14 @@
           lead: 'Experimental Molar Volume of H₂',
           promptHTML: '<div class="tile-question">To determine the molar volume of H<sub>2</sub>(g) at r.t.p., a known mass of <strong>Mg ribbon</strong> reacts with <strong>excess dil. HCl</strong> in a flask connected to a gas syringe. Why must HCl be in excess?</div>',
           summary: 'Experimental molar volume setup',
-          answer: 'To ensure all the weighed Mg reacts completely so n(H₂) = n(Mg) accurately',
-          answerHTML: 'To ensure all the weighed Mg reacts completely so n(H<sub>2</sub>) = n(Mg) accurately',
+          answer: 'To ensure all the weighed Mg reacts completely so mole of H₂(g) = mole of Mg accurately',
+          answerHTML: 'To ensure all the weighed Mg reacts completely so mole of H<sub>2</sub>(g) = mole of Mg accurately',
           wrongs: [
             { label: 'Because HCl produces H₂ even without magnesium', html: 'Because HCl produces H<sub>2</sub> even without magnesium' },
             { label: 'To prevent H₂ from escaping into the gas syringe', html: 'To prevent H<sub>2</sub> from escaping into the gas syringe' },
             { label: 'Because Mg is a liquid at room temperature' }
           ],
-          fact: 'Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g). Weighing Mg (limiting) gives exact n(H₂); reading the gas syringe gives V(H₂) → Vm = V(H₂) / n(H₂).'
+          fact: 'Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g). Weighing limiting Mg gives the exact moles of Mg = moles of H₂(g); reading the gas syringe gives volume of H₂(g) → molar volume = volume of H₂(g) ÷ moles of H₂(g).'
         },
         {
           lead: 'Gas Density Comparison',
@@ -1108,7 +1128,7 @@
             { label: '0.15 mol' },
             { label: '0.0015 mol' }
           ],
-          fact: 'Convert cm³ to dm³ first! 360 cm³ = 0.360 dm³ → n = 0.360 / 24 = 0.015 mol (or 360 / 24 000 = 0.015 mol).'
+          fact: 'Convert cm³ to dm³ first! 360 cm³ = 0.360 dm³ → moles of NO₂ = 0.360 ÷ 24 = 0.015 mol (or 360 ÷ 24 000 = 0.015 mol).'
         },
         {
           lead: 'Moles → Gas Volume',
@@ -1173,7 +1193,7 @@
             { label: '0.12 dm³', html: '0.12 dm<sup>3</sup>' },
             { label: '12 dm³', html: '12 dm<sup>3</sup>' }
           ],
-          fact: 'n(CaCO₃) = 5.0 / 100.0 = 0.050 mol → 1:1 ratio → n(CO₂) = 0.050 mol → V(CO₂) = 0.050 × 24 = 1.2 dm³ = 1200 cm³.'
+          fact: 'Moles of CaCO₃ = 5.0 ÷ 100.0 = 0.050 mol → 1:1 ratio → moles of CO₂ = 0.050 mol → volume of CO₂ = 0.050 × 24 = 1.2 dm³ = 1200 cm³.'
         },
         {
           lead: 'Molarity → Gas Volume',
@@ -1186,7 +1206,7 @@
             { label: '2400 cm³ (2.4 dm³)', html: '2400 cm<sup>3</sup> (2.4 dm<sup>3</sup>)' },
             { label: '300 cm³ (0.30 dm³)', html: '300 cm<sup>3</sup> (0.30 dm<sup>3</sup>)' }
           ],
-          fact: 'n(HCl) = 1.0 × (50.0/1000) = 0.050 mol. Mole ratio HCl : H₂ = 2 : 1 → n(H₂) = 0.025 mol → V(H₂) = 0.025 × 24 = 0.60 dm³ = 600 cm³!'
+          fact: 'Moles of HCl = 1.0 × (50.0 ÷ 1000) = 0.050 mol. Mole ratio HCl : H₂ = 2 : 1 → moles of H₂ = 0.025 mol → volume of H₂ = 0.025 × 24 = 0.60 dm³ = 600 cm³!'
         },
         {
           lead: 'Density → Molar Mass',
@@ -1217,7 +1237,7 @@
             { label: 'Concentration of reactants MUST equal concentration of products' },
             { label: 'All reactants have been completely converted into products' }
           ],
-          fact: 'Dynamic equilibrium: rate_f = rate_b ≠ 0, concentrations remain CONSTANT (NOT necessarily equal!), both reactants & products coexist, reached from either side, in a CLOSED system only.'
+          fact: 'Dynamic equilibrium: forward rate = backward rate (> 0), concentrations remain CONSTANT (NOT necessarily equal!), in a CLOSED system only. Analogy: spending money at the exact same rate as gaining money — money is still moving, yet your total balance stays constant!'
         },
         {
           lead: 'Writing Kc Expression & Units',
@@ -1315,7 +1335,7 @@
         { formulaHTML: 'Co<sup>2+</sup> + 4Cl<sup>−</sup> ⇌ CoCl<sub>4</sub><sup>2−</sup>  (endo)', plain: 'Co²⁺/CoCl₄²⁻: cool to 0°C', sub: 'Cool the equilibrium mixture to 0 °C', cls: 'left', rule: 'SHIFT LEFT — lowering T favours the exothermic backward reaction → turns pink (Co²⁺); Kc DECREASES!' },
         { formulaHTML: 'N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g)', plain: 'Haber: add Fe catalyst', sub: 'Add finely divided iron (Fe) catalyst', cls: 'none', rule: 'NO SHIFT — catalyst speeds up forward & backward rates equally! Equilibrium reached faster, same yield & Kc.' },
         { formulaHTML: 'H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g)', plain: 'H₂+I₂⇌2HI: ↑pressure', sub: 'Increase pressure at constant T', cls: 'none', rule: 'NO SHIFT — equal moles of gas on both sides (2 mol vs 2 mol), so pressure change causes no shift!' },
-        { formulaHTML: '2SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2SO<sub>3</sub>(g)  (ΔH = −196)', plain: 'Contact: ↓temp', sub: 'Decrease temperature (exothermic forward)', cls: 'right', rule: 'SHIFT RIGHT — lowering T favours the exothermic forward reaction → higher SO₃ yield; Kc INCREASES!' },
+        { formulaHTML: '2SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2SO<sub>3</sub>(g)  (ΔH = −196)', plain: '2SO₂+O₂⇌2SO₃: ↓temp', sub: 'Decrease temperature (exothermic forward)', cls: 'right', rule: 'SHIFT RIGHT — lowering T favours the exothermic forward reaction → higher SO₃ yield; Kc INCREASES!' },
         { formulaHTML: 'Br<sub>2</sub>(aq) + H<sub>2</sub>O(l) ⇌ HOBr + H<sup>+</sup> + Br<sup>−</sup>', plain: 'Br₂(aq): add NaOH', sub: 'Add NaOH(aq) to brown bromine water', cls: 'right', rule: 'SHIFT RIGHT — OH⁻ removes H⁺(aq), consuming brown Br₂(aq) → solution turns colourless!' }
       ];
 
@@ -1381,18 +1401,6 @@
             { label: 'High pressure decreases the equilibrium yield of NH₃', html: 'High pressure decreases the equilibrium yield of NH<sub>3</sub>' }
           ],
           fact: 'Industrial conditions compromise between equilibrium yield, reaction rate, and cost/safety. Fe catalyst speeds up attainment of equilibrium without changing yield.'
-        },
-        {
-          lead: 'Contact Process — Absorbing SO₃',
-          promptHTML: '<div class="tile-question">In Stage 3 of the Contact process, why is SO<sub>3</sub>(g) dissolved in <strong>concentrated H<sub>2</sub>SO<sub>4</sub></strong> (forming oleum, H<sub>2</sub>S<sub>2</sub>O<sub>7</sub>) instead of directly in water?</div>',
-          summary: 'Why SO₃ absorbed in conc. H₂SO₄',
-          answer: 'Direct dissolution in water is highly exothermic, producing corrosive acidic mist that is hard to collect',
-          wrongs: [
-            { label: 'SO₃(g) is completely insoluble in water', html: 'SO<sub>3</sub>(g) is completely insoluble in water' },
-            { label: 'Water decomposes SO₃ back into solid sulphur', html: 'Water decomposes SO<sub>3</sub> back into solid sulphur' },
-            { label: 'Conc. H₂SO₄ acts as a V₂O₅ catalyst', html: 'Conc. H<sub>2</sub>SO<sub>4</sub> acts as a V<sub>2</sub>O<sub>5</sub> catalyst' }
-          ],
-          fact: 'H₂SO₄(l) + SO₃(g) → H₂S₂O₇(l) (oleum); then H₂S₂O₇(l) + H₂O(l) → 2H₂SO₄(l) safely gives 98% sulphuric acid without acid mist.'
         }
       ];
 
@@ -1415,16 +1423,15 @@
         },
         {
           id: 'match_catalysts',
-          title: 'Process / Reaction ↔ Catalyst',
-          leftHead: 'Process / Reaction', rightHead: 'Catalyst',
+          title: 'Reaction / System ↔ Catalyst',
+          leftHead: 'Reaction / System', rightHead: 'Catalyst',
           pairs: [
-            { id: 'hab', leftHTML: 'Haber process (N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>)', rightHTML: 'Finely divided iron (Fe)' },
-            { id: 'con', leftHTML: 'Contact process (2SO<sub>2</sub> + O<sub>2</sub> ⇌ 2SO<sub>3</sub>)', rightHTML: 'Vanadium(V) oxide (V<sub>2</sub>O<sub>5</sub>)' },
-            { id: 'cat', leftHTML: 'CATIVA process (CH<sub>3</sub>OH + CO → CH<sub>3</sub>COOH)', rightHTML: 'Iridium (Ir) and HI' },
-            { id: 'h2o', leftHTML: 'Decomposition of H<sub>2</sub>O<sub>2</sub>(aq)', rightHTML: 'Manganese(IV) oxide (MnO<sub>2</sub>)' },
-            { id: 'fer', leftHTML: 'Fermentation of glucose to ethanol', rightHTML: 'Yeast enzymes (zymase)' }
+            { id: 'hab', leftHTML: 'Haber Process (N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>)', rightHTML: 'Finely divided iron (Fe)' },
+            { id: 'h2o', leftHTML: 'Decomposition of H<sub>2</sub>O<sub>2</sub> (2H<sub>2</sub>O<sub>2</sub> → 2H<sub>2</sub>O + O<sub>2</sub>)', rightHTML: 'Manganese(IV) oxide (MnO<sub>2</sub>) or catalase (enzyme)' },
+            { id: 'cc',  leftHTML: 'Catalytic converters (in car exhausts)', rightHTML: 'Platinum (Pt), palladium (Pd), or rhodium (Rh)' },
+            { id: 'fer', leftHTML: 'Fermentation of glucose (to ethanol)', rightHTML: 'Zymase (enzymes in yeast)' }
           ],
-          fact: 'Memorize all 5 syllabus catalysts! Remember catalysts speed up rate via a lower activation energy pathway and remain chemically unchanged.'
+          fact: 'Memorize these 4 key catalysts! Catalysts speed up reactions via a lower activation energy pathway and remain chemically unchanged at the end.'
         },
         {
           id: 'match_colours',
@@ -1473,15 +1480,14 @@
         { stmt: '"1 mole of any solid, liquid, or gas occupies 24 dm³ at room temperature and pressure."', isTrue: false, fact: 'TRAP! 24 dm³ mol⁻¹ at r.t.p. applies ONLY to GASES! Different solids and liquids have very different, much smaller molar volumes.' },
         { stmt: '"At r.t.p., 1 dm³ of O₂(g) and 1 dm³ of CO₂(g) contain the exact same number of atoms."', isTrue: false, fact: 'TRAP! Equal volumes of gases contain the same number of MOLECULES (Avogadro\'s Law), NOT atoms — CO₂ has 3 atoms/molecule while O₂ has 2!' },
         { stmt: '"In CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l), 10 cm³ of CH₄ forms 20 cm³ of H₂O at r.t.p. by Avogadro\'s Law."', isTrue: false, fact: 'TRAP! Water is a LIQUID at r.t.p. — Avogadro\'s Law volume ratio applies ONLY to GASES!' },
-        { stmt: '"At dynamic equilibrium, the forward and backward reactions have stopped and [reactants] = [products]."', isTrue: false, fact: 'TRAP! Both reactions continue at equal non-zero rates (rate_f = rate_b > 0), and concentrations stay CONSTANT (not necessarily equal!).' },
+        { stmt: '"At dynamic equilibrium, the forward and backward reactions have stopped and [reactants] = [products]."', isTrue: false, fact: 'TRAP! Both reactions continue at equal non-zero rates (forward rate = backward rate > 0), and concentrations stay CONSTANT (not necessarily equal!). Analogy: spending money at the same rate as gaining money — money keeps moving while your balance stays constant.' },
         { stmt: '"A very large equilibrium constant (Kc = 10³⁰) proves that the reaction proceeds very rapidly."', isTrue: false, fact: 'TRAP! Kc indicates the EXTENT of reaction at equilibrium, NOT the reaction rate (kinetics)!' },
         { stmt: '"Increasing the pressure of N₂(g) + 3H₂(g) ⇌ 2NH₃(g) at constant temperature increases the value of Kc."', isTrue: false, fact: 'TRAP! Pressure shifts the equilibrium position to the right, but Kc depends ONLY on temperature — so Kc stays unchanged!' },
         { stmt: '"Adding a catalyst shifts an equilibrium position to the product side to increase percentage yield."', isTrue: false, fact: 'TRAP! A catalyst speeds up forward and backward rates equally → equilibrium is reached faster, with NO shift and NO increase in yield.' },
         { stmt: '"Increasing the pressure of H₂(g) + I₂(g) ⇌ 2HI(g) shifts the equilibrium position to the right."', isTrue: false, fact: 'TRAP! Both sides have 2 moles of gas (1 + 1 = 2), so changing pressure causes NO shift in equilibrium position!' },
         { stmt: '"Increasing temperature always increases Kc and produces more products for every reversible reaction."', isTrue: false, fact: 'TRAP! Raising T favours the ENDOTHERMIC direction — so for an exothermic forward reaction (ΔH < 0), raising T shifts LEFT and DECREASES Kc!' },
-        { stmt: '"When extra reactant X is added to a closed equilibrium system at constant T, the final [X]eqm stays higher than its original equilibrium value."', isTrue: true, fact: 'TRUE! The system partially counteracts the addition by consuming some X, so [X] drops from the spike but settles higher than before.' },
+        { stmt: '"When extra reactant X is added to a closed equilibrium system at constant T, the final equilibrium [X] stays higher than its original equilibrium value."', isTrue: true, fact: 'TRUE! The system partially counteracts the addition by consuming some X, so [X] drops from the spike but settles higher than before.' },
         { stmt: '"Pouring withdrawn reaction samples into ice-cold distilled water quenches a reaction by both cooling and dilution."', isTrue: true, fact: 'TRUE! Lowering temperature and diluting concentrations both sharply slow the reaction so titration measures the true concentration at withdrawal time.' },
-        { stmt: '"In the Contact process, SO₃(g) is absorbed in concentrated H₂SO₄ to form oleum rather than dissolved directly in water."', isTrue: true, fact: 'TRUE! Direct dissolution in water is violently exothermic and produces corrosive sulphuric acid mist.' },
         { stmt: '"Dynamic equilibrium can only be attained in a closed system, and can be reached from either reactants or products."', isTrue: true, fact: 'TRUE! No matter must enter or escape (closed system), and starting from reactants or products yields the same Kc at the same temperature.' }
       ];
 
@@ -1506,40 +1512,7 @@
             'Calculate moles of Mg used (mass ÷ 24.3), which equals moles of H₂(g) produced (1 : 1 ratio)',
             'Divide the volume of H₂(g) in dm³ by the moles of H₂(g) to obtain the molar volume at r.t.p.'
           ],
-          fact: 'Weigh limiting Mg + excess HCl → collect total V(H₂) in gas syringe → find n(H₂) = n(Mg) → Vm = V / n.'
-        },
-        {
-          id: 'ord_ice',
-          title: 'Solving an ICE Table Problem for Equilibrium Constant Kc (4 Steps)',
-          steps: [
-            'Write the balanced reversible equation and convert all initial amounts into molar concentrations (mol dm⁻³)',
-            'Determine the changes in concentration for all reactants and products using the stoichiometric mole ratios',
-            'Find the equilibrium concentration of every species by combining initial concentrations and changes',
-            'Substitute the equilibrium concentrations into the Kc expression with stoichiometric powers and state its unit'
-          ],
-          fact: 'Always convert moles to concentration (divide by container volume V in dm³!) before substituting into Kc!'
-        },
-        {
-          id: 'ord_qc',
-          title: 'Predicting Equilibrium Shift Direction Using Reaction Quotient Qc (4 Steps)',
-          steps: [
-            'Convert the current moles of each reactant and product into molar concentrations (mol dm⁻³)',
-            'Substitute these current concentrations into the Qc expression using the stoichiometric powers',
-            'Compare the numerical value of Qc against the given Kc at that temperature',
-            'Deduce shift direction (Qc < Kc → shifts right; Qc > Kc → shifts left; Qc = Kc → at equilibrium)'
-          ],
-          fact: 'Qc uses CURRENT concentrations; Kc uses EQUILIBRIUM concentrations. Comparing Qc to Kc always tells you which way the reaction shifts!'
-        },
-        {
-          id: 'ord_contact',
-          title: 'Manufacturing Sulphuric Acid in the Contact Process (4 Steps)',
-          steps: [
-            'Burn sulphur in excess air to produce sulphur dioxide gas (SO₂)',
-            'Pass SO₂ and O₂ over vanadium(V) oxide (V₂O₅) catalyst at 450 °C and 1 atm to form SO₃(g)',
-            'Absorb SO₃(g) in concentrated sulphuric acid to form oleum (H₂S₂O₇)',
-            'Dilute oleum carefully with water to obtain concentrated (98%) sulphuric acid'
-          ],
-          fact: 'S → SO₂ → (V₂O₅, 450 °C, 1 atm) SO₃ → (+ conc. H₂SO₄) oleum H₂S₂O₇ → (+ H₂O) 98% H₂SO₄!'
+          fact: 'Weigh limiting Mg + excess HCl → collect total volume of H₂(g) in gas syringe → mole of H₂(g) = mole of Mg → molar volume = volume ÷ moles.'
         }
       ];
 
@@ -1559,7 +1532,7 @@
           types: [
             { id: 'rate_graph', ch: 'Ch 36', style: 'rate',   star: true, title: 'Rate Graphs & Progress Methods',      example: 'SVG tangents, gas syringe, balance cotton wool, colorimeter, quenching (9 cards)' },
             { id: 'prog_cls',   ch: 'Ch 36', style: 'cls',    chip: '1-Tap', title: 'On-Going vs Quenching Methods',     example: 'Classify continuous monitoring vs quenching + titration (6 cards)' },
-            { id: 'factor_cat', ch: 'Ch 37', style: 'factor', star: true, span2: true, title: 'Collision Theory, SVG Curves & Catalysts', example: 'Effective collisions, Curve X vs Y, Fe / V₂O₅ / Ir+HI / MnO₂, enzymes (8 cards)' }
+            { id: 'factor_cat', ch: 'Ch 37', style: 'factor', star: true, span2: true, title: 'Collision Theory, SVG Curves & Catalysts', example: 'Effective collisions, Curve X vs Y, catalysts & enzymes (7 cards)' }
           ]
         },
         part2: {
@@ -1588,7 +1561,7 @@
           types: [
             { id: 'eqm_kc',     ch: 'Ch 39–40', style: 'kc',    star: true, title: 'Dynamic Equilibrium, Kc & Qc (with SVGs)', example: 'Rate–time & spike SVGs, Kc units/reversing, ICE table, Qc vs Kc (8 cards)' },
             { id: 'shift_cls',  ch: 'Ch 41',    style: 'shift', star: true, chip: '1-Tap', title: '1-Tap Predict Equilibrium Shift', example: 'Left / Right / No Shift for Fe³⁺/SCN⁻, CrO₄²⁻, N₂O₄, Co²⁺, Haber, HI (10 cards)' },
-            { id: 'colour_ind', ch: 'Ch 41',    style: 'ind',   star: true, span2: true, title: 'Colour Observations, Limitations & Industrial Processes', example: 'Syringe compression, Co²⁺ heating, Le Châtelier limits, Haber & Contact (6 cards)' }
+            { id: 'colour_ind', ch: 'Ch 41',    style: 'ind',   star: true, span2: true, title: 'Colour Observations, Limitations & Haber Process', example: 'Syringe compression, Co²⁺ heating, Le Châtelier limits & Haber (5 cards)' }
           ]
         },
         part4: {
@@ -1601,9 +1574,9 @@
             { label: 'Traps Only', ids: ['trap'] }
           ],
           types: [
-            { id: 'match', ch: 'Boards', style: 'match', star: true, chip: 'Match', title: 'Tap-to-Match Boards',         example: 'Progress methods, catalysts, 5 colour equilibria, Kc rules & MV formulas (5 boards)' },
-            { id: 'trap',  ch: 'Traps',  style: 'trap',  chip: 'True / Trap', title: 'Spot-the-Trap Misconceptions', example: '16 classic Book 4A HKDSE exam traps & true facts (16 cards)' },
-            { id: 'order', ch: 'Steps',  style: 'order', span2: true, chip: 'Order', title: 'Order-the-Steps Procedures', example: 'Titrimetric quenching, molar volume exp., ICE Kc, Qc shift & Contact process (5 drills)' }
+            { id: 'match', ch: 'Boards', style: 'match', star: true, chip: 'Match', title: 'Tap-to-Match Boards',         example: 'Progress methods, 4 catalysts, 5 colour equilibria, Kc rules & MV formulas (5 boards)' },
+            { id: 'trap',  ch: 'Traps',  style: 'trap',  chip: 'True / Trap', title: 'Spot-the-Trap Misconceptions', example: '15 classic Book 4A HKDSE exam traps & true facts (15 cards)' },
+            { id: 'order', ch: 'Steps',  style: 'order', span2: true, chip: 'Order', title: 'Order-the-Steps Procedures', example: 'Titrimetric quenching & experimental molar volume of H₂ (2 drills)' }
           ]
         }
       };
@@ -2130,7 +2103,24 @@
         giveUpMatchBtn.addEventListener('click', function () {
           if (state.waitingNext || state.exploding) return;
           unlockAudio();
-          wrap.querySelectorAll('.match-card').forEach(function (b) { b.disabled = true; b.classList.remove('selected'); });
+          const palette = ['#22d3ee', '#facc15', '#a78bfa', '#34d399', '#fb923c', '#f472b6'];
+          const idToIdx = {};
+          board.pairs.forEach(function (p, idx) { idToIdx[p.id] = idx; });
+          wrap.querySelectorAll('.match-card').forEach(function (b) {
+            b.disabled = true;
+            b.classList.remove('selected');
+            b.classList.add('revealed');
+            const idx = idToIdx[b.getAttribute('data-id')];
+            if (idx !== undefined && !b.querySelector('.match-reveal-num')) {
+              const col = palette[idx % palette.length];
+              b.style.borderColor = col;
+              const tag = document.createElement('span');
+              tag.className = 'match-reveal-num';
+              tag.style.background = col;
+              tag.textContent = String(idx + 1);
+              b.insertBefore(tag, b.firstChild);
+            }
+          });
           giveUpMatchBtn.disabled = true;
           finishWrong(q, 'Gave up', null);
         });
@@ -2176,6 +2166,13 @@
           giveUpOrderBtn.addEventListener('click', function () {
             if (state.waitingNext || state.exploding) return;
             unlockAudio();
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            steps.forEach(function (txt, idx) {
+              if (slotEls[idx]) {
+                slotEls[idx].className = 'order-slot filled slot-ok';
+                slotEls[idx].innerHTML = '<span class="slot-num">' + (idx + 1) + '</span><span>' + escapeHTML(txt) + '</span>';
+              }
+            });
             checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true;
             bankDiv.querySelectorAll('.order-chip').forEach(function (c) { c.disabled = true; });
             finishWrong(q, 'Gave up', null);

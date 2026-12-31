@@ -297,7 +297,7 @@
     .boom-reason { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px; color: #fef3c7; }
     .footer-note { margin-top: auto; padding-top: 20px; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
   </style>
-  <link rel="stylesheet" href="rewards.css" />
+  <link rel="stylesheet" href="rewards.css?v=2" />
 </head>
 <body data-part="part1">
   <div class="app-shell">
@@ -457,7 +457,7 @@
     </div>
   </div>
 
-  <script src="rewards.js"></script>
+  <script src="rewards.js?v=2"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       'use strict';
@@ -1215,7 +1215,24 @@
         giveUpMatchBtn.addEventListener('click', function () {
           if (state.waitingNext || state.exploding) return;
           unlockAudio();
-          wrap.querySelectorAll('.match-card').forEach(function (b) { b.disabled = true; b.classList.remove('selected'); });
+          const palette = ['#22d3ee', '#facc15', '#a78bfa', '#34d399', '#fb923c', '#f472b6'];
+          const idToIdx = {};
+          board.pairs.forEach(function (p, idx) { idToIdx[p.id] = idx; });
+          wrap.querySelectorAll('.match-card').forEach(function (b) {
+            b.disabled = true;
+            b.classList.remove('selected');
+            b.classList.add('revealed');
+            const idx = idToIdx[b.getAttribute('data-id')];
+            if (idx !== undefined && !b.querySelector('.match-reveal-num')) {
+              const col = palette[idx % palette.length];
+              b.style.borderColor = col;
+              const tag = document.createElement('span');
+              tag.className = 'match-reveal-num';
+              tag.style.background = col;
+              tag.textContent = String(idx + 1);
+              b.insertBefore(tag, b.firstChild);
+            }
+          });
           giveUpMatchBtn.disabled = true;
           finishWrong(q, 'Gave up', null);
         });
@@ -1265,6 +1282,13 @@
           giveUpOrderBtn.addEventListener('click', function () {
             if (state.waitingNext || state.exploding) return;
             unlockAudio();
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            steps.forEach(function (txt, idx) {
+              if (slotEls[idx]) {
+                slotEls[idx].className = 'order-slot filled slot-ok';
+                slotEls[idx].innerHTML = '<span class="slot-num">' + (idx + 1) + '</span><span>' + escapeHTML(txt) + '</span>';
+              }
+            });
             checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true;
             bankDiv.querySelectorAll('.order-chip').forEach(function (c) { c.disabled = true; });
             finishWrong(q, 'Gave up', null);
