@@ -494,17 +494,13 @@
 </head>
 <body>
   <div class="shell">
-    <header class="top-bar">
+    <header class="top-bar hidden">
       <div class="brand">
         <div class="brand-logo">⚗️</div>
         <div>
           <div class="brand-title">HKDSE Chemistry Revision Hub</div>
           <div class="brand-sub">Self-Revision Sprints • Books 1A–3A (Topics 1–6) • Shared XP &amp; Mastery Crowns</div>
         </div>
-      </div>
-
-      <div class="top-actions">
-        <button id="openBackupBtn" type="button" class="ghost-btn">💾 Save / Transfer Code</button>
       </div>
     </header>
 
@@ -521,7 +517,10 @@
             <div id="heroXpMeta" class="rank-xp-meta">0 XP • 150 XP to next rank</div>
           </div>
         </div>
-        <input id="hubStudentName" class="dse-student-input" style="max-width:240px;" type="text" placeholder="Your Name / Class (for stamps)" />
+        <div class="top-actions">
+          <input id="hubStudentName" class="dse-student-input" style="max-width:220px;" type="text" placeholder="Your Name / Class (for stamps)" />
+          <button id="openBackupBtn" type="button" class="ghost-btn">💾 Save Code</button>
+        </div>
       </div>
 
       <div class="hero-xp-bar"><div id="heroXpFill" class="hero-xp-fill" style="width:0%;"></div></div>
