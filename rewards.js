@@ -272,6 +272,30 @@
       '</div>';
   }
 
+  function spawnEmojiBurst(isCorrect, streak) {
+    try {
+      const card = document.getElementById('questionCard');
+      if (!card || typeof document.createElement !== 'function') return;
+      const emoji = isCorrect ? '✨' : '😭';
+      const count = isCorrect ? (streak >= 10 ? 3 : (streak >= 5 ? 2 : 1)) : 1;
+      const offsets = count === 1 ? [0] : (count === 2 ? [-18, 14] : [-26, 0, 24]);
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'dse-emoji-burst ' + (isCorrect ? 'is-right' : 'is-wrong') + (i > 0 ? ' is-mini' : '');
+        span.textContent = emoji;
+        if (span.style) {
+          span.style.right = (26 + i * 24) + 'px';
+          span.style.top = (20 + (i % 2) * 14) + 'px';
+          if (span.style.setProperty) span.style.setProperty('--dx', offsets[i] + 'px');
+        }
+        card.appendChild(span);
+        setTimeout(function () {
+          if (span.parentNode) span.parentNode.removeChild(span);
+        }, 900);
+      }
+    } catch (e) {}
+  }
+
   function updateStreakVisuals(streak, mode) {
     const card = document.getElementById('questionCard');
     if (card) {
@@ -417,6 +441,7 @@
 
     onAnswer: function (info) {
       const mode = info.mode || 'endless';
+      spawnEmojiBurst(!!info.correct, info.streak || 0);
       if (info.correct) {
         if (info.streak === 10 && mode !== 'bomb' && !session.shieldEarnedThisRun) {
           session.shieldReady = true;
