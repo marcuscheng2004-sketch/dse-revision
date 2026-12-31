@@ -76,6 +76,16 @@
       icon: '◈',
       accent: '#a78bfa',
       deckIds: ['octet_cls', 'octet_mc', 'shapes', 'polar_cls', 'en_jet', 'hbond_cls', 'imf_mc', 'ice_mc', 'match', 'trap', 'order']
+    },
+    {
+      id: 'rate-and-equilibrium',
+      book: '4A · Ch 36–41',
+      title: 'Rate, Molar Volume & Equilibrium',
+      subtitle: 'Reaction Rates & Factors, Molar Volume (24 dm³), Dynamic Equilibrium, Kc & Le Châtelier',
+      file: 'rate-and-equilibrium.html',
+      icon: '⚖️',
+      accent: '#f43f5e',
+      deckIds: ['rate_graph', 'prog_cls', 'factor_cat', 'mv_concept', 'mv_calc', 'eqm_kc', 'shift_cls', 'colour_ind', 'match', 'trap', 'order']
     }
   ];
 

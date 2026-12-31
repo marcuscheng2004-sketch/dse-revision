@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rate, Molar Volume &amp; Chemical Equilibrium — HKDSE Chemistry (4A)</title>
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS (100% Offline, Single-File, 4-Part Book 4A)
+       ===================================================================== */
+    :root {
+      --bg-base: #070b14;
+      --bg-panel: #0f172a;
+      --bg-panel-alt: #162036;
+      --bg-input: #0b1220;
+      --border: #24324d;
+      --border-bright: #3b4f75;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-btn-text: #052e16;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --indigo: #818cf8;
+      --violet: #a78bfa;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --rose-glow: rgba(244, 63, 94, 0.45);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    body[data-part="part1"] {
+      --accent: #10b981; --accent-2: #06b6d4; --accent-glow: rgba(16, 185, 129, 0.32); --accent-btn-text: #052e16;
+      --bg-glow-1: rgba(16, 185, 129, 0.16); --bg-glow-2: rgba(34, 211, 238, 0.13);
+    }
+    body[data-part="part2"] {
+      --accent: #f59e0b; --accent-2: #fb923c; --accent-glow: rgba(245, 158, 11, 0.32); --accent-btn-text: #1c1004;
+      --bg-glow-1: rgba(245, 158, 11, 0.16); --bg-glow-2: rgba(251, 146, 60, 0.13);
+    }
+    body[data-part="part3"] {
+      --accent: #38bdf8; --accent-2: #818cf8; --accent-glow: rgba(56, 189, 248, 0.32); --accent-btn-text: #082f49;
+      --bg-glow-1: rgba(56, 189, 248, 0.16); --bg-glow-2: rgba(129, 140, 248, 0.15);
+    }
+    body[data-part="part4"] {
+      --accent: #a78bfa; --accent-2: #f43f5e; --accent-glow: rgba(167, 139, 250, 0.32); --accent-btn-text: #1e1b4b;
+      --bg-glow-1: rgba(167, 139, 250, 0.15); --bg-glow-2: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1, rgba(16, 185, 129, 0.16)), transparent 40%),
+        radial-gradient(circle at 85% 85%, var(--bg-glow-2, rgba(34, 211, 238, 0.13)), transparent 40%),
+        var(--bg-base);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.bomb-danger-border {
+      box-shadow: inset 0 0 0 6px var(--rose), inset 0 0 42px rgba(244, 63, 94, 0.55);
+      animation: borderPulse 0.45s ease-in-out infinite;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: inset 0 0 0 5px rgba(244, 63, 94, 0.85), inset 0 0 30px rgba(244, 63, 94, 0.4); }
+      50% { box-shadow: inset 0 0 0 8px rgba(244, 63, 94, 1), inset 0 0 60px rgba(244, 63, 94, 0.75); }
+    }
+
+    .app-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+    sup { font-size: 0.66em; vertical-align: super; line-height: 0; }
+    sub { font-size: 0.66em; vertical-align: sub; line-height: 0; }
+
+    .swatch {
+      display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45); vertical-align: -1px; margin-right: 6px; flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       HEADER & 4-PART SYLLABUS TABS
+       ===================================================================== */
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 900; font-size: 1.25rem;
+      color: var(--accent-btn-text);
+      box-shadow: 0 0 20px var(--accent-glow);
+      flex-shrink: 0; transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .brand-title { font-size: 1.22rem; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .best-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: var(--radius-sm); background: var(--bg-panel); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .best-pill .star { color: var(--amber); }
+    .best-pill .val { font-family: var(--font-mono); color: var(--cyan); }
+
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: var(--bg-panel); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .icon-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .suite-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .suite-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 440px) { .suite-nav { grid-template-columns: 1fr; } }
+
+    .suite-tab {
+      display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+      padding: 10px 12px; border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); color: var(--text-muted);
+      cursor: pointer; font-family: inherit; transition: all 0.15s;
+    }
+    .suite-tab:hover { border-color: var(--border-bright); color: var(--text); background: var(--bg-panel-alt); }
+    .suite-tab.active[data-part="part1"] { background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.14)); border-color: var(--emerald); color: #fff; box-shadow: 0 0 18px rgba(16, 185, 129, 0.2); }
+    .suite-tab.active[data-part="part2"] { background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(251, 146, 60, 0.16)); border-color: var(--amber); color: #fff; box-shadow: 0 0 18px rgba(245, 158, 11, 0.22); }
+    .suite-tab.active[data-part="part3"] { background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.18)); border-color: var(--sky); color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.22); }
+    .suite-tab.active[data-part="part4"] { background: linear-gradient(135deg, rgba(167, 139, 250, 0.24), rgba(244, 63, 94, 0.18)); border-color: var(--violet); color: #fff; box-shadow: 0 0 18px rgba(167, 139, 250, 0.22); }
+
+    .suite-tab .tab-ch { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+    .suite-tab.active[data-part="part1"] .tab-ch { color: #6ee7b7; }
+    .suite-tab.active[data-part="part2"] .tab-ch { color: #fde68a; }
+    .suite-tab.active[data-part="part3"] .tab-ch { color: #bae6fd; }
+    .suite-tab.active[data-part="part4"] .tab-ch { color: #ddd6fe; }
+    .suite-tab .tab-title { font-size: 0.84rem; font-weight: 800; margin-top: 1px; }
+
+    /* =====================================================================
+       PANELS & SETUP VIEW
+       ===================================================================== */
+    .panel {
+      background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .section-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+    .mini-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .mini-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-panel-alt); color: var(--text-muted);
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .mini-btn:hover { color: var(--text); border-color: var(--cyan); }
+
+    .qtype-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .qtype-grid { grid-template-columns: 1fr; } }
+
+    .cat-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      border-radius: var(--radius-md); background: var(--bg-input); border: 1px solid var(--border);
+      cursor: pointer; transition: border-color 0.15s, background 0.15s; user-select: none;
+    }
+    .cat-item.span-2 { grid-column: span 2; }
+    @media (max-width: 640px) { .cat-item.span-2 { grid-column: span 1; } }
+    .cat-item:hover { border-color: var(--border-bright); }
+
+    .cat-item.rate-cat.active   { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.method-cat.active { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.factor-cat.active { background: rgba(56, 189, 248, 0.14); border-color: var(--sky); }
+    .cat-item.cat-cat.active    { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+    .cat-item.mv-cat.active     { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+    .cat-item.calc-cat.active   { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.eqm-cat.active    { background: rgba(56, 189, 248, 0.14); border-color: var(--sky); }
+    .cat-item.kc-cat.active     { background: rgba(129, 140, 248, 0.15); border-color: var(--indigo); }
+    .cat-item.shift-cat.active  { background: rgba(167, 139, 250, 0.15); border-color: var(--violet); }
+    .cat-item.ind-cat.active    { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.cls-cat.active    { background: rgba(167, 139, 250, 0.15); border-color: var(--violet); }
+    .cat-item.match-cat.active  { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.trap-cat.active   { background: rgba(244, 63, 94, 0.14); border-color: var(--rose); }
+    .cat-item.order-cat.active  { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+
+    .cat-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .cat-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ch-chip { font-family: var(--font-mono); font-size: 0.63rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(148, 163, 184, 0.15); color: var(--cyan); letter-spacing: 0.03em; }
+    .mech-chip { font-size: 0.61rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(245, 158, 11, 0.22); color: #fde68a; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cat-name { font-size: 0.87rem; font-weight: 800; color: var(--text); }
+    .cat-star { color: #facc15; font-size: 0.96rem; line-height: 1; text-shadow: 0 0 8px rgba(250, 204, 21, 0.55); flex-shrink: 0; }
+    .cat-ex { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+    .error-msg { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--rose); }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+
+    /* Mode Grid */
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mode-btn { padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-input); color: var(--text); text-align: left; cursor: pointer; transition: all 0.15s; }
+    .mode-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mode-btn.span-2 { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; }
+    .mode-btn.active { background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.18)); border-color: var(--cyan); box-shadow: 0 0 18px rgba(34, 211, 238, 0.18); }
+    .mode-btn.bomb-mode.active { background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(245, 158, 11, 0.25)); border-color: var(--rose); box-shadow: 0 0 22px var(--rose-glow); }
+    .mode-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .mode-desc { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .badge-hot { font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(244, 63, 94, 0.25); color: #fda4af; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .start-btn {
+      margin-top: 22px; width: 100%; padding: 15px 20px; border-radius: var(--radius-md); border: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: var(--accent-btn-text);
+      font-size: 1rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+      cursor: pointer; box-shadow: 0 10px 28px var(--accent-glow); transition: transform 0.12s, filter 0.15s;
+    }
+    .start-btn:hover { filter: brightness(1.08); }
+    .start-btn:active { transform: scale(0.99); }
+
+    /* =====================================================================
+       GAME VIEW
+       ===================================================================== */
+    .hud-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .hud-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 8px; text-align: center; }
+    .hud-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .hud-val { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
+    .hud-val.score { color: var(--cyan); }
+    .hud-val.streak { color: var(--amber); }
+    .hud-val.acc { color: var(--emerald); }
+    .hud-val.danger { color: var(--rose); }
+
+    .question-card { position: relative; overflow: hidden; padding: 24px 22px; }
+
+    .bomb-hud { background: #0a0f1d; border: 1px solid #334155; border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .bomb-hud.urgent { border-color: var(--rose); box-shadow: 0 0 24px var(--rose-glow); }
+    .bomb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .bomb-left { display: flex; align-items: center; gap: 10px; }
+    .bomb-svg { width: 38px; height: 38px; flex-shrink: 0; }
+    .bomb-hud.urgent .bomb-svg { animation: bombShake 0.28s ease-in-out infinite; }
+    @keyframes bombShake { 0%, 100% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.08) rotate(-8deg); } 75% { transform: scale(1.08) rotate(8deg); } }
+    .bomb-status { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+    .bomb-hud.urgent .bomb-status { color: var(--rose); }
+    .bomb-timer { font-family: var(--font-mono); font-size: 2rem; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; line-height: 1; }
+    .bomb-hud.urgent .bomb-timer { color: var(--rose); }
+    .fuse-track { width: 100%; height: 12px; border-radius: 999px; background: #1e293b; overflow: hidden; padding: 2px; }
+    .fuse-bar { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981); transition: width 0.05s linear; }
+
+    .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .q-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .q-action-pill { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 11px; border-radius: 8px; }
+    .q-action-pill.rate   { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.method { background: rgba(34, 211, 238, 0.2);  color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.factor { background: rgba(56, 189, 248, 0.2);  color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .q-action-pill.cat    { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+    .q-action-pill.mv     { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+    .q-action-pill.calc   { background: rgba(34, 211, 238, 0.2);  color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.eqm    { background: rgba(56, 189, 248, 0.2);  color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .q-action-pill.kc     { background: rgba(129, 140, 248, 0.22);color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.55); }
+    .q-action-pill.shift  { background: rgba(167, 139, 250, 0.22);color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.55); }
+    .q-action-pill.ind    { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.cls    { background: rgba(167, 139, 250, 0.22);color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.55); }
+    .q-action-pill.match  { background: rgba(34, 211, 238, 0.22); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.trap   { background: rgba(244, 63, 94, 0.22);  color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.55); }
+    .q-action-pill.order  { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+
+    .q-cat-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 8px; background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid var(--border); }
+    .combo-pill { font-size: 0.72rem; font-weight: 800; padding: 5px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    .rule-toast {
+      margin-bottom: 14px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+      animation: pop 0.18s ease-out;
+    }
+
+    .prompt-stage { min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .prompt-lead { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+    .prompt-card {
+      position: relative; width: 100%; max-width: 680px; padding: 18px 24px; border-radius: 18px;
+      background: linear-gradient(155deg, #131f38, #0a1122); border: 2px solid var(--border-bright);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      text-align: center; user-select: none;
+    }
+    .prompt-card.compact { width: auto; min-width: 240px; }
+
+    .tile-sym { font-family: var(--font-mono); font-size: clamp(1.35rem, 4.2vw, 1.95rem); font-weight: 900; line-height: 1.25; color: #fff; }
+    .tile-name { font-size: 0.92rem; font-weight: 700; color: #cbd5e1; margin-top: 6px; }
+    .tile-question { font-size: clamp(0.98rem, 2.7vw, 1.16rem); font-weight: 800; color: #fff; line-height: 1.46; }
+    .tile-quote { font-size: clamp(1.02rem, 2.8vw, 1.18rem); font-weight: 800; color: #fde68a; line-height: 1.45; font-style: italic; }
+
+    .mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mc-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 540px) { .mc-grid, .mc-grid.cols-3 { grid-template-columns: 1fr; } }
+
+    .mc-btn {
+      position: relative; padding: 15px 14px 15px 28px; border-radius: var(--radius-md);
+      background: var(--bg-input); border: 2px solid var(--border); color: #fff;
+      font-family: var(--font-sans); font-size: 0.94rem; font-weight: 800;
+      cursor: pointer; transition: all 0.12s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+    }
+    .mc-btn:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mc-btn:active:not(:disabled) { transform: scale(0.98); }
+    .mc-btn.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); }
+    .mc-btn.wrong { background: rgba(244, 63, 94, 0.22); border-color: var(--rose); }
+    .mc-key { position: absolute; top: 7px; left: 10px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .mc-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+    .mc-btn.trap-btn-true:hover:not(:disabled) { border-color: var(--emerald); }
+    .mc-btn.trap-btn-false:hover:not(:disabled) { border-color: var(--rose); }
+
+    /* Tap-to-Match */
+    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .match-board { gap: 8px; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-col-head { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); text-align: center; margin-bottom: 2px; }
+    .match-card {
+      padding: 12px 12px; border-radius: var(--radius-md); background: var(--bg-input); border: 2px solid var(--border);
+      color: #fff; font-size: 0.86rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; transition: all 0.14s;
+    }
+    .match-text { display: inline-block; line-height: 1.4; }
+    .match-card:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .match-card.selected { border-color: var(--amber); background: rgba(245, 158, 11, 0.2); box-shadow: 0 0 16px rgba(245, 158, 11, 0.25); }
+    .match-card.matched { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; opacity: 0.65; cursor: default; }
+    .match-card.wrong-flash { border-color: var(--rose); background: rgba(244, 63, 94, 0.26); animation: shake 0.32s ease-in-out; }
+
+    /* Order-the-Steps */
+    .order-area { display: flex; flex-direction: column; gap: 12px; }
+    .order-slots { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius-md); background: rgba(7, 11, 20, 0.65); border: 1px dashed var(--border-bright); }
+    .order-slot { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border); min-height: 44px; font-size: 0.86rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.12s; }
+    .order-slot.filled { color: #fff; border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+    .order-slot.filled:hover { border-color: var(--rose); }
+    .order-slot.slot-ok { border-color: var(--emerald); background: rgba(16, 185, 129, 0.2); color: #a7f3d0; }
+    .order-slot.slot-bad { border-color: var(--rose); background: rgba(244, 63, 94, 0.2); color: #fecdd3; }
+    .slot-num { width: 24px; height: 24px; border-radius: 7px; background: var(--bg-panel-alt); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 900; color: var(--cyan); flex-shrink: 0; }
+    .order-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 580px) { .order-bank { grid-template-columns: 1fr; } }
+    .order-chip { padding: 11px 12px; border-radius: 11px; background: var(--bg-input); border: 2px solid var(--border); color: #fff; font-size: 0.84rem; font-weight: 800; text-align: left; cursor: pointer; transition: all 0.12s; }
+    .order-chip:hover:not(:disabled) { border-color: var(--amber); background: var(--bg-panel-alt); }
+    .order-chip:disabled { opacity: 0.28; cursor: default; }
+    .order-controls { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+    .order-check-btn { padding: 10px 20px; border-radius: var(--radius-sm); border: 0; background: var(--accent); color: var(--accent-btn-text); font-size: 0.88rem; font-weight: 900; cursor: pointer; }
+    .order-check-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+      background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .feedback-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #fda4af; }
+    .feedback-ans { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: #fff; margin-left: 6px; }
+    .feedback-fact { margin-top: 5px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.5; }
+    .next-btn { padding: 10px 18px; border-radius: var(--radius-sm); border: 0; background: var(--rose); color: #fff; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+    .feedback-box.is-correct { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.48); }
+    .feedback-box.is-correct .feedback-title { color: #6ee7b7; }
+    .feedback-box.is-correct .next-btn { background: var(--emerald); color: #052e16; }
+
+    .game-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 0 4px; }
+    .text-btn { background: none; border: 0; color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .text-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .text-btn.accent { color: var(--cyan); }
+
+    .flash-green { animation: flashGreen 0.4s ease-out; }
+    .flash-red { animation: flashRed 0.45s ease-out; }
+    .shake { animation: shake 0.35s ease-in-out; }
+    .pop { animation: pop 0.2s ease-out; }
+    @keyframes flashGreen { 0% { background: rgba(16, 185, 129, 0.24); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes flashRed { 0% { background: rgba(244, 63, 94, 0.28); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    @keyframes pop { 0% { transform: scale(0.95); opacity: 0.6; } 100% { transform: scale(1); opacity: 1; } }
+
+    /* Summary & Boom */
+    .sum-header { text-align: center; margin-bottom: 20px; }
+    .tag-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .tag-record { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag-boom { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .sum-title { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
+    .sum-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+    .sum-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 520px) { .sum-stats { grid-template-columns: repeat(2, 1fr); } }
+
+    .missed-wrap { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: auto; max-height: 260px; margin-top: 10px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    thead th { position: sticky; top: 0; background: var(--bg-panel-alt); color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 700; }
+    .td-wrong { color: #fda4af; }
+    .td-right { color: #6ee7b7; }
+    .flawless-box { padding: 14px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-weight: 700; text-align: center; margin: 10px 0 20px; }
+
+    .sum-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary, .btn-amber, .btn-secondary { flex: 1; min-width: 140px; padding: 13px 16px; border-radius: var(--radius-md); border: 0; font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: filter 0.15s, transform 0.1s; }
+    .btn-primary { background: var(--accent); color: var(--accent-btn-text); }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-secondary { background: var(--bg-panel-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-primary:hover, .btn-amber:hover, .btn-secondary:hover { filter: brightness(1.08); }
+
+    .boom-overlay {
+      position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.92), rgba(244, 63, 94, 0.92) 55%, rgba(127, 29, 29, 0.96));
+      animation: boomBg 1.15s ease-out forwards; pointer-events: none;
+    }
+    @keyframes boomBg { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+    .boom-content { text-align: center; color: #fff; text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); animation: boomZoom 0.9s ease-out forwards; }
+    @keyframes boomZoom { 0% { transform: scale(0.5); } 20% { transform: scale(1.15) rotate(-3deg); } 40% { transform: scale(0.98) rotate(2deg); } 100% { transform: scale(1.12); } }
+    .boom-title { font-size: clamp(4rem, 14vw, 7rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .boom-reason { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px; color: #fef3c7; }
+
+    .footer-note { margin-top: auto; padding-top: 20px; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
+  </style>
+  <link rel="stylesheet" href="rewards.css" />
+</head>
+<body data-part="part1">
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div id="brandLogo" class="brand-logo">⏱</div>
+        <div>
+          <div class="brand-title">Rate, Molar Volume &amp; Equilibrium (4A)</div>
+          <div id="brandSub" class="brand-sub">Part 1 · Ch 36–37: Rate of Reaction, Following Progress &amp; Factors</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="best-pill" title="Best score for active part & mode">
+          <span class="star">★</span>
+          <span>Best:</span>
+          <span id="highScoreValue" class="val">0</span>
+        </div>
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- IN-PAGE 4-PART TABS -->
+    <nav class="suite-nav" id="partTabs" aria-label="Book 4A Sections">
+      <button type="button" class="suite-tab active" data-part="part1">
+        <span class="tab-ch">Part 1 · Ch 36–37</span>
+        <span class="tab-title">Rate of Reaction</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part2">
+        <span class="tab-ch">Part 2 · Ch 38</span>
+        <span class="tab-title">Molar Volume (r.t.p.)</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part3">
+        <span class="tab-ch">Part 3 · Ch 39–41</span>
+        <span class="tab-title">Chemical Equilibrium</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part4">
+        <span class="tab-ch">Part 4 · Interactive</span>
+        <span class="tab-title">Match, Traps &amp; Steps</span>
+      </button>
+    </nav>
+
+    <!-- SETUP VIEW -->
+    <section id="setupView" class="panel">
+      <div class="section-head">
+        <span class="section-label">1. Revision Decks &amp; Drills</span>
+        <div id="presetActions" class="mini-actions"></div>
+      </div>
+
+      <div id="typeGrid" class="qtype-grid"></div>
+      <div id="setupWarning" class="error-msg hidden">Please select at least one deck to start.</div>
+
+      <hr class="divider" />
+
+      <div class="section-head">
+        <span class="section-label">2. Game Mode</span>
+      </div>
+      <div class="mode-grid" id="modeSelector">
+        <button type="button" data-mode="bomb" class="mode-btn bomb-mode span-2">
+          <div>
+            <div class="mode-title">💣 Bomb Defusal <span class="badge-hot">9–15s / Q</span></div>
+            <div class="mode-desc">Wrong answer or timeout = BOOM! (Extra time for Calculations, Match &amp; Steps)</div>
+          </div>
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+            <circle cx="22" cy="28" r="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"></circle>
+            <rect x="19" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+            <path d="M22 10C22 6 28 5 32 8" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="34" cy="9" r="3" fill="#fde047"></circle>
+          </svg>
+        </button>
+        <button type="button" data-mode="timed-60" class="mode-btn">
+          <div class="mode-title">⚡ Sprint 60s</div>
+          <div class="mode-desc">60s speed round (finish last Q on timeout)</div>
+        </button>
+        <button type="button" data-mode="goal-15" class="mode-btn">
+          <div class="mode-title">Target 15</div>
+          <div class="mode-desc">First to 15 right</div>
+        </button>
+        <button type="button" data-mode="endless" class="mode-btn span-2 active">
+          <div>
+            <div class="mode-title">Full Set Practice</div>
+            <div class="mode-desc">No timer — ends when all selected cards are completed</div>
+          </div>
+          <span style="font-size:1.3rem; font-weight:800; color:#22d3ee;">∞</span>
+        </button>
+      </div>
+
+      <button id="startBtn" class="start-btn" type="button">Start Drill →</button>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="gameView" class="hidden">
+      <div class="hud-grid">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="hudScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div class="hud-label">Streak</div><div id="hudStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div id="hudProgressLabel" class="hud-label">Set</div><div id="hudProgress" class="hud-val">1/1</div></div>
+        <div class="hud-card"><div class="hud-label">Acc.</div><div id="hudAccuracy" class="hud-val acc">100%</div></div>
+      </div>
+
+      <div id="questionCard" class="panel question-card">
+        <div id="bombHud" class="bomb-hud hidden">
+          <div class="bomb-top">
+            <div class="bomb-left">
+              <svg class="bomb-svg" viewBox="0 0 48 48" fill="none">
+                <circle cx="21" cy="28" r="14" fill="#1e293b" stroke="#f8fafc" stroke-width="2"></circle>
+                <ellipse cx="16" cy="23" rx="4" ry="2.2" transform="rotate(-30 16 23)" fill="rgba(255,255,255,0.28)"></ellipse>
+                <rect x="18" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+                <path d="M21 10C21 6 27 5 32 8" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="34" cy="9" r="4" fill="#f43f5e"></circle>
+                <circle cx="34" cy="9" r="2" fill="#fde047"></circle>
+              </svg>
+              <div>
+                <div class="bomb-status">Defuse Before BOOM!</div>
+                <div id="bombSubLabel" style="font-size:0.72rem; color:#94a3b8;">9.0s per question</div>
+              </div>
+            </div>
+            <div id="bombTimerText" class="bomb-timer">9.0s</div>
+          </div>
+          <div class="fuse-track"><div id="bombFuseBar" class="fuse-bar"></div></div>
+        </div>
+
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span id="questionBadge" class="q-action-pill rate">Topic</span>
+            <span id="questionFamily" class="q-cat-pill">Scope</span>
+          </div>
+          <span id="comboBadge" class="combo-pill hidden">🔥 x2 Combo</span>
+        </div>
+
+        <div id="ruleToast" class="rule-toast hidden"></div>
+
+        <div class="prompt-stage">
+          <div id="promptLead" class="prompt-lead">Question</div>
+          <div id="promptCard" class="prompt-card"></div>
+        </div>
+
+        <div id="mcArea" class="mc-grid"></div>
+        <div id="matchArea" class="hidden"></div>
+        <div id="orderArea" class="order-area hidden"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div style="flex:1; min-width:220px;">
+            <div id="feedbackTitle" class="feedback-title">Not quite</div>
+            <div><span id="feedbackLabel">Correct answer:</span><span id="feedbackAnswer" class="feedback-ans"></span></div>
+            <div id="feedbackFact" class="feedback-fact"></div>
+          </div>
+          <button id="nextBtn" class="next-btn" type="button">Next (Enter) →</button>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <button id="quitBtn" class="text-btn" type="button">← Back to Menu</button>
+        <button id="finishNowBtn" class="text-btn accent" type="button">Finish &amp; Summary</button>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="panel hidden">
+      <div class="sum-header">
+        <div id="newRecordTag" class="tag-pill tag-record hidden">★ New High Score</div>
+        <div id="boomTag" class="tag-pill tag-boom hidden">💥 <span id="boomTagText">Detonated</span></div>
+        <h2 id="summaryTitle" class="sum-title">Round Complete</h2>
+        <p id="summarySubtitle" class="sum-sub">Great Book 4A revision!</p>
+      </div>
+
+      <div class="sum-stats">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="sumScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div id="sumStat2Label" class="hud-label">Accuracy</div><div id="sumAccuracy" class="hud-val acc">0%</div></div>
+        <div class="hud-card"><div class="hud-label">Best Streak</div><div id="sumStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div class="hud-label">Answered</div><div id="sumTotal" class="hud-val">0</div></div>
+      </div>
+
+      <div class="section-label">Review Missed Questions (<span id="missedCount">0</span>)</div>
+      <div id="missedEmpty" class="flawless-box hidden">Flawless run! Zero mistakes.</div>
+      <div id="missedList" class="missed-wrap">
+        <table>
+          <thead><tr><th>Topic</th><th>Prompt</th><th>Your Answer</th><th>Correct</th></tr></thead>
+          <tbody id="missedTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="sum-actions">
+        <button id="retryMissedBtn" class="btn-amber hidden" type="button">Retry Missed</button>
+        <button id="playAgainBtn" class="btn-primary" type="button">Play Again</button>
+        <button id="backSetupBtn" class="btn-secondary" type="button">Back to Menu</button>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Rate of Reaction, Molar Volume &amp; Chemical Equilibrium (HKDSE 4A · Ch 36–41) • Keys: 1–4 for MC, Enter for Next
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN BOOM OVERLAY -->
+  <div id="boomOverlay" class="boom-overlay hidden">
+    <div class="boom-content">
+      <svg width="110" height="110" viewBox="0 0 100 100" fill="none" style="margin:0 auto 8px; display:block;">
+        <polygon points="50,2 62,28 91,18 76,43 98,58 70,66 78,94 52,78 30,96 32,68 4,60 26,44 10,18 39,29" fill="#fef08a" stroke="#fff" stroke-width="3"></polygon>
+        <polygon points="50,18 58,36 78,30 66,46 80,58 61,62 66,80 50,69 36,80 39,62 20,56 34,46 25,30 43,37" fill="#f97316"></polygon>
+      </svg>
+      <div class="boom-title">BOOM!</div>
+      <div id="boomReason" class="boom-reason">Time Out</div>
+    </div>
+  </div>
+
+  <script src="rewards.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      // ===================================================================
+      // 1. SAFE STORAGE & WEB AUDIO API
+      // ===================================================================
+      function safeGet(key, fallback) { try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; } }
+      function safeSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+      let audioCtx = null;
+      let soundEnabled = safeGet('re4a_sound', 'on') !== 'off';
+
+      function unlockAudio() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+
+      function playTone(freq, duration, type, delay, gainVal) {
+        if (!soundEnabled) return;
+        try {
+          const ctx = unlockAudio(); if (!ctx) return;
+          const now = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = type || 'sine'; osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal || 0.08, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + duration + 0.03);
+        } catch (e) {}
+      }
+
+      const sfx = {
+        correct: function (streak) { const base = Math.min(880, 520 + streak * 24); playTone(base, 0.1, 'triangle', 0, 0.08); playTone(base * 1.25, 0.14, 'triangle', 0.06, 0.07); },
+        pairOk: function () { playTone(680, 0.07, 'sine', 0, 0.06); playTone(880, 0.09, 'sine', 0.05, 0.06); },
+        defuse: function () { playTone(660, 0.08, 'sine', 0, 0.09); playTone(990, 0.12, 'triangle', 0.05, 0.08); },
+        wrong: function () { playTone(210, 0.16, 'sawtooth', 0, 0.06); playTone(165, 0.22, 'sawtooth', 0.09, 0.06); },
+        tick: function (urgent) { playTone(urgent ? 1080 : 760, 0.035, 'square', 0, urgent ? 0.05 : 0.025); },
+        boom: function () {
+          if (!soundEnabled) return;
+          try {
+            const ctx = unlockAudio(); if (!ctx) return; const now = ctx.currentTime;
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = 'sawtooth'; osc.frequency.setValueAtTime(140, now); osc.frequency.exponentialRampToValueAtTime(28, now + 0.65);
+            gain.gain.setValueAtTime(0.28, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.75);
+            const bufLen = Math.floor(ctx.sampleRate * 0.75), buf = ctx.createBuffer(1, bufLen, ctx.sampleRate), data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.35));
+            const noise = ctx.createBufferSource(); noise.buffer = buf;
+            const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.setValueAtTime(920, now); filter.frequency.exponentialRampToValueAtTime(120, now + 0.65);
+            const nGain = ctx.createGain(); nGain.gain.setValueAtTime(0.22, now); nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination); noise.start(now);
+          } catch (e) {}
+        },
+        finish: function () { playTone(523.25, 0.13, 'triangle', 0, 0.08); playTone(659.25, 0.13, 'triangle', 0.1, 0.08); playTone(783.99, 0.24, 'triangle', 0.2, 0.09); }
+      };
+
+      function el(id) { return document.getElementById(id); }
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp; }
+        return copy;
+      }
+      function escapeHTML(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function dot(hex) { return '<span class="swatch" style="background:' + hex + ';"></span>'; }
+
+      // ===================================================================
+      // EMBEDDED DARK-MODE SVG DIAGRAMS (4 HIGH-YIELD GRAPHS)
+      // ===================================================================
+      const SVG_RATE_TANGENT =
+        '<svg viewBox="0 0 360 185" style="width:100%;max-width:340px;height:auto;margin:10px auto 0;display:block;" aria-label="Gas Volume vs Time Rate Graph">' +
+          '<rect x="0" y="0" width="360" height="185" rx="12" fill="#070b14" stroke="#24324d" stroke-width="1.5"/>' +
+          '<line x1="50" y1="150" x2="336" y2="150" stroke="#94a3b8" stroke-width="2"/>' +
+          '<line x1="50" y1="150" x2="50" y2="18" stroke="#94a3b8" stroke-width="2"/>' +
+          '<polygon points="336,146 344,150 336,154" fill="#94a3b8"/>' +
+          '<polygon points="46,18 50,10 54,18" fill="#94a3b8"/>' +
+          '<path d="M 50 150 Q 95 52, 210 46 L 325 46" fill="none" stroke="#22d3ee" stroke-width="2.8"/>' +
+          '<line x1="50" y1="150" x2="112" y2="32" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+          '<line x1="88" y1="92" x2="195" y2="42" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+          '<circle cx="50" cy="150" r="4" fill="#f59e0b"/>' +
+          '<circle cx="136" cy="70" r="4" fill="#a78bfa"/>' +
+          '<text x="118" y="34" fill="#fde68a" font-size="10.5" font-weight="800" font-family="system-ui,sans-serif">Line P (at t = 0)</text>' +
+          '<text x="196" y="76" fill="#ddd6fe" font-size="10.5" font-weight="800" font-family="system-ui,sans-serif">Line Q (at t₁)</text>' +
+          '<text x="278" y="38" fill="#6ee7b7" font-size="10" font-weight="800" font-family="system-ui,sans-serif">Flat plateau</text>' +
+          '<text x="195" y="172" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Time (s)</text>' +
+          '<text x="16" y="84" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif" transform="rotate(-90 16 84)">Volume of gas (cm³)</text>' +
+        '</svg>';
+
+      const SVG_FACTOR_CURVES =
+        '<svg viewBox="0 0 360 185" style="width:100%;max-width:340px;height:auto;margin:10px auto 0;display:block;" aria-label="Comparing Curve X and Curve Y">' +
+          '<rect x="0" y="0" width="360" height="185" rx="12" fill="#070b14" stroke="#24324d" stroke-width="1.5"/>' +
+          '<line x1="50" y1="150" x2="336" y2="150" stroke="#94a3b8" stroke-width="2"/>' +
+          '<line x1="50" y1="150" x2="50" y2="18" stroke="#94a3b8" stroke-width="2"/>' +
+          '<polygon points="336,146 344,150 336,154" fill="#94a3b8"/>' +
+          '<polygon points="46,18 50,10 54,18" fill="#94a3b8"/>' +
+          '<path d="M 50 150 Q 80 48, 155 46 L 325 46" fill="none" stroke="#f59e0b" stroke-width="2.8"/>' +
+          '<path d="M 50 150 Q 125 65, 255 46 L 325 46" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="6 3"/>' +
+          '<text x="115" y="38" fill="#fde68a" font-size="11" font-weight="900" font-family="system-ui,sans-serif">Curve X</text>' +
+          '<text x="200" y="88" fill="#bae6fd" font-size="11" font-weight="900" font-family="system-ui,sans-serif">Curve Y (Original)</text>' +
+          '<text x="195" y="172" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Time (s)</text>' +
+          '<text x="16" y="84" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif" transform="rotate(-90 16 84)">Volume of gas (cm³)</text>' +
+        '</svg>';
+
+      const SVG_EQM_RATE =
+        '<svg viewBox="0 0 360 185" style="width:100%;max-width:340px;height:auto;margin:10px auto 0;display:block;" aria-label="Rate vs Time Dynamic Equilibrium">' +
+          '<rect x="0" y="0" width="360" height="185" rx="12" fill="#070b14" stroke="#24324d" stroke-width="1.5"/>' +
+          '<line x1="50" y1="150" x2="336" y2="150" stroke="#94a3b8" stroke-width="2"/>' +
+          '<line x1="50" y1="150" x2="50" y2="18" stroke="#94a3b8" stroke-width="2"/>' +
+          '<polygon points="336,146 344,150 336,154" fill="#94a3b8"/>' +
+          '<polygon points="46,18 50,10 54,18" fill="#94a3b8"/>' +
+          '<line x1="196" y1="24" x2="196" y2="150" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+          '<path d="M 50 34 Q 112 82, 196 86 L 325 86" fill="none" stroke="#10b981" stroke-width="2.6"/>' +
+          '<path d="M 50 150 Q 112 92, 196 88 L 325 88" fill="none" stroke="#f43f5e" stroke-width="2.6"/>' +
+          '<text x="95" y="42" fill="#6ee7b7" font-size="10.5" font-weight="800" font-family="system-ui,sans-serif">Forward rate</text>' +
+          '<text x="92" y="138" fill="#fda4af" font-size="10.5" font-weight="800" font-family="system-ui,sans-serif">Backward rate</text>' +
+          '<text x="196" y="166" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="800" font-family="ui-monospace,monospace">t<tspan dy="2" font-size="7.5">e</tspan></text>' +
+          '<text x="270" y="76" fill="#22d3ee" font-size="10.5" font-weight="800" font-family="system-ui,sans-serif">Equilibrium</text>' +
+          '<text x="290" y="170" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Time</text>' +
+          '<text x="16" y="84" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif" transform="rotate(-90 16 84)">Reaction rate</text>' +
+        '</svg>';
+
+      const SVG_EQM_SPIKE =
+        '<svg viewBox="0 0 360 185" style="width:100%;max-width:340px;height:auto;margin:10px auto 0;display:block;" aria-label="Concentration vs Time Disturbance Graph">' +
+          '<rect x="0" y="0" width="360" height="185" rx="12" fill="#070b14" stroke="#24324d" stroke-width="1.5"/>' +
+          '<line x1="50" y1="150" x2="336" y2="150" stroke="#94a3b8" stroke-width="2"/>' +
+          '<line x1="50" y1="150" x2="50" y2="18" stroke="#94a3b8" stroke-width="2"/>' +
+          '<polygon points="336,146 344,150 336,154" fill="#94a3b8"/>' +
+          '<polygon points="46,18 50,10 54,18" fill="#94a3b8"/>' +
+          '<line x1="145" y1="22" x2="145" y2="150" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 4"/>' +
+          '<line x1="50" y1="112" x2="325" y2="112" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+          '<path d="M 50 112 L 145 112 L 145 40 Q 190 78, 250 82 L 325 82" fill="none" stroke="#22d3ee" stroke-width="2.8"/>' +
+          '<text x="145" y="166" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="800" font-family="ui-monospace,monospace">t₁</text>' +
+          '<text x="242" y="72" fill="#a5f3fc" font-size="10" font-weight="800" font-family="system-ui,sans-serif">New [X]eqm</text>' +
+          '<text x="86" y="104" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui,sans-serif">Original [X]</text>' +
+          '<text x="290" y="170" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Time</text>' +
+          '<text x="16" y="84" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif" transform="rotate(-90 16 84)">Concentration [X]</text>' +
+        '</svg>';
+
+      // ===================================================================
+      // 2. PART 1 DATASETS (CH 36–37: RATE OF REACTION & FACTORS)
+      // ===================================================================
+      const RATE_GRAPH_CARDS = [
+        {
+          lead: 'Reading a Rate Graph (SVG)',
+          promptHTML: '<div class="tile-question">In this gas volume–time graph, what do the gradients of <strong>Line P (at t = 0)</strong> and <strong>Line Q (at t<sub>1</sub>)</strong> represent?</div>' + SVG_RATE_TANGENT,
+          summary: 'Tangents at t=0 vs t₁',
+          answer: 'Line P = initial rate (fastest); Line Q = instantaneous rate at t₁',
+          wrongs: [
+            { label: 'Line P = average rate; Line Q = initial rate' },
+            { label: 'Line P = total gas volume; Line Q = equilibrium constant' },
+            { label: 'Line P = slowest rate; Line Q = fastest rate' }
+          ],
+          fact: 'Gradient of the tangent to a concentration/volume–time curve gives the instantaneous rate. At t = 0, reactant concentration is highest so the initial rate (Line P) is steepest!'
+        },
+        {
+          lead: 'Why Rate Decreases Over Time',
+          promptHTML: '<div class="tile-question">Why does the gradient of a reaction progress curve gradually become less steep until it turns horizontal?</div>',
+          summary: 'Why reaction rate slows down',
+          answer: 'Reactants are consumed, decreasing concentration & effective collision frequency until a limiting reactant runs out',
+          wrongs: [
+            { label: 'Products destroy the catalyst over time' },
+            { label: 'Temperature always drops to 0 °C during reactions' },
+            { label: 'Average kinetic energy of reactant particles drops to zero' }
+          ],
+          fact: 'As reactants are used up, fewer reactant particles remain per unit volume → lower frequency of effective collisions → rate decreases to zero once the limiting reactant is completely used up.'
+        },
+        {
+          lead: 'Average vs Instantaneous Rate',
+          promptHTML: '<div class="tile-question">How is the <strong>average rate</strong> of a reaction over a time interval Δt calculated from reactant concentration [R]?</div>',
+          summary: 'Average rate formula',
+          answer: 'Average rate = −Δ[R] / Δt  (or +Δ[P] / Δt for a product)',
+          wrongs: [
+            { label: 'Average rate = Δt / Δ[R]' },
+            { label: 'Average rate = [R] × Δt' },
+            { label: 'Average rate = gradient of tangent at t = 0 only' }
+          ],
+          fact: 'Rate of reaction is always positive: +Δ[P]/Δt for products (increasing) or −Δ[R]/Δt for reactants (decreasing).'
+        },
+        {
+          lead: 'Mass-Loss Method Apparatus',
+          promptHTML: '<div class="tile-question">When following CaCO<sub>3</sub>(s) + 2HCl(aq) by measuring mass loss on an electronic balance, what is the purpose of the <strong>cotton wool plug</strong> in the neck of the conical flask?</div>',
+          summary: 'Purpose of cotton wool plug',
+          answer: 'Allows CO₂(g) to escape while preventing acid spray droplets from escaping',
+          answerHTML: 'Allows CO<sub>2</sub>(g) to escape while preventing acid spray droplets from escaping',
+          wrongs: [
+            { label: 'Traps CO₂(g) inside so pressure rises', html: 'Traps CO<sub>2</sub>(g) inside so pressure rises' },
+            { label: 'Absorbs water vapour to keep the acid concentrated' },
+            { label: 'Acts as a catalyst for the reaction' }
+          ],
+          fact: 'Without a cotton wool plug, splashing acid spray escapes and causes an inaccurately large mass loss. Never use a rubber stopper in a mass-loss setup or CO₂ cannot escape!'
+        },
+        {
+          lead: 'Mass-Loss Method Limitation',
+          promptHTML: '<div class="tile-question">Why is the <strong>mass-loss method</strong> NOT suitable for following Mg(s) + 2HCl(aq) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g)?</div>',
+          summary: 'Why mass loss fails for H₂(g)',
+          answer: 'H₂(g) has a very small molar mass (2 g mol⁻¹), so the mass drop is too small to measure accurately',
+          answerHTML: 'H<sub>2</sub>(g) has a very small molar mass (2 g mol<sup>−1</sup>), so the mass drop is too small to measure accurately',
+          wrongs: [
+            { label: 'H₂(g) is too dense and stays at the bottom of the flask', html: 'H<sub>2</sub>(g) is too dense and stays at the bottom of the flask' },
+            { label: 'H₂(g) dissolves completely in dilute HCl(aq)', html: 'H<sub>2</sub>(g) dissolves completely in dilute HCl(aq)' },
+            { label: 'Mg does not react with dilute HCl(aq)' }
+          ],
+          fact: 'Mass loss works great for dense gases like CO₂ (44 g mol⁻¹) or O₂ (32 g mol⁻¹), but H₂ (2 g mol⁻¹) causes a tiny mass change — use a gas syringe or pressure sensor instead!'
+        },
+        {
+          lead: 'Colorimeter Principle',
+          promptHTML: '<div class="tile-question">In the reaction Br<sub>2</sub>(aq) + HCOOH(aq) → 2Br<sup>−</sup>(aq) + 2H<sup>+</sup>(aq) + CO<sub>2</sub>(g), how does the <strong>absorbance</strong> measured by a colorimeter change with time?</div>',
+          summary: 'Colorimeter absorbance for Br₂ + HCOOH',
+          answer: 'Absorbance decreases with time as brown Br₂(aq) is consumed',
+          answerHTML: 'Absorbance decreases with time as brown Br<sub>2</sub>(aq) is consumed',
+          wrongs: [
+            { label: 'Absorbance increases with time as Br₂(aq) is consumed', html: 'Absorbance increases with time as Br<sub>2</sub>(aq) is consumed' },
+            { label: 'Absorbance stays constant because CO₂ is colourless', html: 'Absorbance stays constant because CO<sub>2</sub> is colourless' },
+            { label: 'Colorimeter cannot be used unless a solid precipitate forms' }
+          ],
+          fact: 'Higher concentration of a coloured species → more light absorbed → higher absorbance. Here Br₂(aq) is the only coloured species (reddish-brown), so absorbance drops as [Br₂] falls.'
+        },
+        {
+          lead: 'Colorimeter vs Titrimetric Analysis',
+          promptHTML: '<div class="tile-question">Why is using a <strong>colorimeter</strong> preferred over <strong>titrimetric analysis</strong> for following CH<sub>3</sub>COCH<sub>3</sub>(aq) + I<sub>2</sub>(aq)?</div>',
+          summary: 'Colorimeter advantage over titration',
+          answer: 'Monitors progress continuously with negligible disturbance and requires NO quenching',
+          wrongs: [
+            { label: 'A colorimeter can measure colourless reactants too' },
+            { label: 'Titrimetric analysis cannot measure iodine concentration' },
+            { label: 'Colorimeters automatically speed up the reaction' }
+          ],
+          fact: 'On-going physical methods (colorimeter, gas syringe, pressure sensor, electronic balance) monitor continuously without withdrawing samples or quenching.'
+        },
+        {
+          lead: 'Quenching in Titrimetric Analysis',
+          promptHTML: '<div class="tile-question">In titrimetric analysis of alkaline hydrolysis of ethyl ethanoate, small portions are withdrawn by pipette and poured into <strong>ice-cold distilled water</strong>. Why?</div>',
+          summary: 'Purpose of quenching',
+          answer: 'To quench (rapidly slow/stop) the reaction so [NaOH] does not change during titration',
+          wrongs: [
+            { label: 'To speed up the reaction before adding phenolphthalein' },
+            { label: 'To neutralize all remaining NaOH immediately' },
+            { label: 'To boil off ethyl ethanoate before titration' }
+          ],
+          fact: 'Ice-cold distilled water quenches the reaction by BOTH lowering temperature AND diluting reactant concentrations simultaneously!'
+        },
+        {
+          lead: 'Pressure Sensor Requirement',
+          promptHTML: '<div class="tile-question">When can a <strong>pressure sensor + data-logger</strong> in a closed fixed-volume vessel follow a reaction?</div>',
+          summary: 'Condition for pressure sensor method',
+          answer: 'When there is a CHANGE in the total number of moles of gas during the reaction',
+          wrongs: [
+            { label: 'Only when all reactants and products are aqueous solutions' },
+            { label: 'Whenever equal moles of gas exist on both sides (e.g. H₂ + I₂ → 2HI)', html: 'Whenever equal moles of gas exist on both sides (e.g. H<sub>2</sub> + I<sub>2</sub> → 2HI)' },
+            { label: 'Only when a solid precipitate forms' }
+          ],
+          fact: 'E.g. 2NO(g) + 2H₂(g) → N₂(g) + 2H₂O(g) goes from 4 mol gas → 3 mol gas, so pressure drops steadily; CaCO₃ + HCl produces CO₂(g), so pressure rises.'
+        }
+      ];
+
+      const PROGRESS_CLS_CARDS = [
+        { formulaHTML: 'Gas syringe (gas volume)',       plain: 'Gas syringe',          sub: 'e.g. Mg(s) + 2HCl(aq) → MgCl₂ + H₂(g)',       cls: 'ongoing', rule: 'ON-GOING (no quenching) — collects gas continuously without disturbing the reaction mixture.' },
+        { formulaHTML: 'Pressure sensor + data-logger',  plain: 'Pressure sensor',      sub: 'e.g. 2NO(g) + 2H₂(g) → N₂(g) + 2H₂O(g)',      cls: 'ongoing', rule: 'ON-GOING (no quenching) — monitors pressure continuously in a closed fixed-volume vessel.' },
+        { formulaHTML: 'Electronic balance (mass loss)', plain: 'Mass-loss balance',    sub: 'e.g. CaCO₃(s) + 2HCl(aq) → CO₂(g) escapes',   cls: 'ongoing', rule: 'ON-GOING (no quenching) — records mass drop continuously as dense CO₂(g) escapes.' },
+        { formulaHTML: 'Colorimeter (absorbance)',       plain: 'Colorimeter',          sub: 'e.g. MnO₄⁻(aq) + C₂O₄²⁻(aq) or Br₂ + HCOOH', cls: 'ongoing', rule: 'ON-GOING (no quenching) — tracks colour intensity continuously with negligible disturbance.' },
+        { formulaHTML: 'Titrating ester + NaOH(aq)',     plain: 'Titration: ester+NaOH',sub: 'Withdraw 10 cm³ portions → titrate with HCl', cls: 'quench',  rule: 'QUENCHING NEEDED — pour withdrawn portions into ice-cold distilled water to stop hydrolysis before titrating.' },
+        { formulaHTML: 'Titrating I₂(aq) + propanone',   plain: 'Titration: I₂+propanone', sub: 'Withdraw portions → titrate with Na₂S₂O₃', cls: 'quench',  rule: 'QUENCHING NEEDED — quench withdrawn portions in ice-cold water (or NaHCO₃ to remove H⁺ catalyst) before titrating.' }
+      ];
+
+      const FACTOR_CAT_CARDS = [
+        {
+          lead: 'Comparing Rate Curves (SVG)',
+          promptHTML: '<div class="tile-question">Excess HCl(aq) reacts with a fixed mass of CaCO<sub>3</sub>. Compared to <strong>Curve Y (original)</strong>, which change produces <strong>Curve X</strong>?</div>' + SVG_FACTOR_CURVES,
+          summary: 'Curve X steeper, same final volume',
+          answer: 'Using the same mass of powdered CaCO₃ (or higher temperature / higher [HCl] / catalyst)',
+          answerHTML: 'Using the same mass of powdered CaCO<sub>3</sub> (or higher temperature / higher [HCl] / catalyst)',
+          wrongs: [
+            { label: 'Doubling the mass of limiting CaCO₃(s)', html: 'Doubling the mass of limiting CaCO<sub>3</sub>(s)' },
+            { label: 'Halving the mass of limiting CaCO₃(s)', html: 'Halving the mass of limiting CaCO<sub>3</sub>(s)' },
+            { label: 'Lowering the temperature of HCl(aq)' }
+          ],
+          fact: 'Curve X has a steeper initial gradient (faster rate) AND reaches the SAME final plateau (same moles of limiting reactant → same total volume of gas!).'
+        },
+        {
+          lead: 'Collision Theory — Effective Collisions',
+          promptHTML: '<div class="tile-question">According to <strong>collision theory</strong>, what TWO requirements must reactant particles meet for an <strong>effective collision</strong>?</div>',
+          summary: '2 requirements for effective collision',
+          answer: 'Collide with sufficient kinetic energy (≥ activation energy) AND in the proper orientation',
+          wrongs: [
+            { label: 'Have identical molar masses AND identical charges' },
+            { label: 'Be in the solid state AND have a catalyst present' },
+            { label: 'Collide at 0 °C AND at atmospheric pressure' }
+          ],
+          fact: 'Most collisions are ineffective. Only collisions with enough energy (to break existing bonds) AND proper orientation produce products.'
+        },
+        {
+          lead: 'Effect of Temperature (Exact DSE Wording)',
+          promptHTML: '<div class="tile-question">Why does raising temperature increase reaction rate so significantly?</div>',
+          summary: 'Why temperature increases rate',
+          answer: 'Particles have higher average kinetic energy → collide more frequently AND a larger fraction have enough energy to react',
+          wrongs: [
+            { label: 'Higher temperature lowers the activation energy of the reaction' },
+            { label: 'Higher temperature increases the total moles of limiting reactant' },
+            { label: 'Higher temperature decreases the number of collisions per second' }
+          ],
+          fact: 'Two effects: (1) particles move faster → collide more often; (2) MORE IMPORTANTLY, many more particles possess energy ≥ activation energy → much higher frequency of effective collisions!'
+        },
+        {
+          lead: 'Effect of Concentration & Gas Pressure',
+          promptHTML: '<div class="tile-question">Why does increasing the <strong>pressure</strong> of a gaseous reaction increase its reaction rate?</div>',
+          summary: 'Pressure effect on gas rate',
+          answer: 'More gas molecules per unit volume (higher concentration) → higher frequency of effective collisions',
+          wrongs: [
+            { label: 'Increasing pressure increases the kinetic energy of gas molecules at constant T' },
+            { label: 'Increasing pressure acts as a chemical catalyst' },
+            { label: 'Increasing pressure increases the surface area of aqueous ions' }
+          ],
+          fact: 'For GASEOUS reactants, increasing pressure packs more molecules into the same volume (same effect as increasing concentration). Note: pressure has negligible effect on aqueous/solid-only reactions!'
+        },
+        {
+          lead: 'Effect of Surface Area',
+          promptHTML: '<div class="tile-question">10 g of iron strip vs 5 g of iron powder react separately with excess 2.0 M HCl(aq). How do their <strong>initial rate</strong> and <strong>final H<sub>2</sub> volume</strong> compare?</div>',
+          summary: '10 g Fe strip vs 5 g Fe powder',
+          answer: '5 g Fe powder has a FASTER initial rate, but produces HALF the final volume of H₂(g)',
+          answerHTML: '5 g Fe powder has a FASTER initial rate, but produces HALF the final volume of H<sub>2</sub>(g)',
+          wrongs: [
+            { label: '5 g Fe powder has both a faster rate AND the same final volume of H₂(g)', html: '5 g Fe powder has both a faster rate AND the same final volume of H<sub>2</sub>(g)' },
+            { label: '10 g Fe strip has a faster initial rate AND twice the final volume' },
+            { label: 'Both have the exact same initial rate and final volume' }
+          ],
+          fact: 'Classic HKDSE trap! Powder has much larger surface area → steeper initial slope, BUT 5 g Fe is half the moles of limiting reagent → half the final H₂ plateau!'
+        },
+        {
+          lead: 'Properties of a Catalyst',
+          promptHTML: '<div class="tile-question">Which statement accurately describes a <strong>catalyst</strong> in a chemical reaction?</div>',
+          summary: 'Definition & properties of catalyst',
+          answer: 'Increases reaction rate by providing an alternative pathway with lower activation energy; remains chemically unchanged at the end',
+          wrongs: [
+            { label: 'Is completely used up to increase the total yield of product' },
+            { label: 'Increases the average kinetic energy of reactant particles' },
+            { label: 'Never participates in the reaction mechanism at all' }
+          ],
+          fact: 'A catalyst DOES take part in the reaction (via an alternative lower-energy pathway) and is regenerated chemically unchanged — so it is not used up and does NOT increase final yield.'
+        },
+        {
+          lead: 'Industrial Catalysts (Table 37.2)',
+          promptHTML: '<div class="tile-question">Which set correctly matches the <strong>Haber</strong>, <strong>Contact</strong>, and <strong>CATIVA</strong> processes with their catalysts?</div>',
+          summary: 'Haber, Contact & CATIVA catalysts',
+          answer: 'Haber: Fe • Contact: V₂O₅ • CATIVA: Ir and HI',
+          answerHTML: 'Haber: Fe • Contact: V<sub>2</sub>O<sub>5</sub> • CATIVA: Ir and HI',
+          wrongs: [
+            { label: 'Haber: V₂O₅ • Contact: Fe • CATIVA: MnO₂', html: 'Haber: V<sub>2</sub>O<sub>5</sub> • Contact: Fe • CATIVA: MnO<sub>2</sub>' },
+            { label: 'Haber: Pt/Rh • Contact: Al₂O₃ • CATIVA: Fe', html: 'Haber: Pt/Rh • Contact: Al<sub>2</sub>O<sub>3</sub> • CATIVA: Fe' },
+            { label: 'Haber: MnO₂ • Contact: Ni • CATIVA: V₂O₅', html: 'Haber: MnO<sub>2</sub> • Contact: Ni • CATIVA: V<sub>2</sub>O<sub>5</sub>' }
+          ],
+          fact: 'Rote memorisation: Haber (NH₃) → finely divided Fe; Contact (SO₃) → V₂O₅; CATIVA (CH₃COOH from CH₃OH + CO) → Ir & HI; H₂O₂ decomposition → MnO₂.'
+        },
+        {
+          lead: 'Biological Catalysts (Enzymes)',
+          promptHTML: '<div class="tile-question">In an enzyme-catalysed reaction (e.g. yeast zymase fermenting glucose), why does the rate <strong>drop sharply above ~40 °C</strong>?</div>',
+          summary: 'Why enzyme rate drops above 40 °C',
+          answer: 'Enzymes are proteins that become denatured by excessive heat, losing catalytic activity',
+          wrongs: [
+            { label: 'Particles stop colliding above 40 °C' },
+            { label: 'Glucose freezes above 40 °C' },
+            { label: 'Enzymes turn into iron catalysts above 40 °C' }
+          ],
+          fact: 'Enzymes are biological catalysts (proteins) that are highly specific and work best around optimum temperature (~37–40 °C); high heat denatures them. Fermentation: C₆H₁₂O₆ —(zymase)→ 2C₂H₅OH + 2CO₂.'
+        }
+      ];
+
+      // ===================================================================
+      // 3. PART 2 DATASETS (CH 38: MOLAR VOLUME OF GASES AT R.T.P.)
+      // ===================================================================
+      const MV_CONCEPT_CARDS = [
+        {
+          lead: 'Molar Volume Definition & r.t.p.',
+          promptHTML: '<div class="tile-question">What are the exact conditions of <strong>r.t.p.</strong> and the <strong>molar volume of any gas</strong> at r.t.p.?</div>',
+          summary: 'r.t.p. conditions & 24 dm³ mol⁻¹',
+          answer: '25 °C and 1 atm; molar volume = 24 dm³ mol⁻¹ (24 000 cm³ mol⁻¹)',
+          answerHTML: '25 °C and 1 atm; molar volume = 24 dm<sup>3</sup> mol<sup>−1</sup> (24 000 cm<sup>3</sup> mol<sup>−1</sup>)',
+          wrongs: [
+            { label: '0 °C and 1 atm; molar volume = 24 dm³ mol⁻¹', html: '0 °C and 1 atm; molar volume = 24 dm<sup>3</sup> mol<sup>−1</sup>' },
+            { label: '25 °C and 1 atm; molar volume = 24 cm³ mol⁻¹', html: '25 °C and 1 atm; molar volume = 24 cm<sup>3</sup> mol<sup>−1</sup>' },
+            { label: '100 °C and 10 atm; molar volume = 1000 dm³ mol⁻¹', html: '100 °C and 10 atm; molar volume = 1000 dm<sup>3</sup> mol<sup>−1</sup>' }
+          ],
+          fact: 'At room temperature and pressure (25 °C, 1 atm), 1 mole of ANY gas occupies ≈ 24 dm³ = 24 000 cm³. Different solids and liquids do NOT share the same molar volume!'
+        },
+        {
+          lead: 'Molar Volume, Molar Mass & Density',
+          promptHTML: '<div class="tile-question">How is the <strong>molar volume</strong> of a substance related to its <strong>molar mass</strong> and <strong>density</strong>?</div>',
+          summary: 'Molar volume = molar mass / density',
+          answer: 'Molar volume = Molar mass ÷ Density',
+          wrongs: [
+            { label: 'Molar volume = Molar mass × Density' },
+            { label: 'Molar volume = Density ÷ Molar mass' },
+            { label: 'Molar volume = Mass ÷ 24' }
+          ],
+          fact: 'Check units: (g mol⁻¹) ÷ (g dm⁻³) = dm³ mol⁻¹! So Density of a gas at r.t.p. = Molar mass ÷ 24.'
+        },
+        {
+          lead: 'Avogadro\'s Law',
+          promptHTML: '<div class="tile-question">What does <strong>Avogadro\'s Law</strong> state?</div>',
+          summary: 'Avogadro\'s Law statement',
+          answer: 'Equal volumes of different gases at the same temperature and pressure contain the same number of molecules',
+          wrongs: [
+            { label: 'Equal masses of different gases occupy the same volume at r.t.p.' },
+            { label: 'Equal volumes of all solids, liquids and gases contain the same number of atoms' },
+            { label: 'Gas volume is proportional to its molar mass' }
+          ],
+          fact: 'Because gas molecules are tiny compared to the huge empty spaces between them, equal volumes of ANY gases at the same T & P hold the same number of molecules (and moles) → mole ratio = volume ratio for GASES!'
+        },
+        {
+          lead: 'Number of Molecules vs Atoms Trap',
+          promptHTML: '<div class="tile-question">At r.t.p., 1 dm<sup>3</sup> of <strong>He(g)</strong>, 1 dm<sup>3</sup> of <strong>O<sub>2</sub>(g)</strong>, and 1 dm<sup>3</sup> of <strong>CO<sub>2</sub>(g)</strong> are compared. Which statement is TRUE?</div>',
+          summary: 'Equal gas volumes: molecules vs atoms',
+          answer: 'All three contain the same number of MOLECULES, but CO₂(g) contains the most ATOMS',
+          answerHTML: 'All three contain the same number of MOLECULES, but CO<sub>2</sub>(g) contains the most ATOMS',
+          wrongs: [
+            { label: 'All three contain the same number of ATOMS and the same mass' },
+            { label: 'He(g) contains the most molecules because helium atoms are smallest' },
+            { label: 'CO₂(g) contains 3 times as many molecules as He(g)', html: 'CO<sub>2</sub>(g) contains 3 times as many molecules as He(g)' }
+          ],
+          fact: 'Classic HKDSE trap! Equal gas volumes → equal number of MOLECULES (1 : 1 : 1), but atomicity differs (He = 1, O₂ = 2, CO₂ = 3 atoms per molecule) → CO₂ has 3× as many atoms as He!'
+        },
+        {
+          lead: 'Experimental Molar Volume of H₂',
+          promptHTML: '<div class="tile-question">To determine the molar volume of H<sub>2</sub>(g) at r.t.p., a known mass of <strong>Mg ribbon</strong> reacts with <strong>excess dil. HCl</strong> in a flask connected to a gas syringe. Why must HCl be in excess?</div>',
+          summary: 'Experimental molar volume setup',
+          answer: 'To ensure all the weighed Mg reacts completely so n(H₂) = n(Mg) accurately',
+          answerHTML: 'To ensure all the weighed Mg reacts completely so n(H<sub>2</sub>) = n(Mg) accurately',
+          wrongs: [
+            { label: 'Because HCl produces H₂ even without magnesium', html: 'Because HCl produces H<sub>2</sub> even without magnesium' },
+            { label: 'To prevent H₂ from escaping into the gas syringe', html: 'To prevent H<sub>2</sub> from escaping into the gas syringe' },
+            { label: 'Because Mg is a liquid at room temperature' }
+          ],
+          fact: 'Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g). Weighing Mg (limiting) gives exact n(H₂); reading the gas syringe gives V(H₂) → Vm = V(H₂) / n(H₂).'
+        },
+        {
+          lead: 'Gas Density Comparison',
+          promptHTML: '<div class="tile-question">At r.t.p., which gas has the <strong>HIGHEST density</strong>? (RAM: H=1, C=12, N=14, O=16, Cl=35.5)</div>',
+          summary: 'Highest density gas at r.t.p.',
+          answer: 'Cl₂(g)',
+          answerHTML: 'Cl<sub>2</sub>(g)',
+          wrongs: [
+            { label: 'CO₂(g)', html: 'CO<sub>2</sub>(g)' },
+            { label: 'O₂(g)', html: 'O<sub>2</sub>(g)' },
+            { label: 'CH₄(g)', html: 'CH<sub>4</sub>(g)' }
+          ],
+          fact: 'Since molar volume is the same (24 dm³ mol⁻¹) for all gases at r.t.p., Density = Molar mass / 24 — the gas with the largest molar mass is densest! (Cl₂ = 71 > CO₂ = 44 > O₂ = 32 > CH₄ = 16).'
+        }
+      ];
+
+      const MV_CALC_CARDS = [
+        {
+          lead: 'Moles ↔ Gas Volume (cm³ Trap!)',
+          promptHTML: '<div class="tile-question">How many moles of NO<sub>2</sub>(g) are present in <strong>360 cm<sup>3</sup></strong> of NO<sub>2</sub>(g) at r.t.p.? (V<sub>m</sub> = 24 dm<sup>3</sup> mol<sup>−1</sup>)</div>',
+          summary: 'Moles in 360 cm³ gas',
+          answer: '0.015 mol',
+          wrongs: [
+            { label: '15 mol' },
+            { label: '0.15 mol' },
+            { label: '0.0015 mol' }
+          ],
+          fact: 'Convert cm³ to dm³ first! 360 cm³ = 0.360 dm³ → n = 0.360 / 24 = 0.015 mol (or 360 / 24 000 = 0.015 mol).'
+        },
+        {
+          lead: 'Moles → Gas Volume',
+          promptHTML: '<div class="tile-question">What volume is occupied by <strong>0.030 mol</strong> of NH<sub>3</sub>(g) at r.t.p.? (V<sub>m</sub> = 24 dm<sup>3</sup> mol<sup>−1</sup>)</div>',
+          summary: 'Volume of 0.030 mol NH₃',
+          answer: '0.72 dm³ (720 cm³)',
+          answerHTML: '0.72 dm<sup>3</sup> (720 cm<sup>3</sup>)',
+          wrongs: [
+            { label: '7.2 dm³', html: '7.2 dm<sup>3</sup>' },
+            { label: '0.072 dm³', html: '0.072 dm<sup>3</sup>' },
+            { label: '800 cm³', html: '800 cm<sup>3</sup>' }
+          ],
+          fact: 'V = n × 24 = 0.030 × 24 = 0.72 dm³ = 720 cm³.'
+        },
+        {
+          lead: 'Avogadro Gas Volume Shortcut',
+          promptHTML: '<div class="tile-question">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)<br>What volume of H<sub>2</sub>(g) is needed to react completely with <strong>120 cm<sup>3</sup></strong> of N<sub>2</sub>(g) at the same T and P?</div>',
+          summary: 'N₂ + 3H₂ → 2NH₃ gas ratio',
+          answer: '360 cm³',
+          answerHTML: '360 cm<sup>3</sup>',
+          wrongs: [
+            { label: '120 cm³', html: '120 cm<sup>3</sup>' },
+            { label: '240 cm³', html: '240 cm<sup>3</sup>' },
+            { label: '40 cm³',  html: '40 cm<sup>3</sup>' }
+          ],
+          fact: 'By Avogadro\'s Law, volume ratio = mole ratio (1 : 3 : 2) for gases → V(H₂) = 3 × 120 = 360 cm³ (and 240 cm³ of NH₃ is formed).'
+        },
+        {
+          lead: 'Final Total Gas Volume (Excess Leftover!)',
+          promptHTML: '<div class="tile-question">2CO(g) + O<sub>2</sub>(g) → 2CO<sub>2</sub>(g)<br><strong>100 cm<sup>3</sup></strong> of CO(g) is burnt with <strong>80 cm<sup>3</sup></strong> of O<sub>2</sub>(g) at r.t.p. What is the <strong>final total volume of gas</strong> remaining?</div>',
+          summary: 'Final total gas volume (excess O₂)',
+          answer: '130 cm³',
+          answerHTML: '130 cm<sup>3</sup>',
+          wrongs: [
+            { label: '100 cm³', html: '100 cm<sup>3</sup>' },
+            { label: '180 cm³', html: '180 cm<sup>3</sup>' },
+            { label: '80 cm³',  html: '80 cm<sup>3</sup>' }
+          ],
+          fact: '100 cm³ CO needs only 50 cm³ O₂ → CO is limiting! Products & leftover gas = 100 cm³ CO₂(g) + (80 − 50) = 30 cm³ excess O₂(g) → Total = 130 cm³!'
+        },
+        {
+          lead: 'Combustion & Liquid Water Trap!',
+          promptHTML: '<div class="tile-question">CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)<br><strong>50 cm<sup>3</sup></strong> of CH<sub>4</sub>(g) is burnt completely in <strong>150 cm<sup>3</sup></strong> of O<sub>2</sub>(g), then cooled to r.t.p. What is the final volume of <strong>gas</strong>?</div>',
+          summary: 'Combustion final gas volume at r.t.p.',
+          answer: '100 cm³',
+          answerHTML: '100 cm<sup>3</sup>',
+          wrongs: [
+            { label: '200 cm³', html: '200 cm<sup>3</sup>' },
+            { label: '50 cm³',  html: '50 cm<sup>3</sup>' },
+            { label: '150 cm³', html: '150 cm<sup>3</sup>' }
+          ],
+          fact: 'H₂O is a LIQUID at r.t.p. (negligible volume)! 50 cm³ CH₄ uses 100 cm³ O₂ → leaves 50 cm³ excess O₂(g) + forms 50 cm³ CO₂(g) → Total gas = 100 cm³!'
+        },
+        {
+          lead: 'Mass → Gas Volume (Mole Bridge)',
+          promptHTML: '<div class="tile-question">CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)<br>What volume of CO<sub>2</sub>(g) at r.t.p. is produced from <strong>5.0 g</strong> of CaCO<sub>3</sub>(s) with excess HCl? (Molar mass of CaCO<sub>3</sub> = 100.0 g mol<sup>−1</sup>)</div>',
+          summary: '5.0 g CaCO₃ → V(CO₂)',
+          answer: '1.2 dm³ (1200 cm³)',
+          answerHTML: '1.2 dm<sup>3</sup> (1200 cm<sup>3</sup>)',
+          wrongs: [
+            { label: '2.4 dm³', html: '2.4 dm<sup>3</sup>' },
+            { label: '0.12 dm³', html: '0.12 dm<sup>3</sup>' },
+            { label: '12 dm³', html: '12 dm<sup>3</sup>' }
+          ],
+          fact: 'n(CaCO₃) = 5.0 / 100.0 = 0.050 mol → 1:1 ratio → n(CO₂) = 0.050 mol → V(CO₂) = 0.050 × 24 = 1.2 dm³ = 1200 cm³.'
+        },
+        {
+          lead: 'Molarity → Gas Volume',
+          promptHTML: '<div class="tile-question">Mg(s) + 2HCl(aq) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g)<br>Excess Mg reacts with <strong>50.0 cm<sup>3</sup> of 1.0 M HCl(aq)</strong>. What volume of H<sub>2</sub>(g) is collected at r.t.p.?</div>',
+          summary: '50 cm³ 1.0 M HCl → V(H₂)',
+          answer: '600 cm³ (0.60 dm³)',
+          answerHTML: '600 cm<sup>3</sup> (0.60 dm<sup>3</sup>)',
+          wrongs: [
+            { label: '1200 cm³ (1.2 dm³)', html: '1200 cm<sup>3</sup> (1.2 dm<sup>3</sup>)' },
+            { label: '2400 cm³ (2.4 dm³)', html: '2400 cm<sup>3</sup> (2.4 dm<sup>3</sup>)' },
+            { label: '300 cm³ (0.30 dm³)', html: '300 cm<sup>3</sup> (0.30 dm<sup>3</sup>)' }
+          ],
+          fact: 'n(HCl) = 1.0 × (50.0/1000) = 0.050 mol. Mole ratio HCl : H₂ = 2 : 1 → n(H₂) = 0.025 mol → V(H₂) = 0.025 × 24 = 0.60 dm³ = 600 cm³!'
+        },
+        {
+          lead: 'Density → Molar Mass',
+          promptHTML: '<div class="tile-question">A gas X has a density of <strong>1.75 g dm<sup>−3</sup></strong> at r.t.p. (V<sub>m</sub> = 24 dm<sup>3</sup> mol<sup>−1</sup>). What is the molar mass of X?</div>',
+          summary: 'Density 1.75 g dm⁻³ → molar mass',
+          answer: '42.0 g mol⁻¹',
+          answerHTML: '42.0 g mol<sup>−1</sup>',
+          wrongs: [
+            { label: '13.7 g mol⁻¹', html: '13.7 g mol<sup>−1</sup>' },
+            { label: '24.0 g mol⁻¹', html: '24.0 g mol<sup>−1</sup>' },
+            { label: '21.0 g mol⁻¹', html: '21.0 g mol<sup>−1</sup>' }
+          ],
+          fact: 'Molar mass = Density × Molar volume = 1.75 g dm⁻³ × 24 dm³ mol⁻¹ = 42.0 g mol⁻¹ (e.g. propene C₃H₆!).'
+        }
+      ];
+
+      // ===================================================================
+      // 4. PART 3 DATASETS (CH 39–41: CHEMICAL EQUILIBRIUM)
+      // ===================================================================
+      const EQM_KC_CARDS = [
+        {
+          lead: 'Dynamic Equilibrium Graph (SVG)',
+          promptHTML: '<div class="tile-question">In this rate–time graph for a reversible reaction, what is TRUE after time <strong>t<sub>e</sub></strong>?</div>' + SVG_EQM_RATE,
+          summary: 'Rate–time graph at equilibrium',
+          answer: 'Forward rate = backward rate (> 0); both reactions continue and concentrations stay constant',
+          wrongs: [
+            { label: 'Both forward and backward reactions have completely stopped (rate = 0)' },
+            { label: 'Concentration of reactants MUST equal concentration of products' },
+            { label: 'All reactants have been completely converted into products' }
+          ],
+          fact: 'Dynamic equilibrium: rate_f = rate_b ≠ 0, concentrations remain CONSTANT (NOT necessarily equal!), both reactants & products coexist, reached from either side, in a CLOSED system only.'
+        },
+        {
+          lead: 'Writing Kc Expression & Units',
+          promptHTML: '<div class="tile-sym">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g)</div><div class="tile-name">What is the unit of K<sub>c</sub> for this equation as written?</div>',
+          summary: 'Unit of Kc for Haber process',
+          answer: 'mol⁻² dm⁶ (or dm⁶ mol⁻²)',
+          answerHTML: 'mol<sup>−2</sup> dm<sup>6</sup> (or dm<sup>6</sup> mol<sup>−2</sup>)',
+          wrongs: [
+            { label: 'mol² dm⁻⁶', html: 'mol<sup>2</sup> dm<sup>−6</sup>' },
+            { label: 'mol dm⁻³', html: 'mol dm<sup>−3</sup>' },
+            { label: 'No unit' }
+          ],
+          fact: 'Kc = [NH₃]² / ([N₂][H₂]³) → units: (mol dm⁻³)² / (mol dm⁻³)⁴ = (mol dm⁻³)⁻² = mol⁻² dm⁶!'
+        },
+        {
+          lead: 'Equation Scaling & Reversing Kc',
+          promptHTML: '<div class="tile-question">For N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g), K<sub>c</sub> = 4.0 at temperature T. What is K<sub>c</sub> for the reversed equation <strong>2NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g)</strong> at the same T?</div>',
+          summary: 'Kc of reversed equation',
+          answer: '0.25 (1 / Kc)',
+          wrongs: [
+            { label: '−4.0 (−Kc)' },
+            { label: '16.0 (Kc²)', html: '16.0 (K<sub>c</sub><sup>2</sup>)' },
+            { label: '2.0 (√Kc)' }
+          ],
+          fact: 'Reversing an equation inverts Kc (K\' = 1/Kc = 1/4.0 = 0.25). Doubling all coefficients squares Kc (K\' = Kc²); halving takes √Kc.'
+        },
+        {
+          lead: 'What Changes Kc?',
+          promptHTML: '<div class="tile-question">Which factor is the <strong>ONLY</strong> factor that changes the numerical value of K<sub>c</sub> for a given balanced equation?</div>',
+          summary: 'Only factor changing Kc',
+          answer: 'Temperature',
+          wrongs: [
+            { label: 'Pressure / volume of container' },
+            { label: 'Adding more reactant or product' },
+            { label: 'Adding a catalyst' }
+          ],
+          fact: 'Kc is constant at constant temperature regardless of initial concentrations, pressure changes, or catalysts — ONLY temperature changes Kc!'
+        },
+        {
+          lead: 'Interpreting Kc Magnitude',
+          promptHTML: '<div class="tile-question">At 25 °C, H<sub>2</sub>(g) + Cl<sub>2</sub>(g) ⇌ 2HCl(g) has <strong>K<sub>c</sub> = 4.4 × 10<sup>32</sup></strong>. What does this tell us?</div>',
+          summary: 'Meaning of very large Kc',
+          answer: 'The extent of reaction is very large (equilibrium lies far to the product side), but it tells us NOTHING about reaction rate',
+          wrongs: [
+            { label: 'The reaction MUST occur explosively fast in the dark' },
+            { label: 'At equilibrium the mixture contains mainly unreacted H₂ and Cl₂', html: 'At equilibrium the mixture contains mainly unreacted H<sub>2</sub> and Cl<sub>2</sub>' },
+            { label: 'The forward reaction is endothermic' }
+          ],
+          fact: 'Very large Kc → high extent (mostly products, lies right); very small Kc → small extent (mostly reactants, lies left). Kc NEVER tells you how fast the reaction reaches equilibrium!'
+        },
+        {
+          lead: 'ICE Table Quick Kc Calculation',
+          promptHTML: '<div class="tile-question">In a 1.0 dm<sup>3</sup> flask, 1.0 mol H<sub>2</sub>(g) and 1.0 mol I<sub>2</sub>(g) reach equilibrium: H<sub>2</sub> + I<sub>2</sub> ⇌ 2HI. At equilibrium, [HI] = <strong>1.6 M</strong>. What is K<sub>c</sub>?</div>',
+          summary: 'ICE table Kc for H₂ + I₂ ⇌ 2HI',
+          answer: '64 (no unit)',
+          wrongs: [
+            { label: '2.56' },
+            { label: '4.0' },
+            { label: '16' }
+          ],
+          fact: 'Change: +1.6 M HI means −0.8 M H₂ and −0.8 M I₂ → Eqm: [H₂] = 0.2 M, [I₂] = 0.2 M, [HI] = 1.6 M → Kc = 1.6² / (0.2 × 0.2) = 2.56 / 0.04 = 64!'
+        },
+        {
+          lead: 'Reaction Quotient (Qc vs Kc)',
+          promptHTML: '<div class="tile-question">For a mixture at constant temperature, you calculate <strong>Q<sub>c</sub> &lt; K<sub>c</sub></strong>. Which way will the net reaction proceed?</div>',
+          summary: 'Predicting direction from Qc < Kc',
+          answer: 'Shifts to the RIGHT (forward rate > backward rate) until Qc = Kc',
+          wrongs: [
+            { label: 'Shifts to the LEFT (backward rate > forward rate)' },
+            { label: 'Already at equilibrium (no net shift)' },
+            { label: 'Kc decreases until it equals Qc' }
+          ],
+          fact: 'Qc < Kc means too little product / too much reactant → shifts RIGHT (making more product so Qc rises to match Kc). Qc > Kc → shifts LEFT.'
+        },
+        {
+          lead: 'Concentration–Time Spike Graph (SVG)',
+          promptHTML: '<div class="tile-question">At time t<sub>1</sub>, extra reactant X is injected into a closed equilibrium system (constant T). After re-establishing equilibrium, how does the new [X]<sub>eqm</sub> compare with the original [X]?</div>' + SVG_EQM_SPIKE,
+          summary: 'New [X]eqm after adding X',
+          answer: 'Partially drops from the spike, but stays HIGHER than the original [X]',
+          wrongs: [
+            { label: 'Drops all the way back to the exact original [X]' },
+            { label: 'Drops LOWER than the original [X]' },
+            { label: 'Stays flat at the top of the spike with no shift' }
+          ],
+          fact: 'Le Châtelier\'s Principle only PARTIALLY counteracts the disturbance! Some added X is consumed, so [X] falls from the spike but settles HIGHER than the original equilibrium level.'
+        }
+      ];
+
+      const SHIFT_CLS_CARDS = [
+        { formulaHTML: 'Fe<sup>3+</sup> + SCN<sup>−</sup> ⇌ Fe(SCN)<sup>2+</sup>', plain: 'Fe³⁺+SCN⁻: add Fe³⁺', sub: 'Add a few drops of Fe(NO₃)₃(aq)', cls: 'right', rule: 'SHIFT RIGHT — consumes added Fe³⁺ → forms more dark red Fe(SCN)²⁺(aq); Kc unchanged.' },
+        { formulaHTML: '2CrO<sub>4</sub><sup>2−</sup> + 2H<sup>+</sup> ⇌ Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + H<sub>2</sub>O', plain: 'CrO₄²⁻/Cr₂O₇²⁻: add H₂SO₄', sub: 'Add dilute H₂SO₄(aq)', cls: 'right', rule: 'SHIFT RIGHT — increases [H⁺] → yellow solution turns orange (more Cr₂O₇²⁻); Kc unchanged.' },
+        { formulaHTML: '2CrO<sub>4</sub><sup>2−</sup> + 2H<sup>+</sup> ⇌ Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + H<sub>2</sub>O', plain: 'CrO₄²⁻/Cr₂O₇²⁻: add NaOH', sub: 'Add dilute NaOH(aq)', cls: 'left', rule: 'SHIFT LEFT — OH⁻ neutralizes H⁺ (decreases [H⁺]) → orange solution turns yellow (more CrO₄²⁻).' },
+        { formulaHTML: 'N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g)', plain: 'N₂O₄⇌2NO₂: ↑pressure', sub: 'Increase pressure (push plunger in, const. T)', cls: 'left', rule: 'SHIFT LEFT — 1 mol gas on left vs 2 mol gas on right; higher pressure favours fewer gas moles.' },
+        { formulaHTML: 'N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g)  (ΔH = +58)', plain: 'N₂O₄⇌2NO₂: ↑temp', sub: 'Increase temperature (endothermic forward)', cls: 'right', rule: 'SHIFT RIGHT — raising T favours the endothermic forward reaction → deeper brown NO₂; Kc INCREASES!' },
+        { formulaHTML: 'Co<sup>2+</sup> + 4Cl<sup>−</sup> ⇌ CoCl<sub>4</sub><sup>2−</sup>  (endo)', plain: 'Co²⁺/CoCl₄²⁻: cool to 0°C', sub: 'Cool the equilibrium mixture to 0 °C', cls: 'left', rule: 'SHIFT LEFT — lowering T favours the exothermic backward reaction → turns pink (Co²⁺); Kc DECREASES!' },
+        { formulaHTML: 'N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g)', plain: 'Haber: add Fe catalyst', sub: 'Add finely divided iron (Fe) catalyst', cls: 'none', rule: 'NO SHIFT — catalyst speeds up forward & backward rates equally! Equilibrium reached faster, same yield & Kc.' },
+        { formulaHTML: 'H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g)', plain: 'H₂+I₂⇌2HI: ↑pressure', sub: 'Increase pressure at constant T', cls: 'none', rule: 'NO SHIFT — equal moles of gas on both sides (2 mol vs 2 mol), so pressure change causes no shift!' },
+        { formulaHTML: '2SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2SO<sub>3</sub>(g)  (ΔH = −196)', plain: 'Contact: ↓temp', sub: 'Decrease temperature (exothermic forward)', cls: 'right', rule: 'SHIFT RIGHT — lowering T favours the exothermic forward reaction → higher SO₃ yield; Kc INCREASES!' },
+        { formulaHTML: 'Br<sub>2</sub>(aq) + H<sub>2</sub>O(l) ⇌ HOBr + H<sup>+</sup> + Br<sup>−</sup>', plain: 'Br₂(aq): add NaOH', sub: 'Add NaOH(aq) to brown bromine water', cls: 'right', rule: 'SHIFT RIGHT — OH⁻ removes H⁺(aq), consuming brown Br₂(aq) → solution turns colourless!' }
+      ];
+
+      const COLOUR_IND_CARDS = [
+        {
+          lead: 'Gas Syringe Compression Observation (Pure Observation!)',
+          promptHTML: '<div class="tile-question">A sealed syringe holds N<sub>2</sub>O<sub>4</sub>(g) (colourless) ⇌ 2NO<sub>2</sub>(g) (brown). The plunger is pushed in quickly at constant T. What is <strong>observed</strong>?</div>',
+          summary: 'Compressing N₂O₄ ⇌ 2NO₂ syringe',
+          answer: 'Becomes deeper brown instantaneously, then gradually becomes slightly paler (still darker than at start)',
+          answerHTML: dot('#78350f') + 'Deeper brown instantaneously → ' + dot('#b45309') + 'slightly paler (still darker than start)',
+          wrongs: [
+            { label: 'Becomes paler instantaneously, then gradually turns deeper brown' },
+            { label: 'Turns completely colourless instantaneously' },
+            { label: 'No colour change at all' }
+          ],
+          fact: 'Two stages: (1) Pushing plunger halves volume → instant jump in [NO₂] → deeper brown; (2) Higher pressure shifts equilibrium LEFT (2 mol → 1 mol gas) → consumes some NO₂ → slightly paler (but never back to original!).'
+        },
+        {
+          lead: 'Co²⁺ / CoCl₄²⁻ Temperature Observation (Pure Observation!)',
+          promptHTML: '<div class="tile-question">For Co<sup>2+</sup>(aq) + 4Cl<sup>−</sup>(aq) ⇌ CoCl<sub>4</sub><sup>2−</sup>(aq) (forward endothermic), what is <strong>observed</strong> when the equilibrium mixture is heated from 0 °C to 80 °C?</div>',
+          summary: 'Heating Co²⁺ ⇌ CoCl₄²⁻',
+          answer: 'The solution changes from pink to blue',
+          answerHTML: dot('#f472b6') + 'Pink → ' + dot('#2563eb') + 'Blue',
+          wrongs: [
+            { label: 'The solution changes from blue to pink', html: dot('#2563eb') + 'Blue → ' + dot('#f472b6') + 'Pink' },
+            { label: 'The solution changes from yellow to orange', html: dot('#facc15') + 'Yellow → ' + dot('#f97316') + 'Orange' },
+            { label: 'A white precipitate forms' }
+          ],
+          fact: 'Heating favours the endothermic forward reaction → shifts RIGHT to form blue CoCl₄²⁻(aq), and Kc increases!'
+        },
+        {
+          lead: 'Temperature Effect on Rates of BOTH Directions',
+          promptHTML: '<div class="tile-question">When the temperature of an exothermic equilibrium (2SO<sub>2</sub> + O<sub>2</sub> ⇌ 2SO<sub>3</sub>, ΔH &lt; 0) is <strong>decreased</strong>, what happens to the forward and backward reaction rates?</div>',
+          summary: 'Cooling effect on forward & backward rates',
+          answer: 'BOTH rates decrease, with the backward (endothermic) rate decreasing MORE than the forward rate',
+          wrongs: [
+            { label: 'Forward rate increases while backward rate decreases' },
+            { label: 'Both rates increase equally' },
+            { label: 'Forward rate stays unchanged while backward rate drops to zero' }
+          ],
+          fact: 'Classic HKDSE exam point! Lowering T reduces average KE of ALL particles → BOTH forward and backward rates slow down, just backward (endo) slows down more so net shift is to the right!'
+        },
+        {
+          lead: 'Limitation of Le Châtelier\'s Principle',
+          promptHTML: '<div class="tile-question">Why does Le Châtelier\'s Principle fail to predict the shift unambiguously when <strong>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g) (ΔH &gt; 0)</strong> is heated inside a <strong>fixed-volume</strong> closed container?</div>',
+          summary: 'Limitation of Le Châtelier\'s Principle',
+          answer: 'Heating raises BOTH temperature (favours right) AND pressure (favours left) simultaneously — contradictory predictions',
+          wrongs: [
+            { label: 'Le Châtelier\'s Principle never applies to endothermic reactions' },
+            { label: 'NO₂(g) turns into a solid inside fixed-volume containers', html: 'NO<sub>2</sub>(g) turns into a solid inside fixed-volume containers' },
+            { label: 'There are equal numbers of gas moles on both sides' }
+          ],
+          fact: 'Limitations arise when: (1) gaseous mixture, (2) unequal gas moles on two sides, AND (3) > 1 condition changes at the same time (T↑ says shift right, P↑ says shift left!).'
+        },
+        {
+          lead: 'Haber Process Compromise Conditions',
+          promptHTML: '<div class="tile-question">In the Haber process (N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>, ΔH = −92 kJ mol<sup>−1</sup>), why is a moderate temperature (<strong>400–450 °C</strong>) and <strong>200 atm</strong> used instead of 25 °C and 1000 atm?</div>',
+          summary: 'Haber process compromise conditions',
+          answer: 'Too low T makes rate too slow; too high P makes equipment construction & maintenance too costly/dangerous',
+          wrongs: [
+            { label: 'High temperature increases the equilibrium yield of NH₃', html: 'High temperature increases the equilibrium yield of NH<sub>3</sub>' },
+            { label: 'Iron catalyst works only below 25 °C' },
+            { label: 'High pressure decreases the equilibrium yield of NH₃', html: 'High pressure decreases the equilibrium yield of NH<sub>3</sub>' }
+          ],
+          fact: 'Industrial conditions compromise between equilibrium yield, reaction rate, and cost/safety. Fe catalyst speeds up attainment of equilibrium without changing yield.'
+        },
+        {
+          lead: 'Contact Process — Absorbing SO₃',
+          promptHTML: '<div class="tile-question">In Stage 3 of the Contact process, why is SO<sub>3</sub>(g) dissolved in <strong>concentrated H<sub>2</sub>SO<sub>4</sub></strong> (forming oleum, H<sub>2</sub>S<sub>2</sub>O<sub>7</sub>) instead of directly in water?</div>',
+          summary: 'Why SO₃ absorbed in conc. H₂SO₄',
+          answer: 'Direct dissolution in water is highly exothermic, producing corrosive acidic mist that is hard to collect',
+          wrongs: [
+            { label: 'SO₃(g) is completely insoluble in water', html: 'SO<sub>3</sub>(g) is completely insoluble in water' },
+            { label: 'Water decomposes SO₃ back into solid sulphur', html: 'Water decomposes SO<sub>3</sub> back into solid sulphur' },
+            { label: 'Conc. H₂SO₄ acts as a V₂O₅ catalyst', html: 'Conc. H<sub>2</sub>SO<sub>4</sub> acts as a V<sub>2</sub>O<sub>5</sub> catalyst' }
+          ],
+          fact: 'H₂SO₄(l) + SO₃(g) → H₂S₂O₇(l) (oleum); then H₂S₂O₇(l) + H₂O(l) → 2H₂SO₄(l) safely gives 98% sulphuric acid without acid mist.'
+        }
+      ];
+
+      // ===================================================================
+      // 5. PART 4 DATASETS (MATCH BOARDS, SPOT-THE-TRAP, ORDER-THE-STEPS)
+      // ===================================================================
+      const MATCH_BOARDS = [
+        {
+          id: 'match_progress',
+          title: 'Reaction ↔ Best Method to Follow Progress',
+          leftHead: 'Reaction', rightHead: 'Best Monitoring Method',
+          pairs: [
+            { id: 'mg',   leftHTML: 'Mg(s) + 2HCl(aq) → H<sub>2</sub>(g)',                 rightHTML: 'Gas syringe (H<sub>2</sub> too light for mass loss)' },
+            { id: 'ca',   leftHTML: 'CaCO<sub>3</sub>(s) + 2HCl(aq) → CO<sub>2</sub>(g)',    rightHTML: 'Electronic balance + cotton wool (mass loss)' },
+            { id: 'br',   leftHTML: 'Br<sub>2</sub>(aq) + HCOOH(aq) → colourless',           rightHTML: 'Colorimeter (absorbance drops continuously)' },
+            { id: 'no',   leftHTML: '2NO(g) + 2H<sub>2</sub>(g) → N<sub>2</sub>(g) + 2H<sub>2</sub>O(g)', rightHTML: 'Pressure sensor + data-logger (4 → 3 mol gas)' },
+            { id: 'est',  leftHTML: 'CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub> + NaOH(aq)', rightHTML: 'Quenching in ice-cold water + titration' }
+          ],
+          fact: 'Choose continuous on-going methods whenever a physical property (gas volume, pressure, dense gas mass, colour intensity) changes; use quenching + titration when no convenient physical property changes.'
+        },
+        {
+          id: 'match_catalysts',
+          title: 'Process / Reaction ↔ Catalyst',
+          leftHead: 'Process / Reaction', rightHead: 'Catalyst',
+          pairs: [
+            { id: 'hab', leftHTML: 'Haber process (N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>)', rightHTML: 'Finely divided iron (Fe)' },
+            { id: 'con', leftHTML: 'Contact process (2SO<sub>2</sub> + O<sub>2</sub> ⇌ 2SO<sub>3</sub>)', rightHTML: 'Vanadium(V) oxide (V<sub>2</sub>O<sub>5</sub>)' },
+            { id: 'cat', leftHTML: 'CATIVA process (CH<sub>3</sub>OH + CO → CH<sub>3</sub>COOH)', rightHTML: 'Iridium (Ir) and HI' },
+            { id: 'h2o', leftHTML: 'Decomposition of H<sub>2</sub>O<sub>2</sub>(aq)', rightHTML: 'Manganese(IV) oxide (MnO<sub>2</sub>)' },
+            { id: 'fer', leftHTML: 'Fermentation of glucose to ethanol', rightHTML: 'Yeast enzymes (zymase)' }
+          ],
+          fact: 'Memorize all 5 syllabus catalysts! Remember catalysts speed up rate via a lower activation energy pathway and remain chemically unchanged.'
+        },
+        {
+          id: 'match_colours',
+          title: 'Classic Equilibrium System ↔ Colour Signature',
+          leftHead: 'Equilibrium System', rightHead: 'Left Colour ⇌ Right Colour',
+          pairs: [
+            { id: 'fe',  leftHTML: 'Fe<sup>3+</sup> + SCN<sup>−</sup> ⇌ Fe(SCN)<sup>2+</sup>',          rightHTML: dot('#facc15') + 'Yellow ⇌ ' + dot('#991b1b') + 'Dark red' },
+            { id: 'cr',  leftHTML: '2CrO<sub>4</sub><sup>2−</sup> + 2H<sup>+</sup> ⇌ Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + H<sub>2</sub>O', rightHTML: dot('#facc15') + 'Yellow ⇌ ' + dot('#f97316') + 'Orange' },
+            { id: 'no2', leftHTML: 'N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g)',                rightHTML: dot('#e2e8f0') + 'Colourless ⇌ ' + dot('#92400e') + 'Brown' },
+            { id: 'co',  leftHTML: 'Co<sup>2+</sup> + 4Cl<sup>−</sup> ⇌ CoCl<sub>4</sub><sup>2−</sup>', rightHTML: dot('#f472b6') + 'Pink ⇌ ' + dot('#2563eb') + 'Blue' },
+            { id: 'hi',  leftHTML: 'H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g)',                      rightHTML: dot('#a855f7') + 'Purple ⇌ ' + dot('#e2e8f0') + 'Colourless' }
+          ],
+          fact: 'Knowing both sides\' colours lets you answer every Ch 41 equilibrium observation question instantly!'
+        },
+        {
+          id: 'match_eqm_rules',
+          title: 'Disturbance / Value ↔ Effect on Equilibrium & Kc',
+          leftHead: 'Condition / Ratio', rightHead: 'Result',
+          pairs: [
+            { id: 'qlt', leftHTML: 'Q<sub>c</sub> &lt; K<sub>c</sub>',                       rightHTML: 'Shifts RIGHT until Q<sub>c</sub> = K<sub>c</sub>' },
+            { id: 'qgt', leftHTML: 'Q<sub>c</sub> &gt; K<sub>c</sub>',                       rightHTML: 'Shifts LEFT until Q<sub>c</sub> = K<sub>c</sub>' },
+            { id: 'cat', leftHTML: 'Add a catalyst',                                          rightHTML: 'No shift, K<sub>c</sub> unchanged (faster eqm)' },
+            { id: 'end', leftHTML: 'Increase T (endothermic forward)',                        rightHTML: 'Shifts RIGHT &amp; K<sub>c</sub> INCREASES' },
+            { id: 'exo', leftHTML: 'Increase T (exothermic forward)',                         rightHTML: 'Shifts LEFT &amp; K<sub>c</sub> DECREASES' }
+          ],
+          fact: 'Golden rule of Ch 40–41: ONLY temperature changes Kc! Concentration, pressure, and catalysts leave Kc unchanged.'
+        },
+        {
+          id: 'match_mv',
+          title: 'Molar Volume Formula ↔ Relationship',
+          leftHead: 'Quantity to Find', rightHead: 'Formula (at r.t.p.)',
+          pairs: [
+            { id: 'mol', leftHTML: 'Moles of gas from dm<sup>3</sup>',        rightHTML: 'Volume (dm<sup>3</sup>) ÷ 24' },
+            { id: 'cm3', leftHTML: 'Moles of gas from cm<sup>3</sup>',        rightHTML: 'Volume (cm<sup>3</sup>) ÷ 24 000' },
+            { id: 'vm',  leftHTML: 'Molar volume from density',               rightHTML: 'Molar mass ÷ Density' },
+            { id: 'av',  leftHTML: 'Gas-to-gas volume ratio',                 rightHTML: 'Equals mole ratio (gases ONLY)' }
+          ],
+          fact: 'Watch your units: dm³ uses 24, cm³ uses 24 000 — and Avogadro\'s volume ratio shortcut applies ONLY to gases!'
+        }
+      ];
+
+      const TRAP_CARDS = [
+        { stmt: '"Adding a catalyst increases both the reaction rate and the total final volume of gas produced."', isTrue: false, fact: 'TRAP! A catalyst speeds up the reaction via a lower activation energy pathway, but NEVER changes the total yield of product (which depends only on the moles of limiting reactant).' },
+        { stmt: '"Measuring the mass loss on an electronic balance is ideal for following Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)."', isTrue: false, fact: 'TRAP! H₂(g) has a tiny molar mass (2 g mol⁻¹), so mass loss is too small to measure accurately. Use a gas syringe instead.' },
+        { stmt: '"Increasing the pressure speeds up the reaction between aqueous Na₂S₂O₃(aq) and dilute HCl(aq)."', isTrue: false, fact: 'TRAP! Pressure affects reaction rate significantly ONLY when GASEOUS reactants are involved.' },
+        { stmt: '"1 mole of any solid, liquid, or gas occupies 24 dm³ at room temperature and pressure."', isTrue: false, fact: 'TRAP! 24 dm³ mol⁻¹ at r.t.p. applies ONLY to GASES! Different solids and liquids have very different, much smaller molar volumes.' },
+        { stmt: '"At r.t.p., 1 dm³ of O₂(g) and 1 dm³ of CO₂(g) contain the exact same number of atoms."', isTrue: false, fact: 'TRAP! Equal volumes of gases contain the same number of MOLECULES (Avogadro\'s Law), NOT atoms — CO₂ has 3 atoms/molecule while O₂ has 2!' },
+        { stmt: '"In CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l), 10 cm³ of CH₄ forms 20 cm³ of H₂O at r.t.p. by Avogadro\'s Law."', isTrue: false, fact: 'TRAP! Water is a LIQUID at r.t.p. — Avogadro\'s Law volume ratio applies ONLY to GASES!' },
+        { stmt: '"At dynamic equilibrium, the forward and backward reactions have stopped and [reactants] = [products]."', isTrue: false, fact: 'TRAP! Both reactions continue at equal non-zero rates (rate_f = rate_b > 0), and concentrations stay CONSTANT (not necessarily equal!).' },
+        { stmt: '"A very large equilibrium constant (Kc = 10³⁰) proves that the reaction proceeds very rapidly."', isTrue: false, fact: 'TRAP! Kc indicates the EXTENT of reaction at equilibrium, NOT the reaction rate (kinetics)!' },
+        { stmt: '"Increasing the pressure of N₂(g) + 3H₂(g) ⇌ 2NH₃(g) at constant temperature increases the value of Kc."', isTrue: false, fact: 'TRAP! Pressure shifts the equilibrium position to the right, but Kc depends ONLY on temperature — so Kc stays unchanged!' },
+        { stmt: '"Adding a catalyst shifts an equilibrium position to the product side to increase percentage yield."', isTrue: false, fact: 'TRAP! A catalyst speeds up forward and backward rates equally → equilibrium is reached faster, with NO shift and NO increase in yield.' },
+        { stmt: '"Increasing the pressure of H₂(g) + I₂(g) ⇌ 2HI(g) shifts the equilibrium position to the right."', isTrue: false, fact: 'TRAP! Both sides have 2 moles of gas (1 + 1 = 2), so changing pressure causes NO shift in equilibrium position!' },
+        { stmt: '"Increasing temperature always increases Kc and produces more products for every reversible reaction."', isTrue: false, fact: 'TRAP! Raising T favours the ENDOTHERMIC direction — so for an exothermic forward reaction (ΔH < 0), raising T shifts LEFT and DECREASES Kc!' },
+        { stmt: '"When extra reactant X is added to a closed equilibrium system at constant T, the final [X]eqm stays higher than its original equilibrium value."', isTrue: true, fact: 'TRUE! The system partially counteracts the addition by consuming some X, so [X] drops from the spike but settles higher than before.' },
+        { stmt: '"Pouring withdrawn reaction samples into ice-cold distilled water quenches a reaction by both cooling and dilution."', isTrue: true, fact: 'TRUE! Lowering temperature and diluting concentrations both sharply slow the reaction so titration measures the true concentration at withdrawal time.' },
+        { stmt: '"In the Contact process, SO₃(g) is absorbed in concentrated H₂SO₄ to form oleum rather than dissolved directly in water."', isTrue: true, fact: 'TRUE! Direct dissolution in water is violently exothermic and produces corrosive sulphuric acid mist.' },
+        { stmt: '"Dynamic equilibrium can only be attained in a closed system, and can be reached from either reactants or products."', isTrue: true, fact: 'TRUE! No matter must enter or escape (closed system), and starting from reactants or products yields the same Kc at the same temperature.' }
+      ];
+
+      const ORDER_DRILLS = [
+        {
+          id: 'ord_titrimetric',
+          title: 'Following Ester Hydrolysis by Titrimetric Analysis (4 Steps)',
+          steps: [
+            'Mix ethyl ethanoate and dilute NaOH(aq) in a flask and start the stopwatch',
+            'Withdraw a 10.0 cm³ portion of the reaction mixture using a pipette at regular time intervals',
+            'Pour the withdrawn portion into ice-cold distilled water to quench the reaction',
+            'Titrate the quenched portion against standard HCl(aq) using phenolphthalein to find unreacted [NaOH]'
+          ],
+          fact: 'Mix & start timer → pipette aliquot at fixed intervals → quench in ice-cold water → titrate unreacted NaOH against standard HCl.'
+        },
+        {
+          id: 'ord_mv_exp',
+          title: 'Determining Molar Volume of H₂(g) at r.t.p. Experimentally (4 Steps)',
+          steps: [
+            'Weigh a known mass of clean magnesium ribbon and place it with excess dilute HCl in a sealed flask connected to a gas syringe',
+            'Allow all the magnesium ribbon to react completely and record the final volume of H₂(g) collected at r.t.p.',
+            'Calculate moles of Mg used (mass ÷ 24.3), which equals moles of H₂(g) produced (1 : 1 ratio)',
+            'Divide the volume of H₂(g) in dm³ by the moles of H₂(g) to obtain the molar volume at r.t.p.'
+          ],
+          fact: 'Weigh limiting Mg + excess HCl → collect total V(H₂) in gas syringe → find n(H₂) = n(Mg) → Vm = V / n.'
+        },
+        {
+          id: 'ord_ice',
+          title: 'Solving an ICE Table Problem for Equilibrium Constant Kc (4 Steps)',
+          steps: [
+            'Write the balanced reversible equation and convert all initial amounts into molar concentrations (mol dm⁻³)',
+            'Determine the changes in concentration for all reactants and products using the stoichiometric mole ratios',
+            'Find the equilibrium concentration of every species by combining initial concentrations and changes',
+            'Substitute the equilibrium concentrations into the Kc expression with stoichiometric powers and state its unit'
+          ],
+          fact: 'Always convert moles to concentration (divide by container volume V in dm³!) before substituting into Kc!'
+        },
+        {
+          id: 'ord_qc',
+          title: 'Predicting Equilibrium Shift Direction Using Reaction Quotient Qc (4 Steps)',
+          steps: [
+            'Convert the current moles of each reactant and product into molar concentrations (mol dm⁻³)',
+            'Substitute these current concentrations into the Qc expression using the stoichiometric powers',
+            'Compare the numerical value of Qc against the given Kc at that temperature',
+            'Deduce shift direction (Qc < Kc → shifts right; Qc > Kc → shifts left; Qc = Kc → at equilibrium)'
+          ],
+          fact: 'Qc uses CURRENT concentrations; Kc uses EQUILIBRIUM concentrations. Comparing Qc to Kc always tells you which way the reaction shifts!'
+        },
+        {
+          id: 'ord_contact',
+          title: 'Manufacturing Sulphuric Acid in the Contact Process (4 Steps)',
+          steps: [
+            'Burn sulphur in excess air to produce sulphur dioxide gas (SO₂)',
+            'Pass SO₂ and O₂ over vanadium(V) oxide (V₂O₅) catalyst at 450 °C and 1 atm to form SO₃(g)',
+            'Absorb SO₃(g) in concentrated sulphuric acid to form oleum (H₂S₂O₇)',
+            'Dilute oleum carefully with water to obtain concentrated (98%) sulphuric acid'
+          ],
+          fact: 'S → SO₂ → (V₂O₅, 450 °C, 1 atm) SO₃ → (+ conc. H₂SO₄) oleum H₂S₂O₇ → (+ H₂O) 98% H₂SO₄!'
+        }
+      ];
+
+      // ===================================================================
+      // 6. 4-PART SYLLABUS CONFIGURATION
+      // ===================================================================
+      const PARTS = {
+        part1: {
+          logo: '⏱',
+          sub: 'Part 1 · Ch 36–37: Rate of Reaction, Following Progress & Factors',
+          defaultSelected: ['rate_graph', 'prog_cls', 'factor_cat'],
+          presets: [
+            { label: 'All Ch 36–37', ids: ['rate_graph', 'prog_cls', 'factor_cat'] },
+            { label: 'Ch 36 Progress', ids: ['rate_graph', 'prog_cls'] },
+            { label: 'Ch 37 Factors', ids: ['factor_cat'] }
+          ],
+          types: [
+            { id: 'rate_graph', ch: 'Ch 36', style: 'rate',   star: true, title: 'Rate Graphs & Progress Methods',      example: 'SVG tangents, gas syringe, balance cotton wool, colorimeter, quenching (9 cards)' },
+            { id: 'prog_cls',   ch: 'Ch 36', style: 'cls',    chip: '1-Tap', title: 'On-Going vs Quenching Methods',     example: 'Classify continuous monitoring vs quenching + titration (6 cards)' },
+            { id: 'factor_cat', ch: 'Ch 37', style: 'factor', star: true, span2: true, title: 'Collision Theory, SVG Curves & Catalysts', example: 'Effective collisions, Curve X vs Y, Fe / V₂O₅ / Ir+HI / MnO₂, enzymes (8 cards)' }
+          ]
+        },
+        part2: {
+          logo: '🎈',
+          sub: 'Part 2 · Ch 38: Molar Volume of Gases (24 dm³ mol⁻¹) & Gas Stoichiometry',
+          defaultSelected: ['mv_concept', 'mv_calc'],
+          presets: [
+            { label: 'All Ch 38', ids: ['mv_concept', 'mv_calc'] },
+            { label: 'Concepts Only', ids: ['mv_concept'] },
+            { label: 'Calculations Only', ids: ['mv_calc'] }
+          ],
+          types: [
+            { id: 'mv_concept', ch: 'Ch 38.1–38.4', style: 'mv',   star: true, title: 'Molar Volume & Avogadro\'s Law Concepts', example: '25 °C 1 atm, 24 dm³ mol⁻¹, molecules vs atoms, Mg+HCl setup, density (6 cards)' },
+            { id: 'mv_calc',    ch: 'Ch 38.3–38.5', style: 'calc', star: true, title: 'Gas Stoichiometry & Excess Gas Drills',   example: 'cm³↔dm³, Avogadro ratio, leftover excess gas, H₂O(l) trap, mole bridge (8 cards)' }
+          ]
+        },
+        part3: {
+          logo: '⚖️',
+          sub: 'Part 3 · Ch 39–41: Dynamic Equilibrium, Kc, Qc, Shifts & Industrial Conditions',
+          defaultSelected: ['eqm_kc', 'shift_cls', 'colour_ind'],
+          presets: [
+            { label: 'All Ch 39–41', ids: ['eqm_kc', 'shift_cls', 'colour_ind'] },
+            { label: 'Ch 39–40 Eqm & Kc', ids: ['eqm_kc'] },
+            { label: 'Ch 41 Shifts & Colours', ids: ['shift_cls', 'colour_ind'] }
+          ],
+          types: [
+            { id: 'eqm_kc',     ch: 'Ch 39–40', style: 'kc',    star: true, title: 'Dynamic Equilibrium, Kc & Qc (with SVGs)', example: 'Rate–time & spike SVGs, Kc units/reversing, ICE table, Qc vs Kc (8 cards)' },
+            { id: 'shift_cls',  ch: 'Ch 41',    style: 'shift', star: true, chip: '1-Tap', title: '1-Tap Predict Equilibrium Shift', example: 'Left / Right / No Shift for Fe³⁺/SCN⁻, CrO₄²⁻, N₂O₄, Co²⁺, Haber, HI (10 cards)' },
+            { id: 'colour_ind', ch: 'Ch 41',    style: 'ind',   star: true, span2: true, title: 'Colour Observations, Limitations & Industrial Processes', example: 'Syringe compression, Co²⁺ heating, Le Châtelier limits, Haber & Contact (6 cards)' }
+          ]
+        },
+        part4: {
+          logo: '⚡',
+          sub: 'Part 4 · Interactive Drills: Match Boards, Spot-the-Trap & Procedures (Ch 36–41)',
+          defaultSelected: ['match', 'trap', 'order'],
+          presets: [
+            { label: 'All Interactive', ids: ['match', 'trap', 'order'] },
+            { label: 'Match Boards Only', ids: ['match'] },
+            { label: 'Traps Only', ids: ['trap'] }
+          ],
+          types: [
+            { id: 'match', ch: 'Boards', style: 'match', star: true, chip: 'Match', title: 'Tap-to-Match Boards',         example: 'Progress methods, catalysts, 5 colour equilibria, Kc rules & MV formulas (5 boards)' },
+            { id: 'trap',  ch: 'Traps',  style: 'trap',  chip: 'True / Trap', title: 'Spot-the-Trap Misconceptions', example: '16 classic Book 4A HKDSE exam traps & true facts (16 cards)' },
+            { id: 'order', ch: 'Steps',  style: 'order', span2: true, chip: 'Order', title: 'Order-the-Steps Procedures', example: 'Titrimetric quenching, molar volume exp., ICE Kc, Qc shift & Contact process (5 drills)' }
+          ]
+        }
+      };
+
+      // ===================================================================
+      // 7. QUESTION FACTORY
+      // ===================================================================
+      function makeQuestion(qType, item) {
+        if (qType === 'prog_cls') {
+          const map = { ongoing: 'On-going (No Quenching)', quench: 'Quenching + Titration' };
+          return {
+            mechanic: 'classify', qType: qType, badge: '1-Tap Classify', badgeCls: 'cls',
+            scopeLabel: 'Ch 36 · Progress Method Type', lead: 'Does this method monitor continuously (ON-GOING) or require QUENCHING?',
+            compactCard: false,
+            promptHTML: '<div class="tile-sym">' + item.formulaHTML + '</div><div class="tile-name">' + escapeHTML(item.sub) + '</div>',
+            summaryPrompt: item.plain, answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: false, bombSec: 9.0,
+            choices: [
+              { label: '📡 On-going (No Quenching)', sub: 'Continuous physical measurement', correct: item.cls === 'ongoing' },
+              { label: '🧊 Quenching + Titration',   sub: 'Withdraw samples & stop reaction', correct: item.cls === 'quench' }
+            ]
+          };
+        }
+        if (qType === 'shift_cls') {
+          const map = { left: 'Shifts LEFT (←)', right: 'Shifts RIGHT (→)', none: 'NO Shift' };
+          return {
+            mechanic: 'classify', qType: qType, badge: '1-Tap Shift Predictor', badgeCls: 'shift',
+            scopeLabel: 'Ch 41 · Equilibrium Shift', lead: 'How does the equilibrium position shift?',
+            compactCard: false,
+            promptHTML: '<div class="tile-sym">' + item.formulaHTML + '</div><div class="tile-name">' + escapeHTML(item.sub) + '</div>',
+            summaryPrompt: item.plain, answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: true, bombSec: 9.5,
+            choices: [
+              { label: '← Shifts LEFT',  sub: 'Favours backward',  correct: item.cls === 'left' },
+              { label: '→ Shifts RIGHT', sub: 'Favours forward',   correct: item.cls === 'right' },
+              { label: '⊘ NO Shift',     sub: 'Position unchanged', correct: item.cls === 'none' }
+            ]
+          };
+        }
+        if (qType === 'trap') {
+          return {
+            mechanic: 'trap', qType: qType, badge: 'Spot-the-Trap', badgeCls: 'trap',
+            scopeLabel: 'True Fact vs Misconception', lead: 'Is this statement a TRUE fact or a classic exam TRAP?',
+            compactCard: false,
+            promptHTML: '<div class="tile-quote">' + escapeHTML(item.stmt) + '</div>',
+            summaryPrompt: item.stmt.slice(0, 62) + (item.stmt.length > 62 ? '…' : ''),
+            answerHTML: item.isTrue ? 'TRUE FACT' : 'TRAP! (Misconception)',
+            fact: item.fact, bombSec: 9.5,
+            choices: [
+              { label: '✓ TRUE FACT',            sub: 'Chemically accurate',       clsExtra: 'trap-btn-true',  correct: item.isTrue === true },
+              { label: '⚠ TRAP! (Misconception)', sub: 'Wrong or incomplete claim', clsExtra: 'trap-btn-false', correct: item.isTrue === false }
+            ]
+          };
+        }
+        if (qType === 'match') {
+          return {
+            mechanic: 'match', qType: qType, board: item, badge: '⚡ Tap-to-Match', badgeCls: 'match',
+            scopeLabel: item.pairs.length + ' Pairs', lead: 'Tap one item on the left, then tap its matching partner on the right:',
+            compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            summaryPrompt: 'Match: ' + item.title,
+            answerHTML: item.pairs.map(function (p) { return p.leftHTML + ' ↔ ' + p.rightHTML; }).join('<br>'),
+            fact: item.fact, bombSec: 15.0
+          };
+        }
+        if (qType === 'order') {
+          return {
+            mechanic: 'order', qType: qType, drill: item, badge: '🔢 Order Steps', badgeCls: 'order',
+            scopeLabel: item.steps.length + ' Steps', lead: 'Tap the shuffled steps in the exact correct order (1 → ' + item.steps.length + '):',
+            compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            summaryPrompt: 'Order: ' + item.title,
+            answerHTML: item.steps.map(function (s, i) { return (i + 1) + '. ' + escapeHTML(s); }).join('<br>'),
+            fact: item.fact, bombSec: 15.0
+          };
+        }
+
+        const metaMap = {
+          rate_graph: { badge: 'Ch 36 · Rate & Progress', badgeCls: 'rate', bomb: 9.0 },
+          factor_cat: { badge: 'Ch 37 · Factors & Catalysts', badgeCls: 'factor', bomb: 9.0 },
+          mv_concept: { badge: 'Ch 38 · Molar Volume', badgeCls: 'mv', bomb: 9.0 },
+          mv_calc:    { badge: 'Ch 38 · Gas Calculation', badgeCls: 'calc', bomb: 14.0 },
+          eqm_kc:     { badge: 'Ch 39–40 · Equilibrium & Kc', badgeCls: 'kc', bomb: 11.0 },
+          colour_ind: { badge: 'Ch 41 · Shifts & Industry', badgeCls: 'ind', bomb: 9.5 }
+        };
+        const m = metaMap[qType] || { badge: 'Book 4A', badgeCls: 'rate', bomb: 9.0 };
+        const rightChoice = { label: item.answer, html: item.answerHTML || null, correct: true };
+        const wrongChoices = item.wrongs.map(function (w) {
+          if (typeof w === 'string') return { label: w, html: null, correct: false };
+          return { label: w.label, html: w.html || null, correct: false };
+        });
+        return {
+          mechanic: 'mc', qType: qType, badge: m.badge, badgeCls: m.badgeCls,
+          scopeLabel: item.lead, lead: item.lead, compactCard: false,
+          promptHTML: item.promptHTML, summaryPrompt: item.summary,
+          answerHTML: item.answerHTML || escapeHTML(item.answer), fact: item.fact, bombSec: m.bomb,
+          choices: shuffle([rightChoice].concat(wrongChoices))
+        };
+      }
+
+      function buildDeckForType(qt) {
+        const pools = {
+          rate_graph: RATE_GRAPH_CARDS, prog_cls: PROGRESS_CLS_CARDS, factor_cat: FACTOR_CAT_CARDS,
+          mv_concept: MV_CONCEPT_CARDS, mv_calc: MV_CALC_CARDS,
+          eqm_kc: EQM_KC_CARDS, shift_cls: SHIFT_CLS_CARDS, colour_ind: COLOUR_IND_CARDS,
+          match: MATCH_BOARDS, trap: TRAP_CARDS, order: ORDER_DRILLS
+        };
+        return shuffle(pools[qt] || []);
+      }
+
+      // ===================================================================
+      // 8. STATE, SETUP, TIMERS & GAME ENGINE
+      // ===================================================================
+      let savedScores = {};
+      try { savedScores = JSON.parse(safeGet('re4a_highscores_v1', '{}')) || {}; } catch (e) { savedScores = {}; }
+
+      const state = {
+        activePart: 'part1',
+        selectedByPart: {
+          part1: new Set(PARTS.part1.defaultSelected),
+          part2: new Set(PARTS.part2.defaultSelected),
+          part3: new Set(PARTS.part3.defaultSelected),
+          part4: new Set(PARTS.part4.defaultSelected)
+        },
+        mode: 'endless',
+        highScores: savedScores,
+        score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0,
+        timeLeft: 60, elapsed: 0, timerId: null, bombTimerId: null,
+        bombMax: 9.0, bombLeft: 9.0, bombLastTick: 9.0, bombDetonatedReason: null,
+        currentQ: null, waitingNext: false, pendingEnd: false, exploding: false,
+        missed: [], retryQueue: null, decks: {}, typeBag: [], lastType: null,
+        completedSet: false, askedCount: 0, totalInSet: 0,
+        matchState: null, orderState: null
+      };
+
+      function showView(viewId) {
+        ['setupView', 'gameView', 'summaryView'].forEach(function (id) { el(id).classList.toggle('hidden', id !== viewId); });
+      }
+      function scoreKey() { return state.activePart + ':' + state.mode; }
+      function updateHighScoreBadge() { el('highScoreValue').textContent = state.highScores[scoreKey()] || 0; }
+      function updateSoundIcons() {
+        el('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+        el('iconSoundOff').classList.toggle('hidden', soundEnabled);
+      }
+
+      function selectPart(partId) {
+        stopAllTimers();
+        state.activePart = partId;
+        document.body.setAttribute('data-part', partId);
+        document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-part') === partId);
+        });
+        const cfg = PARTS[partId];
+        el('brandLogo').textContent = cfg.logo;
+        el('brandSub').textContent = cfg.sub;
+        el('setupWarning').classList.add('hidden');
+        renderSetup();
+        updateModeUI();
+        showView('setupView');
+      }
+
+      function renderSetup() {
+        const cfg = PARTS[state.activePart];
+        const sel = state.selectedByPart[state.activePart];
+        const presetsEl = el('presetActions');
+        presetsEl.innerHTML = '';
+        cfg.presets.forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'mini-btn'; btn.textContent = p.label;
+          btn.addEventListener('click', function () {
+            sel.clear(); p.ids.forEach(function (id) { sel.add(id); });
+            el('setupWarning').classList.add('hidden'); renderSetup();
+          });
+          presetsEl.appendChild(btn);
+        });
+
+        const grid = el('typeGrid');
+        grid.innerHTML = '';
+        cfg.types.forEach(function (qt) {
+          const active = sel.has(qt.id);
+          const label = document.createElement('label');
+          label.className = 'cat-item ' + qt.style + '-cat' + (qt.span2 ? ' span-2' : '') + (active ? ' active' : '');
+          label.setAttribute('data-deck-id', qt.id);
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = active;
+          cb.addEventListener('change', function () {
+            if (cb.checked) sel.add(qt.id); else sel.delete(qt.id);
+            label.classList.toggle('active', cb.checked);
+            el('setupWarning').classList.add('hidden');
+          });
+          const starHTML = qt.star ? '<span class="cat-star" title="High-yield topic" aria-label="Starred">★</span>' : '';
+          const chipHTML = qt.chip ? '<span class="mech-chip">' + qt.chip + '</span>' : '';
+          const wrap = document.createElement('div');
+          wrap.innerHTML = '<div class="cat-top">' + starHTML + '<span class="ch-chip">' + qt.ch + '</span><span class="cat-name">' + qt.title + '</span>' + chipHTML + '</div><div class="cat-ex">' + qt.example + '</div>';
+          label.appendChild(cb); label.appendChild(wrap); grid.appendChild(label);
+        });
+        if (window.DSERewards) window.DSERewards.decorateDecks(grid);
+      }
+
+      function updateModeUI() {
+        document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === state.mode);
+        });
+        updateHighScoreBadge();
+      }
+
+      document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { selectPart(btn.getAttribute('data-part')); });
+      });
+      el('soundToggle').addEventListener('click', function () {
+        soundEnabled = !soundEnabled; safeSet('re4a_sound', soundEnabled ? 'on' : 'off');
+        updateSoundIcons(); if (soundEnabled) unlockAudio();
+      });
+      document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { state.mode = btn.getAttribute('data-mode'); updateModeUI(); });
+      });
+
+      function stopAllTimers() {
+        if (state.timerId !== null) { clearInterval(state.timerId); state.timerId = null; }
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        document.body.classList.remove('bomb-danger-border');
+        el('bombHud').classList.remove('urgent');
+      }
+
+      function updateBombUI() {
+        const pct = Math.max(0, Math.min(100, (state.bombLeft / state.bombMax) * 100));
+        el('bombTimerText').textContent = state.bombLeft.toFixed(1) + 's';
+        el('bombFuseBar').style.width = pct + '%';
+        const urgent = state.bombLeft < 2.5;
+        el('bombHud').classList.toggle('urgent', urgent);
+        document.body.classList.toggle('bomb-danger-border', urgent);
+      }
+
+      function startBombCountdown(seconds) {
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        state.bombMax = seconds || 9.0; state.bombLeft = state.bombMax; state.bombLastTick = state.bombMax;
+        el('bombSubLabel').textContent = state.bombMax.toFixed(1) + 's for this card';
+        updateBombUI();
+        state.bombTimerId = setInterval(function () {
+          state.bombLeft = Math.max(0, +(state.bombLeft - 0.05).toFixed(2));
+          updateBombUI();
+          const step = state.bombLeft < 2.5 ? 0.3 : 1.0;
+          if (state.bombLastTick - state.bombLeft >= step && state.bombLeft > 0.05) { state.bombLastTick = state.bombLeft; sfx.tick(state.bombLeft < 2.5); }
+          if (state.bombLeft <= 0) triggerBoom('Time Out (' + state.bombMax.toFixed(1) + 's)', '(no answer)');
+        }, 50);
+      }
+
+      function triggerBoom(reason, userRaw) {
+        if (state.exploding) return;
+        state.exploding = true; stopAllTimers(); state.bombDetonatedReason = reason; sfx.boom();
+        if (state.currentQ) state.missed.push({ question: state.currentQ, userAnswer: userRaw || '(no answer)' });
+        if (reason.indexOf('Time Out') === 0) state.total++;
+        const card = el('questionCard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        el('boomReason').textContent = reason; el('boomOverlay').classList.remove('hidden');
+        setTimeout(function () { el('boomOverlay').classList.add('hidden'); state.exploding = false; endGame(); }, 1050);
+      }
+
+      function startGame(retryList) {
+        unlockAudio();
+        const sel = state.selectedByPart[state.activePart];
+        if (!retryList && sel.size === 0) { el('setupWarning').classList.remove('hidden'); return; }
+        stopAllTimers();
+        state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0; state.total = 0; state.elapsed = 0;
+        state.waitingNext = false; state.pendingEnd = false; state.exploding = false; state.bombDetonatedReason = null;
+        state.missed = []; state.retryQueue = retryList ? retryList.slice() : null;
+        state.decks = {}; state.typeBag = []; state.lastType = null; state.completedSet = false; state.askedCount = 0; state.totalInSet = 0;
+
+        if (!retryList) {
+          Array.from(sel).forEach(function (qt) { state.decks[qt] = buildDeckForType(qt); state.totalInSet += state.decks[qt].length; });
+        }
+
+        state.timeLeft = state.mode === 'timed-60' ? 60 : 0;
+        el('bombHud').classList.toggle('hidden', state.mode !== 'bomb');
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →'; el('ruleToast').classList.add('hidden');
+        if (window.DSERewards) window.DSERewards.onGameStart({ mode: state.mode });
+        showView('gameView');
+        nextQuestion();
+
+        state.timerId = setInterval(function () {
+          state.elapsed++;
+          if (state.mode === 'timed-60' && !state.retryQueue && !state.waitingNext) {
+            state.timeLeft--;
+            if (state.timeLeft <= 0) {
+              state.timeLeft = 0;
+              state.pendingEnd = true;
+              clearInterval(state.timerId); state.timerId = null;
+              if (window.DSERewards) window.DSERewards.showToast("⏱ Time's up! Finish this last question.", 'shield');
+              updateHUD(); return;
+            }
+          }
+          updateHUD();
+        }, 1000);
+      }
+
+      function updateHUD() {
+        el('hudScore').textContent = state.score;
+        el('hudStreak').textContent = state.streak;
+        const acc = state.total === 0 ? 100 : Math.round((state.correct / state.total) * 100);
+        el('hudAccuracy').textContent = acc + '%';
+        const progEl = el('hudProgress'); progEl.classList.remove('danger');
+
+        if (state.retryQueue) { el('hudProgressLabel').textContent = 'Left'; progEl.textContent = state.retryQueue.length + 1; }
+        else if (state.mode === 'bomb') { el('hudProgressLabel').textContent = 'Defused'; progEl.textContent = state.correct; }
+        else if (state.mode === 'timed-60') { el('hudProgressLabel').textContent = 'Time'; progEl.textContent = state.timeLeft + 's'; if (state.timeLeft <= 10) progEl.classList.add('danger'); }
+        else if (state.mode === 'goal-15') { const target = Math.min(15, state.totalInSet || 15); el('hudProgressLabel').textContent = 'Goal'; progEl.textContent = state.correct + '/' + target; }
+        else { el('hudProgressLabel').textContent = 'Set'; progEl.textContent = state.askedCount + '/' + state.totalInSet; }
+
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        const combo = el('comboBadge');
+        if (mult > 1) { combo.textContent = '🔥 x' + mult + ' Combo'; combo.classList.remove('hidden'); }
+        else combo.classList.add('hidden');
+      }
+
+      function getRemainingTypes() {
+        return Object.keys(state.decks).filter(function (qt) { return state.decks[qt] && state.decks[qt].length > 0; });
+      }
+
+      function drawNextType(validTypes) {
+        if (validTypes.length === 1) return validTypes[0];
+        state.typeBag = state.typeBag.filter(function (t) { return validTypes.indexOf(t) !== -1; });
+        if (state.typeBag.length === 0) {
+          state.typeBag = shuffle(validTypes);
+          if (state.typeBag.length > 1 && state.typeBag[0] === state.lastType) {
+            const swapIdx = 1 + Math.floor(Math.random() * (state.typeBag.length - 1));
+            const tmp = state.typeBag[0]; state.typeBag[0] = state.typeBag[swapIdx]; state.typeBag[swapIdx] = tmp;
+          }
+        }
+        const t = state.typeBag.shift(); state.lastType = t; return t;
+      }
+
+      function nextQuestion() {
+        state.waitingNext = false; state.pendingEnd = false;
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →';
+
+        if (state.retryQueue) {
+          if (state.retryQueue.length === 0) { endGame(); return; }
+          state.currentQ = state.retryQueue.shift();
+        } else {
+          const rem = getRemainingTypes();
+          if (rem.length === 0) { state.completedSet = true; endGame(); return; }
+          const qt = drawNextType(rem);
+          state.currentQ = makeQuestion(qt, state.decks[qt].shift());
+          state.askedCount++;
+        }
+
+        const q = state.currentQ;
+        const badgeEl = el('questionBadge'); badgeEl.textContent = q.badge; badgeEl.className = 'q-action-pill ' + q.badgeCls;
+        el('questionFamily').textContent = q.scopeLabel;
+        el('promptLead').textContent = q.lead;
+
+        const pCard = el('promptCard'); pCard.className = 'prompt-card' + (q.compactCard ? ' compact' : '');
+        pCard.innerHTML = q.promptHTML; pCard.classList.remove('pop'); void pCard.offsetWidth; pCard.classList.add('pop');
+
+        el('mcArea').classList.add('hidden'); el('matchArea').classList.add('hidden'); el('orderArea').classList.add('hidden');
+        if (q.mechanic === 'match') { el('matchArea').classList.remove('hidden'); renderMatchBoard(q); }
+        else if (q.mechanic === 'order') { el('orderArea').classList.remove('hidden'); renderOrderDrill(q); }
+        else { el('mcArea').classList.remove('hidden'); renderMCChoices(q); }
+
+        if (state.mode === 'bomb') startBombCountdown(q.bombSec);
+        updateHUD();
+      }
+
+      function flashCard(type) {
+        const card = el('questionCard'); card.classList.remove('flash-green', 'flash-red', 'shake'); void card.offsetWidth;
+        if (type === 'green') card.classList.add('flash-green'); else card.classList.add('flash-red', 'shake');
+      }
+      function showRuleToast(text) { const toast = el('ruleToast'); toast.textContent = '✓ ' + text; toast.classList.remove('hidden'); }
+
+      function finishCorrect(q, bonusPoints, mcIdx) {
+        state.total++; state.correct++; state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        state.score += (bonusPoints || 10) * mult;
+        flashCard('green');
+        if (window.DSERewards) window.DSERewards.onAnswer({ correct: true, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue });
+
+        if (state.mode === 'bomb') {
+          sfx.defuse();
+          if (q.instantRule) showRuleToast(q.instantRule); else el('ruleToast').classList.add('hidden');
+          nextQuestion(); return;
+        }
+
+        sfx.correct(state.streak); el('ruleToast').classList.add('hidden'); state.waitingNext = true;
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) { btn.disabled = true; if (q.choices[i].correct) btn.classList.add('correct'); });
+        }
+
+        const fb = el('feedbackBox'); fb.classList.add('is-correct');
+        let title = '✓ Correct!';
+        if (q.mechanic === 'match') title = '✓ Flawless match!';
+        else if (q.mechanic === 'order') title = '✓ Correct order!';
+        else if (q.mechanic === 'trap') title = '✓ Spot on!';
+
+        el('feedbackTitle').textContent = title;
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Confirmed order:' : (q.mechanic === 'match' ? 'Matched pairs:' : 'Answer:');
+        el('feedbackAnswer').innerHTML = (q.mechanic === 'order' || q.mechanic === 'match') ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.6;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || q.instantRule || '';
+
+        const goalReached = state.mode === 'goal-15' && !state.retryQueue && state.correct >= Math.min(15, state.totalInSet || 15);
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        if (goalReached) state.pendingEnd = true;
+        el('nextBtn').textContent = (goalReached || setFinished || state.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function finishWrong(q, userDisplay, mcIdx) {
+        el('ruleToast').classList.add('hidden'); state.total++;
+        const rwWrong = window.DSERewards ? window.DSERewards.onAnswer({ correct: false, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue }) : null;
+        if (!rwWrong || !rwWrong.shieldUsed) state.streak = 0;
+
+        if (state.mode === 'bomb') {
+          if (typeof mcIdx === 'number') {
+            document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+              btn.disabled = true;
+              if (q.choices[i].correct) btn.classList.add('correct');
+              else if (i === mcIdx) btn.classList.add('wrong');
+            });
+          }
+          triggerBoom('Wrong Answer', userDisplay); return;
+        }
+
+        sfx.wrong(); flashCard('red'); state.missed.push({ question: q, userAnswer: userDisplay }); state.waitingNext = true;
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+            btn.disabled = true;
+            if (q.choices[i].correct) btn.classList.add('correct');
+            else if (i === mcIdx) btn.classList.add('wrong');
+          });
+        }
+
+        const fb = el('feedbackBox'); fb.classList.remove('is-correct');
+        el('feedbackTitle').textContent = q.mechanic === 'trap' ? (q.choices[0].correct ? 'Actually, that statement is TRUE!' : 'You fell for the exam trap!') : 'Not quite';
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Correct order:' : (q.mechanic === 'match' ? 'Correct pairs:' : 'Correct answer:');
+        el('feedbackAnswer').innerHTML = (q.mechanic === 'order' || q.mechanic === 'match') ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.6;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || '';
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        el('nextBtn').textContent = (setFinished || state.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function renderMCChoices(q) {
+        const area = el('mcArea'); area.innerHTML = ''; area.classList.toggle('cols-3', !!q.cols3);
+        q.choices.forEach(function (choice, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'mc-btn' + (choice.clsExtra ? ' ' + choice.clsExtra : '');
+          const subHTML = choice.sub ? '<span class="mc-sub">' + escapeHTML(choice.sub) + '</span>' : '';
+          const labelHTML = choice.html ? choice.html : escapeHTML(choice.label);
+          btn.innerHTML = '<span class="mc-key">' + (idx + 1) + '</span><span>' + labelHTML + '</span>' + subHTML;
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            if (choice.correct) finishCorrect(q, 10, idx); else finishWrong(q, choice.label, idx);
+          });
+          area.appendChild(btn);
+        });
+      }
+
+      function renderMatchBoard(q) {
+        const board = q.board;
+        const leftItems = shuffle(board.pairs), rightItems = shuffle(board.pairs);
+        state.matchState = { selLeft: null, selRight: null, matched: {}, mistakes: 0 };
+        const wrap = el('matchArea');
+        wrap.innerHTML =
+          '<div class="match-board">' +
+            '<div class="match-col" id="matchLeftCol"><div class="match-col-head">' + escapeHTML(board.leftHead) + '</div></div>' +
+            '<div class="match-col" id="matchRightCol"><div class="match-col-head">' + escapeHTML(board.rightHead) + '</div></div>' +
+          '</div>';
+        const leftCol = el('matchLeftCol'), rightCol = el('matchRightCol');
+
+        function tryMatch() {
+          const ms = state.matchState;
+          if (!ms.selLeft || !ms.selRight) return;
+          const lBtn = ms.selLeft, rBtn = ms.selRight;
+          const lId = lBtn.getAttribute('data-id'), rId = rBtn.getAttribute('data-id');
+          ms.selLeft = null; ms.selRight = null; lBtn.classList.remove('selected'); rBtn.classList.remove('selected');
+
+          if (lId === rId) {
+            ms.matched[lId] = true; lBtn.classList.add('matched'); lBtn.disabled = true; rBtn.classList.add('matched'); rBtn.disabled = true;
+            sfx.pairOk();
+            if (Object.keys(ms.matched).length === board.pairs.length) {
+              giveUpMatchBtn.disabled = true;
+              if (ms.mistakes === 0) finishCorrect(q, 20);
+              else finishWrong(q, ms.mistakes + ' wrong match' + (ms.mistakes > 1 ? 'es' : ''), null);
+            }
+          } else {
+            ms.mistakes++; sfx.wrong(); lBtn.classList.add('wrong-flash'); rBtn.classList.add('wrong-flash');
+            setTimeout(function () { lBtn.classList.remove('wrong-flash'); rBtn.classList.remove('wrong-flash'); }, 340);
+            if (state.mode === 'bomb') triggerBoom('Wrong Match!', lBtn.textContent.trim() + ' ≠ ' + rBtn.textContent.trim());
+          }
+        }
+
+        leftItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.leftHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selLeft) state.matchState.selLeft.classList.remove('selected');
+            state.matchState.selLeft = btn; btn.classList.add('selected'); tryMatch();
+          });
+          leftCol.appendChild(btn);
+        });
+
+        rightItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.rightHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selRight) state.matchState.selRight.classList.remove('selected');
+            state.matchState.selRight = btn; btn.classList.add('selected'); tryMatch();
+          });
+          rightCol.appendChild(btn);
+        });
+
+        const mCtrl = document.createElement('div');
+        mCtrl.className = 'match-controls';
+        const giveUpMatchBtn = document.createElement('button');
+        giveUpMatchBtn.type = 'button';
+        giveUpMatchBtn.className = 'giveup-btn';
+        giveUpMatchBtn.textContent = '🏳 Give Up & Show Answer';
+        giveUpMatchBtn.addEventListener('click', function () {
+          if (state.waitingNext || state.exploding) return;
+          unlockAudio();
+          wrap.querySelectorAll('.match-card').forEach(function (b) { b.disabled = true; b.classList.remove('selected'); });
+          giveUpMatchBtn.disabled = true;
+          finishWrong(q, 'Gave up', null);
+        });
+        mCtrl.appendChild(giveUpMatchBtn);
+        wrap.appendChild(mCtrl);
+      }
+
+      function renderOrderDrill(q) {
+        const steps = q.drill.steps;
+        const shuffled = shuffle(steps.map(function (text, idx) { return { text: text, correctIdx: idx }; }));
+        state.orderState = { chosen: [], bank: shuffled };
+
+        function drawOrder() {
+          const area = el('orderArea'); area.innerHTML = '';
+          const slotsDiv = document.createElement('div'); slotsDiv.className = 'order-slots';
+          for (let i = 0; i < steps.length; i++) {
+            const slot = document.createElement('div');
+            const picked = state.orderState.chosen[i];
+            slot.className = 'order-slot' + (picked ? ' filled' : '');
+            slot.innerHTML = '<span class="slot-num">' + (i + 1) + '</span><span>' + (picked ? escapeHTML(picked.text) : 'Tap a step below…') + '</span>';
+            if (picked && !state.waitingNext) {
+              slot.title = 'Click to remove';
+              (function (pos) {
+                slot.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen.splice(pos, 1); drawOrder(); });
+              })(i);
+            }
+            slotsDiv.appendChild(slot);
+          }
+
+          const bankDiv = document.createElement('div'); bankDiv.className = 'order-bank';
+          state.orderState.bank.forEach(function (item) {
+            const used = state.orderState.chosen.indexOf(item) !== -1;
+            const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'order-chip';
+            chip.disabled = used || state.waitingNext; chip.textContent = item.text;
+            chip.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; unlockAudio(); state.orderState.chosen.push(item); drawOrder(); });
+            bankDiv.appendChild(chip);
+          });
+
+          const ctrlDiv = document.createElement('div'); ctrlDiv.className = 'order-controls';
+          const giveUpOrderBtn = document.createElement('button');
+          giveUpOrderBtn.type = 'button'; giveUpOrderBtn.className = 'giveup-btn'; giveUpOrderBtn.textContent = '🏳 Give Up';
+          giveUpOrderBtn.disabled = state.waitingNext;
+          giveUpOrderBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true;
+            bankDiv.querySelectorAll('.order-chip').forEach(function (c) { c.disabled = true; });
+            finishWrong(q, 'Gave up', null);
+          });
+
+          const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'mini-btn'; resetBtn.textContent = 'Reset Order';
+          resetBtn.disabled = state.orderState.chosen.length === 0 || state.waitingNext;
+          resetBtn.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen = []; drawOrder(); });
+
+          const checkBtn = document.createElement('button'); checkBtn.type = 'button'; checkBtn.className = 'order-check-btn'; checkBtn.textContent = 'Check Order ✓';
+          checkBtn.disabled = state.orderState.chosen.length < steps.length || state.waitingNext;
+          checkBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            const isAllRight = state.orderState.chosen.every(function (item, i) { return item.correctIdx === i; });
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            if (isAllRight) {
+              state.orderState.chosen.forEach(function (_, i) { if (slotEls[i]) slotEls[i].classList.add('slot-ok'); });
+              checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true; finishCorrect(q, 20, null);
+            } else {
+              state.orderState.chosen.forEach(function (item, i) { if (slotEls[i]) slotEls[i].classList.add(item.correctIdx === i ? 'slot-ok' : 'slot-bad'); });
+              checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true; finishWrong(q, 'Incorrect order', null);
+            }
+          });
+
+          ctrlDiv.appendChild(giveUpOrderBtn);
+          ctrlDiv.appendChild(resetBtn);
+          ctrlDiv.appendChild(checkBtn);
+          area.appendChild(slotsDiv); area.appendChild(bankDiv); area.appendChild(ctrlDiv);
+        }
+        drawOrder();
+      }
+
+      function endGame() {
+        stopAllTimers();
+        if (!state.bombDetonatedReason) sfx.finish();
+        const acc = state.total === 0 ? 0 : Math.round((state.correct / state.total) * 100);
+        const key = scoreKey(), prevBest = state.highScores[key] || 0;
+        let isNew = false;
+        if (state.score > prevBest && !state.retryQueue) {
+          state.highScores[key] = state.score; safeSet('re4a_highscores_v1', JSON.stringify(state.highScores));
+          updateHighScoreBadge(); isNew = true;
+        }
+        el('newRecordTag').classList.toggle('hidden', !isNew);
+        const boomEnd = state.mode === 'bomb' && state.bombDetonatedReason;
+        el('boomTag').classList.toggle('hidden', !boomEnd);
+
+        if (boomEnd) {
+          el('boomTagText').textContent = state.bombDetonatedReason;
+          el('summaryTitle').textContent = 'Bomb Detonated!';
+          el('summarySubtitle').textContent = 'You defused ' + state.correct + ' bomb' + (state.correct === 1 ? '' : 's') + '.';
+          el('sumStat2Label').textContent = 'Defused'; el('sumAccuracy').textContent = state.correct;
+          el('playAgainBtn').textContent = 'Play Bomb Mode Again';
+        } else {
+          el('summaryTitle').textContent = state.completedSet ? 'All Cards Completed!' : 'Round Complete';
+          el('summarySubtitle').textContent = state.completedSet ? 'You finished every item in the selected set (' + state.totalInSet + ' total).' : 'Great Book 4A revision!';
+          el('sumStat2Label').textContent = 'Accuracy'; el('sumAccuracy').textContent = acc + '%';
+          el('playAgainBtn').textContent = 'Play Again';
+        }
+
+        el('sumScore').textContent = state.score; el('sumStreak').textContent = state.bestStreak;
+        el('sumTotal').textContent = state.total; el('missedCount').textContent = state.missed.length;
+
+        const tbody = el('missedTableBody'); tbody.innerHTML = '';
+        if (state.missed.length === 0) {
+          el('missedEmpty').classList.remove('hidden'); el('missedList').classList.add('hidden'); el('retryMissedBtn').classList.add('hidden');
+        } else {
+          el('missedEmpty').classList.add('hidden'); el('missedList').classList.remove('hidden'); el('retryMissedBtn').classList.remove('hidden');
+          state.missed.forEach(function (item) {
+            const tr = document.createElement('tr'), q = item.question;
+            tr.innerHTML = '<td>' + escapeHTML(q.badge) + '</td><td>' + escapeHTML(q.summaryPrompt) + '</td><td class="td-wrong">' + escapeHTML(item.userAnswer) + '</td><td class="td-right">' + q.answerHTML + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+        if (window.DSERewards) {
+          window.DSERewards.onGameEnd({
+            partId: state.activePart,
+            partLabel: state.activePart.toUpperCase(),
+            decks: Array.from(state.selectedByPart[state.activePart]),
+            mode: state.mode,
+            score: state.score,
+            correct: state.correct,
+            total: state.total,
+            bestStreak: state.bestStreak,
+            completedSet: state.completedSet,
+            isRetry: !!state.retryQueue,
+            boomEnd: !!boomEnd
+          });
+        }
+        showView('summaryView');
+      }
+
+      function advanceFromFeedback() {
+        if (!state.waitingNext) return;
+        if (state.pendingEnd) { state.pendingEnd = false; endGame(); return; }
+        nextQuestion();
+      }
+
+      el('startBtn').addEventListener('click', function () { startGame(null); });
+      el('nextBtn').addEventListener('click', advanceFromFeedback);
+      el('quitBtn').addEventListener('click', function () { stopAllTimers(); showView('setupView'); });
+      el('finishNowBtn').addEventListener('click', function () { endGame(); });
+      el('retryMissedBtn').addEventListener('click', function () { startGame(state.missed.map(function (m) { return m.question; })); });
+      el('playAgainBtn').addEventListener('click', function () { startGame(null); });
+      el('backSetupBtn').addEventListener('click', function () { renderSetup(); showView('setupView'); });
+
+      document.addEventListener('keydown', function (e) {
+        if (el('gameView').classList.contains('hidden') || state.exploding) return;
+        if (state.waitingNext && e.key === 'Enter') { e.preventDefault(); advanceFromFeedback(); return; }
+        const usingMC = !el('mcArea').classList.contains('hidden');
+        if (usingMC && !state.waitingNext && state.currentQ && state.currentQ.choices) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (!isNaN(idx) && idx >= 0 && idx < state.currentQ.choices.length) {
+            e.preventDefault(); unlockAudio();
+            const ch = state.currentQ.choices[idx];
+            if (ch.correct) finishCorrect(state.currentQ, 10, idx); else finishWrong(state.currentQ, ch.label, idx);
+          }
+        }
+      });
+
+      if (window.DSERewards) window.DSERewards.init({ appId: 'rate-and-equilibrium', appTitle: 'Rate, Molar Volume & Equilibrium (4A)' });
+      updateSoundIcons();
+      selectPart('part1');
+    });
+  </script>
+</body>
+</html>

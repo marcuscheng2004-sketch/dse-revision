@@ -12,3 +12,4 @@ https://marcuscheng2004-sketch.github.io/dse-revision/
 4. **2A · Acids and Bases** (`acids-and-bases.html`) — Metal Ion Precipitates, Indicators, pH, Strength, Salt Solubility & Volumetric Analysis
 5. **2B · Fossil Fuels & Carbon Compounds** (`fossil-fuels-carbon-compounds.html`) — Petroleum Fractions, Air Pollution, IUPAC, Alkanes/Alkenes & Polymers
 6. **3A · Microscopic World II** (`microscopic-world-2.html`) — Non-Octet Structures, VSEPR Shapes, Polarity, IMF & Structure of Ice
+7. **4A · Rate, Molar Volume & Chemical Equilibrium** (`rate-and-equilibrium.html`) — Ch 36–37 Rate of Reaction & Factors, Ch 38 Molar Volume of Gases (24 dm³ mol⁻¹), Ch 39–41 Dynamic Equilibrium, Kc, Qc & Le Châtelier's Principle
