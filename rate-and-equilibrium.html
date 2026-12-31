@@ -509,7 +509,7 @@
         </button>
         <button type="button" data-mode="timed-60" class="mode-btn">
           <div class="mode-title">⚡ Sprint 60s</div>
-          <div class="mode-desc">60s speed round (finish last Q on timeout)</div>
+          <div class="mode-desc">60-second speed round / matcher</div>
         </button>
         <button type="button" data-mode="goal-15" class="mode-btn">
           <div class="mode-title">Target 15</div>
@@ -825,7 +825,7 @@
       // ===================================================================
       const RATE_GRAPH_CARDS = [
         {
-          lead: 'Reading a Rate Graph (SVG)',
+          lead: 'Reading a Rate Graph',
           promptHTML: '<div class="tile-question">In this gas volume–time graph, what do the gradients of <strong>Line P (at t = 0)</strong> and <strong>Line Q (at t<sub>1</sub>)</strong> represent?</div>' + SVG_RATE_TANGENT,
           summary: 'Tangents at t=0 vs t₁',
           answer: 'Line P = initial rate (fastest); Line Q = instantaneous rate at t₁',
@@ -948,7 +948,7 @@
 
       const FACTOR_CAT_CARDS = [
         {
-          lead: 'Comparing Rate Curves (SVG)',
+          lead: 'Comparing Rate Curves',
           promptHTML: '<div class="tile-question">Excess HCl(aq) reacts with a fixed mass of CaCO<sub>3</sub>. Compared to <strong>Curve Y (original)</strong>, which change produces <strong>Curve X</strong>?</div>' + SVG_FACTOR_CURVES,
           summary: 'Curve X steeper, same final volume',
           answer: 'Using the same mass of powdered CaCO₃ (or higher temperature / higher [HCl] / catalyst)',
@@ -1228,7 +1228,7 @@
       // ===================================================================
       const EQM_KC_CARDS = [
         {
-          lead: 'Dynamic Equilibrium Graph (SVG)',
+          lead: 'Dynamic Equilibrium Graph',
           promptHTML: '<div class="tile-question">In this rate–time graph for a reversible reaction, what is TRUE after time <strong>t<sub>e</sub></strong>?</div>' + SVG_EQM_RATE,
           summary: 'Rate–time graph at equilibrium',
           answer: 'Forward rate = backward rate (> 0); both reactions continue and concentrations stay constant',
@@ -1313,7 +1313,7 @@
           fact: 'Qc < Kc means too little product / too much reactant → shifts RIGHT (making more product so Qc rises to match Kc). Qc > Kc → shifts LEFT.'
         },
         {
-          lead: 'Concentration–Time Spike Graph (SVG)',
+          lead: 'Concentration–Time Disturbance Graph',
           promptHTML: '<div class="tile-question">At time t<sub>1</sub>, extra reactant X is injected into a closed equilibrium system (constant T). After re-establishing equilibrium, how does the new [X]<sub>eqm</sub> compare with the original [X]?</div>' + SVG_EQM_SPIKE,
           summary: 'New [X]eqm after adding X',
           answer: 'Partially drops from the spike, but stays HIGHER than the original [X]',
@@ -1530,9 +1530,9 @@
             { label: 'Ch 37 Factors', ids: ['factor_cat'] }
           ],
           types: [
-            { id: 'rate_graph', ch: 'Ch 36', style: 'rate',   star: true, title: 'Rate Graphs & Progress Methods',      example: 'SVG tangents, gas syringe, balance cotton wool, colorimeter, quenching (9 cards)' },
+            { id: 'rate_graph', ch: 'Ch 36', style: 'rate',   star: true, title: 'Rate Graphs & Progress Methods',      example: 'Initial & instantaneous rate, gas syringe, balance cotton wool, colorimeter, quenching (9 cards)' },
             { id: 'prog_cls',   ch: 'Ch 36', style: 'cls',    chip: '1-Tap', title: 'On-Going vs Quenching Methods',     example: 'Classify continuous monitoring vs quenching + titration (6 cards)' },
-            { id: 'factor_cat', ch: 'Ch 37', style: 'factor', star: true, span2: true, title: 'Collision Theory, SVG Curves & Catalysts', example: 'Effective collisions, Curve X vs Y, catalysts & enzymes (7 cards)' }
+            { id: 'factor_cat', ch: 'Ch 37', style: 'factor', star: true, span2: true, title: 'Collision Theory, Rate Curves & Catalysts', example: 'Effective collisions, Curve X vs Y, catalysts & enzymes (7 cards)' }
           ]
         },
         part2: {
@@ -1559,7 +1559,7 @@
             { label: 'Ch 41 Shifts & Colours', ids: ['shift_cls', 'colour_ind'] }
           ],
           types: [
-            { id: 'eqm_kc',     ch: 'Ch 39–40', style: 'kc',    star: true, title: 'Dynamic Equilibrium, Kc & Qc (with SVGs)', example: 'Rate–time & spike SVGs, Kc units/reversing, ICE table, Qc vs Kc (8 cards)' },
+            { id: 'eqm_kc',     ch: 'Ch 39–40', style: 'kc',    star: true, title: 'Dynamic Equilibrium, Kc & Qc', example: 'Rate–time & disturbance graphs, Kc units/reversing, ICE table, Qc vs Kc (8 cards)' },
             { id: 'shift_cls',  ch: 'Ch 41',    style: 'shift', star: true, chip: '1-Tap', title: '1-Tap Predict Equilibrium Shift', example: 'Left / Right / No Shift for Fe³⁺/SCN⁻, CrO₄²⁻, N₂O₄, Co²⁺, Haber, HI (10 cards)' },
             { id: 'colour_ind', ch: 'Ch 41',    style: 'ind',   star: true, span2: true, title: 'Colour Observations, Limitations & Haber Process', example: 'Syringe compression, Co²⁺ heating, Le Châtelier limits & Haber (5 cards)' }
           ]
