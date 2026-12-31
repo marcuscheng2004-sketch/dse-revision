@@ -5271,8 +5271,10 @@
             app.timeLeft--;
             if (app.timeLeft <= 0) {
               app.timeLeft = 0;
+              app.pendingEnd = true;
+              clearInterval(app.timerId); app.timerId = null;
+              if (window.DSERewards) window.DSERewards.showToast("⏱ Time's up! Finish this last question.", 'shield');
               updateQuizHUD();
-              endQuizGame();
               return;
             }
           }
@@ -5462,7 +5464,7 @@
             ? app.retryQueue.length === 0
             : getRemainingMetalTopics().length === 0;
           if (goalReached) app.pendingEnd = true;
-          el('nextBtn').textContent = (goalReached || setFinished) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+          el('nextBtn').textContent = (goalReached || setFinished || app.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
 
           fbBox.classList.remove('hidden');
           updateQuizHUD();
@@ -5497,7 +5499,7 @@
         const setFinished = app.retryQueue
           ? app.retryQueue.length === 0
           : getRemainingMetalTopics().length === 0;
-        el('nextBtn').textContent = setFinished ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        el('nextBtn').textContent = (setFinished || app.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
         fbBox.classList.remove('hidden');
         updateQuizHUD();
       }

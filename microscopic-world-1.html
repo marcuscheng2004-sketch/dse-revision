@@ -2442,8 +2442,10 @@
             state.timeLeft--;
             if (state.timeLeft <= 0) {
               state.timeLeft = 0;
+              state.pendingEnd = true;
+              clearInterval(state.timerId); state.timerId = null;
+              if (window.DSERewards) window.DSERewards.showToast("⏱ Time's up! Finish this last question.", 'shield');
               updateHUD();
-              endGame();
               return;
             }
           }
@@ -2685,7 +2687,7 @@
             ? state.retryQueue.length === 0
             : (!state.pendingPairQ && getRemainingTypes().length === 0);
           if (goalReached) state.pendingEnd = true;
-          el('nextBtn').textContent = (goalReached || setFinished) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+          el('nextBtn').textContent = (goalReached || setFinished || state.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
 
           fbBox.classList.remove('hidden');
           updateHUD();
@@ -2764,7 +2766,7 @@
         const setFinished = state.retryQueue
           ? state.retryQueue.length === 0
           : (!state.pendingPairQ && getRemainingTypes().length === 0);
-        el('nextBtn').textContent = setFinished ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        el('nextBtn').textContent = (setFinished || state.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
         fbBox.classList.remove('hidden');
         updateHUD();
       }

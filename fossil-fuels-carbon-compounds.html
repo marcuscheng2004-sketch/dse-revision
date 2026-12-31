@@ -1042,7 +1042,14 @@
         state.timerId = setInterval(function () {
           state.elapsed++;
           if (state.mode === 'timed-60' && !state.retryQueue && !state.waitingNext) {
-            state.timeLeft--; if (state.timeLeft <= 0) { state.timeLeft = 0; updateHUD(); endGame(); return; }
+            state.timeLeft--;
+            if (state.timeLeft <= 0) {
+              state.timeLeft = 0;
+              state.pendingEnd = true;
+              clearInterval(state.timerId); state.timerId = null;
+              if (window.DSERewards) window.DSERewards.showToast("⏱ Time's up! Finish this last question.", 'shield');
+              updateHUD(); return;
+            }
           }
           updateHUD();
         }, 1000);
@@ -1131,7 +1138,7 @@
         const goalReached = state.mode === 'goal-15' && !state.retryQueue && state.correct >= Math.min(15, state.totalInSet || 15);
         const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
         if (goalReached) state.pendingEnd = true;
-        el('nextBtn').textContent = (goalReached || setFinished) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        el('nextBtn').textContent = (goalReached || setFinished || state.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
         fb.classList.remove('hidden'); updateHUD();
       }
 
@@ -1151,7 +1158,7 @@
         el('feedbackAnswer').innerHTML = (q.mechanic === 'order' || q.mechanic === 'match') ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.6;">' + q.answerHTML + '</div>' : q.answerHTML;
         el('feedbackFact').textContent = q.fact || '';
         const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
-        el('nextBtn').textContent = setFinished ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        el('nextBtn').textContent = (setFinished || state.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
         fb.classList.remove('hidden'); updateHUD();
       }
 
