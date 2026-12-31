@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acids and Bases — HKDSE Chemistry (2A) Self-Revision Sprint</title>
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS (100% Offline, Single-File, Embed-Safe)
+       ===================================================================== */
+    :root {
+      --bg-base: #070b14;
+      --bg-panel: #0f172a;
+      --bg-panel-alt: #162036;
+      --bg-input: #0b1220;
+      --border: #24324d;
+      --border-bright: #3b4f75;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-btn-text: #052e16;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --indigo: #818cf8;
+      --violet: #a78bfa;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --rose-glow: rgba(244, 63, 94, 0.45);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    body[data-part="part1"] {
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-btn-text: #052e16;
+      --bg-glow-1: rgba(16, 185, 129, 0.16);
+      --bg-glow-2: rgba(34, 211, 238, 0.13);
+    }
+
+    body[data-part="part2"] {
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.32);
+      --accent-btn-text: #082f49;
+      --bg-glow-1: rgba(56, 189, 248, 0.16);
+      --bg-glow-2: rgba(129, 140, 248, 0.15);
+    }
+
+    body[data-part="part3"] {
+      --accent: #f59e0b;
+      --accent-2: #f43f5e;
+      --accent-glow: rgba(245, 158, 11, 0.32);
+      --accent-btn-text: #090d16;
+      --bg-glow-1: rgba(245, 158, 11, 0.15);
+      --bg-glow-2: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1, rgba(16, 185, 129, 0.16)), transparent 40%),
+        radial-gradient(circle at 85% 85%, var(--bg-glow-2, rgba(34, 211, 238, 0.13)), transparent 40%),
+        var(--bg-base);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.bomb-danger-border {
+      box-shadow: inset 0 0 0 6px var(--rose), inset 0 0 42px rgba(244, 63, 94, 0.55);
+      animation: borderPulse 0.45s ease-in-out infinite;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: inset 0 0 0 5px rgba(244, 63, 94, 0.85), inset 0 0 30px rgba(244, 63, 94, 0.4); }
+      50% { box-shadow: inset 0 0 0 8px rgba(244, 63, 94, 1), inset 0 0 60px rgba(244, 63, 94, 0.75); }
+    }
+
+    .app-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+    sup { font-size: 0.66em; vertical-align: super; line-height: 0; }
+    sub { font-size: 0.66em; vertical-align: sub; line-height: 0; }
+
+    .swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      vertical-align: -1px;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       HEADER & 3-PART SYLLABUS TABS
+       ===================================================================== */
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 900; font-size: 1.25rem;
+      color: var(--accent-btn-text);
+      box-shadow: 0 0 20px var(--accent-glow);
+      flex-shrink: 0; transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .brand-title { font-size: 1.24rem; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .best-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: var(--radius-sm); background: var(--bg-panel); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .best-pill .star { color: var(--amber); }
+    .best-pill .val { font-family: var(--font-mono); color: var(--cyan); }
+
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: var(--bg-panel); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .icon-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .suite-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .suite-nav { grid-template-columns: 1fr; } }
+
+    .suite-tab {
+      display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+      padding: 10px 13px; border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); color: var(--text-muted);
+      cursor: pointer; font-family: inherit; transition: all 0.15s;
+    }
+    .suite-tab:hover { border-color: var(--border-bright); color: var(--text); background: var(--bg-panel-alt); }
+    .suite-tab.active[data-part="part1"] { background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.14)); border-color: var(--emerald); color: #fff; box-shadow: 0 0 18px rgba(16, 185, 129, 0.2); }
+    .suite-tab.active[data-part="part2"] { background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.18)); border-color: var(--sky); color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.22); }
+    .suite-tab.active[data-part="part3"] { background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(244, 63, 94, 0.18)); border-color: var(--amber); color: #fff; box-shadow: 0 0 18px rgba(245, 158, 11, 0.22); }
+
+    .suite-tab .tab-ch { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+    .suite-tab.active[data-part="part1"] .tab-ch { color: #6ee7b7; }
+    .suite-tab.active[data-part="part2"] .tab-ch { color: #bae6fd; }
+    .suite-tab.active[data-part="part3"] .tab-ch { color: #fde68a; }
+    .suite-tab .tab-title { font-size: 0.85rem; font-weight: 800; margin-top: 1px; }
+
+    /* =====================================================================
+       PANELS & SETUP VIEW
+       ===================================================================== */
+    .panel {
+      background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .section-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+    .mini-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .mini-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-panel-alt); color: var(--text-muted);
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .mini-btn:hover { color: var(--text); border-color: var(--cyan); }
+
+    .qtype-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .qtype-grid { grid-template-columns: 1fr; } }
+
+    .cat-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      border-radius: var(--radius-md); background: var(--bg-input); border: 1px solid var(--border);
+      cursor: pointer; transition: border-color 0.15s, background 0.15s; user-select: none;
+    }
+    .cat-item.span-2 { grid-column: span 2; }
+    @media (max-width: 640px) { .cat-item.span-2 { grid-column: span 1; } }
+    .cat-item:hover { border-color: var(--border-bright); }
+
+    .cat-item.precip-cat.active   { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.acid-cat.active     { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.ph-cat.active       { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+    .cat-item.cls-cat.active      { background: rgba(167, 139, 250, 0.15); border-color: var(--violet); }
+    .cat-item.strength-cat.active { background: rgba(56, 189, 248, 0.14); border-color: var(--sky); }
+    .cat-item.sol-cat.active      { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.salt-cat.active     { background: rgba(56, 189, 248, 0.14); border-color: var(--sky); }
+    .cat-item.titr-cat.active     { background: rgba(129, 140, 248, 0.15); border-color: var(--indigo); }
+    .cat-item.match-cat.active    { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.trap-cat.active     { background: rgba(244, 63, 94, 0.14); border-color: var(--rose); }
+    .cat-item.order-cat.active    { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+
+    .cat-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .cat-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ch-chip { font-family: var(--font-mono); font-size: 0.63rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(148, 163, 184, 0.15); color: var(--cyan); letter-spacing: 0.03em; }
+    .mech-chip { font-size: 0.61rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(245, 158, 11, 0.22); color: #fde68a; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cat-name { font-size: 0.87rem; font-weight: 800; color: var(--text); }
+    .cat-star { color: #facc15; font-size: 0.96rem; line-height: 1; text-shadow: 0 0 8px rgba(250, 204, 21, 0.55); flex-shrink: 0; }
+    .cat-ex { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+    .error-msg { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--rose); }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+
+    /* Mode Grid */
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mode-btn { padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-input); color: var(--text); text-align: left; cursor: pointer; transition: all 0.15s; }
+    .mode-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mode-btn.span-2 { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; }
+    .mode-btn.active { background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.18)); border-color: var(--cyan); box-shadow: 0 0 18px rgba(34, 211, 238, 0.18); }
+    .mode-btn.bomb-mode.active { background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(245, 158, 11, 0.25)); border-color: var(--rose); box-shadow: 0 0 22px var(--rose-glow); }
+    .mode-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .mode-desc { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .badge-hot { font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(244, 63, 94, 0.25); color: #fda4af; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .start-btn {
+      margin-top: 22px; width: 100%; padding: 15px 20px; border-radius: var(--radius-md); border: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: var(--accent-btn-text);
+      font-size: 1rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+      cursor: pointer; box-shadow: 0 10px 28px var(--accent-glow); transition: transform 0.12s, filter 0.15s;
+    }
+    .start-btn:hover { filter: brightness(1.08); }
+    .start-btn:active { transform: scale(0.99); }
+
+    /* =====================================================================
+       GAME VIEW
+       ===================================================================== */
+    .hud-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .hud-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 8px; text-align: center; }
+    .hud-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .hud-val { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
+    .hud-val.score { color: var(--cyan); }
+    .hud-val.streak { color: var(--amber); }
+    .hud-val.acc { color: var(--emerald); }
+    .hud-val.danger { color: var(--rose); }
+
+    .question-card { position: relative; overflow: hidden; padding: 24px 22px; }
+
+    .bomb-hud { background: #0a0f1d; border: 1px solid #334155; border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .bomb-hud.urgent { border-color: var(--rose); box-shadow: 0 0 24px var(--rose-glow); }
+    .bomb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .bomb-left { display: flex; align-items: center; gap: 10px; }
+    .bomb-svg { width: 38px; height: 38px; flex-shrink: 0; }
+    .bomb-hud.urgent .bomb-svg { animation: bombShake 0.28s ease-in-out infinite; }
+    @keyframes bombShake { 0%, 100% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.08) rotate(-8deg); } 75% { transform: scale(1.08) rotate(8deg); } }
+    .bomb-status { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+    .bomb-hud.urgent .bomb-status { color: var(--rose); }
+    .bomb-timer { font-family: var(--font-mono); font-size: 2rem; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; line-height: 1; }
+    .bomb-hud.urgent .bomb-timer { color: var(--rose); }
+    .fuse-track { width: 100%; height: 12px; border-radius: 999px; background: #1e293b; overflow: hidden; padding: 2px; }
+    .fuse-bar { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981); transition: width 0.05s linear; }
+
+    .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .q-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .q-action-pill { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 11px; border-radius: 8px; }
+    .q-action-pill.precip   { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.acid     { background: rgba(34, 211, 238, 0.2);  color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.ph       { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+    .q-action-pill.cls      { background: rgba(167, 139, 250, 0.22);color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.55); }
+    .q-action-pill.strength { background: rgba(56, 189, 248, 0.2);  color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .q-action-pill.sol      { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.salt     { background: rgba(56, 189, 248, 0.2);  color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .q-action-pill.titr     { background: rgba(129, 140, 248, 0.22);color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.55); }
+    .q-action-pill.match    { background: rgba(34, 211, 238, 0.22); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.trap     { background: rgba(244, 63, 94, 0.22);  color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.55); }
+    .q-action-pill.order    { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+
+    .q-cat-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 8px; background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid var(--border); }
+    .combo-pill { font-size: 0.72rem; font-weight: 800; padding: 5px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    .rule-toast {
+      margin-bottom: 14px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+      animation: pop 0.18s ease-out;
+    }
+
+    .prompt-stage { min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .prompt-lead { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+    .prompt-card {
+      position: relative; width: 100%; max-width: 660px; padding: 18px 24px; border-radius: 18px;
+      background: linear-gradient(155deg, #131f38, #0a1122); border: 2px solid var(--border-bright);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      text-align: center; user-select: none;
+    }
+    .prompt-card.compact { width: auto; min-width: 240px; }
+
+    .tile-sym { font-family: var(--font-mono); font-size: clamp(1.75rem, 5vw, 2.45rem); font-weight: 900; line-height: 1.18; color: #fff; }
+    .tile-name { font-size: 0.94rem; font-weight: 700; color: #cbd5e1; margin-top: 5px; }
+    .tile-question { font-size: clamp(1rem, 2.8vw, 1.2rem); font-weight: 800; color: #fff; line-height: 1.44; }
+    .tile-quote { font-size: clamp(1.04rem, 2.9vw, 1.22rem); font-weight: 800; color: #fde68a; line-height: 1.45; font-style: italic; }
+
+    .mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mc-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 540px) { .mc-grid, .mc-grid.cols-3 { grid-template-columns: 1fr; } }
+
+    .mc-btn {
+      position: relative; padding: 15px 14px 15px 28px; border-radius: var(--radius-md);
+      background: var(--bg-input); border: 2px solid var(--border); color: #fff;
+      font-family: var(--font-sans); font-size: 0.95rem; font-weight: 800;
+      cursor: pointer; transition: all 0.12s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+    }
+    .mc-btn:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mc-btn:active:not(:disabled) { transform: scale(0.98); }
+    .mc-btn.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); }
+    .mc-btn.wrong { background: rgba(244, 63, 94, 0.22); border-color: var(--rose); }
+    .mc-key { position: absolute; top: 7px; left: 10px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .mc-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+    .mc-btn.trap-btn-true:hover:not(:disabled) { border-color: var(--emerald); }
+    .mc-btn.trap-btn-false:hover:not(:disabled) { border-color: var(--rose); }
+
+    /* Tap-to-Match */
+    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .match-board { gap: 8px; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-col-head { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); text-align: center; margin-bottom: 2px; }
+    .match-card {
+      padding: 12px 12px; border-radius: var(--radius-md); background: var(--bg-input); border: 2px solid var(--border);
+      color: #fff; font-size: 0.86rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; transition: all 0.14s;
+    }
+    .match-text { display: inline-block; line-height: 1.4; }
+    .match-card:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .match-card.selected { border-color: var(--amber); background: rgba(245, 158, 11, 0.2); box-shadow: 0 0 16px rgba(245, 158, 11, 0.25); }
+    .match-card.matched { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; opacity: 0.65; cursor: default; }
+    .match-card.wrong-flash { border-color: var(--rose); background: rgba(244, 63, 94, 0.26); animation: shake 0.32s ease-in-out; }
+
+    /* Order-the-Steps */
+    .order-area { display: flex; flex-direction: column; gap: 12px; }
+    .order-slots { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius-md); background: rgba(7, 11, 20, 0.65); border: 1px dashed var(--border-bright); }
+    .order-slot { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border); min-height: 44px; font-size: 0.87rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.12s; }
+    .order-slot.filled { color: #fff; border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+    .order-slot.filled:hover { border-color: var(--rose); }
+    .order-slot.slot-ok { border-color: var(--emerald); background: rgba(16, 185, 129, 0.2); color: #a7f3d0; }
+    .order-slot.slot-bad { border-color: var(--rose); background: rgba(244, 63, 94, 0.2); color: #fecdd3; }
+    .slot-num { width: 24px; height: 24px; border-radius: 7px; background: var(--bg-panel-alt); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 900; color: var(--cyan); flex-shrink: 0; }
+    .order-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 580px) { .order-bank { grid-template-columns: 1fr; } }
+    .order-chip { padding: 11px 12px; border-radius: 11px; background: var(--bg-input); border: 2px solid var(--border); color: #fff; font-size: 0.84rem; font-weight: 800; text-align: left; cursor: pointer; transition: all 0.12s; }
+    .order-chip:hover:not(:disabled) { border-color: var(--amber); background: var(--bg-panel-alt); }
+    .order-chip:disabled { opacity: 0.28; cursor: default; }
+    .order-controls { display: flex; gap: 8px; justify-content: flex-end; }
+    .order-check-btn { padding: 10px 20px; border-radius: var(--radius-sm); border: 0; background: var(--accent); color: var(--accent-btn-text); font-size: 0.88rem; font-weight: 900; cursor: pointer; }
+    .order-check-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+      background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .feedback-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #fda4af; }
+    .feedback-ans { font-family: var(--font-mono); font-size: 1rem; font-weight: 800; color: #fff; margin-left: 6px; }
+    .feedback-fact { margin-top: 5px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.48; }
+    .next-btn { padding: 10px 18px; border-radius: var(--radius-sm); border: 0; background: var(--rose); color: #fff; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+    .feedback-box.is-correct { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.48); }
+    .feedback-box.is-correct .feedback-title { color: #6ee7b7; }
+    .feedback-box.is-correct .next-btn { background: var(--emerald); color: #052e16; }
+
+    .game-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 0 4px; }
+    .text-btn { background: none; border: 0; color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .text-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .text-btn.accent { color: var(--cyan); }
+
+    .flash-green { animation: flashGreen 0.4s ease-out; }
+    .flash-red { animation: flashRed 0.45s ease-out; }
+    .shake { animation: shake 0.35s ease-in-out; }
+    .pop { animation: pop 0.2s ease-out; }
+    @keyframes flashGreen { 0% { background: rgba(16, 185, 129, 0.24); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes flashRed { 0% { background: rgba(244, 63, 94, 0.28); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    @keyframes pop { 0% { transform: scale(0.95); opacity: 0.6; } 100% { transform: scale(1); opacity: 1; } }
+
+    /* Summary & Boom */
+    .sum-header { text-align: center; margin-bottom: 20px; }
+    .tag-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .tag-record { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag-boom { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .sum-title { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
+    .sum-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+    .sum-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 520px) { .sum-stats { grid-template-columns: repeat(2, 1fr); } }
+
+    .missed-wrap { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: auto; max-height: 260px; margin-top: 10px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    thead th { position: sticky; top: 0; background: var(--bg-panel-alt); color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 700; }
+    .td-wrong { color: #fda4af; }
+    .td-right { color: #6ee7b7; }
+    .flawless-box { padding: 14px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-weight: 700; text-align: center; margin: 10px 0 20px; }
+
+    .sum-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary, .btn-amber, .btn-secondary { flex: 1; min-width: 140px; padding: 13px 16px; border-radius: var(--radius-md); border: 0; font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: filter 0.15s, transform 0.1s; }
+    .btn-primary { background: var(--accent); color: var(--accent-btn-text); }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-secondary { background: var(--bg-panel-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-primary:hover, .btn-amber:hover, .btn-secondary:hover { filter: brightness(1.08); }
+
+    .boom-overlay {
+      position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.92), rgba(244, 63, 94, 0.92) 55%, rgba(127, 29, 29, 0.96));
+      animation: boomBg 1.15s ease-out forwards; pointer-events: none;
+    }
+    @keyframes boomBg { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+    .boom-content { text-align: center; color: #fff; text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); animation: boomZoom 0.9s ease-out forwards; }
+    @keyframes boomZoom { 0% { transform: scale(0.5); } 20% { transform: scale(1.15) rotate(-3deg); } 40% { transform: scale(0.98) rotate(2deg); } 100% { transform: scale(1.12); } }
+    .boom-title { font-size: clamp(4rem, 14vw, 7rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .boom-reason { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px; color: #fef3c7; }
+
+    .footer-note { margin-top: auto; padding-top: 20px; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
+  </style>
+  <link rel="stylesheet" href="rewards.css" />
+</head>
+<body data-part="part1">
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div id="brandLogo" class="brand-logo">🧪</div>
+        <div>
+          <div class="brand-title">Acids and Bases (2A)</div>
+          <div id="brandSub" class="brand-sub">Part 1 · Ch 14–17: Acids, Alkalis, pH, Strength &amp; Metal Ion Tests</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="best-pill" title="Best score for active part & mode">
+          <span class="star">★</span>
+          <span>Best:</span>
+          <span id="highScoreValue" class="val">0</span>
+        </div>
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- IN-PAGE 3-PART TABS -->
+    <nav class="suite-nav" id="partTabs" aria-label="Acids and Bases Sections">
+      <button type="button" class="suite-tab active" data-part="part1">
+        <span class="tab-ch">Part 1 · Ch 14–17</span>
+        <span class="tab-title">Acids, pH &amp; Ion Tests</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part2">
+        <span class="tab-ch">Part 2 · Ch 18–19</span>
+        <span class="tab-title">Salts, Solubility &amp; Titration</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part3">
+        <span class="tab-ch">Part 3 · Interactive</span>
+        <span class="tab-title">Match, Traps &amp; Procedures</span>
+      </button>
+    </nav>
+
+    <!-- SETUP VIEW -->
+    <section id="setupView" class="panel">
+      <div class="section-head">
+        <span class="section-label">1. Revision Decks &amp; Drills</span>
+        <div id="presetActions" class="mini-actions"></div>
+      </div>
+
+      <div id="typeGrid" class="qtype-grid"></div>
+      <div id="setupWarning" class="error-msg hidden">Please select at least one deck to start.</div>
+
+      <hr class="divider" />
+
+      <div class="section-head">
+        <span class="section-label">2. Game Mode</span>
+      </div>
+      <div class="mode-grid" id="modeSelector">
+        <button type="button" data-mode="bomb" class="mode-btn bomb-mode span-2">
+          <div>
+            <div class="mode-title">💣 Bomb Defusal <span class="badge-hot">8–15s / Q</span></div>
+            <div class="mode-desc">Wrong answer or timeout = BOOM! (Extra time for Match &amp; Procedure drills)</div>
+          </div>
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+            <circle cx="22" cy="28" r="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"></circle>
+            <rect x="19" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+            <path d="M22 10C22 6 28 5 32 8" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="34" cy="9" r="3" fill="#fde047"></circle>
+          </svg>
+        </button>
+        <button type="button" data-mode="timed-60" class="mode-btn">
+          <div class="mode-title">⚡ Sprint 60s</div>
+          <div class="mode-desc">60-second speed round / matcher</div>
+        </button>
+        <button type="button" data-mode="goal-15" class="mode-btn">
+          <div class="mode-title">Target 15</div>
+          <div class="mode-desc">First to 15 right</div>
+        </button>
+        <button type="button" data-mode="endless" class="mode-btn span-2 active">
+          <div>
+            <div class="mode-title">Full Set Practice</div>
+            <div class="mode-desc">No timer — ends when all selected cards are completed</div>
+          </div>
+          <span style="font-size:1.3rem; font-weight:800; color:#22d3ee;">∞</span>
+        </button>
+      </div>
+
+      <button id="startBtn" class="start-btn" type="button">Start Drill →</button>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="gameView" class="hidden">
+      <div class="hud-grid">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="hudScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div class="hud-label">Streak</div><div id="hudStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div id="hudProgressLabel" class="hud-label">Set</div><div id="hudProgress" class="hud-val">1/1</div></div>
+        <div class="hud-card"><div class="hud-label">Acc.</div><div id="hudAccuracy" class="hud-val acc">100%</div></div>
+      </div>
+
+      <div id="questionCard" class="panel question-card">
+        <div id="bombHud" class="bomb-hud hidden">
+          <div class="bomb-top">
+            <div class="bomb-left">
+              <svg class="bomb-svg" viewBox="0 0 48 48" fill="none">
+                <circle cx="21" cy="28" r="14" fill="#1e293b" stroke="#f8fafc" stroke-width="2"></circle>
+                <ellipse cx="16" cy="23" rx="4" ry="2.2" transform="rotate(-30 16 23)" fill="rgba(255,255,255,0.28)"></ellipse>
+                <rect x="18" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+                <path d="M21 10C21 6 27 5 32 8" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="34" cy="9" r="4" fill="#f43f5e"></circle>
+                <circle cx="34" cy="9" r="2" fill="#fde047"></circle>
+              </svg>
+              <div>
+                <div class="bomb-status">Defuse Before BOOM!</div>
+                <div id="bombSubLabel" style="font-size:0.72rem; color:#94a3b8;">8.0s per question</div>
+              </div>
+            </div>
+            <div id="bombTimerText" class="bomb-timer">8.0s</div>
+          </div>
+          <div class="fuse-track"><div id="bombFuseBar" class="fuse-bar"></div></div>
+        </div>
+
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span id="questionBadge" class="q-action-pill precip">Topic</span>
+            <span id="questionFamily" class="q-cat-pill">Scope</span>
+          </div>
+          <span id="comboBadge" class="combo-pill hidden">🔥 x2 Combo</span>
+        </div>
+
+        <div id="ruleToast" class="rule-toast hidden"></div>
+
+        <div class="prompt-stage">
+          <div id="promptLead" class="prompt-lead">Question</div>
+          <div id="promptCard" class="prompt-card"></div>
+        </div>
+
+        <div id="mcArea" class="mc-grid"></div>
+        <div id="matchArea" class="hidden"></div>
+        <div id="orderArea" class="order-area hidden"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div style="flex:1; min-width:220px;">
+            <div id="feedbackTitle" class="feedback-title">Not quite</div>
+            <div><span id="feedbackLabel">Correct answer:</span><span id="feedbackAnswer" class="feedback-ans"></span></div>
+            <div id="feedbackFact" class="feedback-fact"></div>
+          </div>
+          <button id="nextBtn" class="next-btn" type="button">Next (Enter) →</button>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <button id="quitBtn" class="text-btn" type="button">← Back to Menu</button>
+        <button id="finishNowBtn" class="text-btn accent" type="button">Finish &amp; Summary</button>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="panel hidden">
+      <div class="sum-header">
+        <div id="newRecordTag" class="tag-pill tag-record hidden">★ New High Score</div>
+        <div id="boomTag" class="tag-pill tag-boom hidden">💥 <span id="boomTagText">Detonated</span></div>
+        <h2 id="summaryTitle" class="sum-title">Round Complete</h2>
+        <p id="summarySubtitle" class="sum-sub">Great Acids and Bases revision!</p>
+      </div>
+
+      <div class="sum-stats">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="sumScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div id="sumStat2Label" class="hud-label">Accuracy</div><div id="sumAccuracy" class="hud-val acc">0%</div></div>
+        <div class="hud-card"><div class="hud-label">Best Streak</div><div id="sumStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div class="hud-label">Answered</div><div id="sumTotal" class="hud-val">0</div></div>
+      </div>
+
+      <div class="section-label">Review Missed Questions (<span id="missedCount">0</span>)</div>
+      <div id="missedEmpty" class="flawless-box hidden">Flawless run! Zero mistakes.</div>
+      <div id="missedList" class="missed-wrap">
+        <table>
+          <thead><tr><th>Topic</th><th>Prompt</th><th>Your Answer</th><th>Correct</th></tr></thead>
+          <tbody id="missedTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="sum-actions">
+        <button id="retryMissedBtn" class="btn-amber hidden" type="button">Retry Missed</button>
+        <button id="playAgainBtn" class="btn-primary" type="button">Play Again</button>
+        <button id="backSetupBtn" class="btn-secondary" type="button">Back to Menu</button>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Acids and Bases (HKDSE 2A · Ch 14–19) • 100% Self-Contained Offline App • Keys: 1–4 for MC, Enter for Next
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN BOOM OVERLAY -->
+  <div id="boomOverlay" class="boom-overlay hidden">
+    <div class="boom-content">
+      <svg width="110" height="110" viewBox="0 0 100 100" fill="none" style="margin:0 auto 8px; display:block;">
+        <polygon points="50,2 62,28 91,18 76,43 98,58 70,66 78,94 52,78 30,96 32,68 4,60 26,44 10,18 39,29" fill="#fef08a" stroke="#fff" stroke-width="3"></polygon>
+        <polygon points="50,18 58,36 78,30 66,46 80,58 61,62 66,80 50,69 36,80 39,62 20,56 34,46 25,30 43,37" fill="#f97316"></polygon>
+      </svg>
+      <div class="boom-title">BOOM!</div>
+      <div id="boomReason" class="boom-reason">Time Out</div>
+    </div>
+  </div>
+
+  <script src="rewards.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      // ===================================================================
+      // 1. SAFE STORAGE & WEB AUDIO API
+      // ===================================================================
+      function safeGet(key, fallback) { try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; } }
+      function safeSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+      let audioCtx = null;
+      let soundEnabled = safeGet('ab2a_sound', 'on') !== 'off';
+
+      function unlockAudio() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+
+      function playTone(freq, duration, type, delay, gainVal) {
+        if (!soundEnabled) return;
+        try {
+          const ctx = unlockAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal || 0.08, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + duration + 0.03);
+        } catch (e) {}
+      }
+
+      const sfx = {
+        correct: function (streak) {
+          const base = Math.min(880, 520 + streak * 24);
+          playTone(base, 0.1, 'triangle', 0, 0.08);
+          playTone(base * 1.25, 0.14, 'triangle', 0.06, 0.07);
+        },
+        pairOk: function () { playTone(680, 0.07, 'sine', 0, 0.06); playTone(880, 0.09, 'sine', 0.05, 0.06); },
+        defuse: function () { playTone(660, 0.08, 'sine', 0, 0.09); playTone(990, 0.12, 'triangle', 0.05, 0.08); },
+        wrong: function () { playTone(210, 0.16, 'sawtooth', 0, 0.06); playTone(165, 0.22, 'sawtooth', 0.09, 0.06); },
+        tick: function (urgent) { playTone(urgent ? 1080 : 760, 0.035, 'square', 0, urgent ? 0.05 : 0.025); },
+        boom: function () {
+          if (!soundEnabled) return;
+          try {
+            const ctx = unlockAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(140, now);
+            osc.frequency.exponentialRampToValueAtTime(28, now + 0.65);
+            gain.gain.setValueAtTime(0.28, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.75);
+            const bufLen = Math.floor(ctx.sampleRate * 0.75);
+            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.35));
+            const noise = ctx.createBufferSource(); noise.buffer = buf;
+            const filter = ctx.createBiquadFilter(); filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(920, now); filter.frequency.exponentialRampToValueAtTime(120, now + 0.65);
+            const nGain = ctx.createGain(); nGain.gain.setValueAtTime(0.22, now); nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination); noise.start(now);
+          } catch (e) {}
+        },
+        finish: function () {
+          playTone(523.25, 0.13, 'triangle', 0, 0.08);
+          playTone(659.25, 0.13, 'triangle', 0.1, 0.08);
+          playTone(783.99, 0.24, 'triangle', 0.2, 0.09);
+        }
+      };
+
+      // ===================================================================
+      // 2. HELPERS
+      // ===================================================================
+      function el(id) { return document.getElementById(id); }
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+      function escapeHTML(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function dot(hex) {
+        return '<span class="swatch" style="background:' + hex + ';"></span>';
+      }
+
+      // ===================================================================
+      // 3. PART 1 DATASETS (CH 14–17: ACIDS, ALKALIS, pH, STRENGTH & ION TESTS)
+      // ===================================================================
+      const PRECIP_CARDS = [
+        {
+          lead: 'NaOH(aq) Precipitate Test',
+          promptHTML: '<div class="tile-sym">Fe<sup>2+</sup>(aq)</div><div class="tile-name">Adding NaOH(aq) drop by drop until in excess</div>',
+          summary: 'Fe²⁺(aq) + NaOH(aq)',
+          answer: 'Dirty green precipitate, insoluble in excess',
+          answerHTML: dot('#4d7c52') + 'Dirty green precipitate, insoluble in excess',
+          wrongs: [
+            { label: 'Reddish brown precipitate, insoluble in excess', html: dot('#9a3412') + 'Reddish brown precipitate, insoluble in excess' },
+            { label: 'Pale blue precipitate, insoluble in excess',     html: dot('#38bdf8') + 'Pale blue precipitate, insoluble in excess' },
+            { label: 'Dirty green precipitate, dissolves in excess',   html: dot('#4d7c52') + 'Dirty green precipitate, dissolves in excess' }
+          ],
+          fact: 'Fe²⁺(aq) (pale green solution) forms dirty green Fe(OH)₂(s), which is insoluble in BOTH excess NaOH(aq) and excess NH₃(aq).'
+        },
+        {
+          lead: 'NaOH(aq) Precipitate Test',
+          promptHTML: '<div class="tile-sym">Fe<sup>3+</sup>(aq)</div><div class="tile-name">Adding NaOH(aq) or NH<sub>3</sub>(aq) until in excess</div>',
+          summary: 'Fe³⁺(aq) + alkali',
+          answer: 'Reddish brown precipitate, insoluble in excess',
+          answerHTML: dot('#9a3412') + 'Reddish brown precipitate, insoluble in excess',
+          wrongs: [
+            { label: 'Dirty green precipitate, insoluble in excess', html: dot('#4d7c52') + 'Dirty green precipitate, insoluble in excess' },
+            { label: 'Dark brown precipitate, dissolves in excess NH₃(aq)', html: dot('#451a03') + 'Dark brown precipitate, dissolves in excess NH<sub>3</sub>(aq)' },
+            { label: 'White precipitate, dissolves in excess NaOH(aq)', html: dot('#f8fafc') + 'White precipitate, dissolves in excess NaOH(aq)' }
+          ],
+          fact: 'Fe³⁺(aq) (yellow/brown solution) forms reddish brown Fe(OH)₃(s), insoluble in both excess NaOH(aq) and excess NH₃(aq).'
+        },
+        {
+          lead: 'NH₃(aq) Precipitate Test',
+          promptHTML: '<div class="tile-sym">Cu<sup>2+</sup>(aq)</div><div class="tile-name">Adding NH<sub>3</sub>(aq) drop by drop until in excess</div>',
+          summary: 'Cu²⁺(aq) + excess NH₃(aq)',
+          answer: 'Pale blue ppt, dissolves in excess to form a deep blue solution',
+          answerHTML: dot('#1d4ed8') + 'Pale blue ppt, dissolves in excess to form a deep blue solution',
+          wrongs: [
+            { label: 'Pale blue ppt, insoluble in excess NH₃(aq)', html: dot('#38bdf8') + 'Pale blue ppt, insoluble in excess NH<sub>3</sub>(aq)' },
+            { label: 'Pale blue ppt, dissolves in excess to form a colourless solution', html: dot('#e2e8f0') + 'Pale blue ppt, dissolves in excess to form a colourless solution' },
+            { label: 'Dirty green ppt, dissolves in excess to form a deep blue solution', html: dot('#4d7c52') + 'Dirty green ppt, dissolves in excess to form a deep blue solution' }
+          ],
+          fact: 'Cu(OH)₂(s) (pale blue) is insoluble in excess NaOH(aq), but dissolves in excess NH₃(aq) to form a deep blue solution containing [Cu(NH₃)₄]²⁺(aq).'
+        },
+        {
+          lead: 'NaOH(aq) vs NH₃(aq)',
+          promptHTML: '<div class="tile-sym">Cu<sup>2+</sup>(aq)</div><div class="tile-name">Adding NaOH(aq) drop by drop until in excess</div>',
+          summary: 'Cu²⁺(aq) + excess NaOH(aq)',
+          answer: 'Pale blue precipitate, insoluble in excess',
+          answerHTML: dot('#38bdf8') + 'Pale blue precipitate, insoluble in excess',
+          wrongs: [
+            { label: 'Pale blue ppt, dissolves to form a deep blue solution', html: dot('#1d4ed8') + 'Pale blue ppt, dissolves to form a deep blue solution' },
+            { label: 'White precipitate, insoluble in excess', html: dot('#f8fafc') + 'White precipitate, insoluble in excess' },
+            { label: 'No precipitate forms', html: 'No precipitate forms' }
+          ],
+          fact: 'Cu(OH)₂(s) dissolves in excess NH₃(aq) (deep blue solution), NOT in excess NaOH(aq).'
+        },
+        {
+          lead: 'NH₃(aq) Precipitate Test',
+          promptHTML: '<div class="tile-sym">Ag<sup>+</sup>(aq)</div><div class="tile-name">Adding NH<sub>3</sub>(aq) drop by drop until in excess</div>',
+          summary: 'Ag⁺(aq) + excess NH₃(aq)',
+          answer: 'Dark brown ppt (Ag₂O), dissolves in excess to form a colourless solution',
+          answerHTML: dot('#451a03') + 'Dark brown ppt (Ag<sub>2</sub>O), dissolves in excess to form a colourless solution',
+          wrongs: [
+            { label: 'White ppt (AgOH), dissolves in excess to form a colourless solution', html: dot('#f8fafc') + 'White ppt (AgOH), dissolves in excess to form a colourless solution' },
+            { label: 'Dark brown ppt (Ag₂O), insoluble in excess NH₃(aq)', html: dot('#451a03') + 'Dark brown ppt (Ag<sub>2</sub>O), insoluble in excess NH<sub>3</sub>(aq)' },
+            { label: 'Reddish brown ppt, dissolves to form a deep blue solution', html: dot('#9a3412') + 'Reddish brown ppt, dissolves to form a deep blue solution' }
+          ],
+          fact: 'Ag⁺(aq) forms dark brown silver oxide Ag₂O(s) (NOT AgOH). It is insoluble in excess NaOH(aq), but dissolves in excess NH₃(aq) to give a colourless solution containing [Ag(NH₃)₂]⁺(aq).'
+        },
+        {
+          lead: 'White Precipitate — Excess Solubility',
+          promptHTML: '<div class="tile-question">Which metal ion forms a white precipitate that dissolves in <u>BOTH</u> excess NaOH(aq) and excess NH<sub>3</sub>(aq)?</div>',
+          summary: 'White ppt soluble in BOTH excess NaOH & NH₃',
+          answer: 'Zn²⁺(aq)',
+          answerHTML: 'Zn<sup>2+</sup>(aq)',
+          wrongs: [
+            { label: 'Al³⁺(aq)', html: 'Al<sup>3+</sup>(aq)' },
+            { label: 'Pb²⁺(aq)', html: 'Pb<sup>2+</sup>(aq)' },
+            { label: 'Mg²⁺(aq)', html: 'Mg<sup>2+</sup>(aq)' }
+          ],
+          fact: 'Zn(OH)₂(s) dissolves in excess NaOH(aq) forming colourless [Zn(OH)₄]²⁻(aq) AND in excess NH₃(aq) forming colourless [Zn(NH₃)₄]²⁺(aq).'
+        },
+        {
+          lead: 'Distinguishing White Precipitates',
+          promptHTML: '<div class="tile-question">Which TWO cations form a white precipitate that dissolves in excess NaOH(aq), but is <u>insoluble</u> in excess NH<sub>3</sub>(aq)?</div>',
+          summary: 'Dissolves in excess NaOH only',
+          answer: 'Al³⁺(aq) and Pb²⁺(aq)',
+          answerHTML: 'Al<sup>3+</sup>(aq) and Pb<sup>2+</sup>(aq)',
+          wrongs: [
+            { label: 'Al³⁺(aq) and Zn²⁺(aq)', html: 'Al<sup>3+</sup>(aq) and Zn<sup>2+</sup>(aq)' },
+            { label: 'Mg²⁺(aq) and Ca²⁺(aq)', html: 'Mg<sup>2+</sup>(aq) and Ca<sup>2+</sup>(aq)' },
+            { label: 'Zn²⁺(aq) and Pb²⁺(aq)', html: 'Zn<sup>2+</sup>(aq) and Pb<sup>2+</sup>(aq)' }
+          ],
+          fact: 'Al(OH)₃(s) and Pb(OH)₂(s) dissolve in excess NaOH(aq) (giving [Al(OH)₄]⁻ and [Pb(OH)₄]²⁻), but stay insoluble in excess NH₃(aq).'
+        },
+        {
+          lead: 'Unique NH₃(aq) Behaviour',
+          promptHTML: '<div class="tile-sym">Ca<sup>2+</sup>(aq)</div><div class="tile-name">What is observed when NH<sub>3</sub>(aq) is added to Ca<sup>2+</sup>(aq)?</div>',
+          summary: 'Ca²⁺(aq) + NH₃(aq)',
+          answer: 'No precipitate is formed',
+          wrongs: [
+            { label: 'White precipitate, insoluble in excess' },
+            { label: 'White precipitate, dissolves in excess' },
+            { label: 'Pale blue precipitate' }
+          ],
+          fact: 'Ca²⁺(aq) forms a white precipitate of Ca(OH)₂(s) with NaOH(aq) (insoluble in excess), but gives NO precipitate with NH₃(aq) because [OH⁻] in NH₃(aq) is too low.'
+        },
+        {
+          lead: 'Distinguishing Two Cations',
+          promptHTML: '<div class="tile-question">Which reagent directly distinguishes Ca<sup>2+</sup>(aq) from Mg<sup>2+</sup>(aq) in a single test?</div>',
+          summary: 'Distinguish Ca²⁺ vs Mg²⁺',
+          answer: 'Aqueous ammonia, NH₃(aq)',
+          answerHTML: 'Aqueous ammonia, NH<sub>3</sub>(aq)',
+          wrongs: [
+            { label: 'Excess NaOH(aq)' },
+            { label: 'Dilute HNO₃(aq)', html: 'Dilute HNO<sub>3</sub>(aq)' },
+            { label: 'Universal indicator' }
+          ],
+          fact: 'With NH₃(aq), Mg²⁺(aq) gives a white precipitate of Mg(OH)₂(s), whereas Ca²⁺(aq) gives NO precipitate. Both give an insoluble white ppt with NaOH(aq).'
+        },
+        {
+          lead: 'Distinguishing Two Cations',
+          promptHTML: '<div class="tile-question">Which reagent directly distinguishes Al<sup>3+</sup>(aq) from Zn<sup>2+</sup>(aq)?</div>',
+          summary: 'Distinguish Al³⁺ vs Zn²⁺',
+          answer: 'Excess NH₃(aq)',
+          answerHTML: 'Excess NH<sub>3</sub>(aq)',
+          wrongs: [
+            { label: 'Excess NaOH(aq)' },
+            { label: 'A few drops of NaOH(aq)' },
+            { label: 'A few drops of NH₃(aq)', html: 'A few drops of NH<sub>3</sub>(aq)' }
+          ],
+          fact: 'Both Al³⁺ and Zn²⁺ give a white ppt that dissolves in excess NaOH(aq). With excess NH₃(aq), Zn(OH)₂ dissolves to a colourless solution while Al(OH)₃ remains insoluble.'
+        },
+        {
+          lead: 'White Precipitate — Excess Solubility',
+          promptHTML: '<div class="tile-sym">Mg<sup>2+</sup>(aq)</div><div class="tile-name">Adding NaOH(aq) or NH<sub>3</sub>(aq) until in excess</div>',
+          summary: 'Mg²⁺(aq) + excess NaOH/NH₃',
+          answer: 'White precipitate, insoluble in BOTH excess NaOH(aq) and excess NH₃(aq)',
+          answerHTML: dot('#f8fafc') + 'White ppt, insoluble in BOTH excess NaOH(aq) and excess NH<sub>3</sub>(aq)',
+          wrongs: [
+            { label: 'White ppt, dissolves in excess NaOH(aq) only' },
+            { label: 'No precipitate with NH₃(aq)', html: 'No precipitate with NH<sub>3</sub>(aq)' },
+            { label: 'White ppt, dissolves in both excess alkalis' }
+          ],
+          fact: 'Mg(OH)₂(s) is a white precipitate that does NOT dissolve in either excess NaOH(aq) or excess NH₃(aq).'
+        },
+        {
+          lead: 'Test for Ammonium Ion',
+          promptHTML: '<div class="tile-sym">NH<sub>4</sub><sup>+</sup>(aq)</div><div class="tile-name">How do you test for ammonium ions in a solution?</div>',
+          summary: 'Test for NH₄⁺(aq)',
+          answer: 'Warm with NaOH(aq); pungent gas turns moist red litmus paper blue',
+          wrongs: [
+            { label: 'Add NaOH(aq); white precipitate dissolves in excess' },
+            { label: 'Warm with dil. HCl(aq); gas turns limewater milky' },
+            { label: 'Add AgNO₃(aq); white precipitate forms', html: 'Add AgNO<sub>3</sub>(aq); white precipitate forms' }
+          ],
+          fact: 'NH₄⁺(aq) + OH⁻(aq) —(heat)→ NH₃(g) + H₂O(l). Ammonia is the only common alkaline gas, turning moist red litmus paper blue.'
+        }
+      ];
+
+      const ACID_BASE_CARDS = [
+        {
+          lead: 'Role of Water in Acidity',
+          promptHTML: '<div class="tile-question">Dry solid citric acid is placed on dry blue litmus paper. What happens and why?</div>',
+          summary: 'Dry solid citric acid + dry litmus',
+          answer: 'No colour change — water is absent so no H⁺(aq) ions are formed',
+          answerHTML: 'No colour change — water is absent so no H<sup>+</sup>(aq) ions are formed',
+          wrongs: [
+            { label: 'Turns red immediately — citric acid contains hydrogen atoms' },
+            { label: 'Turns red slowly — citric acid is a weak acid' },
+            { label: 'Turns colourless — citric acid bleaches litmus' }
+          ],
+          fact: 'Acidic properties are due to mobile H⁺(aq) (hydronium, H₃O⁺) ions. Without water, solid citric acid or HCl dissolved in methylbenzene does not ionize.'
+        },
+        {
+          lead: 'Role of Water in Acidity',
+          promptHTML: '<div class="tile-question">Why does HCl dissolved in methylbenzene NOT react with magnesium ribbon or conduct electricity?</div>',
+          summary: 'HCl in methylbenzene',
+          answer: 'HCl exists as covalent molecules and does not ionize to H⁺(aq) without water',
+          answerHTML: 'HCl exists as covalent molecules and does not ionize to H<sup>+</sup>(aq) without water',
+          wrongs: [
+            { label: 'Methylbenzene reacts with Mg to form an oxide coating' },
+            { label: 'HCl becomes a weak alkali in organic solvents' },
+            { label: 'Methylbenzene neutralizes all the H⁺ ions', html: 'Methylbenzene neutralizes all the H<sup>+</sup> ions' }
+          ],
+          fact: 'In an organic solvent like methylbenzene, HCl remains unionized molecules → no H⁺(aq) ions and no mobile ions to conduct electricity.'
+        },
+        {
+          lead: 'Basicity of Acids',
+          promptHTML: '<div class="tile-sym">CH<sub>3</sub>COOH</div><div class="tile-name">What is the basicity of ethanoic acid?</div>',
+          summary: 'Basicity of CH₃COOH',
+          answer: 'Monobasic (basicity = 1)',
+          wrongs: [
+            { label: 'Dibasic (basicity = 2)' },
+            { label: 'Tribasic (basicity = 3)' },
+            { label: 'Tetrabasic (basicity = 4)' }
+          ],
+          fact: 'Basicity = maximum number of ionizable H⁺ ions per acid molecule. Only the H in –COOH ionizes in CH₃COOH (NOT the three H atoms in –CH₃)!'
+        },
+        {
+          lead: 'Basicity of Acids',
+          promptHTML: '<div class="tile-question">Which pair consists of a <u>dibasic</u> acid and a <u>tribasic</u> acid respectively?</div>',
+          summary: 'Dibasic & tribasic acids',
+          answer: 'H₂SO₄ and H₃PO₄',
+          answerHTML: 'H<sub>2</sub>SO<sub>4</sub> and H<sub>3</sub>PO<sub>4</sub>',
+          wrongs: [
+            { label: 'HNO₃ and H₂SO₄', html: 'HNO<sub>3</sub> and H<sub>2</sub>SO<sub>4</sub>' },
+            { label: 'CH₃COOH and H₂CO₃', html: 'CH<sub>3</sub>COOH and H<sub>2</sub>CO<sub>3</sub>' },
+            { label: 'H₂CO₃ and H₂C₂O₄', html: 'H<sub>2</sub>CO<sub>3</sub> and H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>' }
+          ],
+          fact: 'Monobasic (1): HCl, HNO₃, CH₃COOH. Dibasic (2): H₂SO₄, H₂SO₃, H₂CO₃, H₂C₂O₄. Tribasic (3): H₃PO₄, citric acid (C₆H₈O₇).'
+        },
+        {
+          lead: 'Base vs Alkali',
+          promptHTML: '<div class="tile-question">Which statement accurately distinguishes a base from an alkali?</div>',
+          summary: 'Base vs Alkali definition',
+          answer: 'All alkalis are water-soluble bases, but not all bases are alkalis',
+          wrongs: [
+            { label: 'All bases dissolve in water to form OH⁻(aq)', html: 'All bases dissolve in water to form OH<sup>−</sup>(aq)' },
+            { label: 'Alkalis are insoluble metal oxides; bases are soluble hydroxides' },
+            { label: 'Only alkalis can neutralize acids' }
+          ],
+          fact: 'A base reacts with an acid to give a salt and water (e.g. insoluble CuO). An alkali is a water-soluble base that gives OH⁻(aq) as the only anion (e.g. NaOH, KOH, Ca(OH)₂, NH₃).'
+        },
+        {
+          lead: 'Daily-Life Acids & Alkalis',
+          promptHTML: '<div class="tile-question">Which pair correctly matches a household product with its main acid or alkali?</div>',
+          summary: 'Household acids & alkalis',
+          answer: 'Window cleaner → NH₃(aq); Drain cleaner → NaOH',
+          answerHTML: 'Window cleaner → NH<sub>3</sub>(aq); Drain cleaner → NaOH',
+          wrongs: [
+            { label: 'Vinegar → HCl; Soft drinks → HNO₃', html: 'Vinegar → HCl; Soft drinks → HNO<sub>3</sub>' },
+            { label: 'Drain cleaner → NH₃(aq); Yoghurt → citric acid', html: 'Drain cleaner → NH<sub>3</sub>(aq); Yoghurt → citric acid' },
+            { label: 'Window cleaner → KOH; Vinegar → carbonic acid' }
+          ],
+          fact: 'Vinegar = ethanoic acid; citrus fruits = citric / ascorbic acid; soft drinks = carbonic acid; yoghurt = lactic acid; toilet cleaner = HCl; drain cleaner = NaOH; window cleaner = NH₃(aq).'
+        },
+        {
+          lead: 'Concentrated Mineral Acids',
+          promptHTML: '<div class="tile-question">Why is concentrated nitric acid (HNO<sub>3</sub>) stored in brown glass bottles?</div>',
+          summary: 'Conc. HNO₃ in brown bottles',
+          answer: 'Light speeds up its decomposition into brown NO₂(g), O₂(g) and H₂O(l)',
+          answerHTML: 'Light speeds up its decomposition into brown NO<sub>2</sub>(g), O<sub>2</sub>(g) and H<sub>2</sub>O(l)',
+          wrongs: [
+            { label: 'Clear glass reacts with HNO₃ to form toxic chlorine gas', html: 'Clear glass reacts with HNO<sub>3</sub> to form toxic chlorine gas' },
+            { label: 'Light causes HNO₃ to freeze at room temperature', html: 'Light causes HNO<sub>3</sub> to freeze at room temperature' },
+            { label: 'To hide its bright blue colour' }
+          ],
+          fact: '4HNO₃(aq) → 4NO₂(g) + O₂(g) + 2H₂O(l). Dissolved brown NO₂ turns concentrated HNO₃ yellow over time; brown bottles block light to slow this decomposition.'
+        },
+        {
+          lead: 'Drying Agents',
+          promptHTML: '<div class="tile-question">Why CANNOT concentrated H<sub>2</sub>SO<sub>4</sub> be used to dry ammonia gas, NH<sub>3</sub>(g)?</div>',
+          summary: 'Drying NH₃(g)',
+          answer: 'NH₃ is alkaline and reacts with acidic conc. H₂SO₄ (neutralization)',
+          answerHTML: 'NH<sub>3</sub> is alkaline and reacts with acidic conc. H<sub>2</sub>SO<sub>4</sub> (neutralization)',
+          wrongs: [
+            { label: 'Conc. H₂SO₄ is not hygroscopic', html: 'Conc. H<sub>2</sub>SO<sub>4</sub> is not hygroscopic' },
+            { label: 'NH₃ dissolves in conc. H₂SO₄ without reacting', html: 'NH<sub>3</sub> dissolves in conc. H<sub>2</sub>SO<sub>4</sub> without reacting' },
+            { label: 'Conc. H₂SO₄ only dries noble gases', html: 'Conc. H<sub>2</sub>SO<sub>4</sub> only dries noble gases' }
+          ],
+          fact: 'Conc. H₂SO₄ dries acidic/neutral gases (H₂, O₂, Cl₂, CO₂, SO₂, HCl) but neutralizes alkaline NH₃. Dry NH₃ using calcium oxide, CaO(s) (NOT anhydrous CaCl₂ either, as CaCl₂ reacts with NH₃).'
+        },
+        {
+          lead: 'Lab Safety — Dilution',
+          promptHTML: '<div class="tile-question">What is the safe way to dilute concentrated H<sub>2</sub>SO<sub>4</sub>?</div>',
+          summary: 'Diluting conc. H₂SO₄',
+          answer: 'Add conc. H₂SO₄ slowly to a large amount of water with constant stirring',
+          answerHTML: 'Add conc. H<sub>2</sub>SO<sub>4</sub> slowly to a large amount of water with constant stirring',
+          wrongs: [
+            { label: 'Pour water quickly into conc. H₂SO₄', html: 'Pour water quickly into conc. H<sub>2</sub>SO<sub>4</sub>' },
+            { label: 'Heat conc. H₂SO₄ first, then add cold water', html: 'Heat conc. H<sub>2</sub>SO<sub>4</sub> first, then add cold water' },
+            { label: 'Mix equal volumes all at once in a sealed flask' }
+          ],
+          fact: 'Diluting conc. H₂SO₄ is strongly exothermic. Adding water to conc. acid causes local boiling and splashes of corrosive acid ("Add Acid to Water — A→W").'
+        },
+        {
+          lead: 'Classic Reaction Exception',
+          promptHTML: '<div class="tile-question">When marble chips (CaCO<sub>3</sub>) are added to dilute H<sub>2</sub>SO<sub>4</sub>(aq), effervescence stops quickly. Why?</div>',
+          summary: 'CaCO₃ + dil. H₂SO₄ stops',
+          answer: 'Insoluble CaSO₄(s) coats the CaCO₃ surface and prevents further reaction',
+          answerHTML: 'Insoluble CaSO<sub>4</sub>(s) coats the CaCO<sub>3</sub> surface and prevents further reaction',
+          wrongs: [
+            { label: 'Dilute H₂SO₄ is a weak acid that runs out of H⁺ ions', html: 'Dilute H<sub>2</sub>SO<sub>4</sub> is a weak acid that runs out of H<sup>+</sup> ions' },
+            { label: 'CO₂ gas neutralizes the remaining H₂SO₄', html: 'CO<sub>2</sub> gas neutralizes the remaining H<sub>2</sub>SO<sub>4</sub>' },
+            { label: 'CaCO₃ only reacts with monobasic acids', html: 'CaCO<sub>3</sub> only reacts with monobasic acids' }
+          ],
+          fact: 'CaSO₄(s) is sparingly soluble/insoluble and forms a protective layer over CaCO₃(s). Always use dilute HCl(aq) or HNO₃(aq) to react cleanly with CaCO₃.'
+        },
+        {
+          lead: 'Reactions of Acids with Metals',
+          promptHTML: '<div class="tile-question">Why is dilute HNO<sub>3</sub>(aq) generally NOT used to prepare hydrogen gas from metals?</div>',
+          summary: 'Dilute HNO₃ + metals',
+          answer: 'HNO₃ is an oxidizing agent — it gives nitrogen oxides instead of H₂(g)',
+          answerHTML: 'HNO<sub>3</sub> is an oxidizing agent — it gives nitrogen oxides instead of H<sub>2</sub>(g)',
+          wrongs: [
+            { label: 'HNO₃ is a weak acid with very few H⁺ ions', html: 'HNO<sub>3</sub> is a weak acid with very few H<sup>+</sup> ions' },
+            { label: 'All metal nitrates are insoluble and coat the metal' },
+            { label: 'HNO₃ only reacts with unreactive metals like gold', html: 'HNO<sub>3</sub> only reacts with unreactive metals like gold' }
+          ],
+          fact: 'Ordinary dilute HNO₃ oxidizes metals to form NO(g) (which turns brown NO₂ in air) rather than H₂(g). Only very dilute HNO₃ with Mg or Mn yields H₂(g).'
+        }
+      ];
+
+      const PH_IND_CARDS = [
+        {
+          lead: 'Indicator Colours (Rote!)',
+          promptHTML: '<div class="tile-sym">Methyl Orange</div><div class="tile-name">Colours in acidic (&lt;3.1), transition (3.1–4.4), and alkaline (&gt;4.4) solutions</div>',
+          summary: 'Methyl orange colours',
+          answer: 'Red → Orange → Yellow',
+          answerHTML: dot('#ef4444') + 'Red → ' + dot('#f97316') + 'Orange → ' + dot('#facc15') + 'Yellow',
+          wrongs: [
+            { label: 'Yellow → Orange → Red', html: dot('#facc15') + 'Yellow → ' + dot('#f97316') + 'Orange → ' + dot('#ef4444') + 'Red' },
+            { label: 'Red → Purple → Blue',   html: dot('#ef4444') + 'Red → ' + dot('#a855f7') + 'Purple → ' + dot('#3b82f6') + 'Blue' },
+            { label: 'Colourless → Very pale pink → Pink', html: dot('#e2e8f0') + 'Colourless → ' + dot('#fbcfe8') + 'Very pale pink → ' + dot('#ec4899') + 'Pink' }
+          ],
+          fact: 'Methyl orange: < 3.1 Red | 3.1–4.4 Orange | > 4.4 Yellow. Notice it is ALREADY yellow at pH 5–7!'
+        },
+        {
+          lead: 'Indicator Colours (Rote!)',
+          promptHTML: '<div class="tile-sym">Phenolphthalein</div><div class="tile-name">Colours in acidic/neutral (&lt;8.3), transition (8.3–10), and alkaline (&gt;10) solutions</div>',
+          summary: 'Phenolphthalein colours',
+          answer: 'Colourless → Very pale pink → Pink',
+          answerHTML: dot('#e2e8f0') + 'Colourless → ' + dot('#fbcfe8') + 'Very pale pink → ' + dot('#ec4899') + 'Pink',
+          wrongs: [
+            { label: 'Pink → Very pale pink → Colourless', html: dot('#ec4899') + 'Pink → ' + dot('#fbcfe8') + 'Very pale pink → ' + dot('#e2e8f0') + 'Colourless' },
+            { label: 'Red → Orange → Yellow', html: dot('#ef4444') + 'Red → ' + dot('#f97316') + 'Orange → ' + dot('#facc15') + 'Yellow' },
+            { label: 'Colourless → Purple → Blue', html: dot('#e2e8f0') + 'Colourless → ' + dot('#a855f7') + 'Purple → ' + dot('#3b82f6') + 'Blue' }
+          ],
+          fact: 'Phenolphthalein: < 8.3 Colourless | 8.3–10 Very pale pink | > 10 Pink (red-pink).'
+        },
+        {
+          lead: 'Indicator Colours (Rote!)',
+          promptHTML: '<div class="tile-sym">Litmus</div><div class="tile-name">Colours in acidic (&lt;5), neutral (5–8), and alkaline (&gt;8) solutions</div>',
+          summary: 'Litmus colours',
+          answer: 'Red → Purple → Blue',
+          answerHTML: dot('#ef4444') + 'Red → ' + dot('#a855f7') + 'Purple → ' + dot('#3b82f6') + 'Blue',
+          wrongs: [
+            { label: 'Blue → Purple → Red', html: dot('#3b82f6') + 'Blue → ' + dot('#a855f7') + 'Purple → ' + dot('#ef4444') + 'Red' },
+            { label: 'Red → Green → Blue',  html: dot('#ef4444') + 'Red → ' + dot('#22c55e') + 'Green → ' + dot('#3b82f6') + 'Blue' },
+            { label: 'Red → Orange → Yellow', html: dot('#ef4444') + 'Red → ' + dot('#f97316') + 'Orange → ' + dot('#facc15') + 'Yellow' }
+          ],
+          fact: 'Litmus: < 5 Red | 5–8 Purple | > 8 Blue. (Remember: ACID → RED, ALKALI → BLUE.)'
+        },
+        {
+          lead: 'Indicator Trap Check',
+          promptHTML: '<div class="tile-question">A solution has pH 6.0. What colour does it show with <u>methyl orange</u>?</div>',
+          summary: 'Methyl orange at pH 6.0',
+          answer: 'Yellow',
+          answerHTML: dot('#facc15') + 'Yellow',
+          wrongs: [
+            { label: 'Red', html: dot('#ef4444') + 'Red' },
+            { label: 'Orange', html: dot('#f97316') + 'Orange' },
+            { label: 'Colourless', html: dot('#e2e8f0') + 'Colourless' }
+          ],
+          fact: 'Methyl orange changes colour between pH 3.1 and 4.4. Any solution with pH > 4.4 (even weakly acidic pH 6.0!) turns methyl orange YELLOW.'
+        },
+        {
+          lead: 'pH Scale & [H⁺(aq)]',
+          promptHTML: '<div class="tile-question">Solution X has pH 2 and Solution Y has pH 4. How does [H<sup>+</sup>(aq)] in X compare with Y?</div>',
+          summary: 'pH 2 vs pH 4 [H⁺] ratio',
+          answer: '100 times greater in X than in Y',
+          wrongs: [
+            { label: '2 times greater in X than in Y' },
+            { label: '20 times greater in X than in Y' },
+            { label: '100 times smaller in X than in Y' }
+          ],
+          fact: 'pH = −log[H⁺(aq)]. Each drop of 1 pH unit means [H⁺(aq)] increases by 10×. A difference of 2 pH units = 10² = 100×.'
+        },
+        {
+          lead: 'pH Calculation',
+          promptHTML: '<div class="tile-question">What is the pH of 0.01 M HCl(aq) at 25 °C?</div>',
+          summary: 'pH of 0.01 M HCl',
+          answer: '2',
+          wrongs: [
+            { label: '0.01' },
+            { label: '1' },
+            { label: '12' }
+          ],
+          fact: 'HCl is a strong monobasic acid, so [H⁺(aq)] = 0.01 M = 10⁻² M → pH = −log(10⁻²) = 2 (pH has NO unit).'
+        },
+        {
+          lead: 'Ion Molarity',
+          promptHTML: '<div class="tile-question">What is the molarity of Na<sup>+</sup>(aq) ions in 0.50 M Na<sub>2</sub>SO<sub>4</sub>(aq)?</div>',
+          summary: '[Na⁺] in 0.50 M Na₂SO₄',
+          answer: '1.0 M',
+          wrongs: [
+            { label: '0.50 M' },
+            { label: '0.25 M' },
+            { label: '1.5 M' }
+          ],
+          fact: 'Each mole of Na₂SO₄ dissociates into 2 moles of Na⁺ and 1 mole of SO₄²⁻, so [Na⁺] = 2 × 0.50 M = 1.0 M.'
+        },
+        {
+          lead: 'Dilution Volume Trap',
+          promptHTML: '<div class="tile-question">25.0 cm<sup>3</sup> of 2.0 M HCl(aq) is diluted to 0.50 M. What volume of <u>distilled water</u> must be added?</div>',
+          summary: 'Water added in dilution',
+          answer: '75.0 cm³',
+          answerHTML: '75.0 cm<sup>3</sup>',
+          wrongs: [
+            { label: '100.0 cm³', html: '100.0 cm<sup>3</sup>' },
+            { label: '50.0 cm³',  html: '50.0 cm<sup>3</sup>' },
+            { label: '25.0 cm³',  html: '25.0 cm<sup>3</sup>' }
+          ],
+          fact: 'M₁V₁ = M₂V₂ → V₂ = (2.0 × 25.0) / 0.50 = 100.0 cm³ (final volume). Water to add = V₂ − V₁ = 100.0 − 25.0 = 75.0 cm³!'
+        },
+        {
+          lead: 'Dilution Ratio Trap',
+          promptHTML: '<div class="tile-question">Household bleach is diluted in a ratio of 1 : 49 (1 part bleach + 49 parts water). By what factor is its concentration reduced?</div>',
+          summary: '1:49 bleach dilution factor',
+          answer: '50 times',
+          wrongs: [
+            { label: '49 times' },
+            { label: '48 times' },
+            { label: '100 times' }
+          ],
+          fact: 'Total volume = 1 + 49 = 50 parts! So 1 : 49 diluted bleach is diluted 50× (NOT 49×). Likewise 1 : 99 is 100×.'
+        },
+        {
+          lead: 'Concentration Unit Conversion',
+          promptHTML: '<div class="tile-question">How do you convert molarity (mol dm<sup>−3</sup>) to concentration in g dm<sup>−3</sup>?</div>',
+          summary: 'mol dm⁻³ to g dm⁻³',
+          answer: 'Multiply by molar mass (g mol⁻¹)',
+          answerHTML: 'Multiply by molar mass (g mol<sup>−1</sup>)',
+          wrongs: [
+            { label: 'Divide by molar mass (g mol⁻¹)', html: 'Divide by molar mass (g mol<sup>−1</sup>)' },
+            { label: 'Multiply by 1000' },
+            { label: 'Divide by 24.0 dm³', html: 'Divide by 24.0 dm<sup>3</sup>' }
+          ],
+          fact: 'Concentration (g dm⁻³) = Molarity (mol dm⁻³) × Molar mass (g mol⁻¹). Remember 1 dm³ = 1000 cm³.'
+        },
+        {
+          lead: 'Measuring pH',
+          promptHTML: '<div class="tile-question">Which advantage does a pH meter have over universal indicator / pH paper?</div>',
+          summary: 'pH meter advantage',
+          answer: 'Gives accurate digital readings and works even for dark-coloured solutions',
+          wrongs: [
+            { label: 'Needs no rinsing with distilled water between readings' },
+            { label: 'Can measure the pH of dry solid acids directly' },
+            { label: 'Distinguishes strong from weak acids from one pH value alone' }
+          ],
+          fact: 'A pH meter gives accurate pH values (e.g. to 0.01), works in dark solutions like soy sauce, and tracks continuous pH changes with a data-logger.'
+        }
+      ];
+
+      const STRONG_CLASS_CARDS = [
+        { formulaHTML: 'HCl(aq)',                plain: 'HCl(aq)',           sub: 'Hydrochloric acid',       cls: 'sa', rule: 'STRONG ACID — ionizes completely in water (HCl → H⁺ + Cl⁻).' },
+        { formulaHTML: 'HNO<sub>3</sub>(aq)',    plain: 'HNO₃(aq)',          sub: 'Nitric acid',             cls: 'sa', rule: 'STRONG ACID — ionizes completely in water (HNO₃ → H⁺ + NO₃⁻).' },
+        { formulaHTML: 'H<sub>2</sub>SO<sub>4</sub>(aq)', plain: 'H₂SO₄(aq)', sub: 'Sulphuric acid',         cls: 'sa', rule: 'STRONG ACID — first ionization is complete (H₂SO₄ → H⁺ + HSO₄⁻).' },
+        { formulaHTML: 'CH<sub>3</sub>COOH(aq)', plain: 'CH₃COOH(aq)',       sub: 'Ethanoic acid (vinegar)', cls: 'wa', rule: 'WEAK ACID — ionizes only slightly in water (CH₃COOH ⇌ H⁺ + CH₃COO⁻).' },
+        { formulaHTML: 'H<sub>2</sub>CO<sub>3</sub>(aq)', plain: 'H₂CO₃(aq)', sub: 'Carbonic acid',          cls: 'wa', rule: 'WEAK ACID — ionizes slightly in water (reversible ⇌).' },
+        { formulaHTML: 'H<sub>2</sub>SO<sub>3</sub>(aq)', plain: 'H₂SO₃(aq)', sub: 'Sulphurous acid',        cls: 'wa', rule: 'WEAK ACID — ionizes slightly in water (reversible ⇌).' },
+        { formulaHTML: 'Citric acid(aq)',        plain: 'Citric acid(aq)',   sub: 'C₆H₈O₇ in citrus fruits', cls: 'wa', rule: 'WEAK ACID — organic acid that ionizes only slightly in water.' },
+        { formulaHTML: 'NaOH(aq)',               plain: 'NaOH(aq)',          sub: 'Sodium hydroxide',        cls: 'sb', rule: 'STRONG ALKALI — ionic compound that dissociates completely (NaOH → Na⁺ + OH⁻).' },
+        { formulaHTML: 'KOH(aq)',                plain: 'KOH(aq)',           sub: 'Potassium hydroxide',     cls: 'sb', rule: 'STRONG ALKALI — ionic compound that dissociates completely (KOH → K⁺ + OH⁻).' },
+        { formulaHTML: 'NH<sub>3</sub>(aq)',     plain: 'NH₃(aq)',           sub: 'Aqueous ammonia',         cls: 'wb', rule: 'WEAK ALKALI — molecular substance that ionizes slightly in water (NH₃ + H₂O ⇌ NH₄⁺ + OH⁻).' },
+        { formulaHTML: '12 M CH<sub>3</sub>COOH(aq)', plain: '12 M CH₃COOH(aq)', sub: 'Concentrated vinegar acid', cls: 'wa', rule: 'Still a WEAK ACID — high molarity means concentrated, NOT strong! Strength depends only on degree of ionization.' },
+        { formulaHTML: '0.01 M HCl(aq)',         plain: '0.01 M HCl(aq)',    sub: 'Dilute hydrochloric acid', cls: 'sa', rule: 'Still a STRONG ACID — low molarity means dilute, NOT weak! Every HCl molecule still ionizes completely.' }
+      ];
+
+      const STRENGTH_MC_CARDS = [
+        {
+          lead: 'Same-Molarity Comparison',
+          promptHTML: '<div class="tile-question">Comparing 0.1 M HCl(aq) and 0.1 M CH<sub>3</sub>COOH(aq), which statement is TRUE?</div>',
+          summary: '0.1 M HCl vs 0.1 M CH₃COOH',
+          answer: '0.1 M HCl has lower pH, higher electrical conductivity, and faster reaction with Mg',
+          wrongs: [
+            { label: '0.1 M HCl has a higher pH because it has more H⁺(aq) ions', html: '0.1 M HCl has a higher pH because it has more H<sup>+</sup>(aq) ions' },
+            { label: '0.1 M HCl needs twice as much NaOH(aq) for complete neutralization' },
+            { label: 'Both have identical electrical conductivity since both are 0.1 M' }
+          ],
+          fact: 'At equal molarity, strong HCl ionizes completely → higher [H⁺(aq)] & mobile ion concentration → lower pH, brighter bulb, faster Mg reaction. Both are monobasic so equal moles need equal NaOH!'
+        },
+        {
+          lead: 'Same-pH Dilution Test',
+          promptHTML: '<div class="tile-question">Acid X (strong) and Acid Y (weak) both have pH 3.0. Both are diluted 10× with water. What are their new pH values?</div>',
+          summary: '10× dilution of same-pH acids',
+          answer: 'Acid X becomes pH 4.0; Acid Y becomes between 3.0 and 4.0',
+          wrongs: [
+            { label: 'Both Acid X and Acid Y become pH 4.0' },
+            { label: 'Acid X becomes < 4.0; Acid Y becomes 4.0' },
+            { label: 'Acid X becomes pH 2.0; Acid Y stays pH 3.0' }
+          ],
+          fact: 'Diluting strong Acid X 10× drops [H⁺] exactly 10× → pH rises by 1.0 (to 4.0). Diluting weak Acid Y causes more unionized molecules to ionize → [H⁺] drops by LESS than 10× → pH < 4.0!'
+        },
+        {
+          lead: 'Same-pH Trap',
+          promptHTML: '<div class="tile-question">Which test <u>CANNOT</u> distinguish between HCl(aq) and CH<sub>3</sub>COOH(aq) that have the <u>same pH</u>?</div>',
+          summary: 'Cannot distinguish same-pH acids',
+          answer: 'Comparing their initial rate of reaction with magnesium ribbon',
+          wrongs: [
+            { label: 'Measuring the pH change after 10× dilution with distilled water' },
+            { label: 'Measuring the volume of 0.1 M NaOH(aq) needed to neutralize equal volumes' },
+            { label: 'Measuring total volume of H₂(g) collected with excess Mg', html: 'Measuring total volume of H<sub>2</sub>(g) collected with excess Mg' }
+          ],
+          fact: 'Same pH means identical initial [H⁺(aq)], so the INITIAL rate with Mg is the same! Weak acid has far higher total molarity, so it needs more NaOH and makes more total H₂.'
+        },
+        {
+          lead: 'Same Molarity & Volume — Total H₂',
+          promptHTML: '<div class="tile-question">Excess Mg reacts separately with 50 cm<sup>3</sup> of 1 M HCl(aq) and 50 cm<sup>3</sup> of 1 M CH<sub>3</sub>COOH(aq). How do the <u>total volumes of H<sub>2</sub>(g)</u> compare?</div>',
+          summary: 'Total H₂ from 1 M HCl vs 1 M CH₃COOH',
+          answer: 'Same total volume of H₂(g), but HCl produces it faster',
+          answerHTML: 'Same total volume of H<sub>2</sub>(g), but HCl produces it faster',
+          wrongs: [
+            { label: 'HCl produces much more total H₂(g) because it ionizes completely', html: 'HCl produces much more total H<sub>2</sub>(g) because it ionizes completely' },
+            { label: 'CH₃COOH produces more total H₂(g) because it has 4 H atoms', html: 'CH<sub>3</sub>COOH produces more total H<sub>2</sub>(g) because it has 4 H atoms' },
+            { label: 'Same initial rate AND same total volume of H₂(g)', html: 'Same initial rate AND same total volume of H<sub>2</sub>(g)' }
+          ],
+          fact: 'Both solutions contain 0.05 mol of monobasic acid. As H⁺ is consumed in CH₃COOH, unionized molecules keep ionizing until all 0.05 mol reacts → same total H₂(g), just slower!'
+        },
+        {
+          lead: 'Dissociation vs Ionization',
+          promptHTML: '<div class="tile-question">Which equation properly represents how aqueous ammonia acts as a weak alkali?</div>',
+          summary: 'Ionization of NH₃(aq)',
+          answer: 'NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)',
+          answerHTML: 'NH<sub>3</sub>(aq) + H<sub>2</sub>O(l) ⇌ NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)',
+          wrongs: [
+            { label: 'NH₄OH(aq) → NH₄⁺(aq) + OH⁻(aq)', html: 'NH<sub>4</sub>OH(aq) → NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)' },
+            { label: 'NH₃(aq) + H₂O(l) → NH₄⁺(aq) + OH⁻(aq)', html: 'NH<sub>3</sub>(aq) + H<sub>2</sub>O(l) → NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)' },
+            { label: 'NH₃(aq) → N³⁻(aq) + 3H⁺(aq)', html: 'NH<sub>3</sub>(aq) → N<sup>3−</sup>(aq) + 3H<sup>+</sup>(aq)' }
+          ],
+          fact: 'NH₃ is a covalent molecule that ionizes slightly (reversible arrow ⇌) in water. Avoid writing "NH₄OH" in HKDSE Chemistry!'
+        }
+      ];
+
+      // ===================================================================
+      // 4. PART 2 DATASETS (CH 18–19: SALTS, SOLUBILITY & TITRATION)
+      // ===================================================================
+      const SOLUBILITY_CLASS_CARDS = [
+        { formulaHTML: 'AgCl',                      plain: 'AgCl',       sub: 'Silver chloride',          cls: 'insol', rule: 'INSOLUBLE — Halides are soluble EXCEPT Ag⁺ and Pb²⁺ halides (AgCl is white ppt).' },
+        { formulaHTML: 'AgI',                       plain: 'AgI',        sub: 'Silver iodide',            cls: 'insol', rule: 'INSOLUBLE — All silver halides (AgCl, AgBr, AgI) are insoluble in water.' },
+        { formulaHTML: 'PbCl<sub>2</sub>',          plain: 'PbCl₂',      sub: 'Lead(II) chloride',        cls: 'insol', rule: 'INSOLUBLE in cold water — Halides are soluble EXCEPT Ag⁺ and Pb²⁺ halides.' },
+        { formulaHTML: 'PbBr<sub>2</sub>',          plain: 'PbBr₂',      sub: 'Lead(II) bromide',         cls: 'insol', rule: 'INSOLUBLE in cold water — Pb²⁺ halides are exceptions to the halide solubility rule.' },
+        { formulaHTML: 'PbSO<sub>4</sub>',          plain: 'PbSO₄',      sub: 'Lead(II) sulphate',        cls: 'insol', rule: 'INSOLUBLE — Sulphates are soluble EXCEPT PbSO₄ and BaSO₄ (and CaSO₄ sparingly soluble).' },
+        { formulaHTML: 'BaSO<sub>4</sub>',          plain: 'BaSO₄',      sub: 'Barium sulphate',          cls: 'insol', rule: 'INSOLUBLE — Classic white precipitate; sulphates are soluble EXCEPT PbSO₄, BaSO₄ (and CaSO₄).' },
+        { formulaHTML: 'CaSO<sub>4</sub>',          plain: 'CaSO₄',      sub: 'Calcium sulphate',         cls: 'insol', rule: 'INSOLUBLE / SPARINGLY SOLUBLE — Forms a white solid coating on CaCO₃ in H₂SO₄.' },
+        { formulaHTML: 'CuCO<sub>3</sub>',          plain: 'CuCO₃',      sub: 'Copper(II) carbonate',     cls: 'insol', rule: 'INSOLUBLE — Carbonates are insoluble EXCEPT K⁺, Na⁺ and NH₄⁺ carbonates.' },
+        { formulaHTML: 'CaCO<sub>3</sub>',          plain: 'CaCO₃',      sub: 'Calcium carbonate',        cls: 'insol', rule: 'INSOLUBLE — Only K₂CO₃, Na₂CO₃ and (NH₄)₂CO₃ are soluble carbonates.' },
+        { formulaHTML: 'K<sub>2</sub>CO<sub>3</sub>', plain: 'K₂CO₃',    sub: 'Potassium carbonate',      cls: 'sol',   rule: 'SOLUBLE — ALL potassium, sodium and ammonium salts are soluble!' },
+        { formulaHTML: '(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub>', plain: '(NH₄)₂CO₃', sub: 'Ammonium carbonate', cls: 'sol', rule: 'SOLUBLE — ALL ammonium (NH₄⁺) salts are soluble in water.' },
+        { formulaHTML: 'Na<sub>2</sub>SO<sub>4</sub>', plain: 'Na₂SO₄',  sub: 'Sodium sulphate',          cls: 'sol',   rule: 'SOLUBLE — ALL sodium (Na⁺) salts are soluble in water.' },
+        { formulaHTML: 'BaCl<sub>2</sub>',          plain: 'BaCl₂',      sub: 'Barium chloride',          cls: 'sol',   rule: 'SOLUBLE — Chlorides are soluble (only AgCl and PbCl₂ are insoluble). Do not confuse with BaSO₄!' },
+        { formulaHTML: 'Ca(NO<sub>3</sub>)<sub>2</sub>', plain: 'Ca(NO₃)₂', sub: 'Calcium nitrate',       cls: 'sol',   rule: 'SOLUBLE — ALL nitrates (NO₃⁻) are soluble in water without exception!' },
+        { formulaHTML: 'NH<sub>4</sub>Br',          plain: 'NH₄Br',      sub: 'Ammonium bromide',         cls: 'sol',   rule: 'SOLUBLE — Both NH₄⁺ rule and Br⁻ rule confirm it is soluble.' },
+        { formulaHTML: 'CuSO<sub>4</sub>',          plain: 'CuSO₄',      sub: 'Copper(II) sulphate',      cls: 'sol',   rule: 'SOLUBLE — Sulphates are soluble except PbSO₄, BaSO₄ (and CaSO₄).' }
+      ];
+
+      const SALT_PREP_CARDS = [
+        {
+          lead: 'Choosing Salt Preparation Method',
+          promptHTML: '<div class="tile-sym">NaCl(s)</div><div class="tile-name">Best laboratory method to prepare pure sodium chloride crystals</div>',
+          summary: 'Method to prepare NaCl',
+          answer: 'Titration of NaOH(aq) with dil. HCl(aq), then repeat without indicator & crystallize',
+          wrongs: [
+            { label: 'React excess Na(s) with dil. HCl(aq), then filter & crystallize' },
+            { label: 'Mix NaNO₃(aq) with AgCl(s) to precipitate NaCl', html: 'Mix NaNO<sub>3</sub>(aq) with AgCl(s) to precipitate NaCl' },
+            { label: 'React excess Na₂O(s) with dil. HCl(aq) and filter off excess Na₂O(s)', html: 'React excess Na<sub>2</sub>O(s) with dil. HCl(aq) and filter off excess Na<sub>2</sub>O(s)' }
+          ],
+          fact: 'K⁺, Na⁺ and NH₄⁺ salts are prepared by TITRATION because all their hydroxides/carbonates are water-soluble (so excess cannot be filtered off) and Na reacts explosively with acids.'
+        },
+        {
+          lead: 'Choosing Salt Preparation Method',
+          promptHTML: '<div class="tile-sym">CuSO<sub>4</sub>·5H<sub>2</sub>O(s)</div><div class="tile-name">Best reagents to prepare copper(II) sulphate crystals</div>',
+          summary: 'Reagents for CuSO₄·5H₂O',
+          answer: 'Excess CuO(s) or CuCO₃(s) + dilute H₂SO₄(aq)',
+          answerHTML: 'Excess CuO(s) or CuCO<sub>3</sub>(s) + dilute H<sub>2</sub>SO<sub>4</sub>(aq)',
+          wrongs: [
+            { label: 'Excess Cu(s) + dilute H₂SO₄(aq)', html: 'Excess Cu(s) + dilute H<sub>2</sub>SO<sub>4</sub>(aq)' },
+            { label: 'Titration of Cu(OH)₂(aq) + dilute H₂SO₄(aq)', html: 'Titration of Cu(OH)<sub>2</sub>(aq) + dilute H<sub>2</sub>SO<sub>4</sub>(aq)' },
+            { label: 'Precipitation from Cu(NO₃)₂(aq) + Na₂SO₄(aq)', html: 'Precipitation from Cu(NO<sub>3</sub>)<sub>2</sub>(aq) + Na<sub>2</sub>SO<sub>4</sub>(aq)' }
+          ],
+          fact: 'Cu is below H in the reactivity series so Cu(s) does NOT react with dil. H₂SO₄! Use excess insoluble CuO(s) or CuCO₃(s), filter off excess solid, then crystallize.'
+        },
+        {
+          lead: 'Choosing Salt Preparation Method',
+          promptHTML: '<div class="tile-sym">PbSO<sub>4</sub>(s)</div><div class="tile-name">Best reagents to prepare insoluble lead(II) sulphate</div>',
+          summary: 'Reagents for PbSO₄(s)',
+          answer: 'Mix Pb(NO₃)₂(aq) and Na₂SO₄(aq) (precipitation)',
+          answerHTML: 'Mix Pb(NO<sub>3</sub>)<sub>2</sub>(aq) and Na<sub>2</sub>SO<sub>4</sub>(aq) (precipitation)',
+          wrongs: [
+            { label: 'React Pb(s) with dilute H₂SO₄(aq)', html: 'React Pb(s) with dilute H<sub>2</sub>SO<sub>4</sub>(aq)' },
+            { label: 'Mix PbCl₂(s) with Na₂SO₄(aq)', html: 'Mix PbCl<sub>2</sub>(s) with Na<sub>2</sub>SO<sub>4</sub>(aq)' },
+            { label: 'React PbCO₃(s) directly with dilute H₂SO₄(aq)', html: 'React PbCO<sub>3</sub>(s) directly with dilute H<sub>2</sub>SO<sub>4</sub>(aq)' }
+          ],
+          fact: 'Insoluble salts are made by precipitation from TWO SOLUBLE salt solutions. Always pick the nitrate for the cation (Pb(NO₃)₂) and the sodium/potassium salt for the anion (Na₂SO₄)!'
+        },
+        {
+          lead: 'Crystallization Technique',
+          promptHTML: '<div class="tile-question">Why are freshly filtered soluble salt crystals washed with <u>a little cold distilled water</u>?</div>',
+          summary: 'Washing crystals with cold water',
+          answer: 'To remove soluble surface impurities while minimizing dissolution of the crystals',
+          wrongs: [
+            { label: 'Hot water would react chemically with the salt crystals' },
+            { label: 'To dissolve all the crystals so they can be re-filtered' },
+            { label: 'Cold water adds water of crystallization to anhydrous salts' }
+          ],
+          fact: 'A small volume of COLD distilled water rinses away adhering impurities without dissolving away too much of the desired soluble crystals.'
+        },
+        {
+          lead: 'Drying Hydrated Crystals',
+          promptHTML: '<div class="tile-question">How should filtered blue CuSO<sub>4</sub>·5H<sub>2</sub>O crystals be dried, and why NOT by heating strongly?</div>',
+          summary: 'Drying CuSO₄·5H₂O crystals',
+          answer: 'Press gently between filter papers — strong heating drives off water of crystallization',
+          wrongs: [
+            { label: 'Evaporate to dryness over a Bunsen flame to get larger blue crystals' },
+            { label: 'Heat in an oven at 250 °C to remove all impurities' },
+            { label: 'Wash with conc. H₂SO₄ to dehydrate the surface', html: 'Wash with conc. H<sub>2</sub>SO<sub>4</sub> to dehydrate the surface' }
+          ],
+          fact: 'Strong heating / evaporating to dryness dehydrates blue CuSO₄·5H₂O into white anhydrous CuSO₄ powder (and can decompose some salts like NH₄NO₃).'
+        },
+        {
+          lead: 'Why Excess Solid?',
+          promptHTML: '<div class="tile-question">In preparing MgSO<sub>4</sub> from MgO(s) and dil. H<sub>2</sub>SO<sub>4</sub>(aq), why is <u>excess</u> MgO(s) added?</div>',
+          summary: 'Purpose of excess MgO(s)',
+          answer: 'To ensure all the H₂SO₄(aq) has completely reacted; excess insoluble MgO is easily filtered off',
+          answerHTML: 'To ensure all the H<sub>2</sub>SO<sub>4</sub>(aq) has completely reacted; excess insoluble MgO is easily filtered off',
+          wrongs: [
+            { label: 'To act as a catalyst that speeds up crystallization' },
+            { label: 'To keep the solution strongly acidic during evaporation' },
+            { label: 'Because MgO is water-soluble and improves crystal colour' }
+          ],
+          fact: 'If any acid remained unreacted, it would contaminate the MgSO₄ filtrate. Excess insoluble MgO is removed cleanly by simple filtration.'
+        },
+        {
+          lead: 'Conductivity Titration Curve',
+          promptHTML: '<div class="tile-question">When dil. H<sub>2</sub>SO<sub>4</sub>(aq) is added gradually to Ba(OH)<sub>2</sub>(aq), why does electrical conductivity drop to nearly zero at the equivalence point?</div>',
+          summary: 'Ba(OH)₂ + H₂SO₄ conductivity',
+          answer: 'Insoluble BaSO₄(s) and molecular H₂O(l) form, removing almost all mobile ions',
+          answerHTML: 'Insoluble BaSO<sub>4</sub>(s) and molecular H<sub>2</sub>O(l) form, removing almost all mobile ions',
+          wrongs: [
+            { label: 'Neutralization stops electrons from flowing in the external wire' },
+            { label: 'Ba²⁺ and SO₄²⁻ become neutral gas bubbles', html: 'Ba<sup>2+</sup> and SO<sub>4</sub><sup>2−</sup> become neutral gas bubbles' },
+            { label: 'H₂SO₄ is a weak acid with no mobile ions', html: 'H<sub>2</sub>SO<sub>4</sub> is a weak acid with no mobile ions' }
+          ],
+          fact: 'Ba²⁺(aq) + 2OH⁻(aq) + 2H⁺(aq) + SO₄²⁻(aq) → BaSO₄(s) + 2H₂O(l). After the equivalence point, excess H⁺ and SO₄²⁻ make conductivity rise again!'
+        },
+        {
+          lead: 'Neutralization Applications',
+          promptHTML: '<div class="tile-question">Why are Mg(OH)<sub>2</sub> or Al(OH)<sub>3</sub> used in antacids instead of NaOH?</div>',
+          summary: 'Antacid active ingredients',
+          answer: 'NaOH is a strong corrosive alkali that would burn the mouth and stomach',
+          wrongs: [
+            { label: 'NaOH does not react with hydrochloric acid in the stomach' },
+            { label: 'Mg(OH)₂ produces CO₂ gas that calms the stomach', html: 'Mg(OH)<sub>2</sub> produces CO<sub>2</sub> gas that calms the stomach' },
+            { label: 'NaOH is insoluble in water' }
+          ],
+          fact: 'Mild insoluble bases Mg(OH)₂ and Al(OH)₃ safely neutralize excess stomach HCl without causing severe corrosive burns (and without releasing CO₂ bloating like carbonates).'
+        },
+        {
+          lead: 'Neutralization Applications',
+          promptHTML: '<div class="tile-question">Which substances are added by farmers to neutralize overly acidic soil?</div>',
+          summary: 'Treating acidic soil',
+          answer: 'Slaked lime, Ca(OH)₂(s), or powdered limestone, CaCO₃(s)',
+          answerHTML: 'Slaked lime, Ca(OH)<sub>2</sub>(s), or powdered limestone, CaCO<sub>3</sub>(s)',
+          wrongs: [
+            { label: 'Concentrated NaOH(aq) or KOH(aq)' },
+            { label: 'Ammonium sulphate, (NH₄)₂SO₄', html: 'Ammonium sulphate, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>' },
+            { label: 'Dilute sulphuric acid, H₂SO₄(aq)', html: 'Dilute sulphuric acid, H<sub>2</sub>SO<sub>4</sub>(aq)' }
+          ],
+          fact: 'Slaked lime (Ca(OH)₂) and powdered limestone (CaCO₃) are cheap, mild, and safe for raising soil pH. (Never mix Ca(OH)₂ with ammonium fertilizers or NH₃ gas is lost!)'
+        },
+        {
+          lead: 'Preparation Method Selection',
+          promptHTML: '<div class="tile-sym">(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>(s)</div><div class="tile-name">Best method to prepare ammonium sulphate crystals</div>',
+          summary: 'Method to prepare (NH₄)₂SO₄',
+          answer: 'Titration of NH₃(aq) with dilute H₂SO₄(aq)',
+          answerHTML: 'Titration of NH<sub>3</sub>(aq) with dilute H<sub>2</sub>SO<sub>4</sub>(aq)',
+          wrongs: [
+            { label: 'Precipitation from NH₄Cl(aq) and Na₂SO₄(aq)', html: 'Precipitation from NH<sub>4</sub>Cl(aq) and Na<sub>2</sub>SO<sub>4</sub>(aq)' },
+            { label: 'React excess solid NH₄OH with dilute H₂SO₄(aq)', html: 'React excess solid NH<sub>4</sub>OH with dilute H<sub>2</sub>SO<sub>4</sub>(aq)' },
+            { label: 'React excess NH₃(g) with CaSO₄(s)', html: 'React excess NH<sub>3</sub>(g) with CaSO<sub>4</sub>(s)' }
+          ],
+          fact: 'Ammonium salts are soluble Group-like (K⁺/Na⁺/NH₄⁺) salts, so they are always prepared by acid-alkali titration.'
+        }
+      ];
+
+      const TITRATION_CARDS = [
+        {
+          lead: 'Apparatus Rinsing Rule (Classic Trap!)',
+          promptHTML: '<div class="tile-sym">Conical Flask</div><div class="tile-name">How should a conical flask be rinsed right before a titration?</div>',
+          summary: 'Rinsing conical flask',
+          answer: 'Rinse with distilled water ONLY',
+          wrongs: [
+            { label: 'Rinse with distilled water, then with the solution to be placed in it' },
+            { label: 'Rinse with the titrant from the burette' },
+            { label: 'Must be heated dry after rinsing with distilled water' }
+          ],
+          fact: 'Rinsing a conical flask with the pipette solution leaves extra solute inside, making the titre inaccurately high! Water droplets inside do NOT change the moles of solute pipetted in.'
+        },
+        {
+          lead: 'Apparatus Rinsing Rule (Classic Trap!)',
+          promptHTML: '<div class="tile-sym">Pipette &amp; Burette</div><div class="tile-name">How should a pipette or burette be rinsed before use?</div>',
+          summary: 'Rinsing pipette & burette',
+          answer: 'Rinse with distilled water, then rinse with the solution it will deliver/hold',
+          wrongs: [
+            { label: 'Rinse with distilled water ONLY' },
+            { label: 'Rinse with the opposite reactant to neutralize residue' },
+            { label: 'Rinse with ethanol and dry in an oven' }
+          ],
+          fact: 'If left wet with distilled water, a pipette or burette would DILUTE the solution placed inside it. Always do a final rinse with the exact solution it will hold.'
+        },
+        {
+          lead: 'Apparatus Rinsing Rule',
+          promptHTML: '<div class="tile-sym">Volumetric Flask</div><div class="tile-name">How should a 250.0 cm<sup>3</sup> volumetric flask be rinsed before preparing a standard solution?</div>',
+          summary: 'Rinsing volumetric flask',
+          answer: 'Rinse with distilled water ONLY',
+          wrongs: [
+            { label: 'Rinse with distilled water, then with the concentrated stock solution' },
+            { label: 'Rinse with dilute acid first' },
+            { label: 'Never rinse with water because drops alter the final volume' }
+          ],
+          fact: 'You are going to top the volumetric flask up to the graduation mark with distilled water anyway — rinsing with the stock solution would add extra unknown moles!'
+        },
+        {
+          lead: 'Choosing Titration Indicator (Rote!)',
+          promptHTML: '<div class="tile-sym">CH<sub>3</sub>COOH(aq) + NaOH(aq)</div><div class="tile-name">Weak acid + Strong alkali — which indicator is suitable?</div>',
+          summary: 'Indicator: Weak acid + Strong alkali',
+          answer: 'Phenolphthalein only',
+          wrongs: [
+            { label: 'Methyl orange only' },
+            { label: 'Both methyl orange and phenolphthalein' },
+            { label: 'No suitable indicator' }
+          ],
+          fact: 'Weak acid + Strong alkali has a sharp pH jump in the alkaline region (~7–10), matching phenolphthalein (8.3–10). Methyl orange (3.1–4.4) would change colour too early!'
+        },
+        {
+          lead: 'Choosing Titration Indicator (Rote!)',
+          promptHTML: '<div class="tile-sym">HCl(aq) + NH<sub>3</sub>(aq)</div><div class="tile-name">Strong acid + Weak alkali (or Na<sub>2</sub>CO<sub>3</sub>) — which indicator is suitable?</div>',
+          summary: 'Indicator: Strong acid + Weak alkali',
+          answer: 'Methyl orange only',
+          wrongs: [
+            { label: 'Phenolphthalein only' },
+            { label: 'Both methyl orange and phenolphthalein' },
+            { label: 'No suitable indicator' }
+          ],
+          fact: 'Strong acid + Weak alkali (or carbonate) has its sharp pH jump in the acidic region (~3–7), matching methyl orange (3.1–4.4).'
+        },
+        {
+          lead: 'Choosing Titration Indicator (Rote!)',
+          promptHTML: '<div class="tile-sym">HCl(aq) + NaOH(aq)</div><div class="tile-name">Strong acid + Strong alkali — which indicator is suitable?</div>',
+          summary: 'Indicator: Strong acid + Strong alkali',
+          answer: 'Either methyl orange OR phenolphthalein',
+          wrongs: [
+            { label: 'Methyl orange only' },
+            { label: 'Phenolphthalein only' },
+            { label: 'Universal indicator' }
+          ],
+          fact: 'Strong acid + Strong alkali produces a very wide sharp pH jump (~3–11) that spans BOTH methyl orange (3.1–4.4) and phenolphthalein (8.3–10).'
+        },
+        {
+          lead: 'Choosing Titration Indicator (Rote!)',
+          promptHTML: '<div class="tile-sym">CH<sub>3</sub>COOH(aq) + NH<sub>3</sub>(aq)</div><div class="tile-name">Weak acid + Weak alkali — which indicator is suitable?</div>',
+          summary: 'Indicator: Weak acid + Weak alkali',
+          answer: 'No suitable acid-base indicator',
+          wrongs: [
+            { label: 'Both methyl orange and phenolphthalein' },
+            { label: 'Methyl orange only' },
+            { label: 'Phenolphthalein only' }
+          ],
+          fact: 'Weak acid + Weak alkali has NO sharp vertical pH jump at the equivalence point, so no indicator gives a sharp colour change.'
+        },
+        {
+          lead: 'End-Point Colour Change',
+          promptHTML: '<div class="tile-question">Dilute HCl(aq) is run from a burette into Na<sub>2</sub>CO<sub>3</sub>(aq) in a conical flask with <u>methyl orange</u>. What is the exact colour change at the end point?</div>',
+          summary: 'HCl into Na₂CO₃ (methyl orange)',
+          answer: 'Yellow to orange',
+          answerHTML: dot('#facc15') + 'Yellow → ' + dot('#f97316') + 'Orange',
+          wrongs: [
+            { label: 'Red to orange', html: dot('#ef4444') + 'Red → ' + dot('#f97316') + 'Orange' },
+            { label: 'Yellow to red', html: dot('#facc15') + 'Yellow → ' + dot('#ef4444') + 'Red' },
+            { label: 'Pink to colourless', html: dot('#ec4899') + 'Pink → ' + dot('#e2e8f0') + 'Colourless' }
+          ],
+          fact: 'Na₂CO₃(aq) in the flask is alkaline → methyl orange starts YELLOW. At the end point it turns ORANGE (stopping before red prevents overshooting!).'
+        },
+        {
+          lead: 'End-Point Colour Change',
+          promptHTML: '<div class="tile-question">NaOH(aq) is run from a burette into CH<sub>3</sub>COOH(aq) in a conical flask with <u>phenolphthalein</u>. What is the colour change at the end point?</div>',
+          summary: 'NaOH into CH₃COOH (phenolphthalein)',
+          answer: 'Colourless to very pale pink',
+          answerHTML: dot('#e2e8f0') + 'Colourless → ' + dot('#fbcfe8') + 'Very pale pink',
+          wrongs: [
+            { label: 'Pink to colourless', html: dot('#ec4899') + 'Pink → ' + dot('#e2e8f0') + 'Colourless' },
+            { label: 'Red to blue', html: dot('#ef4444') + 'Red → ' + dot('#3b82f6') + 'Blue' },
+            { label: 'Yellow to orange', html: dot('#facc15') + 'Yellow → ' + dot('#f97316') + 'Orange' }
+          ],
+          fact: 'In acidic CH₃COOH(aq), phenolphthalein is colourless. The first persistent very pale pink colour marks the end point.'
+        },
+        {
+          lead: 'Indicator Unsuitability',
+          promptHTML: '<div class="tile-question">Why is <u>universal indicator</u> NEVER used in an acid-alkali titration?</div>',
+          summary: 'Why not universal indicator?',
+          answer: 'It changes colour gradually over a wide pH range with no sharp end point',
+          wrongs: [
+            { label: 'It reacts with NaOH to form an insoluble precipitate' },
+            { label: 'It only works in organic solvents' },
+            { label: 'It has the exact same colour at pH 1 and pH 14' }
+          ],
+          fact: 'Universal indicator is a mixture of dyes showing a rainbow of gradual colour shifts — impossible to pinpoint the exact drop for the end point!'
+        },
+        {
+          lead: 'Thermometric Titration',
+          promptHTML: '<div class="tile-question">In a temperature-vs-volume titration graph, why does temperature rise to a peak and then fall?</div>',
+          summary: 'Temp-volume titration graph',
+          answer: 'Neutralization is exothermic (heat released); past the equivalence point, excess cooler solution cools the mixture',
+          wrongs: [
+            { label: 'Neutralization is endothermic once pH passes 7' },
+            { label: 'Water evaporates only after the equivalence point' },
+            { label: 'Salt crystals absorb all the heat before the equivalence point' }
+          ],
+          fact: 'Extrapolate the two straight best-fit lines (rising and falling) to find their intersection — that gives the exact equivalence volume and maximum temperature rise.'
+        },
+        {
+          lead: 'Back Titration Concept',
+          promptHTML: '<div class="tile-question">When is a <u>back titration</u> used instead of a direct titration?</div>',
+          summary: 'When to use back titration',
+          answer: 'When the sample is insoluble in water (e.g. CaCO₃ in marble) or reacts too slowly',
+          answerHTML: 'When the sample is insoluble in water (e.g. CaCO<sub>3</sub> in marble) or reacts too slowly',
+          wrongs: [
+            { label: 'Whenever both the acid and alkali are strong' },
+            { label: 'Only when phenolphthalein is unavailable' },
+            { label: 'When the burette was rinsed with distilled water' }
+          ],
+          fact: 'Insoluble solids like CaCO₃ or Mg(OH)₂ in antacids cannot be titrated directly. React them with a known EXCESS of standard acid, then titrate the unreacted acid with standard alkali.'
+        }
+      ];
+
+      // ===================================================================
+      // 5. PART 3 DATASETS (MATCH BOARDS, SPOT-THE-TRAP, ORDER-THE-STEPS)
+      // ===================================================================
+      const MATCH_BOARDS = [
+        {
+          id: 'match_precip',
+          title: 'Metal Ions ↔ Precipitate & Excess Behaviour',
+          leftHead: 'Aqueous Cation',
+          rightHead: 'Precipitate / Excess Observation',
+          pairs: [
+            { id: 'fe2', leftHTML: 'Fe<sup>2+</sup>(aq)',  rightHTML: dot('#4d7c52') + 'Dirty green ppt (insol. in excess)' },
+            { id: 'fe3', leftHTML: 'Fe<sup>3+</sup>(aq)',  rightHTML: dot('#9a3412') + 'Reddish brown ppt (insol. in excess)' },
+            { id: 'cu',  leftHTML: 'Cu<sup>2+</sup>(aq)',  rightHTML: dot('#1d4ed8') + 'Pale blue ppt → deep blue soln in excess NH<sub>3</sub>' },
+            { id: 'ag',  leftHTML: 'Ag<sup>+</sup>(aq)',   rightHTML: dot('#451a03') + 'Dark brown Ag<sub>2</sub>O → colourless in excess NH<sub>3</sub>' },
+            { id: 'zn',  leftHTML: 'Zn<sup>2+</sup>(aq)',  rightHTML: dot('#f8fafc') + 'White ppt → dissolves in BOTH excess NaOH &amp; NH<sub>3</sub>' },
+            { id: 'ca',  leftHTML: 'Ca<sup>2+</sup>(aq)',  rightHTML: 'White ppt in NaOH; NO ppt in NH<sub>3</sub>(aq)' }
+          ],
+          fact: 'All 6 of these cation signatures are classic HKDSE qualitative analysis questions — especially Cu²⁺ (deep blue in excess NH₃), Ag⁺ (dark brown Ag₂O), Zn²⁺ (soluble in both), and Ca²⁺ (no ppt in NH₃).'
+        },
+        {
+          id: 'match_ind',
+          title: 'Indicators & Tests ↔ Colour Change',
+          leftHead: 'Indicator / Test',
+          rightHead: 'Acidic → Alkaline Colour / Result',
+          pairs: [
+            { id: 'mo',  leftHTML: 'Methyl orange',               rightHTML: dot('#ef4444') + 'Red → ' + dot('#f97316') + 'Orange → ' + dot('#facc15') + 'Yellow' },
+            { id: 'lit', leftHTML: 'Litmus',                      rightHTML: dot('#ef4444') + 'Red → ' + dot('#a855f7') + 'Purple → ' + dot('#3b82f6') + 'Blue' },
+            { id: 'pp',  leftHTML: 'Phenolphthalein',             rightHTML: dot('#e2e8f0') + 'Colourless → ' + dot('#fbcfe8') + 'Pale pink → ' + dot('#ec4899') + 'Pink' },
+            { id: 'nh4', leftHTML: 'NH<sub>4</sub><sup>+</sup> + warm NaOH', rightHTML: 'Pungent gas turns moist red litmus blue' }
+          ],
+          fact: 'Transition ranges: Methyl orange (3.1–4.4), Litmus (5–8), Phenolphthalein (8.3–10). Moist red litmus → blue confirms alkaline NH₃(g).'
+        },
+        {
+          id: 'match_titr_ind',
+          title: 'Titration Combination ↔ Suitable Indicator',
+          leftHead: 'Acid + Alkali / Carbonate',
+          rightHead: 'Suitable Indicator',
+          pairs: [
+            { id: 'ss', leftHTML: 'Strong acid + Strong alkali<br><span style="font-size:0.74em;color:#94a3b8;">e.g. HCl + NaOH</span>',       rightHTML: 'Methyl orange OR Phenolphthalein' },
+            { id: 'sw', leftHTML: 'Strong acid + Weak alkali / CO<sub>3</sub><sup>2−</sup><br><span style="font-size:0.74em;color:#94a3b8;">e.g. HNO<sub>3</sub> + NH<sub>3</sub></span>', rightHTML: 'Methyl orange ONLY' },
+            { id: 'ws', leftHTML: 'Weak acid + Strong alkali<br><span style="font-size:0.74em;color:#94a3b8;">e.g. CH<sub>3</sub>COOH + KOH</span>', rightHTML: 'Phenolphthalein ONLY' },
+            { id: 'ww', leftHTML: 'Weak acid + Weak alkali<br><span style="font-size:0.74em;color:#94a3b8;">e.g. CH<sub>3</sub>COOH + NH<sub>3</sub></span>', rightHTML: 'NO suitable indicator' }
+          ],
+          fact: 'Match the indicator transition pH to the steep pH jump: acidic jump → methyl orange (3.1–4.4); alkaline jump → phenolphthalein (8.3–10); weak+weak has no steep jump.'
+        },
+        {
+          id: 'match_rinse',
+          title: 'Titration Apparatus ↔ Rinsing Rule',
+          leftHead: 'Apparatus',
+          rightHead: 'Correct Final Rinse',
+          pairs: [
+            { id: 'pip', leftHTML: 'Pipette',            rightHTML: 'Distilled water, then solution it will deliver' },
+            { id: 'bur', leftHTML: 'Burette',            rightHTML: 'Distilled water, then titrant it will hold' },
+            { id: 'con', leftHTML: 'Conical flask',      rightHTML: 'Distilled water ONLY (keep solute moles exact)' },
+            { id: 'vol', leftHTML: 'Volumetric flask',   rightHTML: 'Distilled water ONLY (topped up with water anyway)' }
+          ],
+          fact: 'Transfer/delivery glassware (pipette, burette) must be rinsed with the solution to prevent dilution; receiving/dilution flasks (conical, volumetric) must be rinsed with distilled water ONLY.'
+        },
+        {
+          id: 'match_salt',
+          title: 'Target Salt ↔ Best Preparation Method',
+          leftHead: 'Target Salt',
+          rightHead: 'Best Preparation Method',
+          pairs: [
+            { id: 'nacl', leftHTML: 'NaCl(s) or KNO<sub>3</sub>(s)',       rightHTML: 'Acid-alkali titration → repeat without indicator' },
+            { id: 'cuso', leftHTML: 'CuSO<sub>4</sub>·5H<sub>2</sub>O(s)', rightHTML: 'Excess insoluble CuO(s) + dil. H<sub>2</sub>SO<sub>4</sub>(aq)' },
+            { id: 'znso', leftHTML: 'ZnSO<sub>4</sub>(s)',                 rightHTML: 'Excess Zn(s) or ZnCO<sub>3</sub>(s) + dil. H<sub>2</sub>SO<sub>4</sub>(aq)' },
+            { id: 'pbso', leftHTML: 'PbSO<sub>4</sub>(s) or AgCl(s)',      rightHTML: 'Precipitation from two soluble salt solutions' }
+          ],
+          fact: '3-way salt decision tree: Insoluble salt → Precipitation; Soluble K⁺/Na⁺/NH₄⁺ → Titration; Other soluble salt → Excess metal (above Cu) / insoluble base / insoluble carbonate + acid.'
+        }
+      ];
+
+      const TRAP_CARDS = [
+        { stmt: '"To dilute concentrated H₂SO₄ safely, pour cold distilled water slowly into the concentrated acid."', isTrue: false, fact: 'TRAP! Always add concentrated acid SLOWLY to a LARGE amount of water with stirring ("Add Acid to Water"). Adding water to conc. H₂SO₄ causes violent local boiling and splashing.' },
+        { stmt: '"Before titration, the conical flask should be rinsed with the alkali that will be pipetted into it."', isTrue: false, fact: 'TRAP! Rinse a conical flask with distilled water ONLY. Rinsing with the alkali leaves extra moles of alkali inside, causing an inaccurately large titre.' },
+        { stmt: '"1 : 49 diluted bleach has been diluted by a factor of 49 times."', isTrue: false, fact: 'TRAP! 1 part bleach + 49 parts water = 50 total parts → diluted 50 times (NOT 49 times)!' },
+        { stmt: '"To dilute 25 cm³ of 2.0 M HCl to 0.50 M (final volume 100 cm³), add 100 cm³ of distilled water."', isTrue: false, fact: 'TRAP! Volume of water to add = V₂ − V₁ = 100 − 25 = 75 cm³, NOT 100 cm³!' },
+        { stmt: '"Ethanoic acid (CH₃COOH) is tetrabasic because each molecule contains 4 hydrogen atoms."', isTrue: false, fact: 'TRAP! CH₃COOH is MONOBASIC (basicity = 1) — only the single H atom in the –COOH group ionizes in water.' },
+        { stmt: '"12 M CH₃COOH(aq) is a strong acid because it is very concentrated."', isTrue: false, fact: 'TRAP! Strength (degree of ionization) and concentration (molarity) are completely independent. 12 M CH₃COOH is a CONCENTRATED WEAK acid.' },
+        { stmt: '"Strong acid and weak acid of the same pH can be distinguished by their initial reaction rate with magnesium."', isTrue: false, fact: 'TRAP! Same pH means identical initial [H⁺(aq)], so initial reaction rates with Mg are the SAME! Use 10× dilution (strong pH rises by 1; weak rises by < 1) or total NaOH needed.' },
+        { stmt: '"Dry solid citric acid turns dry blue litmus paper red."', isTrue: false, fact: 'TRAP! Water must be present for acids to ionize and produce H⁺(aq) ions. Dry solid citric acid has no effect on dry litmus paper.' },
+        { stmt: '"Concentrated H₂SO₄ is a good drying agent for ammonia gas, NH₃(g)."', isTrue: false, fact: 'TRAP! Alkaline NH₃ reacts with acidic conc. H₂SO₄ (neutralization). Use calcium oxide, CaO(s), to dry NH₃(g).' },
+        { stmt: '"Copper(II) sulphate crystals (CuSO₄·5H₂O) can be prepared by adding excess Cu(s) to dilute H₂SO₄(aq)."', isTrue: false, fact: 'TRAP! Copper is below hydrogen in the reactivity series and does NOT react with dilute H₂SO₄(aq). Use excess CuO(s) or CuCO₃(s) instead.' },
+        { stmt: '"Filtered CuSO₄·5H₂O crystals should be heated strongly in an evaporating dish to dry them completely."', isTrue: false, fact: 'TRAP! Strong heating drives off water of crystallization, turning blue CuSO₄·5H₂O into white anhydrous CuSO₄ powder. Dry gently between filter papers.' },
+        { stmt: '"Universal indicator is ideal for titrations because it shows every pH from 1 to 14."', isTrue: false, fact: 'TRAP! Universal indicator changes colour gradually with NO sharp colour change at the end point. Always use methyl orange or phenolphthalein.' },
+        { stmt: '"All aqueous solutions — even strongly alkaline NaOH(aq) — contain both H⁺(aq) and OH⁻(aq) ions."', isTrue: true, fact: 'TRUE! Water self-ionizes slightly, so all aqueous solutions contain both H⁺(aq) and OH⁻(aq); alkaline solutions simply have [OH⁻] > [H⁺].' },
+        { stmt: '"Zn(OH)₂(s) is the only common white hydroxide precipitate that dissolves in both excess NaOH(aq) and excess NH₃(aq)."', isTrue: true, fact: 'TRUE! Zn(OH)₂ dissolves in excess NaOH(aq) to form [Zn(OH)₄]²⁻ and in excess NH₃(aq) to form [Zn(NH₃)₄]²⁺ (both colourless solutions).' },
+        { stmt: '"All potassium, sodium, ammonium, and nitrate salts are soluble in water."', isTrue: true, fact: 'TRUE! Remembering K⁺, Na⁺, NH₄⁺, and NO₃⁻ are always soluble solves over half of all salt preparation questions immediately.' },
+        { stmt: '"During titration of Ba(OH)₂(aq) with H₂SO₄(aq), electrical conductivity drops sharply to nearly zero at the equivalence point."', isTrue: true, fact: 'TRUE! Insoluble BaSO₄(s) and molecular H₂O(l) remove almost all mobile ions at the equivalence point, then excess acid makes conductivity rise again.' }
+      ];
+
+      const ORDER_DRILLS = [
+        {
+          id: 'ord_cuso4',
+          title: 'Preparing Pure CuSO₄·5H₂O Crystals from CuO(s) and Dilute H₂SO₄(aq)',
+          steps: [
+            'Add excess CuO(s) to warm dilute H₂SO₄(aq) with stirring until some solid remains undissolved',
+            'Filter the mixture to remove unreacted excess CuO(s) and collect the blue filtrate',
+            'Heat the filtrate gently to evaporate some water until it becomes saturated',
+            'Allow the hot saturated solution to cool slowly so crystals form, then filter',
+            'Wash crystals with a little cold distilled water and dry gently between filter papers'
+          ],
+          fact: 'Key points: excess insoluble CuO ensures all acid reacts; never evaporate CuSO₄·5H₂O to dryness; wash with a little COLD distilled water; dry between filter papers.'
+        },
+        {
+          id: 'ord_nacl',
+          title: 'Preparing Pure NaCl Crystals by Acid-Alkali Titration',
+          steps: [
+            'Pipette 25.0 cm³ of NaOH(aq) into a conical flask and add a few drops of indicator',
+            'Titrate with dil. HCl(aq) from a burette and record the exact volume V needed to reach the end point',
+            'Mix a fresh 25.0 cm³ of NaOH(aq) with exact volume V of dil. HCl(aq) WITHOUT adding indicator',
+            'Heat the NaCl(aq) solution to saturation and cool slowly to crystallize, then filter',
+            'Wash crystals with a little cold distilled water and dry between filter papers'
+          ],
+          fact: 'Repeating the exact volume WITHOUT indicator (or boiling with activated charcoal and filtering) removes indicator contamination so the final NaCl crystals are pure.'
+        },
+        {
+          id: 'ord_pbso4',
+          title: 'Preparing Insoluble PbSO₄(s) by Precipitation',
+          steps: [
+            'Mix aqueous Pb(NO₃)₂(aq) and aqueous Na₂SO₄(aq) in a beaker with stirring',
+            'Filter the mixture to collect the white PbSO₄(s) precipitate as the residue',
+            'Wash the residue on the filter paper with distilled water to remove soluble NaNO₃',
+            'Dry the PbSO₄(s) residue by pressing between filter papers or in an oven'
+          ],
+          fact: 'Precipitation uses two SOLUBLE salt solutions. Because PbSO₄ is insoluble, washing with plenty of distilled water removes soluble spectator ions (Na⁺, NO₃⁻) without dissolving the product.'
+        },
+        {
+          id: 'ord_backtitr',
+          title: 'Back Titration Calculation Workflow (e.g. % CaCO₃ in Marble)',
+          steps: [
+            'Calculate total moles of standard excess acid originally added to the sample',
+            'Use the back-titration alkali titre to find moles of unreacted excess acid left over',
+            'Subtract unreacted moles from total moles to get moles of acid reacted with the sample',
+            'Use the mole ratio to find moles, mass, and percentage by mass of CaCO₃ in the sample'
+          ],
+          fact: 'Core back-titration formula: Moles of acid reacted with sample = (Initial moles of excess acid) − (Moles of unreacted acid found by back titration).'
+        },
+        {
+          id: 'ord_dilute',
+          title: 'Preparing a Standard Diluted Solution in a Volumetric Flask',
+          steps: [
+            'Rinse a pipette with distilled water and then with the stock solution',
+            'Transfer the exact measured volume of stock solution into a distilled-water-rinsed volumetric flask',
+            'Add distilled water until the meniscus is just below the graduation mark, then use a dropper to reach the mark',
+            'Stopper the volumetric flask and invert it several times to mix thoroughly'
+          ],
+          fact: 'Never rinse the volumetric flask with the stock solution, read the bottom of the meniscus at eye level, and always invert several times after stoppering for uniform concentration.'
+        }
+      ];
+
+      // ===================================================================
+      // 6. 3-PART SYLLABUS CONFIGURATION
+      // ===================================================================
+      const PARTS = {
+        part1: {
+          logo: '🧪',
+          sub: 'Part 1 · Ch 14–17: Acids, Alkalis, pH, Strength & Metal Ion Tests',
+          defaultSelected: ['precip', 'acids_bases', 'ph_ind', 'strong_cls', 'strength_mc'],
+          presets: [
+            { label: 'All Part 1', ids: ['precip', 'acids_bases', 'ph_ind', 'strong_cls', 'strength_mc'] },
+            { label: '★ High-Yield Only', ids: ['precip', 'acids_bases', 'ph_ind'] },
+            { label: 'Precipitates Only', ids: ['precip'] }
+          ],
+          types: [
+            { id: 'precip',      ch: 'Ch 14.6', style: 'precip',   star: true,  title: 'Metal Ion Precipitates (NaOH & NH₃)', example: 'Ca²⁺, Mg²⁺, Al³⁺, Zn²⁺, Pb²⁺, Fe²⁺, Fe³⁺, Cu²⁺, Ag⁺ (12 cards)' },
+            { id: 'acids_bases', ch: 'Ch 14',   style: 'acid',     star: true,  title: 'Acids, Alkalis, Water & Conc. Acids', example: 'Role of water, basicity, HNO₃/H₂SO₄, drying (11 cards)' },
+            { id: 'ph_ind',      ch: 'Ch 15–16',style: 'ph',       star: true,  title: 'Indicators, pH & Dilution Traps',     example: 'Methyl orange, litmus, phenolphthalein, V₂−V₁, 1:49 (11 cards)' },
+            { id: 'strong_cls',  ch: 'Ch 17',   style: 'cls',      chip: '1-Tap', title: 'Strong vs Weak Acid / Alkali',      example: 'HCl, CH₃COOH, NaOH, NH₃, 12 M weak vs 0.01 M strong (12 cards)' },
+            { id: 'strength_mc', ch: 'Ch 17',   style: 'strength', span2: true, title: 'Comparing Strength (Same M vs Same pH)', example: '10× dilution test, initial Mg rate trap, total H₂ (5 cards)' }
+          ]
+        },
+        part2: {
+          logo: '⚗️',
+          sub: 'Part 2 · Ch 18–19: Salts, Solubility Table & Volumetric Analysis',
+          defaultSelected: ['sol_cls', 'salt_prep', 'titration'],
+          presets: [
+            { label: 'All Part 2', ids: ['sol_cls', 'salt_prep', 'titration'] },
+            { label: 'Solubility Only', ids: ['sol_cls'] },
+            { label: 'Titration Only', ids: ['titration'] }
+          ],
+          types: [
+            { id: 'sol_cls',   ch: 'Ch 18.5', style: 'sol',  star: true, chip: '1-Tap', title: 'Salt Solubility Rules & Exceptions', example: 'AgCl, PbCl₂, PbSO₄, BaSO₄, CaSO₄, carbonates vs K/Na/NH₄/NO₃ (16 cards)' },
+            { id: 'salt_prep', ch: 'Ch 18',   style: 'salt', star: true, title: 'Salt Preparation & Neutralization', example: 'Titration vs excess solid vs ppt, cold wash, Ba(OH)₂+H₂SO₄ (10 cards)' },
+            { id: 'titration', ch: 'Ch 19',   style: 'titr', star: true, span2: true, title: 'Volumetric Analysis, Rinsing & Indicators', example: 'Pipette/burette vs conical/volumetric flask, 4 indicator combos, back titration (12 cards)' }
+          ]
+        },
+        part3: {
+          logo: '⚡',
+          sub: 'Part 3 · Interactive Drills: Tap-to-Match, Spot-the-Trap & Procedures',
+          defaultSelected: ['match', 'trap', 'order'],
+          presets: [
+            { label: 'All Interactive', ids: ['match', 'trap', 'order'] },
+            { label: 'Match Boards Only', ids: ['match'] },
+            { label: 'Traps Only', ids: ['trap'] }
+          ],
+          types: [
+            { id: 'match', ch: 'Boards', style: 'match', star: true, chip: 'Match', title: 'Tap-to-Match Boards',         example: 'Precipitates, indicators, titration combos, rinsing & salt methods (5 boards)' },
+            { id: 'trap',  ch: 'Traps',  style: 'trap',  chip: 'True / Trap', title: 'Spot-the-Trap Misconceptions', example: '16 classic Book 2A HKDSE exam traps & true facts (16 cards)' },
+            { id: 'order', ch: 'Steps',  style: 'order', span2: true, chip: 'Order', title: 'Order-the-Steps Procedures', example: 'CuSO₄ crystals, NaCl titration, PbSO₄ ppt, back titration & dilution (5 drills)' }
+          ]
+        }
+      };
+
+      // ===================================================================
+      // 7. QUESTION FACTORY
+      // ===================================================================
+      function makeQuestion(qType, item) {
+        if (qType === 'strong_cls') {
+          const map = { sa: 'Strong Acid', wa: 'Weak Acid', sb: 'Strong Alkali', wb: 'Weak Alkali' };
+          return {
+            mechanic: 'classify', qType: qType, badge: '1-Tap Classify', badgeCls: 'cls',
+            scopeLabel: 'Ch 17 · Acid / Alkali Strength', lead: 'Classify this aqueous solution in ONE tap:',
+            compactCard: true,
+            promptHTML: '<div class="tile-sym">' + item.formulaHTML + '</div><div class="tile-name">' + escapeHTML(item.sub) + '</div>',
+            summaryPrompt: item.plain, answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: false, bombSec: 8.0,
+            choices: [
+              { label: 'Strong Acid',   sub: 'Complete ionization (→)',   correct: item.cls === 'sa' },
+              { label: 'Weak Acid',     sub: 'Slight ionization (⇌)',     correct: item.cls === 'wa' },
+              { label: 'Strong Alkali', sub: 'Complete dissociation (→)', correct: item.cls === 'sb' },
+              { label: 'Weak Alkali',   sub: 'Slight ionization (⇌)',     correct: item.cls === 'wb' }
+            ]
+          };
+        }
+        if (qType === 'sol_cls') {
+          const map = { sol: 'Soluble in Water', insol: 'Insoluble in Water' };
+          return {
+            mechanic: 'classify', qType: qType, badge: '1-Tap Solubility', badgeCls: 'sol',
+            scopeLabel: 'Ch 18.5 · Solubility Table', lead: 'Is this salt SOLUBLE or INSOLUBLE in cold water?',
+            compactCard: true,
+            promptHTML: '<div class="tile-sym">' + item.formulaHTML + '</div><div class="tile-name">' + escapeHTML(item.sub) + '</div>',
+            summaryPrompt: item.plain, answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: false, bombSec: 8.0,
+            choices: [
+              { label: '✓ SOLUBLE in water',   sub: 'Dissolves to form aqueous solution', correct: item.cls === 'sol' },
+              { label: '✗ INSOLUBLE in water', sub: 'Forms a solid precipitate',           correct: item.cls === 'insol' }
+            ]
+          };
+        }
+        if (qType === 'trap') {
+          return {
+            mechanic: 'trap', qType: qType, badge: 'Spot-the-Trap', badgeCls: 'trap',
+            scopeLabel: 'True Fact vs Misconception', lead: 'Is this statement a TRUE fact or a classic exam TRAP?',
+            compactCard: false,
+            promptHTML: '<div class="tile-quote">' + escapeHTML(item.stmt) + '</div>',
+            summaryPrompt: item.stmt.slice(0, 62) + (item.stmt.length > 62 ? '…' : ''),
+            answerHTML: item.isTrue ? 'TRUE FACT' : 'TRAP! (Misconception)',
+            fact: item.fact, bombSec: 9.0,
+            choices: [
+              { label: '✓ TRUE FACT',            sub: 'Chemically accurate',       clsExtra: 'trap-btn-true',  correct: item.isTrue === true },
+              { label: '⚠ TRAP! (Misconception)', sub: 'Wrong or incomplete claim', clsExtra: 'trap-btn-false', correct: item.isTrue === false }
+            ]
+          };
+        }
+        if (qType === 'match') {
+          return {
+            mechanic: 'match', qType: qType, board: item, badge: '⚡ Tap-to-Match', badgeCls: 'match',
+            scopeLabel: item.pairs.length + ' Pairs', lead: 'Tap one item on the left, then tap its matching partner on the right:',
+            compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            summaryPrompt: 'Match: ' + item.title, answerHTML: 'All ' + item.pairs.length + ' pairs matched',
+            fact: item.fact, bombSec: 15.0
+          };
+        }
+        if (qType === 'order') {
+          return {
+            mechanic: 'order', qType: qType, drill: item, badge: '🔢 Order Steps', badgeCls: 'order',
+            scopeLabel: item.steps.length + ' Steps', lead: 'Tap the shuffled steps in the exact correct order (1 → ' + item.steps.length + '):',
+            compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            summaryPrompt: 'Order: ' + item.title,
+            answerHTML: item.steps.map(function (s, i) { return (i + 1) + '. ' + escapeHTML(s); }).join('<br>'),
+            fact: item.fact, bombSec: 15.0
+          };
+        }
+
+        const metaMap = {
+          precip:      { badge: 'Ch 14.6 · Precipitates', badgeCls: 'precip' },
+          acids_bases: { badge: 'Ch 14 · Acids & Alkalis', badgeCls: 'acid' },
+          ph_ind:      { badge: 'Ch 15–16 · pH & Indicators', badgeCls: 'ph' },
+          strength_mc: { badge: 'Ch 17 · Acid Strength', badgeCls: 'strength' },
+          salt_prep:   { badge: 'Ch 18 · Salt Preparation', badgeCls: 'salt' },
+          titration:   { badge: 'Ch 19 · Titration', badgeCls: 'titr' }
+        };
+        const m = metaMap[qType] || { badge: 'Acids & Bases', badgeCls: 'acid' };
+        const rightChoice = { label: item.answer, html: item.answerHTML || null, correct: true };
+        const wrongChoices = item.wrongs.map(function (w) {
+          if (typeof w === 'string') return { label: w, html: null, correct: false };
+          return { label: w.label, html: w.html || null, correct: false };
+        });
+        return {
+          mechanic: 'mc', qType: qType, badge: m.badge, badgeCls: m.badgeCls,
+          scopeLabel: item.lead, lead: item.lead, compactCard: item.promptHTML.indexOf('tile-sym') !== -1,
+          promptHTML: item.promptHTML, summaryPrompt: item.summary,
+          answerHTML: item.answerHTML || escapeHTML(item.answer), fact: item.fact, bombSec: 8.5,
+          choices: shuffle([rightChoice].concat(wrongChoices))
+        };
+      }
+
+      function buildDeckForType(qt) {
+        const pools = {
+          precip: PRECIP_CARDS, acids_bases: ACID_BASE_CARDS, ph_ind: PH_IND_CARDS,
+          strong_cls: STRONG_CLASS_CARDS, strength_mc: STRENGTH_MC_CARDS,
+          sol_cls: SOLUBILITY_CLASS_CARDS, salt_prep: SALT_PREP_CARDS, titration: TITRATION_CARDS,
+          match: MATCH_BOARDS, trap: TRAP_CARDS, order: ORDER_DRILLS
+        };
+        return shuffle(pools[qt] || []);
+      }
+
+      // ===================================================================
+      // 8. STATE, SETUP, TIMERS & GAME ENGINE
+      // ===================================================================
+      let savedScores = {};
+      try { savedScores = JSON.parse(safeGet('ab2a_highscores_v1', '{}')) || {}; } catch (e) { savedScores = {}; }
+
+      const state = {
+        activePart: 'part1',
+        selectedByPart: {
+          part1: new Set(PARTS.part1.defaultSelected),
+          part2: new Set(PARTS.part2.defaultSelected),
+          part3: new Set(PARTS.part3.defaultSelected)
+        },
+        mode: 'endless',
+        highScores: savedScores,
+        score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0,
+        timeLeft: 60, elapsed: 0, timerId: null, bombTimerId: null,
+        bombMax: 8.5, bombLeft: 8.5, bombLastTick: 8.5, bombDetonatedReason: null,
+        currentQ: null, waitingNext: false, pendingEnd: false, exploding: false,
+        missed: [], retryQueue: null, decks: {}, typeBag: [], lastType: null,
+        completedSet: false, askedCount: 0, totalInSet: 0,
+        matchState: null, orderState: null
+      };
+
+      function showView(viewId) {
+        ['setupView', 'gameView', 'summaryView'].forEach(function (id) { el(id).classList.toggle('hidden', id !== viewId); });
+      }
+      function scoreKey() { return state.activePart + ':' + state.mode; }
+      function updateHighScoreBadge() { el('highScoreValue').textContent = state.highScores[scoreKey()] || 0; }
+      function updateSoundIcons() {
+        el('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+        el('iconSoundOff').classList.toggle('hidden', soundEnabled);
+      }
+
+      function selectPart(partId) {
+        stopAllTimers();
+        state.activePart = partId;
+        document.body.setAttribute('data-part', partId);
+        document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-part') === partId);
+        });
+        const cfg = PARTS[partId];
+        el('brandLogo').textContent = cfg.logo;
+        el('brandSub').textContent = cfg.sub;
+        el('setupWarning').classList.add('hidden');
+        renderSetup();
+        updateModeUI();
+        showView('setupView');
+      }
+
+      function renderSetup() {
+        const cfg = PARTS[state.activePart];
+        const sel = state.selectedByPart[state.activePart];
+        const presetsEl = el('presetActions');
+        presetsEl.innerHTML = '';
+        cfg.presets.forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'mini-btn'; btn.textContent = p.label;
+          btn.addEventListener('click', function () {
+            sel.clear(); p.ids.forEach(function (id) { sel.add(id); });
+            el('setupWarning').classList.add('hidden'); renderSetup();
+          });
+          presetsEl.appendChild(btn);
+        });
+
+        const grid = el('typeGrid');
+        grid.innerHTML = '';
+        cfg.types.forEach(function (qt) {
+          const active = sel.has(qt.id);
+          const label = document.createElement('label');
+          label.className = 'cat-item ' + qt.style + '-cat' + (qt.span2 ? ' span-2' : '') + (active ? ' active' : '');
+          label.setAttribute('data-deck-id', qt.id);
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = active;
+          cb.addEventListener('change', function () {
+            if (cb.checked) sel.add(qt.id); else sel.delete(qt.id);
+            label.classList.toggle('active', cb.checked);
+            el('setupWarning').classList.add('hidden');
+          });
+          const starHTML = qt.star ? '<span class="cat-star" title="High-yield topic" aria-label="Starred">★</span>' : '';
+          const chipHTML = qt.chip ? '<span class="mech-chip">' + qt.chip + '</span>' : '';
+          const wrap = document.createElement('div');
+          wrap.innerHTML = '<div class="cat-top">' + starHTML + '<span class="ch-chip">' + qt.ch + '</span><span class="cat-name">' + qt.title + '</span>' + chipHTML + '</div><div class="cat-ex">' + qt.example + '</div>';
+          label.appendChild(cb); label.appendChild(wrap); grid.appendChild(label);
+        });
+        if (window.DSERewards) window.DSERewards.decorateDecks(grid);
+      }
+
+      function updateModeUI() {
+        document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === state.mode);
+        });
+        updateHighScoreBadge();
+      }
+
+      document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { selectPart(btn.getAttribute('data-part')); });
+      });
+      el('soundToggle').addEventListener('click', function () {
+        soundEnabled = !soundEnabled; safeSet('ab2a_sound', soundEnabled ? 'on' : 'off');
+        updateSoundIcons(); if (soundEnabled) unlockAudio();
+      });
+      document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { state.mode = btn.getAttribute('data-mode'); updateModeUI(); });
+      });
+
+      function stopAllTimers() {
+        if (state.timerId !== null) { clearInterval(state.timerId); state.timerId = null; }
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        document.body.classList.remove('bomb-danger-border');
+        el('bombHud').classList.remove('urgent');
+      }
+
+      function updateBombUI() {
+        const pct = Math.max(0, Math.min(100, (state.bombLeft / state.bombMax) * 100));
+        el('bombTimerText').textContent = state.bombLeft.toFixed(1) + 's';
+        el('bombFuseBar').style.width = pct + '%';
+        const urgent = state.bombLeft < 2.5;
+        el('bombHud').classList.toggle('urgent', urgent);
+        document.body.classList.toggle('bomb-danger-border', urgent);
+      }
+
+      function startBombCountdown(seconds) {
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        state.bombMax = seconds || 8.5; state.bombLeft = state.bombMax; state.bombLastTick = state.bombMax;
+        el('bombSubLabel').textContent = state.bombMax.toFixed(1) + 's for this card';
+        updateBombUI();
+        state.bombTimerId = setInterval(function () {
+          state.bombLeft = Math.max(0, +(state.bombLeft - 0.05).toFixed(2));
+          updateBombUI();
+          const step = state.bombLeft < 2.5 ? 0.3 : 1.0;
+          if (state.bombLastTick - state.bombLeft >= step && state.bombLeft > 0.05) { state.bombLastTick = state.bombLeft; sfx.tick(state.bombLeft < 2.5); }
+          if (state.bombLeft <= 0) triggerBoom('Time Out (' + state.bombMax.toFixed(1) + 's)', '(no answer)');
+        }, 50);
+      }
+
+      function triggerBoom(reason, userRaw) {
+        if (state.exploding) return;
+        state.exploding = true; stopAllTimers(); state.bombDetonatedReason = reason; sfx.boom();
+        if (state.currentQ) state.missed.push({ question: state.currentQ, userAnswer: userRaw || '(no answer)' });
+        if (reason.indexOf('Time Out') === 0) state.total++;
+        const card = el('questionCard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        el('boomReason').textContent = reason; el('boomOverlay').classList.remove('hidden');
+        setTimeout(function () { el('boomOverlay').classList.add('hidden'); state.exploding = false; endGame(); }, 1050);
+      }
+
+      function startGame(retryList) {
+        unlockAudio();
+        const sel = state.selectedByPart[state.activePart];
+        if (!retryList && sel.size === 0) { el('setupWarning').classList.remove('hidden'); return; }
+        stopAllTimers();
+        state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0; state.total = 0; state.elapsed = 0;
+        state.waitingNext = false; state.pendingEnd = false; state.exploding = false; state.bombDetonatedReason = null;
+        state.missed = []; state.retryQueue = retryList ? retryList.slice() : null;
+        state.decks = {}; state.typeBag = []; state.lastType = null; state.completedSet = false; state.askedCount = 0; state.totalInSet = 0;
+
+        if (!retryList) {
+          Array.from(sel).forEach(function (qt) { state.decks[qt] = buildDeckForType(qt); state.totalInSet += state.decks[qt].length; });
+        }
+
+        state.timeLeft = state.mode === 'timed-60' ? 60 : 0;
+        el('bombHud').classList.toggle('hidden', state.mode !== 'bomb');
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →'; el('ruleToast').classList.add('hidden');
+        if (window.DSERewards) window.DSERewards.onGameStart({ mode: state.mode });
+        showView('gameView');
+        nextQuestion();
+
+        state.timerId = setInterval(function () {
+          state.elapsed++;
+          if (state.mode === 'timed-60' && !state.retryQueue && !state.waitingNext) {
+            state.timeLeft--;
+            if (state.timeLeft <= 0) { state.timeLeft = 0; updateHUD(); endGame(); return; }
+          }
+          updateHUD();
+        }, 1000);
+      }
+
+      function updateHUD() {
+        el('hudScore').textContent = state.score;
+        el('hudStreak').textContent = state.streak;
+        const acc = state.total === 0 ? 100 : Math.round((state.correct / state.total) * 100);
+        el('hudAccuracy').textContent = acc + '%';
+        const progEl = el('hudProgress'); progEl.classList.remove('danger');
+
+        if (state.retryQueue) { el('hudProgressLabel').textContent = 'Left'; progEl.textContent = state.retryQueue.length + 1; }
+        else if (state.mode === 'bomb') { el('hudProgressLabel').textContent = 'Defused'; progEl.textContent = state.correct; }
+        else if (state.mode === 'timed-60') { el('hudProgressLabel').textContent = 'Time'; progEl.textContent = state.timeLeft + 's'; if (state.timeLeft <= 10) progEl.classList.add('danger'); }
+        else if (state.mode === 'goal-15') { const target = Math.min(15, state.totalInSet || 15); el('hudProgressLabel').textContent = 'Goal'; progEl.textContent = state.correct + '/' + target; }
+        else { el('hudProgressLabel').textContent = 'Set'; progEl.textContent = state.askedCount + '/' + state.totalInSet; }
+
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        const combo = el('comboBadge');
+        if (mult > 1) { combo.textContent = '🔥 x' + mult + ' Combo'; combo.classList.remove('hidden'); }
+        else combo.classList.add('hidden');
+      }
+
+      function getRemainingTypes() {
+        return Object.keys(state.decks).filter(function (qt) { return state.decks[qt] && state.decks[qt].length > 0; });
+      }
+
+      function drawNextType(validTypes) {
+        if (validTypes.length === 1) return validTypes[0];
+        state.typeBag = state.typeBag.filter(function (t) { return validTypes.indexOf(t) !== -1; });
+        if (state.typeBag.length === 0) {
+          state.typeBag = shuffle(validTypes);
+          if (state.typeBag.length > 1 && state.typeBag[0] === state.lastType) {
+            const swapIdx = 1 + Math.floor(Math.random() * (state.typeBag.length - 1));
+            const tmp = state.typeBag[0]; state.typeBag[0] = state.typeBag[swapIdx]; state.typeBag[swapIdx] = tmp;
+          }
+        }
+        const t = state.typeBag.shift(); state.lastType = t; return t;
+      }
+
+      function nextQuestion() {
+        state.waitingNext = false; state.pendingEnd = false;
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →';
+
+        if (state.retryQueue) {
+          if (state.retryQueue.length === 0) { endGame(); return; }
+          state.currentQ = state.retryQueue.shift();
+        } else {
+          const rem = getRemainingTypes();
+          if (rem.length === 0) { state.completedSet = true; endGame(); return; }
+          const qt = drawNextType(rem);
+          state.currentQ = makeQuestion(qt, state.decks[qt].shift());
+          state.askedCount++;
+        }
+
+        const q = state.currentQ;
+        const badgeEl = el('questionBadge'); badgeEl.textContent = q.badge; badgeEl.className = 'q-action-pill ' + q.badgeCls;
+        el('questionFamily').textContent = q.scopeLabel;
+        el('promptLead').textContent = q.lead;
+
+        const pCard = el('promptCard'); pCard.className = 'prompt-card' + (q.compactCard ? ' compact' : '');
+        pCard.innerHTML = q.promptHTML; pCard.classList.remove('pop'); void pCard.offsetWidth; pCard.classList.add('pop');
+
+        el('mcArea').classList.add('hidden'); el('matchArea').classList.add('hidden'); el('orderArea').classList.add('hidden');
+        if (q.mechanic === 'match') { el('matchArea').classList.remove('hidden'); renderMatchBoard(q); }
+        else if (q.mechanic === 'order') { el('orderArea').classList.remove('hidden'); renderOrderDrill(q); }
+        else { el('mcArea').classList.remove('hidden'); renderMCChoices(q); }
+
+        if (state.mode === 'bomb') startBombCountdown(q.bombSec);
+        updateHUD();
+      }
+
+      function flashCard(type) {
+        const card = el('questionCard'); card.classList.remove('flash-green', 'flash-red', 'shake'); void card.offsetWidth;
+        if (type === 'green') card.classList.add('flash-green'); else card.classList.add('flash-red', 'shake');
+      }
+      function showRuleToast(text) { const toast = el('ruleToast'); toast.textContent = '✓ ' + text; toast.classList.remove('hidden'); }
+
+      function finishCorrect(q, bonusPoints, mcIdx) {
+        state.total++; state.correct++; state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        state.score += (bonusPoints || 10) * mult;
+        flashCard('green');
+        if (window.DSERewards) window.DSERewards.onAnswer({ correct: true, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue });
+
+        if (state.mode === 'bomb') {
+          sfx.defuse();
+          if (q.instantRule) showRuleToast(q.instantRule); else el('ruleToast').classList.add('hidden');
+          nextQuestion(); return;
+        }
+
+        sfx.correct(state.streak); el('ruleToast').classList.add('hidden'); state.waitingNext = true;
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) { btn.disabled = true; if (q.choices[i].correct) btn.classList.add('correct'); });
+        }
+
+        const fb = el('feedbackBox'); fb.classList.add('is-correct');
+        let title = '✓ Correct!';
+        if (q.mechanic === 'match') title = '✓ Flawless match!';
+        else if (q.mechanic === 'order') title = '✓ Correct order!';
+        else if (q.mechanic === 'trap') title = '✓ Spot on!';
+
+        el('feedbackTitle').textContent = title;
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Confirmed order:' : (q.mechanic === 'match' ? 'Matched pairs:' : 'Answer:');
+        el('feedbackAnswer').innerHTML = q.mechanic === 'order' ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || q.instantRule || '';
+
+        const goalReached = state.mode === 'goal-15' && !state.retryQueue && state.correct >= Math.min(15, state.totalInSet || 15);
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        if (goalReached) state.pendingEnd = true;
+        el('nextBtn').textContent = (goalReached || setFinished) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function finishWrong(q, userDisplay, mcIdx) {
+        el('ruleToast').classList.add('hidden'); state.total++;
+        const rwWrong = window.DSERewards ? window.DSERewards.onAnswer({ correct: false, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue }) : null;
+        if (!rwWrong || !rwWrong.shieldUsed) state.streak = 0;
+        if (state.mode === 'bomb') {
+          if (typeof mcIdx === 'number') {
+            document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+              btn.disabled = true;
+              if (q.choices[i].correct) btn.classList.add('correct');
+              else if (i === mcIdx) btn.classList.add('wrong');
+            });
+          }
+          triggerBoom('Wrong Answer', userDisplay); return;
+        }
+
+        sfx.wrong(); flashCard('red'); state.missed.push({ question: q, userAnswer: userDisplay }); state.waitingNext = true;
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+            btn.disabled = true;
+            if (q.choices[i].correct) btn.classList.add('correct');
+            else if (i === mcIdx) btn.classList.add('wrong');
+          });
+        }
+
+        const fb = el('feedbackBox'); fb.classList.remove('is-correct');
+        el('feedbackTitle').textContent = q.mechanic === 'trap' ? (q.choices[0].correct ? 'Actually, that statement is TRUE!' : 'You fell for the exam trap!') : 'Not quite';
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Correct order:' : 'Correct answer:';
+        el('feedbackAnswer').innerHTML = q.mechanic === 'order' ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || '';
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        el('nextBtn').textContent = setFinished ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function renderMCChoices(q) {
+        const area = el('mcArea'); area.innerHTML = ''; area.classList.toggle('cols-3', !!q.cols3);
+        q.choices.forEach(function (choice, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'mc-btn' + (choice.clsExtra ? ' ' + choice.clsExtra : '');
+          const subHTML = choice.sub ? '<span class="mc-sub">' + escapeHTML(choice.sub) + '</span>' : '';
+          const labelHTML = choice.html ? choice.html : escapeHTML(choice.label);
+          btn.innerHTML = '<span class="mc-key">' + (idx + 1) + '</span><span>' + labelHTML + '</span>' + subHTML;
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            if (choice.correct) finishCorrect(q, 10, idx); else finishWrong(q, choice.label, idx);
+          });
+          area.appendChild(btn);
+        });
+      }
+
+      function renderMatchBoard(q) {
+        const board = q.board;
+        const leftItems = shuffle(board.pairs), rightItems = shuffle(board.pairs);
+        state.matchState = { selLeft: null, selRight: null, matched: {}, mistakes: 0 };
+        const wrap = el('matchArea');
+        wrap.innerHTML =
+          '<div class="match-board">' +
+            '<div class="match-col" id="matchLeftCol"><div class="match-col-head">' + escapeHTML(board.leftHead) + '</div></div>' +
+            '<div class="match-col" id="matchRightCol"><div class="match-col-head">' + escapeHTML(board.rightHead) + '</div></div>' +
+          '</div>';
+        const leftCol = el('matchLeftCol'), rightCol = el('matchRightCol');
+
+        function tryMatch() {
+          const ms = state.matchState;
+          if (!ms.selLeft || !ms.selRight) return;
+          const lBtn = ms.selLeft, rBtn = ms.selRight;
+          const lId = lBtn.getAttribute('data-id'), rId = rBtn.getAttribute('data-id');
+          ms.selLeft = null; ms.selRight = null; lBtn.classList.remove('selected'); rBtn.classList.remove('selected');
+
+          if (lId === rId) {
+            ms.matched[lId] = true; lBtn.classList.add('matched'); lBtn.disabled = true; rBtn.classList.add('matched'); rBtn.disabled = true;
+            sfx.pairOk();
+            if (Object.keys(ms.matched).length === board.pairs.length) {
+              if (ms.mistakes === 0) finishCorrect(q, 20);
+              else finishWrong(q, ms.mistakes + ' wrong match' + (ms.mistakes > 1 ? 'es' : ''), null);
+            }
+          } else {
+            ms.mistakes++; sfx.wrong(); lBtn.classList.add('wrong-flash'); rBtn.classList.add('wrong-flash');
+            setTimeout(function () { lBtn.classList.remove('wrong-flash'); rBtn.classList.remove('wrong-flash'); }, 340);
+            if (state.mode === 'bomb') triggerBoom('Wrong Match!', lBtn.textContent.trim() + ' ≠ ' + rBtn.textContent.trim());
+          }
+        }
+
+        leftItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.leftHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selLeft) state.matchState.selLeft.classList.remove('selected');
+            state.matchState.selLeft = btn; btn.classList.add('selected'); tryMatch();
+          });
+          leftCol.appendChild(btn);
+        });
+
+        rightItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.rightHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selRight) state.matchState.selRight.classList.remove('selected');
+            state.matchState.selRight = btn; btn.classList.add('selected'); tryMatch();
+          });
+          rightCol.appendChild(btn);
+        });
+      }
+
+      function renderOrderDrill(q) {
+        const steps = q.drill.steps;
+        const shuffled = shuffle(steps.map(function (text, idx) { return { text: text, correctIdx: idx }; }));
+        state.orderState = { chosen: [], bank: shuffled };
+
+        function drawOrder() {
+          const area = el('orderArea'); area.innerHTML = '';
+          const slotsDiv = document.createElement('div'); slotsDiv.className = 'order-slots';
+          for (let i = 0; i < steps.length; i++) {
+            const slot = document.createElement('div');
+            const picked = state.orderState.chosen[i];
+            slot.className = 'order-slot' + (picked ? ' filled' : '');
+            slot.innerHTML = '<span class="slot-num">' + (i + 1) + '</span><span>' + (picked ? escapeHTML(picked.text) : 'Tap a step below…') + '</span>';
+            if (picked && !state.waitingNext) {
+              slot.title = 'Click to remove';
+              (function (pos) {
+                slot.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen.splice(pos, 1); drawOrder(); });
+              })(i);
+            }
+            slotsDiv.appendChild(slot);
+          }
+
+          const bankDiv = document.createElement('div'); bankDiv.className = 'order-bank';
+          state.orderState.bank.forEach(function (item) {
+            const used = state.orderState.chosen.indexOf(item) !== -1;
+            const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'order-chip';
+            chip.disabled = used || state.waitingNext; chip.textContent = item.text;
+            chip.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; unlockAudio(); state.orderState.chosen.push(item); drawOrder(); });
+            bankDiv.appendChild(chip);
+          });
+
+          const ctrlDiv = document.createElement('div'); ctrlDiv.className = 'order-controls';
+          const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'mini-btn'; resetBtn.textContent = 'Reset Order';
+          resetBtn.disabled = state.orderState.chosen.length === 0 || state.waitingNext;
+          resetBtn.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen = []; drawOrder(); });
+
+          const checkBtn = document.createElement('button'); checkBtn.type = 'button'; checkBtn.className = 'order-check-btn'; checkBtn.textContent = 'Check Order ✓';
+          checkBtn.disabled = state.orderState.chosen.length < steps.length || state.waitingNext;
+          checkBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            const isAllRight = state.orderState.chosen.every(function (item, i) { return item.correctIdx === i; });
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            if (isAllRight) {
+              state.orderState.chosen.forEach(function (_, i) { if (slotEls[i]) slotEls[i].classList.add('slot-ok'); });
+              checkBtn.disabled = true; resetBtn.disabled = true; finishCorrect(q, 20, null);
+            } else {
+              state.orderState.chosen.forEach(function (item, i) { if (slotEls[i]) slotEls[i].classList.add(item.correctIdx === i ? 'slot-ok' : 'slot-bad'); });
+              checkBtn.disabled = true; resetBtn.disabled = true; finishWrong(q, 'Incorrect order', null);
+            }
+          });
+
+          ctrlDiv.appendChild(resetBtn); ctrlDiv.appendChild(checkBtn);
+          area.appendChild(slotsDiv); area.appendChild(bankDiv); area.appendChild(ctrlDiv);
+        }
+        drawOrder();
+      }
+
+      function endGame() {
+        stopAllTimers();
+        if (!state.bombDetonatedReason) sfx.finish();
+        const acc = state.total === 0 ? 0 : Math.round((state.correct / state.total) * 100);
+        const key = scoreKey(), prevBest = state.highScores[key] || 0;
+        let isNew = false;
+        if (state.score > prevBest && !state.retryQueue) {
+          state.highScores[key] = state.score; safeSet('ab2a_highscores_v1', JSON.stringify(state.highScores));
+          updateHighScoreBadge(); isNew = true;
+        }
+        el('newRecordTag').classList.toggle('hidden', !isNew);
+        const boomEnd = state.mode === 'bomb' && state.bombDetonatedReason;
+        el('boomTag').classList.toggle('hidden', !boomEnd);
+
+        if (boomEnd) {
+          el('boomTagText').textContent = state.bombDetonatedReason;
+          el('summaryTitle').textContent = 'Bomb Detonated!';
+          el('summarySubtitle').textContent = 'You defused ' + state.correct + ' bomb' + (state.correct === 1 ? '' : 's') + '.';
+          el('sumStat2Label').textContent = 'Defused'; el('sumAccuracy').textContent = state.correct;
+          el('playAgainBtn').textContent = 'Play Bomb Mode Again';
+        } else {
+          el('summaryTitle').textContent = state.completedSet ? 'All Cards Completed!' : 'Round Complete';
+          el('summarySubtitle').textContent = state.completedSet ? 'You finished every item in the selected set (' + state.totalInSet + ' total).' : 'Great Acids and Bases revision!';
+          el('sumStat2Label').textContent = 'Accuracy'; el('sumAccuracy').textContent = acc + '%';
+          el('playAgainBtn').textContent = 'Play Again';
+        }
+
+        el('sumScore').textContent = state.score; el('sumStreak').textContent = state.bestStreak;
+        el('sumTotal').textContent = state.total; el('missedCount').textContent = state.missed.length;
+
+        const tbody = el('missedTableBody'); tbody.innerHTML = '';
+        if (state.missed.length === 0) {
+          el('missedEmpty').classList.remove('hidden'); el('missedList').classList.add('hidden'); el('retryMissedBtn').classList.add('hidden');
+        } else {
+          el('missedEmpty').classList.add('hidden'); el('missedList').classList.remove('hidden'); el('retryMissedBtn').classList.remove('hidden');
+          state.missed.forEach(function (item) {
+            const tr = document.createElement('tr'), q = item.question;
+            tr.innerHTML = '<td>' + escapeHTML(q.badge) + '</td><td>' + escapeHTML(q.summaryPrompt) + '</td><td class="td-wrong">' + escapeHTML(item.userAnswer) + '</td><td class="td-right">' + q.answerHTML + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+        if (window.DSERewards) {
+          window.DSERewards.onGameEnd({
+            partId: state.activePart,
+            partLabel: state.activePart.toUpperCase(),
+            decks: Array.from(state.selectedByPart[state.activePart]),
+            mode: state.mode,
+            score: state.score,
+            correct: state.correct,
+            total: state.total,
+            bestStreak: state.bestStreak,
+            completedSet: state.completedSet,
+            isRetry: !!state.retryQueue,
+            boomEnd: !!boomEnd
+          });
+        }
+        showView('summaryView');
+      }
+
+      function advanceFromFeedback() {
+        if (!state.waitingNext) return;
+        if (state.pendingEnd) { state.pendingEnd = false; endGame(); return; }
+        nextQuestion();
+      }
+
+      el('startBtn').addEventListener('click', function () { startGame(null); });
+      el('nextBtn').addEventListener('click', advanceFromFeedback);
+      el('quitBtn').addEventListener('click', function () { stopAllTimers(); showView('setupView'); });
+      el('finishNowBtn').addEventListener('click', function () { endGame(); });
+      el('retryMissedBtn').addEventListener('click', function () { startGame(state.missed.map(function (m) { return m.question; })); });
+      el('playAgainBtn').addEventListener('click', function () { startGame(null); });
+      el('backSetupBtn').addEventListener('click', function () { renderSetup(); showView('setupView'); });
+
+      document.addEventListener('keydown', function (e) {
+        if (el('gameView').classList.contains('hidden') || state.exploding) return;
+        if (state.waitingNext && e.key === 'Enter') { e.preventDefault(); advanceFromFeedback(); return; }
+        const usingMC = !el('mcArea').classList.contains('hidden');
+        if (usingMC && !state.waitingNext && state.currentQ && state.currentQ.choices) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (!isNaN(idx) && idx >= 0 && idx < state.currentQ.choices.length) {
+            e.preventDefault(); unlockAudio();
+            const ch = state.currentQ.choices[idx];
+            if (ch.correct) finishCorrect(state.currentQ, 10, idx); else finishWrong(state.currentQ, ch.label, idx);
+          }
+        }
+      });
+
+      if (window.DSERewards) window.DSERewards.init({ appId: 'acids-and-bases', appTitle: 'Acids and Bases (2A)' });
+      updateSoundIcons();
+      selectPart('part1');
+    });
+  </script>
+</body>
+</html>

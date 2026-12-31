@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fossil Fuels &amp; Carbon Compounds — HKDSE Chemistry (2B) Self-Revision Sprint</title>
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS (100% Offline, Single-File, Embed-Safe)
+       ===================================================================== */
+    :root {
+      --bg-base: #070b14;
+      --bg-panel: #0f172a;
+      --bg-panel-alt: #162036;
+      --bg-input: #0b1220;
+      --border: #24324d;
+      --border-bright: #3b4f75;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-btn-text: #052e16;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --indigo: #818cf8;
+      --violet: #a78bfa;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --rose-glow: rgba(244, 63, 94, 0.45);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    body[data-part="part1"] {
+      --accent: #10b981; --accent-2: #06b6d4; --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-btn-text: #052e16; --bg-glow-1: rgba(16, 185, 129, 0.16); --bg-glow-2: rgba(34, 211, 238, 0.13);
+    }
+    body[data-part="part2"] {
+      --accent: #38bdf8; --accent-2: #818cf8; --accent-glow: rgba(56, 189, 248, 0.32);
+      --accent-btn-text: #082f49; --bg-glow-1: rgba(56, 189, 248, 0.16); --bg-glow-2: rgba(129, 140, 248, 0.15);
+    }
+    body[data-part="part3"] {
+      --accent: #f59e0b; --accent-2: #f43f5e; --accent-glow: rgba(245, 158, 11, 0.32);
+      --accent-btn-text: #090d16; --bg-glow-1: rgba(245, 158, 11, 0.15); --bg-glow-2: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1, rgba(16, 185, 129, 0.16)), transparent 40%),
+        radial-gradient(circle at 85% 85%, var(--bg-glow-2, rgba(34, 211, 238, 0.13)), transparent 40%),
+        var(--bg-base);
+      color: var(--text); font-family: var(--font-sans); line-height: 1.45; -webkit-font-smoothing: antialiased;
+    }
+
+    body.bomb-danger-border { box-shadow: inset 0 0 0 6px var(--rose), inset 0 0 42px rgba(244, 63, 94, 0.55); animation: borderPulse 0.45s ease-in-out infinite; }
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: inset 0 0 0 5px rgba(244, 63, 94, 0.85), inset 0 0 30px rgba(244, 63, 94, 0.4); }
+      50% { box-shadow: inset 0 0 0 8px rgba(244, 63, 94, 1), inset 0 0 60px rgba(244, 63, 94, 0.75); }
+    }
+
+    .app-shell { max-width: 880px; margin: 0 auto; padding: 18px 16px 32px; min-height: 100vh; display: flex; flex-direction: column; }
+    .hidden { display: none !important; }
+    sup { font-size: 0.66em; vertical-align: super; line-height: 0; }
+    sub { font-size: 0.66em; vertical-align: sub; line-height: 0; }
+
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 900; font-size: 1.25rem;
+      color: var(--accent-btn-text); box-shadow: 0 0 20px var(--accent-glow); flex-shrink: 0; transition: background 0.2s, box-shadow 0.2s;
+    }
+    .brand-title { font-size: 1.2rem; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .best-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: var(--radius-sm); background: var(--bg-panel); border: 1px solid var(--border); font-size: 0.8rem; font-weight: 700; }
+    .best-pill .star { color: var(--amber); }
+    .best-pill .val { font-family: var(--font-mono); color: var(--cyan); }
+    .icon-btn { width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--bg-panel); border: 1px solid var(--border); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.1s; }
+    .icon-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .suite-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .suite-nav { grid-template-columns: 1fr; } }
+    .suite-tab { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 10px 13px; border-radius: var(--radius-md); background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); color: var(--text-muted); cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    .suite-tab:hover { border-color: var(--border-bright); color: var(--text); background: var(--bg-panel-alt); }
+    .suite-tab.active[data-part="part1"] { background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.14)); border-color: var(--emerald); color: #fff; box-shadow: 0 0 18px rgba(16, 185, 129, 0.2); }
+    .suite-tab.active[data-part="part2"] { background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.18)); border-color: var(--sky); color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.22); }
+    .suite-tab.active[data-part="part3"] { background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(244, 63, 94, 0.18)); border-color: var(--amber); color: #fff; box-shadow: 0 0 18px rgba(245, 158, 11, 0.22); }
+    .suite-tab .tab-ch { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+    .suite-tab.active[data-part="part1"] .tab-ch { color: #6ee7b7; }
+    .suite-tab.active[data-part="part2"] .tab-ch { color: #bae6fd; }
+    .suite-tab.active[data-part="part3"] .tab-ch { color: #fde68a; }
+    .suite-tab .tab-title { font-size: 0.85rem; font-weight: 800; margin-top: 1px; }
+
+    .panel { background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .section-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+    .mini-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-btn { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-panel-alt); color: var(--text-muted); font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .mini-btn:hover { color: var(--text); border-color: var(--cyan); }
+
+    .qtype-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .qtype-grid { grid-template-columns: 1fr; } }
+    .cat-item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border-radius: var(--radius-md); background: var(--bg-input); border: 1px solid var(--border); cursor: pointer; transition: border-color 0.15s, background 0.15s; user-select: none; }
+    .cat-item.span-2 { grid-column: span 2; }
+    @media (max-width: 640px) { .cat-item.span-2 { grid-column: span 1; } }
+    .cat-item:hover { border-color: var(--border-bright); }
+
+    .cat-item.pet-cat.active    { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+    .cat-item.poll-cat.active   { background: rgba(244, 63, 94, 0.14);  border-color: var(--rose); }
+    .cat-item.iupac-cat.active  { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.cls-cat.active    { background: rgba(167, 139, 250, 0.15);border-color: var(--violet); }
+    .cat-item.alk-cat.active    { background: rgba(56, 189, 248, 0.14); border-color: var(--sky); }
+    .cat-item.crk-cat.active    { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.poly-cat.active   { background: rgba(129, 140, 248, 0.15);border-color: var(--indigo); }
+    .cat-item.match-cat.active  { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.trap-cat.active   { background: rgba(244, 63, 94, 0.14);  border-color: var(--rose); }
+    .cat-item.order-cat.active  { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+
+    .cat-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .cat-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ch-chip { font-family: var(--font-mono); font-size: 0.63rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(148, 163, 184, 0.15); color: var(--cyan); letter-spacing: 0.03em; }
+    .mech-chip { font-size: 0.61rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(245, 158, 11, 0.22); color: #fde68a; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cat-name { font-size: 0.87rem; font-weight: 800; color: var(--text); }
+    .cat-star { color: #facc15; font-size: 0.96rem; line-height: 1; text-shadow: 0 0 8px rgba(250, 204, 21, 0.55); flex-shrink: 0; }
+    .cat-ex { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+    .error-msg { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--rose); }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mode-btn { padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-input); color: var(--text); text-align: left; cursor: pointer; transition: all 0.15s; }
+    .mode-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mode-btn.span-2 { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; }
+    .mode-btn.active { background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.18)); border-color: var(--cyan); box-shadow: 0 0 18px rgba(34, 211, 238, 0.18); }
+    .mode-btn.bomb-mode.active { background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(245, 158, 11, 0.25)); border-color: var(--rose); box-shadow: 0 0 22px var(--rose-glow); }
+    .mode-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .mode-desc { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .badge-hot { font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(244, 63, 94, 0.25); color: #fda4af; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .start-btn { margin-top: 22px; width: 100%; padding: 15px 20px; border-radius: var(--radius-md); border: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: var(--accent-btn-text); font-size: 1rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; box-shadow: 0 10px 28px var(--accent-glow); transition: transform 0.12s, filter 0.15s; }
+    .start-btn:hover { filter: brightness(1.08); }
+    .start-btn:active { transform: scale(0.99); }
+
+    .hud-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .hud-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 8px; text-align: center; }
+    .hud-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .hud-val { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
+    .hud-val.score { color: var(--cyan); }
+    .hud-val.streak { color: var(--amber); }
+    .hud-val.acc { color: var(--emerald); }
+    .hud-val.danger { color: var(--rose); }
+
+    .question-card { position: relative; overflow: hidden; padding: 24px 22px; }
+    .bomb-hud { background: #0a0f1d; border: 1px solid #334155; border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .bomb-hud.urgent { border-color: var(--rose); box-shadow: 0 0 24px var(--rose-glow); }
+    .bomb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .bomb-left { display: flex; align-items: center; gap: 10px; }
+    .bomb-svg { width: 38px; height: 38px; flex-shrink: 0; }
+    .bomb-hud.urgent .bomb-svg { animation: bombShake 0.28s ease-in-out infinite; }
+    @keyframes bombShake { 0%, 100% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.08) rotate(-8deg); } 75% { transform: scale(1.08) rotate(8deg); } }
+    .bomb-status { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+    .bomb-hud.urgent .bomb-status { color: var(--rose); }
+    .bomb-timer { font-family: var(--font-mono); font-size: 2rem; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; line-height: 1; }
+    .bomb-hud.urgent .bomb-timer { color: var(--rose); }
+    .fuse-track { width: 100%; height: 12px; border-radius: 999px; background: #1e293b; overflow: hidden; padding: 2px; }
+    .fuse-bar { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981); transition: width 0.05s linear; }
+
+    .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .q-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .q-action-pill { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 11px; border-radius: 8px; }
+    .q-action-pill.pet   { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+    .q-action-pill.poll  { background: rgba(244, 63, 94, 0.22);  color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.55); }
+    .q-action-pill.iupac { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.cls   { background: rgba(167, 139, 250, 0.22);color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.55); }
+    .q-action-pill.alk   { background: rgba(56, 189, 248, 0.2);  color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .q-action-pill.crk   { background: rgba(34, 211, 238, 0.2);  color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.poly  { background: rgba(129, 140, 248, 0.22);color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.55); }
+    .q-action-pill.match { background: rgba(34, 211, 238, 0.22); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.trap  { background: rgba(244, 63, 94, 0.22);  color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.55); }
+    .q-action-pill.order { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+
+    .q-cat-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 8px; background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid var(--border); }
+    .combo-pill { font-size: 0.72rem; font-weight: 800; padding: 5px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    .rule-toast { margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 8px; animation: pop 0.18s ease-out; }
+    .prompt-stage { min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .prompt-lead { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+    .prompt-card { position: relative; width: 100%; max-width: 660px; padding: 18px 24px; border-radius: 18px; background: linear-gradient(155deg, #131f38, #0a1122); border: 2px solid var(--border-bright); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06); text-align: center; user-select: none; }
+    .prompt-card.compact { width: auto; min-width: 240px; }
+    .tile-sym { font-family: var(--font-mono); font-size: clamp(1.55rem, 4.5vw, 2.25rem); font-weight: 900; line-height: 1.18; color: #fff; }
+    .tile-name { font-size: 0.94rem; font-weight: 700; color: #cbd5e1; margin-top: 5px; }
+    .tile-question { font-size: clamp(1rem, 2.8vw, 1.2rem); font-weight: 800; color: #fff; line-height: 1.44; }
+    .tile-quote { font-size: clamp(1.04rem, 2.9vw, 1.22rem); font-weight: 800; color: #fde68a; line-height: 1.45; font-style: italic; }
+
+    .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; margin-right: 6px; border: 1px solid rgba(255, 255, 255, 0.55); box-shadow: 0 0 10px rgba(255, 255, 255, 0.3); }
+
+    .mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mc-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 540px) { .mc-grid, .mc-grid.cols-3 { grid-template-columns: 1fr; } }
+    .mc-btn { position: relative; padding: 15px 14px 15px 28px; border-radius: var(--radius-md); background: var(--bg-input); border: 2px solid var(--border); color: #fff; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: all 0.12s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; }
+    .mc-btn:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mc-btn:active:not(:disabled) { transform: scale(0.98); }
+    .mc-btn.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); }
+    .mc-btn.wrong { background: rgba(244, 63, 94, 0.22); border-color: var(--rose); }
+    .mc-key { position: absolute; top: 7px; left: 10px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .mc-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+    .mc-btn.trap-btn-true:hover:not(:disabled) { border-color: var(--emerald); }
+    .mc-btn.trap-btn-false:hover:not(:disabled) { border-color: var(--rose); }
+
+    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .match-board { gap: 8px; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-col-head { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); text-align: center; margin-bottom: 2px; }
+    .match-card { padding: 12px 12px; border-radius: var(--radius-md); background: var(--bg-input); border: 2px solid var(--border); color: #fff; font-size: 0.87rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; transition: all 0.14s; }
+    .match-text { display: inline-block; line-height: 1.4; }
+    .match-card:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .match-card.selected { border-color: var(--amber); background: rgba(245, 158, 11, 0.2); box-shadow: 0 0 16px rgba(245, 158, 11, 0.25); }
+    .match-card.matched { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; opacity: 0.65; cursor: default; }
+    .match-card.wrong-flash { border-color: var(--rose); background: rgba(244, 63, 94, 0.26); animation: shake 0.32s ease-in-out; }
+
+    .order-area { display: flex; flex-direction: column; gap: 12px; }
+    .order-slots { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius-md); background: rgba(7, 11, 20, 0.65); border: 1px dashed var(--border-bright); }
+    .order-slot { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border); min-height: 44px; font-size: 0.87rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.12s; }
+    .order-slot.filled { color: #fff; border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+    .order-slot.filled:hover { border-color: var(--rose); }
+    .order-slot.slot-ok { border-color: var(--emerald); background: rgba(16, 185, 129, 0.2); color: #a7f3d0; }
+    .order-slot.slot-bad { border-color: var(--rose); background: rgba(244, 63, 94, 0.2); color: #fecdd3; }
+    .slot-num { width: 24px; height: 24px; border-radius: 7px; background: var(--bg-panel-alt); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 900; color: var(--cyan); flex-shrink: 0; }
+    .order-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 580px) { .order-bank { grid-template-columns: 1fr; } }
+    .order-chip { padding: 11px 12px; border-radius: 11px; background: var(--bg-input); border: 2px solid var(--border); color: #fff; font-size: 0.84rem; font-weight: 800; text-align: left; cursor: pointer; transition: all 0.12s; }
+    .order-chip:hover:not(:disabled) { border-color: var(--amber); background: var(--bg-panel-alt); }
+    .order-chip:disabled { opacity: 0.28; cursor: default; }
+    .order-controls { display: flex; gap: 8px; justify-content: flex-end; }
+    .order-check-btn { padding: 10px 20px; border-radius: var(--radius-sm); border: 0; background: var(--accent); color: var(--accent-btn-text); font-size: 0.88rem; font-weight: 900; cursor: pointer; }
+    .order-check-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .feedback-box { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md); background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .feedback-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #fda4af; }
+    .feedback-ans { font-family: var(--font-mono); font-size: 1.02rem; font-weight: 800; color: #fff; margin-left: 6px; }
+    .feedback-fact { margin-top: 5px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.48; }
+    .next-btn { padding: 10px 18px; border-radius: var(--radius-sm); border: 0; background: var(--rose); color: #fff; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+    .feedback-box.is-correct { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.48); }
+    .feedback-box.is-correct .feedback-title { color: #6ee7b7; }
+    .feedback-box.is-correct .next-btn { background: var(--emerald); color: #052e16; }
+
+    .game-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 0 4px; }
+    .text-btn { background: none; border: 0; color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .text-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .text-btn.accent { color: var(--cyan); }
+
+    .flash-green { animation: flashGreen 0.4s ease-out; }
+    .flash-red { animation: flashRed 0.45s ease-out; }
+    .shake { animation: shake 0.35s ease-in-out; }
+    .pop { animation: pop 0.2s ease-out; }
+    @keyframes flashGreen { 0% { background: rgba(16, 185, 129, 0.24); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes flashRed { 0% { background: rgba(244, 63, 94, 0.28); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    @keyframes pop { 0% { transform: scale(0.95); opacity: 0.6; } 100% { transform: scale(1); opacity: 1; } }
+
+    .sum-header { text-align: center; margin-bottom: 20px; }
+    .tag-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .tag-record { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag-boom { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .sum-title { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
+    .sum-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+    .sum-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 520px) { .sum-stats { grid-template-columns: repeat(2, 1fr); } }
+    .missed-wrap { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: auto; max-height: 260px; margin-top: 10px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    thead th { position: sticky; top: 0; background: var(--bg-panel-alt); color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 700; }
+    .td-wrong { color: #fda4af; }
+    .td-right { color: #6ee7b7; }
+    .flawless-box { padding: 14px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-weight: 700; text-align: center; margin: 10px 0 20px; }
+    .sum-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary, .btn-amber, .btn-secondary { flex: 1; min-width: 140px; padding: 13px 16px; border-radius: var(--radius-md); border: 0; font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: filter 0.15s, transform 0.1s; }
+    .btn-primary { background: var(--accent); color: var(--accent-btn-text); }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-secondary { background: var(--bg-panel-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-primary:hover, .btn-amber:hover, .btn-secondary:hover { filter: brightness(1.08); }
+
+    .boom-overlay { position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(251, 191, 36, 0.92), rgba(244, 63, 94, 0.92) 55%, rgba(127, 29, 29, 0.96)); animation: boomBg 1.15s ease-out forwards; pointer-events: none; }
+    @keyframes boomBg { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+    .boom-content { text-align: center; color: #fff; text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); animation: boomZoom 0.9s ease-out forwards; }
+    @keyframes boomZoom { 0% { transform: scale(0.5); } 20% { transform: scale(1.15) rotate(-3deg); } 40% { transform: scale(0.98) rotate(2deg); } 100% { transform: scale(1.12); } }
+    .boom-title { font-size: clamp(4rem, 14vw, 7rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .boom-reason { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px; color: #fef3c7; }
+    .footer-note { margin-top: auto; padding-top: 20px; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
+  </style>
+  <link rel="stylesheet" href="rewards.css" />
+</head>
+<body data-part="part1">
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <div id="brandLogo" class="brand-logo">⛽</div>
+        <div>
+          <div class="brand-title">Fossil Fuels &amp; Carbon Compounds (2B)</div>
+          <div id="brandSub" class="brand-sub">Part 1 · Ch 20–21: Petroleum Fractions, Air Pollution &amp; IUPAC Naming</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="best-pill" title="Best score for active part & mode">
+          <span class="star">★</span><span>Best:</span><span id="highScoreValue" class="val">0</span>
+        </div>
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <svg id="iconSoundOff" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="suite-nav" id="partTabs" aria-label="Fossil Fuels Sections">
+      <button type="button" class="suite-tab active" data-part="part1">
+        <span class="tab-ch">Part 1 · Ch 20–21</span>
+        <span class="tab-title">Petroleum, Pollution &amp; Naming</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part2">
+        <span class="tab-ch">Part 2 · Ch 22–23</span>
+        <span class="tab-title">Reactions, Cracking &amp; Polymers</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part3">
+        <span class="tab-ch">Part 3 · Interactive</span>
+        <span class="tab-title">Match, Traps &amp; Order Steps</span>
+      </button>
+    </nav>
+
+    <section id="setupView" class="panel">
+      <div class="section-head">
+        <span class="section-label">1. Revision Decks &amp; Drills</span>
+        <div id="presetActions" class="mini-actions"></div>
+      </div>
+      <div id="typeGrid" class="qtype-grid"></div>
+      <div id="setupWarning" class="error-msg hidden">Please select at least one deck to start.</div>
+      <hr class="divider" />
+      <div class="section-head"><span class="section-label">2. Game Mode</span></div>
+      <div class="mode-grid" id="modeSelector">
+        <button type="button" data-mode="bomb" class="mode-btn bomb-mode span-2">
+          <div>
+            <div class="mode-title">💣 Bomb Defusal <span class="badge-hot">8–15s / Q</span></div>
+            <div class="mode-desc">Wrong answer or timeout = BOOM! (Extra time for Match &amp; Order drills)</div>
+          </div>
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><circle cx="22" cy="28" r="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"></circle><rect x="19" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect><path d="M22 10C22 6 28 5 32 8" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"></path><circle cx="34" cy="9" r="3" fill="#fde047"></circle></svg>
+        </button>
+        <button type="button" data-mode="timed-60" class="mode-btn"><div class="mode-title">⚡ Sprint 60s</div><div class="mode-desc">60-second speed round / matcher</div></button>
+        <button type="button" data-mode="goal-15" class="mode-btn"><div class="mode-title">Target 15</div><div class="mode-desc">First to 15 right</div></button>
+        <button type="button" data-mode="endless" class="mode-btn span-2 active">
+          <div><div class="mode-title">Full Set Practice</div><div class="mode-desc">No timer — ends when all selected cards are completed</div></div>
+          <span style="font-size:1.3rem; font-weight:800; color:#22d3ee;">∞</span>
+        </button>
+      </div>
+      <button id="startBtn" class="start-btn" type="button">Start Drill →</button>
+    </section>
+
+    <section id="gameView" class="hidden">
+      <div class="hud-grid">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="hudScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div class="hud-label">Streak</div><div id="hudStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div id="hudProgressLabel" class="hud-label">Set</div><div id="hudProgress" class="hud-val">1/1</div></div>
+        <div class="hud-card"><div class="hud-label">Acc.</div><div id="hudAccuracy" class="hud-val acc">100%</div></div>
+      </div>
+
+      <div id="questionCard" class="panel question-card">
+        <div id="bombHud" class="bomb-hud hidden">
+          <div class="bomb-top">
+            <div class="bomb-left">
+              <svg class="bomb-svg" viewBox="0 0 48 48" fill="none"><circle cx="21" cy="28" r="14" fill="#1e293b" stroke="#f8fafc" stroke-width="2"></circle><ellipse cx="16" cy="23" rx="4" ry="2.2" transform="rotate(-30 16 23)" fill="rgba(255,255,255,0.28)"></ellipse><rect x="18" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect><path d="M21 10C21 6 27 5 32 8" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"></path><circle cx="34" cy="9" r="4" fill="#f43f5e"></circle><circle cx="34" cy="9" r="2" fill="#fde047"></circle></svg>
+              <div><div class="bomb-status">Defuse Before BOOM!</div><div id="bombSubLabel" style="font-size:0.72rem; color:#94a3b8;">8.0s per question</div></div>
+            </div>
+            <div id="bombTimerText" class="bomb-timer">8.0s</div>
+          </div>
+          <div class="fuse-track"><div id="bombFuseBar" class="fuse-bar"></div></div>
+        </div>
+
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span id="questionBadge" class="q-action-pill pet">Topic</span>
+            <span id="questionFamily" class="q-cat-pill">Scope</span>
+          </div>
+          <span id="comboBadge" class="combo-pill hidden">🔥 x2 Combo</span>
+        </div>
+
+        <div id="ruleToast" class="rule-toast hidden"></div>
+        <div class="prompt-stage">
+          <div id="promptLead" class="prompt-lead">Question</div>
+          <div id="promptCard" class="prompt-card"></div>
+        </div>
+
+        <div id="mcArea" class="mc-grid"></div>
+        <div id="matchArea" class="hidden"></div>
+        <div id="orderArea" class="order-area hidden"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div style="flex:1; min-width:220px;">
+            <div id="feedbackTitle" class="feedback-title">Not quite</div>
+            <div><span id="feedbackLabel">Correct answer:</span><span id="feedbackAnswer" class="feedback-ans"></span></div>
+            <div id="feedbackFact" class="feedback-fact"></div>
+          </div>
+          <button id="nextBtn" class="next-btn" type="button">Next (Enter) →</button>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <button id="quitBtn" class="text-btn" type="button">← Back to Menu</button>
+        <button id="finishNowBtn" class="text-btn accent" type="button">Finish &amp; Summary</button>
+      </div>
+    </section>
+
+    <section id="summaryView" class="panel hidden">
+      <div class="sum-header">
+        <div id="newRecordTag" class="tag-pill tag-record hidden">★ New High Score</div>
+        <div id="boomTag" class="tag-pill tag-boom hidden">💥 <span id="boomTagText">Detonated</span></div>
+        <h2 id="summaryTitle" class="sum-title">Round Complete</h2>
+        <p id="summarySubtitle" class="sum-sub">Great Fossil Fuels &amp; Carbon Compounds revision!</p>
+      </div>
+      <div class="sum-stats">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="sumScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div id="sumStat2Label" class="hud-label">Accuracy</div><div id="sumAccuracy" class="hud-val acc">0%</div></div>
+        <div class="hud-card"><div class="hud-label">Best Streak</div><div id="sumStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div class="hud-label">Answered</div><div id="sumTotal" class="hud-val">0</div></div>
+      </div>
+      <div class="section-label">Review Missed Questions (<span id="missedCount">0</span>)</div>
+      <div id="missedEmpty" class="flawless-box hidden">Flawless run! Zero mistakes.</div>
+      <div id="missedList" class="missed-wrap">
+        <table>
+          <thead><tr><th>Topic</th><th>Prompt</th><th>Your Answer</th><th>Correct</th></tr></thead>
+          <tbody id="missedTableBody"></tbody>
+        </table>
+      </div>
+      <div class="sum-actions">
+        <button id="retryMissedBtn" class="btn-amber hidden" type="button">Retry Missed</button>
+        <button id="playAgainBtn" class="btn-primary" type="button">Play Again</button>
+        <button id="backSetupBtn" class="btn-secondary" type="button">Back to Menu</button>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Fossil Fuels &amp; Carbon Compounds (HKDSE 2B · Ch 20–23) • 100% Self-Contained Offline App • Keys: 1–4 for MC, Enter for Next
+    </div>
+  </div>
+
+  <div id="boomOverlay" class="boom-overlay hidden">
+    <div class="boom-content">
+      <svg width="110" height="110" viewBox="0 0 100 100" fill="none" style="margin:0 auto 8px; display:block;"><polygon points="50,2 62,28 91,18 76,43 98,58 70,66 78,94 52,78 30,96 32,68 4,60 26,44 10,18 39,29" fill="#fef08a" stroke="#fff" stroke-width="3"></polygon><polygon points="50,18 58,36 78,30 66,46 80,58 61,62 66,80 50,69 36,80 39,62 20,56 34,46 25,30 43,37" fill="#f97316"></polygon></svg>
+      <div class="boom-title">BOOM!</div>
+      <div id="boomReason" class="boom-reason">Time Out</div>
+    </div>
+  </div>
+
+  <script src="rewards.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      function safeGet(key, fallback) { try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; } }
+      function safeSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+      let audioCtx = null;
+      let soundEnabled = safeGet('ff2b_sound', 'on') !== 'off';
+      function unlockAudio() {
+        try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; if (!audioCtx) audioCtx = new AC(); if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {}); return audioCtx; } catch (e) { return null; }
+      }
+      function playTone(freq, duration, type, delay, gainVal) {
+        if (!soundEnabled) return;
+        try {
+          const ctx = unlockAudio(); if (!ctx) return;
+          const now = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = type || 'sine'; osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(gainVal || 0.08, now + 0.015); gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + duration + 0.03);
+        } catch (e) {}
+      }
+      const sfx = {
+        correct: function (streak) { const base = Math.min(880, 520 + streak * 24); playTone(base, 0.1, 'triangle', 0, 0.08); playTone(base * 1.25, 0.14, 'triangle', 0.06, 0.07); },
+        pairOk: function () { playTone(680, 0.07, 'sine', 0, 0.06); playTone(880, 0.09, 'sine', 0.05, 0.06); },
+        defuse: function () { playTone(660, 0.08, 'sine', 0, 0.09); playTone(990, 0.12, 'triangle', 0.05, 0.08); },
+        wrong: function () { playTone(210, 0.16, 'sawtooth', 0, 0.06); playTone(165, 0.22, 'sawtooth', 0.09, 0.06); },
+        tick: function (urgent) { playTone(urgent ? 1080 : 760, 0.035, 'square', 0, urgent ? 0.05 : 0.025); },
+        boom: function () {
+          if (!soundEnabled) return;
+          try {
+            const ctx = unlockAudio(); if (!ctx) return; const now = ctx.currentTime;
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = 'sawtooth'; osc.frequency.setValueAtTime(140, now); osc.frequency.exponentialRampToValueAtTime(28, now + 0.65);
+            gain.gain.setValueAtTime(0.28, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.75);
+            const bufLen = Math.floor(ctx.sampleRate * 0.75), buf = ctx.createBuffer(1, bufLen, ctx.sampleRate), data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.35));
+            const noise = ctx.createBufferSource(); noise.buffer = buf;
+            const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.setValueAtTime(920, now); filter.frequency.exponentialRampToValueAtTime(120, now + 0.65);
+            const nGain = ctx.createGain(); nGain.gain.setValueAtTime(0.22, now); nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination); noise.start(now);
+          } catch (e) {}
+        },
+        finish: function () { playTone(523.25, 0.13, 'triangle', 0, 0.08); playTone(659.25, 0.13, 'triangle', 0.1, 0.08); playTone(783.99, 0.24, 'triangle', 0.2, 0.09); }
+      };
+
+      function el(id) { return document.getElementById(id); }
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp; }
+        return copy;
+      }
+      function escapeHTML(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function swatchHTML(color) { return '<span class="swatch" style="background:' + color + ';"></span>'; }
+
+      // ===================================================================
+      // 3. PART 1 DATASETS (CH 20–21: PETROLEUM, POLLUTION & IUPAC NAMING)
+      // ===================================================================
+      const PETROLEUM_CARDS = [
+        { lead: 'Hydrocarbons & Fossil fuels', promptHTML: '<div class="tile-question">What is a <strong>hydrocarbon</strong>, and what is the main component of natural gas?</div>', summary: 'Definition of hydrocarbon & natural gas', answer: 'Compound of ONLY hydrogen and carbon; main component of natural gas is methane (CH₄)', wrongs: ['Compound of carbon, hydrogen and oxygen; main component is ethane', 'Mixture of coal and water; main component is CO₂', 'Any liquid fuel; main component is propane'], fact: 'Remember the word ONLY: hydrocarbons contain ONLY H and C atoms! Natural gas is mainly methane (CH₄).' },
+        { lead: 'Origins of fossil fuels', promptHTML: '<div class="tile-question">Compare the origins of <strong>coal</strong> vs <strong>petroleum and natural gas</strong>:</div>', summary: 'Origin of coal vs petroleum/natural gas', answer: 'Coal: ancient plant remains • Petroleum & natural gas: ancient marine organisms', wrongs: ['Coal: marine organisms • Petroleum & natural gas: ancient plants', 'All three formed from volcanic lava', 'Petroleum formed from dinosaurs only'], fact: 'Coal comes from ancient land plants; petroleum & natural gas come from ancient marine organisms (planktons & algae).' },
+        { lead: 'Fractional distillation principle', promptHTML: '<div class="tile-question">What physical property allows petroleum to be separated into fractions inside a <strong>fractionating tower</strong>?</div>', summary: 'Basis of fractional distillation of petroleum', answer: 'Different boiling point ranges of the hydrocarbon components', wrongs: ['Different colours of the fractions', 'Different chemical reactions with oxygen', 'Different solubilities in water'], fact: 'The tower is hotter at the bottom and cooler at the top; vapours condense on trays at levels matching their b.p. ranges.' },
+        { lead: 'Lowest b.p. fraction (Top)', promptHTML: '<div class="tile-question">Which petroleum fraction has the <strong>LOWEST boiling point range (below 40 °C, C<sub>1</sub>–C<sub>4</sub>)</strong> and is collected at the top?</div>', summary: 'Top fraction (< 40 °C, C₁–C₄)', answer: 'Refinery gas (used as LPG fuel & chemical feedstock)', wrongs: ['Petrol (40–170 °C)', 'Kerosene (170–250 °C)', 'Bitumen (> 350 °C)'], fact: 'Refinery gas (C₁–C₄, < 40 °C) is collected as a gas at the top of the tower for bottled LPG and making chemicals.' },
+        { lead: 'Naphtha in Hong Kong', promptHTML: '<div class="tile-question">Which petroleum fraction (<strong>C<sub>5</sub>–C<sub>10</sub>, 40–170 °C</strong>) is the raw material for manufacturing <strong>town gas</strong> in Hong Kong and petrochemicals?</div>', summary: 'Fraction used for town gas & petrochemicals', answer: 'Naphtha', wrongs: ['Kerosene', 'Diesel oil', 'Bitumen'], fact: 'Petrol (for cars) and Naphtha (for HK town gas & petrochemicals/plastics) are both in the C₅–C₁₀ (40–170 °C) range.' },
+        { lead: 'Kerosene vs Diesel oil', promptHTML: '<div class="tile-question">Match <strong>kerosene (C<sub>11</sub>–C<sub>14</sub>)</strong> and <strong>diesel oil (C<sub>14</sub>–C<sub>25</sub>)</strong> to their main transport uses:</div>', summary: 'Uses of kerosene vs diesel oil', answer: 'Kerosene: aircraft jet fuel • Diesel oil: buses, lorries & heavy vehicles', wrongs: ['Kerosene: buses & lorries • Diesel oil: aircraft jet fuel', 'Kerosene: surfacing roads • Diesel oil: bottled LPG', 'Both are used only for making candles'], fact: 'Kerosene (170–250 °C) → jet fuel & domestic stoves; Diesel oil (250–350 °C) → heavy vehicles, trains, generators.' },
+        { lead: 'Heavy fractions (> 350 °C)', promptHTML: '<div class="tile-question">How is the heavy non-volatile residue (> 350 °C, C<sub>25</sub>+) separated into <strong>fuel oil, lubricating oils/waxes, and bitumen</strong> without decomposing?</div>', summary: 'Separating heavy residue (> 350 °C)', answer: 'By a vacuum distillation column (reduces boiling points under low pressure)', wrongs: ['By filtration through sand', 'By electrolysis of molten bitumen', 'By heating to 2000 °C in open air'], fact: 'Vacuum distillation lowers pressure so heavy fractions (fuel oil, lubricating oils/waxes, bitumen) boil at lower temperatures without cracking.' },
+        { lead: 'Uses of Fuel oil, Wax & Bitumen', promptHTML: '<div class="tile-question">Which fraction is used for <strong>surfacing roads and waterproofing roofs</strong>?</div>', summary: 'Fraction for surfacing roads', answer: 'Bitumen (non-volatile residue)', wrongs: ['Fuel oil (used for large ships & power stations)', 'Lubricating oils & waxes (engines & candles)', 'Diesel oil (buses & lorries)'], fact: 'Bottom 3 heavy fractions: Fuel oil (ships/power stations) • Lubricating oils & waxes (machines/candles) • Bitumen (roads/roofs).' },
+        { lead: 'Property trends down the tower', promptHTML: '<div class="tile-question">Moving DOWN the fractionating tower (increasing carbon chain length &amp; b.p.), how do <strong>viscosity, volatility, and flammability</strong> change?</div>', summary: 'Trends down fractionating tower', answer: 'Viscosity INCREASES • Volatility DECREASES • Flammability DECREASES', wrongs: ['Viscosity DECREASES • Volatility INCREASES • Flammability INCREASES', 'Viscosity INCREASES • Volatility INCREASES • Flammability DECREASES', 'All three remain unchanged'], fact: 'Larger molecules → stronger van der Waals’ forces → higher b.p., higher viscosity, darker colour, lower volatility, lower flammability, sootier flame!' },
+        { lead: 'Flame sootiness trend', promptHTML: '<div class="tile-question">Why do heavier petroleum fractions (higher boiling point) burn with a <strong>more luminous and sootier flame</strong>?</div>', summary: 'Why heavy fractions burn sootier', answer: 'Higher carbon content makes complete combustion harder → more unburnt carbon (soot)', wrongs: ['They contain more water vapour', 'They react with nitrogen to make black smoke', 'They have lower boiling points'], fact: 'Higher C:H ratio requires more O₂ per molecule → more incomplete combustion → yellow/orange luminous sooty flame.' }
+      ];
+
+      const POLLUTION_CARDS = [
+        { lead: 'Greenhouse effect vs Global warming', promptHTML: '<div class="tile-question">What is the difference between the natural <strong>greenhouse effect</strong> and <strong>global warming</strong>?</div>', summary: 'Greenhouse effect vs global warming', answer: 'Greenhouse effect naturally keeps Earth warm; global warming is the ENHANCED greenhouse effect from excess CO₂/greenhouse gases', wrongs: ['Greenhouse effect is caused only by SO₂; global warming is caused by acid rain', 'They are completely unrelated phenomena', 'Global warming cools the polar ice caps'], fact: 'Key greenhouse gases: CO₂, CH₄, H₂O vapour, N₂O, O₃, CFCs. Excess CO₂ from burning fossil fuels enhances warming → melting ice caps, sea-level rise.' },
+        { lead: 'Carbon monoxide (CO)', promptHTML: '<div class="tile-question">Why is <strong>carbon monoxide (CO)</strong> from incomplete combustion of car fuel so dangerous?</div>', summary: 'Toxicity mechanism of CO', answer: 'Binds to haemoglobin (~200× more strongly than O₂), reducing blood’s oxygen-carrying capacity', wrongs: ['Dissolves in rain to form strong nitric acid', 'Reacts with limestone statues directly', 'Destroys the ozone layer immediately'], fact: 'CO is colourless, odourless and poisonous — binds tightly to haemoglobin causing dizziness, unconsciousness, or death.' },
+        { lead: 'Sulphur dioxide (SO₂)', promptHTML: '<div class="tile-question">What is the main source of <strong>sulphur dioxide (SO<sub>2</sub>)</strong> air pollution, and what acid does it form in rainwater?</div>', summary: 'Source & acid rain from SO₂', answer: 'Burning sulphur-containing coal/diesel → forms sulphurous acid (H₂SO₃) & sulphuric acid (H₂SO₄)', wrongs: ['Reaction of N₂ + O₂ in engines → forms nitric acid', 'Complete combustion of methane → forms carbonic acid', 'Evaporation of sea water → forms hydrochloric acid'], fact: 'S + O₂ → SO₂; SO₂ + H₂O ⇌ H₂SO₃ (oxidizes in air to H₂SO₄). Irritates eyes & respiratory system.' },
+        { lead: 'Nitrogen oxides (NOₓ)', promptHTML: '<div class="tile-question">How are <strong>nitrogen oxides (NO and NO<sub>2</sub>)</strong> formed inside car engines and power plants?</div>', summary: 'Formation of NO and NO₂ in engines', answer: 'High temperature causes N₂ and O₂ in air to combine (N₂ + O₂ → 2NO; 2NO + O₂ → 2NO₂)', wrongs: ['Nitrogen fuel is added to petrol tanks', 'Carbon monoxide turns into NO₂ directly', 'Burning plastic bags inside engines'], fact: 'At very high temperatures, unreactive N₂ reacts with O₂ in air → NO → brown acidic NO₂ (causes acid rain & photochemical smog).' },
+        { lead: 'Photochemical smog', promptHTML: '<div class="tile-question">Which TWO air pollutants react under <strong>UV sunlight</strong> to produce <strong>photochemical smog</strong>?</div>', summary: 'Cause of photochemical smog', answer: 'Nitrogen oxides (NOₓ) and unburnt hydrocarbons', wrongs: ['Carbon dioxide and water vapour', 'Sulphur dioxide and carbon monoxide', 'Nitrogen gas and argon'], fact: 'Unburnt hydrocarbons (some carcinogenic) + NOₓ + UV sunlight → photochemical smog!' },
+        { lead: 'Acid rain pH definition', promptHTML: '<div class="tile-question">Normal unpolluted rainwater has a pH of about <strong>5.6</strong> (due to dissolved CO<sub>2</sub>). Rainwater is classified as <strong>acid rain</strong> when:</div>', summary: 'pH definition of acid rain', answer: 'pH < 5.6 (caused mainly by dissolved SO₂ and NO₂)', wrongs: ['pH < 7.0 (any pH below 7)', 'pH > 7.0', 'pH = 5.6 exactly'], fact: 'Classic HKDSE exam point! Normal rain is already ~pH 5.6 (H₂CO₃), so acid rain is strictly pH < 5.6 (from SO₂ & NOₓ).' },
+        { lead: 'Suspended particulates (RSP)', promptHTML: '<div class="tile-question">What are <strong>respirable suspended particulates (RSP)</strong>, and what is their main source?</div>', summary: 'RSP definition & source', answer: 'Tiny soot/smoke particles (< 10 μm) from incomplete combustion (diesel vehicles/power plants) that enter lungs', wrongs: ['Dissolved acid gases from car exhausts', 'Large gravel stones from quarries', 'Nitrogen gas bubbles from catalytic converters'], fact: 'RSP (< 10 μm) penetrate deep into lungs causing respiratory & cardiovascular diseases, and reduce visibility.' },
+        { lead: 'Catalytic converter reactions', promptHTML: '<div class="tile-question">A car’s <strong>catalytic converter</strong> (Pt / Rh catalyst) converts toxic <strong>CO, NO<sub>x</sub>, and unburnt hydrocarbons</strong> into which harmless gases?</div>', summary: 'Products of catalytic converter', answer: 'Carbon dioxide (CO₂), nitrogen (N₂), and water vapour (H₂O)', wrongs: ['Oxygen (O₂), sulphur (S), and methane (CH₄)', 'Sulphur dioxide (SO₂) and ammonia (NH₃)', 'Hydrogen (H₂) and carbon (soot)'], fact: '2CO + 2NO → 2CO₂ + N₂; 2CO + O₂ → 2CO₂; CₓHᵧ + O₂ → CO₂ + H₂O. Must use UNLEADED petrol (lead poisons Pt/Rh)!' },
+        { lead: 'Catalytic converter limitation', promptHTML: '<div class="tile-question">Which pollutant can a car’s catalytic converter <strong>NOT</strong> remove?</div>', summary: 'Pollutant NOT removed by catalytic converter', answer: 'Sulphur dioxide (SO₂) and suspended particulates (nor CO₂)', wrongs: ['Carbon monoxide (CO)', 'Nitrogen monoxide (NO)', 'Unburnt hydrocarbons'], fact: 'Catalytic converters convert CO, NOₓ and unburnt hydrocarbons — they do NOT remove SO₂, particulates, or greenhouse CO₂!' },
+        { lead: 'Flue gas desulphurization (Scrubber)', promptHTML: '<div class="tile-question">How do power plants remove acidic <strong>SO<sub>2</sub></strong> from flue gases using a <strong>scrubber</strong>?</div>', summary: 'How flue gas scrubbers remove SO₂', answer: 'Spray with alkaline Ca(OH)₂(aq) or react with CaO(s) → forms solid CaSO₃ (then CaSO₄)', wrongs: ['Pass through a Pt/Rh catalytic converter', 'Freeze the flue gas to −200 °C', 'Pass through an electrostatic precipitator'], fact: 'Ca(OH)₂(aq) + SO₂(g) → CaSO₃(s) + H₂O(l) (or CaO + SO₂ → CaSO₃), neutralizing acidic SO₂!' },
+        { lead: 'Electrostatic precipitator', promptHTML: '<div class="tile-question">What pollutant does an <strong>electrostatic precipitator</strong> remove in coal-fired power plants, and how?</div>', summary: 'Function of electrostatic precipitator', answer: 'Smoke / suspended particulates — charged negatively by a grid, then attracted to positively charged plates', wrongs: ['Sulphur dioxide — neutralized by limewater', 'Carbon monoxide — oxidized by Pt catalyst', 'Carbon dioxide — dissolved in cold water'], fact: 'Negatively charged wire grid charges particulates (−), which stick to positively charged collecting plates (+).' }
+      ];
+
+      const SERIES_CLASS_CARDS = [
+        { formulaHTML: 'C<sub>4</sub>H<sub>10</sub>', plain: 'C₄H₁₀', sub: 'Butane (CₙH₂ₙ₊₂)', cls: 'alkane', rule: 'ALKANE — fits CₙH₂ₙ₊₂ (4×2 + 2 = 10); saturated hydrocarbon with C–C single bonds only.' },
+        { formulaHTML: 'CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>', plain: 'CH₃CH(CH₃)CH₃', sub: 'Methylpropane', cls: 'alkane', rule: 'ALKANE — C₄H₁₀ branched alkane; all C–C and C–H single bonds.' },
+        { formulaHTML: 'C<sub>6</sub>H<sub>14</sub>', plain: 'C₆H₁₄', sub: 'Hexane (CₙH₂ₙ₊₂)', cls: 'alkane', rule: 'ALKANE — fits CₙH₂ₙ₊₂ (6×2 + 2 = 14); liquid alkane at r.t.p.' },
+        { formulaHTML: 'CH<sub>2</sub>=CH<sub>2</sub>', plain: 'CH₂=CH₂', sub: 'Ethene (CₙH₂ₙ)', cls: 'alkene', rule: 'ALKENE — contains a C=C double bond functional group; unsaturated hydrocarbon.' },
+        { formulaHTML: 'CH<sub>3</sub>CH=CHCH<sub>3</sub>', plain: 'CH₃CH=CHCH₃', sub: 'But-2-ene (C₄H₈)', cls: 'alkene', rule: 'ALKENE — fits CₙH₂ₙ with one C=C double bond at C2.' },
+        { formulaHTML: 'CH<sub>2</sub>=CHCH<sub>3</sub>', plain: 'CH₂=CHCH₃', sub: 'Propene (C₃H₆)', cls: 'alkene', rule: 'ALKENE — unsaturated hydrocarbon with C=C functional group.' },
+        { formulaHTML: 'CH<sub>3</sub>OH', plain: 'CH₃OH', sub: 'Methanol (CₙH₂ₙ₊₁OH)', cls: 'alkanol', rule: 'ALKANOL — contains the hydroxyl (–OH) functional group.' },
+        { formulaHTML: 'CH<sub>3</sub>CH<sub>2</sub>OH', plain: 'CH₃CH₂OH', sub: 'Ethanol', cls: 'alkanol', rule: 'ALKANOL — fits CₙH₂ₙ₊₁OH with hydroxyl (–OH) functional group.' },
+        { formulaHTML: 'CH<sub>3</sub>CH(OH)CH<sub>3</sub>', plain: 'CH₃CH(OH)CH₃', sub: 'Propan-2-ol', cls: 'alkanol', rule: 'ALKANOL — hydroxyl (–OH) group attached to C2 of a 3-carbon chain.' },
+        { formulaHTML: 'HCOOH', plain: 'HCOOH', sub: 'Methanoic acid (n = 0)', cls: 'acid', rule: 'ALKANOIC ACID — first member of CₙH₂ₙ₊₁COOH (n = 0), contains carboxyl (–COOH) group.' },
+        { formulaHTML: 'CH<sub>3</sub>COOH', plain: 'CH₃COOH', sub: 'Ethanoic acid', cls: 'acid', rule: 'ALKANOIC ACID — contains the carboxyl (–COOH) functional group (2 carbons total!).' },
+        { formulaHTML: 'CH<sub>3</sub>CH<sub>2</sub>COOH', plain: 'CH₃CH₂COOH', sub: 'Propanoic acid', cls: 'acid', rule: 'ALKANOIC ACID — 3-carbon chain including the –COOH carbon (always C1!).' }
+      ];
+
+      const IUPAC_CARDS = [
+        { lead: 'Homologous series definition', promptHTML: '<div class="tile-question">In any <strong>homologous series</strong>, adjacent members differ from each other by which structural unit?</div>', summary: 'Difference between successive homologues', answer: 'A –CH₂– unit (same general formula, similar chemical properties, gradual physical change)', wrongs: ['A –CH₃ unit', 'One carbon atom only', 'An –OH group'], fact: 'All members share the same general formula & functional group, differ by –CH₂–, and show gradual increase in b.p. with chain length.' },
+        { lead: 'Carbon chain prefixes (1–8)', promptHTML: '<div class="tile-question">Which list correctly gives the IUPAC prefixes for <strong>1, 2, 3, 4, 5, 6, 7, 8</strong> carbon atoms?</div>', summary: 'IUPAC prefixes C1 to C8', answer: 'meth-, eth-, prop-, but-, pent-, hex-, hept-, oct-', wrongs: ['mono-, di-, tri-, tetra-, pent-, hex-, hept-, oct-', 'meth-, eth-, but-, prop-, pent-, hex-, oct-, hept-', 'eth-, meth-, prop-, but-, pent-, hex-, hept-, oct-'], fact: 'Memorise C1–C8 cold: meth (1), eth (2), prop (3), but (4), pent (5), hex (6), hept (7), oct (8)!' },
+        { lead: 'General formulas', promptHTML: '<div class="tile-question">What are the general formulas of <strong>alkanes, alkenes, alkanols, and alkanoic acids</strong>?</div>', summary: '4 general formulas', answer: 'Alkanes: CₙH₂ₙ₊₂ • Alkenes: CₙH₂ₙ • Alkanols: CₙH₂ₙ₊₁OH • Alkanoic acids: CₙH₂ₙ₊₁COOH', wrongs: ['Alkanes: CₙH₂ₙ • Alkenes: CₙH₂ₙ₊₂ • Alkanols: CₙH₂ₙOH • Acids: CₙH₂ₙCOOH', 'Alkanes: CₙH₂ₙ₊₂ • Alkenes: CₙH₂ₙ₋₂ • Alkanols: CₙH₂ₙ₊₂O • Acids: CₙH₂ₙO', 'All four have the general formula CₙH₂ₙ'], fact: 'Note: for alkanoic acids CₙH₂ₙ₊₁COOH, n starts at 0 (HCOOH = methanoic acid); for alkenes CₙH₂ₙ, n starts at 2 (ethene).' },
+        { lead: 'Physical state of alkanes at r.t.p.', promptHTML: '<div class="tile-question">At room temperature and pressure (r.t.p.), which straight-chain alkanes are <strong>gases, liquids, and solids</strong>?</div>', summary: 'States of alkanes at r.t.p.', answer: 'C₁–C₄: gases • C₅–C₁₇: liquids • C₁₈ and above: waxy solids', wrongs: ['C₁–C₂: gases • C₃–C₁₀: liquids • C₁₁+: solids', 'C₁–C₈: gases • C₉–C₂₀: liquids • C₂₁+: solids', 'All alkanes are liquids at r.t.p.'], fact: 'As carbon chain lengthens, VDW forces increase: C₁–C₄ gases → C₅–C₁₇ oily liquids → C₁₈+ waxy solids.' },
+        { lead: 'Naming branched alkanes', promptHTML: '<div class="tile-question">What is the systematic IUPAC name of <strong>CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></strong>?</div>', summary: 'IUPAC name of CH₃CH(CH₃)CH₂CH₃', answer: '2-methylbutane (or methylbutane)', wrongs: ['3-methylbutane', '2-ethylpropane', 'pentane'], fact: 'Longest chain = 4 carbons (butane). Number from the end giving the methyl group the LOWEST locant → C2 (NOT C3!).' },
+        { lead: 'Alphabetical order rule', promptHTML: '<div class="tile-question">When naming <strong>CH<sub>3</sub>CH(Br)CH(CH<sub>3</sub>)CH<sub>3</sub></strong>, which substituent is written FIRST in the IUPAC name?</div>', summary: 'Alphabetical rule: bromo vs methyl', answer: 'bromo- comes before methyl- → 2-bromo-3-methylbutane', wrongs: ['methyl- comes before bromo- → 3-methyl-2-bromobutane', 'Whichever substituent has the larger mass comes first', 'Substituents are listed from right to left'], fact: 'List different substituents in ALPHABETICAL order (ignoring multiplying prefixes like di-, tri-). For tied locants, first alphabetically gets the lower number!' },
+        { lead: 'Naming alkenes', promptHTML: '<div class="tile-question">What is the IUPAC name of <strong>CH<sub>3</sub>CH=CHCH<sub>2</sub>CH<sub>3</sub></strong>?</div>', summary: 'IUPAC name of CH₃CH=CHCH₂CH₃', answer: 'pent-2-ene', wrongs: ['pent-3-ene', '2-methylbut-1-ene', 'pent-2-ane'], fact: 'Longest chain containing C=C has 5 carbons (pent-). Number from the end closest to C=C → C2 (pent-2-ene, NOT pent-3-ene!).' },
+        { lead: 'Naming alkanols', promptHTML: '<div class="tile-question">What is the IUPAC name of <strong>(CH<sub>3</sub>)<sub>3</sub>COH</strong> (i.e. CH<sub>3</sub>C(CH<sub>3</sub>)(OH)CH<sub>3</sub>)?</div>', summary: 'IUPAC name of (CH₃)₃COH', answer: '2-methylpropan-2-ol', wrongs: ['butan-2-ol', '2-methylpropan-1-ol', 'trimethylmethanol'], fact: 'Longest chain bearing –OH has 3 carbons (propan-2-ol) with a methyl substituent at C2 → 2-methylpropan-2-ol.' },
+        { lead: 'Naming alkanoic acids', promptHTML: '<div class="tile-question">In naming <strong>CH<sub>3</sub>CH(CH<sub>3</sub>)COOH</strong>, which carbon is numbered <strong>C1</strong>, and what is its IUPAC name?</div>', summary: 'IUPAC name of CH₃CH(CH₃)COOH', answer: 'The –COOH carbon is ALWAYS C1 → 2-methylpropanoic acid (or methylpropanoic acid)', wrongs: ['The –CH₃ end is C1 → 2-methylpropanoic-3-acid', 'The –COOH carbon is not counted → 1-methylethanoic acid', 'butanoic acid'], fact: 'Never forget to INCLUDE the –COOH carbon in the longest chain, and it is ALWAYS C1 (no locant needed for -oic acid)!' }
+      ];
+
+      // ===================================================================
+      // 4. PART 2 DATASETS (CH 22–23: REACTIONS, CRACKING & POLYMERS)
+      // ===================================================================
+      const ALKANE_SUB_CARDS = [
+        { lead: 'Alkane + Halogen condition', promptHTML: '<div class="tile-question">What condition is essential for an <strong>alkane</strong> (e.g. methane) to react with <strong>Cl<sub>2</sub> or Br<sub>2</sub></strong>?</div>', summary: 'Condition for alkane substitution', answer: 'UV light, diffused sunlight, or heat (NO reaction in the dark!)', wrongs: ['Room temperature in complete darkness', 'Acidified potassium permanganate catalyst', 'Electrolysis in aqueous solution'], fact: 'UV light / heat provides energy to break the Cl–Cl / Br–Br bond into free radicals (initiation).' },
+        { lead: 'Alkane + Br₂ / Cl₂ observation', promptHTML: '<div class="tile-question">What is observed when <strong>hexane</strong> is shaken with <strong>orange Br<sub>2</sub> in organic solvent</strong> under sunlight / UV light?</div>', summary: 'Observation: alkane + Br₂ under UV', answer: 'Orange/reddish-brown colour decolourizes SLOWLY and steamy fumes of HBr(g) form', wrongs: ['Decolourizes immediately with no fumes', 'Turns purple immediately', 'Forms a white precipitate'], fact: 'Substitution of alkanes is SLOW under UV light and produces steamy acidic fumes (HCl or HBr)!' },
+        { lead: 'Product mixture in substitution', promptHTML: '<div class="tile-question">When methane reacts with chlorine under UV light, which product predominates if <strong>CH<sub>4</sub> is in excess</strong> vs if <strong>Cl<sub>2</sub> is in excess</strong>?</div>', summary: 'Excess CH₄ vs excess Cl₂ products', answer: 'Excess CH₄ → CH₃Cl (chloromethane) • Excess Cl₂ → CCl₄ (tetrachloromethane)', wrongs: ['Excess CH₄ → CCl₄ • Excess Cl₂ → CH₃Cl', 'Both give pure CH₃Cl only', 'Both give ethene (C₂H₄)'], fact: 'Substitution forms a mixture (CH₃Cl, CH₂Cl₂, CHCl₃, CCl₄ + HCl); excess CH₄ favours CH₃Cl, excess Cl₂ favours CCl₄.' },
+        { lead: 'Step 1: Initiation', promptHTML: '<div class="tile-question">What happens during the <strong>Initiation</strong> step of free radical substitution (CH<sub>4</sub> + Cl<sub>2</sub>)?</div>', summary: 'Initiation step of substitution', answer: 'Cl₂ splits under UV light into two reactive chlorine free radicals (Cl₂ → 2Cl•)', wrongs: ['CH₄ splits into C and 2H₂', 'Two Cl• radicals combine to form Cl₂', 'Cl• reacts with CH₄ to form HCl'], fact: 'A free radical (e.g. Cl•, •CH₃) is an atom/group with an unpaired electron — very reactive and short-lived!' },
+        { lead: 'Step 2: Propagation', promptHTML: '<div class="tile-question">Which pair of equations represents the <strong>Propagation</strong> (chain reaction) steps for CH<sub>4</sub> + Cl<sub>2</sub> → CH₃Cl + HCl?</div>', summary: 'Propagation equations', answer: 'Cl• + CH₄ → •CH₃ + HCl  AND  •CH₃ + Cl₂ → CH₃Cl + Cl•', wrongs: ['Cl₂ → 2Cl•  AND  2Cl• → Cl₂', '•CH₃ + Cl• → CH₃Cl  AND  •CH₃ + •CH₃ → C₂H₆', 'CH₄ + Cl₂ → C + 4HCl'], fact: 'In propagation, a free radical reacts with a molecule to form a new molecule AND regenerate a free radical (sustaining the chain!).' },
+        { lead: 'Step 3: Termination & Trace Ethane', promptHTML: '<div class="tile-question">How does the free radical substitution mechanism explain why trace amounts of <strong>ethane (C<sub>2</sub>H<sub>6</sub>)</strong> are found in the reaction of CH<sub>4</sub> + Cl<sub>2</sub>?</div>', summary: 'Why trace C₂H₆ forms in CH₄ + Cl₂', answer: 'Termination step: two methyl radicals combine (•CH₃ + •CH₃ → C₂H₆)', wrongs: ['Two methane molecules join directly', 'Initiation splits Cl₂ into ethane', 'Ethane is an impurity in chlorine'], fact: 'Termination happens whenever TWO free radicals collide and combine (Cl•+Cl•, •CH₃+Cl•, or •CH₃+•CH₃ → C₂H₆)!' }
+      ];
+
+      const CRACK_ALKENE_CARDS = [
+        { lead: 'Purpose of cracking', promptHTML: '<div class="tile-question">What are the <strong>TWO main industrial purposes</strong> of cracking heavy petroleum fractions?</div>', summary: '2 purposes of cracking', answer: '1. Produce extra petrol (high demand)  •  2. Produce alkenes (e.g. ethene) for petrochemicals/plastics', wrongs: ['1. Make bitumen for roads  •  2. Remove sulphur dioxide', '1. Increase boiling points  •  2. Convert alkenes into crude oil', '1. Make natural gas  •  2. Produce oxygen gas'], fact: 'Heavy fractions (low demand) are cracked in the absence of air → smaller alkanes (extra petrol) + alkenes (for plastics)!' },
+        { lead: 'Cracking catalyst & conditions', promptHTML: '<div class="tile-question">In the laboratory cracking of liquid paraffin, what <strong>catalyst</strong> is heated strongly in the boiling tube?</div>', summary: 'Lab cracking catalyst', answer: 'Aluminium oxide (Al₂O₃) or broken unglazed porcelain (pumice stones)', wrongs: ['Platinum / rhodium honeycomb', 'Concentrated sulphuric acid', 'Calcium oxide (quicklime)'], fact: 'Heat the Al₂O₃ / broken porcelain catalyst strongly FIRST, then heat the paraffin-soaked mineral wool occasionally (absence of air).' },
+        { lead: 'Cracking lab safety', promptHTML: '<div class="tile-question">At the end of the lab cracking experiment (collecting gas over water), what MUST you do BEFORE stopping heating?</div>', summary: 'Cracking suck-back precaution', answer: 'Remove the delivery tube from the water first to prevent suck-back cracking the hot tube', wrongs: ['Pour cold water directly into the boiling tube', 'Blow air into the delivery tube', 'Light the paraffin inside the tube'], fact: 'Classic HKDSE lab safety! Removing the delivery tube first prevents cold water from being sucked back into the hot boiling tube.' },
+        { lead: 'Balancing cracking equations', promptHTML: '<div class="tile-question">Decane (C<sub>10</sub>H<sub>22</sub>) is cracked to give <strong>octane (C<sub>8</sub>H<sub>18</sub>)</strong> and one other hydrocarbon X. What is X?</div>', summary: 'C₁₀H₂₂ → C₈H₁₈ + X', answer: 'Ethene (C₂H₄)', wrongs: ['Ethane (C₂H₆)', 'Propene (C₃H₆)', 'Methane (CH₄)'], fact: 'Conserve C and H atoms: C: 10 − 8 = 2; H: 22 − 18 = 4 → C₂H₄ (ethene)!' },
+        { lead: 'Alkene + Br₂ in organic solvent', promptHTML: '<div class="tile-question">What is observed when <strong>ethene / cyclohexene</strong> is shaken with <strong>Br<sub>2</sub> in organic solvent in the dark</strong>?</div>', summary: 'Alkene + Br₂ (in dark)', answer: 'Orange / reddish-brown bromine solution decolourizes IMMEDIATELY (no steamy fumes)', swatch: '#f97316', wrongs: ['No observable change in the dark', 'Decolourizes slowly with steamy HBr fumes', 'Turns from colourless to purple'], fact: 'Addition across C=C occurs rapidly at room temperature in the dark: CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br (1,2-dibromoethane, colourless).' },
+        { lead: 'Alkene + Acidified KMnO₄', promptHTML: '<div class="tile-question">What is observed when an <strong>alkene</strong> (e.g. ethene) is shaken with <strong>acidified potassium permanganate solution</strong>?</div>', summary: 'Alkene + acidified KMnO₄(aq)', answer: 'Purple solution decolourizes IMMEDIATELY (turns colourless), forming a diol', swatch: '#a855f7', wrongs: ['No observable change', 'Turns from colourless to orange', 'Forms a brown gas'], fact: 'Acidified KMnO₄(aq) turns from PURPLE to COLOURLESS immediately! Ethene forms ethane-1,2-diol (HO–CH₂–CH₂–OH).' },
+        { lead: 'Distinguishing alkane vs alkene', promptHTML: '<div class="tile-question">Which TWO chemical tests reliably distinguish between <strong>hexane</strong> (alkane) and <strong>hex-1-ene</strong> (alkene)?</div>', summary: '2 tests distinguishing alkane vs alkene', answer: '1. Br₂ in organic solvent (in the dark)  •  2. Acidified KMnO₄(aq)', wrongs: ['1. Dilute HCl  •  2. Limewater', '1. Glowing splint  •  2. Dry CoCl₂ paper', '1. Br₂ under UV light only  •  2. Water'], fact: 'Both tests give IMMEDIATE decolourization with alkenes and NO observable change with alkanes (keep Br₂ test in the dark!).' },
+        { lead: 'Alkene vs Alkane flame', promptHTML: '<div class="tile-question">Why does <strong>hex-1-ene (C<sub>6</sub>H<sub>12</sub>)</strong> burn with a sootier flame than <strong>hexane (C<sub>6</sub>H<sub>14</sub>)</strong>?</div>', summary: 'Why alkenes burn sootier than alkanes', answer: 'Hex-1-ene has a higher carbon-to-hydrogen mass ratio → more incomplete combustion (soot)', wrongs: ['Hex-1-ene has a higher boiling point', 'Hex-1-ene cannot react with oxygen', 'Hexane contains oxygen atoms'], fact: 'Alkenes (CₙH₂ₙ) always have a higher % by mass of carbon than alkanes (CₙH₂ₙ₊₂) of the same carbon number.' }
+      ];
+
+      const ALK_VS_ENE_CARDS = [
+        { item: 'Decolourizes orange Br₂ in organic solvent IMMEDIATELY in the dark', cls: 'alkene', rule: 'ALKENE — C=C undergoes rapid addition with Br₂ at r.t.p. in the dark!' },
+        { item: 'Decolourizes purple acidified KMnO₄(aq) IMMEDIATELY', cls: 'alkene', rule: 'ALKENE — C=C reacts rapidly with acidified KMnO₄(aq) to form a colourless diol.' },
+        { item: 'Undergoes substitution with Cl₂ ONLY under UV light / heat, giving steamy HCl fumes', cls: 'alkane', rule: 'ALKANE — saturated C–C/C–H single bonds undergo slow free radical substitution under UV light.' },
+        { item: 'Shows NO observable change with acidified KMnO₄(aq)', cls: 'alkane', rule: 'ALKANE — unreactive saturated hydrocarbon; does not react with acidified KMnO₄(aq).' },
+        { item: 'Shows NO observable change with Br₂ in organic solvent in the dark', cls: 'alkane', rule: 'ALKANE — needs UV light or heat to initiate substitution with Br₂.' },
+        { item: 'Can undergo addition polymerization to form long-chain plastics', cls: 'alkene', rule: 'ALKENE — monomers MUST contain a C=C double bond to undergo addition polymerization!' },
+        { item: 'Contains ONLY C–C and C–H single bonds (saturated hydrocarbon)', cls: 'alkane', rule: 'ALKANE — general formula CₙH₂ₙ₊₂, saturated.' },
+        { item: 'Burns completely in excess O₂ to produce CO₂ and H₂O', cls: 'both', rule: 'BOTH — all hydrocarbons burn completely in excess O₂ to form CO₂ and H₂O!' },
+        { item: 'General formula is CₙH₂ₙ (n ≥ 2) and is an unsaturated hydrocarbon', cls: 'alkene', rule: 'ALKENE — contains a C=C double bond (unsaturated).' },
+        { item: 'Product of addition with Br₂ is a dibromoalkane (e.g. 1,2-dibromoethane) with NO HBr fumes', cls: 'alkene', rule: 'ALKENE — addition joins both Br atoms across C=C, so no HBr by-product forms!' }
+      ];
+
+      const POLYMER_CARDS = [
+        { lead: 'Addition polymerization definition', promptHTML: '<div class="tile-question">Which feature is TRUE for every <strong>addition polymerization</strong> reaction?</div>', summary: 'Feature of addition polymerization', answer: 'Monomers with C=C join repeatedly with NO small molecules eliminated (same empirical formula)', wrongs: ['Water molecules (H₂O) are eliminated at each link', 'Saturated alkanes act directly as monomers', 'Cross-links form so the plastic cannot melt'], fact: 'Addition polymerization requires C=C monomers, has 100% atom economy, and forms thermoplastics.' },
+        { lead: 'Repeating unit vs Polymer formula', promptHTML: '<div class="tile-question">What is the difference between drawing the <strong>repeating unit</strong> vs the <strong>structural formula</strong> of polyethene?</div>', summary: 'Repeating unit vs polymer structure', answer: 'Repeating unit: –[CH₂–CH₂]– (NO "n") • Polymer formula: –[CH₂–CH₂]ₙ– (WITH "n")', wrongs: ['Repeating unit has a C=C double bond; polymer has C–C', 'Repeating unit has "n"; polymer has no brackets', 'They are drawn with no open bonds at the ends'], fact: 'Classic HKDSE mark-loss trap! Repeating unit NEVER has "n" outside the brackets, and MUST show the two open end bonds (and C–C single bond, not C=C!).' },
+        { lead: 'Thermoplastics explained', promptHTML: '<div class="tile-question">Why do all five addition polymers (PE, PP, PVC, PS, Perspex) <strong>soften on heating</strong> and allow remoulding?</div>', summary: 'Why thermoplastics soften on heating', answer: 'Polymer chains are held together only by weak van der Waals’ forces (no cross-links)', wrongs: ['Strong covalent bonds between chains break easily', 'They contain ionic bonds', 'They are low-boiling liquids'], fact: 'Thermoplastics have separate long chains held by weak VDW forces → heat lets chains slide past each other.' },
+        { lead: 'LDPE vs HDPE', promptHTML: '<div class="tile-question">Compare the properties and uses of <strong>LDPE</strong> vs <strong>HDPE</strong> (both made from ethene):</div>', summary: 'LDPE vs HDPE uses', answer: 'LDPE: flexible (food wrap, plastic bags) • HDPE: rigid, higher m.p. (chemical bottles, buckets)', wrongs: ['LDPE: rigid (buckets) • HDPE: soft film (food wrap)', 'LDPE is made from propene; HDPE from ethene', 'Both melt only above 500 °C'], fact: 'LDPE (m.p. ~105 °C, flexible) → wrap/bags; HDPE (m.p. ~135 °C, rigid) → bottles/buckets/boxes.' },
+        { lead: 'Polypropene (PP)', promptHTML: '<div class="tile-question">What is the monomer and repeating unit of <strong>polypropene (PP)</strong> (used for ropes, boxes, luggage, HK$10 banknotes)?</div>', summary: 'Monomer & repeating unit of PP', answer: 'Monomer: propene (CH₃–CH=CH₂) • Repeating unit: –[CH₂–CH(CH₃)]–', wrongs: ['Monomer: propane (C₃H₈) • Repeating unit: –[CH₂–CH₂–CH₂]–', 'Monomer: chloroethene • Repeating unit: –[CH₂–CHCl]–', 'Monomer: ethene • Repeating unit: –[CH₂–CH₂]–'], fact: 'Draw the C=C horizontally with –CH₃ hanging as a branch: –[CH₂–CH(CH₃)]– (NOT a 3-carbon backbone!).' },
+        { lead: 'PVC & Plasticizers', promptHTML: '<div class="tile-question">Why is a <strong>plasticizer</strong> added to rigid PVC (made from chloroethene), and why should PVC <strong>NOT</strong> be used for food containers?</div>', summary: 'PVC plasticizer & food safety', answer: 'Plasticizer makes PVC soft/flexible (wire insulation, raincoats); PVC monomers & plasticizers are POISONOUS', wrongs: ['Plasticizer makes PVC harder; PVC melts at 20 °C', 'Plasticizer makes PVC conduct electricity; PVC is too brittle', 'PVC dissolves instantly in water'], fact: 'Rigid PVC → pipes/floor tiles; plasticized PVC → shower curtains, raincoats, electric wire coverings. Never for food containers!' },
+        { lead: 'Polystyrene (PS) vs Expanded PS', promptHTML: '<div class="tile-question">What is the monomer of <strong>polystyrene (PS)</strong>, and why is <strong>expanded polystyrene foam</strong> used for disposable food boxes &amp; packaging?</div>', summary: 'Polystyrene monomer & expanded PS uses', answer: 'Monomer: phenylethene (styrene) • Expanded PS is very light, a good heat insulator, and shock-absorbent', wrongs: ['Monomer: chloroethene • Expanded PS conducts heat well', 'Monomer: propene • Expanded PS is very heavy and rigid', 'Monomer: methyl methacrylate • Expanded PS is transparent like glass'], fact: 'Solid PS is transparent, hard & brittle (CD cases, sample bottles); expanded PS foam is light, insulating & shock-absorbent.' },
+        { lead: 'Perspex (PMMA)', promptHTML: '<div class="tile-question">Which addition polymer (from <strong>methyl 2-methylpropenoate</strong>) is highly transparent (>90% light), tough and lightweight, used as a <strong>glass substitute</strong>?</div>', summary: 'Glass substitute polymer (Perspex)', answer: 'Perspex (polymethyl 2-methylpropenoate / PMMA)', wrongs: ['Polyethene (LDPE)', 'Polyvinyl chloride (PVC)', 'Expanded polystyrene'], fact: 'Perspex uses: aircraft windows, safety goggles, advertising signs, lenses, optical fibres.' },
+        { lead: 'Environmental problem of plastics', promptHTML: '<div class="tile-question">What are the TWO major environmental problems of disposing of waste plastics by <strong>landfilling</strong> vs <strong>incineration</strong>?</div>', summary: 'Landfilling vs incineration of plastics', answer: 'Landfill: non-biodegradable (occupies space long-term) • Incineration: releases toxic/acidic gases (e.g. HCl from PVC, CO, dioxins)', wrongs: ['Landfill: decomposes into toxic acid in 1 day • Incineration: releases pure oxygen', 'Landfill: turns into crude oil • Incineration: produces zero CO₂', 'Plastics dissolve harmlessly in rainwater'], fact: 'Burning PVC releases corrosive toxic HCl gas! Solutions: 3Rs (Reduce, Reuse, Recycle), controlled incineration with scrubbers, biodegradable plastics.' }
+      ];
+
+      // ===================================================================
+      // 5. PART 3 INTERACTIVE MECHANICS: TAP-TO-MATCH, SPOT-THE-TRAP, ORDER
+      // ===================================================================
+      const MATCH_BOARDS = [
+        {
+          id: 'match_frac',
+          title: 'Petroleum Fraction ↔ Major Use',
+          leftHead: 'Petroleum Fraction', rightHead: 'Major Use',
+          pairs: [
+            { id: 'rg',  leftHTML: 'Refinery gas (C<sub>1</sub>–C<sub>4</sub>)',    rightHTML: 'Bottled LPG cooking fuel' },
+            { id: 'pet', leftHTML: 'Petrol (C<sub>5</sub>–C<sub>10</sub>)',         rightHTML: 'Fuel for motor cars' },
+            { id: 'nap', leftHTML: 'Naphtha (C<sub>5</sub>–C<sub>10</sub>)',        rightHTML: 'HK town gas &amp; petrochemicals' },
+            { id: 'ker', leftHTML: 'Kerosene (C<sub>11</sub>–C<sub>14</sub>)',      rightHTML: 'Aircraft jet fuel' },
+            { id: 'die', leftHTML: 'Diesel oil (C<sub>14</sub>–C<sub>25</sub>)',    rightHTML: 'Buses &amp; lorries' },
+            { id: 'bit', leftHTML: 'Bitumen (C<sub>25</sub>+ residue)',             rightHTML: 'Surfacing roads &amp; roofs' }
+          ],
+          fact: 'Top to bottom: Refinery gas → Petrol / Naphtha → Kerosene → Diesel oil → Fuel oil → Lubricating oils & waxes → Bitumen.'
+        },
+        {
+          id: 'match_poll',
+          title: 'Air Pollutant ↔ Source / Control Method',
+          leftHead: 'Pollutant', rightHead: 'Control / Key Effect',
+          pairs: [
+            { id: 'co',  leftHTML: 'CO + NO<sub>x</sub> (car exhaust)', rightHTML: 'Catalytic converter (Pt / Rh)' },
+            { id: 'so2', leftHTML: 'SO<sub>2</sub> (power plants)',     rightHTML: 'Scrubber / FGD using Ca(OH)<sub>2</sub> or CaO' },
+            { id: 'rsp', leftHTML: 'Smoke / Particulates (RSP)',        rightHTML: 'Electrostatic precipitator' },
+            { id: 'smg', leftHTML: 'NO<sub>x</sub> + unburnt HC + UV',  rightHTML: 'Photochemical smog' },
+            { id: 'hb',  leftHTML: 'Carbon monoxide (CO)',              rightHTML: 'Binds haemoglobin (↓ O₂ transport)' }
+          ],
+          fact: 'Match every pollutant to its exact device: Car CO/NOₓ/HC → Catalytic converter; Power plant SO₂ → Scrubber; Smoke → Electrostatic precipitator!'
+        },
+        {
+          id: 'match_series',
+          title: 'Homologous Series ↔ General Formula & Functional Group',
+          leftHead: 'Homologous Series', rightHead: 'General Formula & Group',
+          pairs: [
+            { id: 'alk', leftHTML: 'Alkanes (saturated)',   rightHTML: 'C<sub>n</sub>H<sub>2n+2</sub> (C–C single bonds)' },
+            { id: 'ene', leftHTML: 'Alkenes (unsaturated)', rightHTML: 'C<sub>n</sub>H<sub>2n</sub> (C=C double bond)' },
+            { id: 'ol',  leftHTML: 'Alkanols',              rightHTML: 'C<sub>n</sub>H<sub>2n+1</sub>OH (hydroxyl –OH)' },
+            { id: 'ac',  leftHTML: 'Alkanoic acids',        rightHTML: 'C<sub>n</sub>H<sub>2n+1</sub>COOH (carboxyl –COOH)' }
+          ],
+          fact: 'Remember: Alkene n ≥ 2 (ethene); Alkanoic acid n ≥ 0 (HCOOH = methanoic acid).'
+        },
+        {
+          id: 'match_poly',
+          title: 'Addition Polymer ↔ Monomer & Key Use',
+          leftHead: 'Polymer', rightHead: 'Monomer → Key Use',
+          pairs: [
+            { id: 'pe',  leftHTML: 'Polyethene (PE)',          rightHTML: 'Ethene → Bags (LDPE) / Bottles (HDPE)' },
+            { id: 'pp',  leftHTML: 'Polypropene (PP)',         rightHTML: 'Propene → Ropes, boxes, HK$10 notes' },
+            { id: 'pvc', leftHTML: 'PVC (polychloroethene)',   rightHTML: 'Chloroethene → Pipes, wire insulation' },
+            { id: 'ps',  leftHTML: 'Polystyrene (PS)',         rightHTML: 'Phenylethene → CD cases, foam boxes' },
+            { id: 'pmm', leftHTML: 'Perspex (PMMA)',           rightHTML: 'Methyl 2-methylpropenoate → Glass substitute' }
+          ],
+          fact: 'All 5 are thermoplastics formed by addition polymerization of C=C monomers!'
+        },
+        {
+          id: 'match_test',
+          title: 'Alkane vs Alkene Reagent ↔ Observation',
+          leftHead: 'Hydrocarbon + Test', rightHead: 'Observation',
+          pairs: [
+            { id: 'ebr', leftHTML: 'Alkene + Br<sub>2</sub> (in dark)',       rightHTML: swatchHTML('#f97316') + 'Decolourizes IMMEDIATELY (no fumes)' },
+            { id: 'ekm', leftHTML: 'Alkene + acidified KMnO<sub>4</sub>',     rightHTML: swatchHTML('#a855f7') + 'Purple → colourless IMMEDIATELY' },
+            { id: 'abr', leftHTML: 'Alkane + Br<sub>2</sub> (in dark)',       rightHTML: 'No observable change' },
+            { id: 'auv', leftHTML: 'Alkane + Br<sub>2</sub> (under UV)',      rightHTML: 'Decolourizes SLOWLY + steamy HBr fumes' },
+            { id: 'akm', leftHTML: 'Alkane + acidified KMnO<sub>4</sub>',     rightHTML: 'No observable change (stays purple)' }
+          ],
+          fact: 'In the dark, ONLY alkenes decolourize Br₂(org) immediately! Acidified KMnO₄(aq) also distinguishes alkenes from alkanes.'
+        }
+      ];
+
+      const TRAP_CARDS = [
+        { stmt: '“Normal unpolluted rainwater has a pH of 7.0, so any rainwater with pH below 7.0 is acid rain.”', isTrue: false, fact: 'TRAP! Normal rainwater has pH ≈ 5.6 due to dissolved CO₂ (carbonic acid). Rainwater is acid rain only when pH < 5.6!' },
+        { stmt: '“Fitting a catalytic converter to a petrol car eliminates sulphur dioxide (SO₂) and CO₂ emissions.”', isTrue: false, fact: 'TRAP! Catalytic converters convert CO, NOₓ and unburnt hydrocarbons into CO₂, N₂ and H₂O — they do NOT remove SO₂ or CO₂!' },
+        { stmt: '“Fractional distillation of petroleum is a chemical change that breaks large alkanes into smaller alkenes.”', isTrue: false, fact: 'TRAP! Fractional distillation is a PHYSICAL separation by boiling point! Breaking large alkanes into smaller alkanes + alkenes is CRACKING (chemical).' },
+        { stmt: '“Petroleum fractions with higher boiling points are more volatile and burn with cleaner flames.”', isTrue: false, fact: 'TRAP! Higher b.p. fractions have LARGER molecules → LESS volatile, MORE viscous, LESS flammable, and burn with SOOTIER flames!' },
+        { stmt: '“The repeating unit of polypropene is –[CH₂–CH₂–CH₂]–.”', isTrue: false, fact: 'TRAP! Polymerization opens the C=C bond only! The –CH₃ group hangs off as a side branch: –[CH₂–CH(CH₃)]–.' },
+        { stmt: '“When asked to draw the repeating unit of polyethene, you should write –[CH₂–CH₂]ₙ– with an n.”', isTrue: false, fact: 'TRAP! A repeating unit has NO "n" outside the brackets: –[CH₂–CH₂]–. The "n" belongs only in the polymer structural formula!' },
+        { stmt: '“Hexane decolourizes bromine in organic solvent rapidly in the dark.”', isTrue: false, fact: 'TRAP! Alkanes like hexane show NO reaction with Br₂ in the dark — they only react slowly under UV light / heat!' },
+        { stmt: '“Plasticized PVC is ideal for microwaveable food containers because it is soft and water-resistant.”', isTrue: false, fact: 'TRAP! PVC monomers and plasticizers are POISONOUS and can leach into food — never use PVC for food containers!' },
+        { stmt: '“The IUPAC name of CH₃CH₂CH(CH₃)CH₃ is 3-methylbutane.”', isTrue: false, fact: 'TRAP! Always number from the end giving the LOWEST locant → 2-methylbutane (not 3-methylbutane).' },
+        { stmt: '“In the IUPAC name of CH₃COOH, there is only 1 carbon in the parent chain so it is methanoic acid.”', isTrue: false, fact: 'TRAP! ALWAYS include the –COOH carbon in the parent chain! CH₃COOH has 2 carbons → ethanoic acid (HCOOH is methanoic acid).' },
+        { stmt: '“Addition polymers are formed by eliminating small water molecules between monomer units.”', isTrue: false, fact: 'TRAP! Addition polymerization eliminates NO small molecules at all (100% atom economy).' },
+        { stmt: '“During lab cracking of paraffin, turn off the Bunsen burner first and leave the delivery tube in water to cool.”', isTrue: false, fact: 'TRAP! Remove the delivery tube from water BEFORE stopping heating, or cold water sucks back and cracks the hot boiling tube!' },
+        // 4 genuine TRUE statements
+        { stmt: '“Trace ethane (C₂H₆) is formed when methane reacts with chlorine under UV light because two •CH₃ radicals combine in termination.”', isTrue: true, fact: 'TRUE! •CH₃ + •CH₃ → C₂H₆ is one of the termination steps in free radical substitution.' },
+        { stmt: '“Leaded petrol must NOT be used in cars fitted with catalytic converters because lead poisons the Pt/Rh catalyst.”', isTrue: true, fact: 'TRUE! Lead coats and poisons the precious metal catalyst (Pt/Rh), rendering the catalytic converter ineffective.' },
+        { stmt: '“All five common addition polymers (PE, PP, PVC, PS, Perspex) are thermoplastics that soften on heating.”', isTrue: true, fact: 'TRUE! Their long chains are held together only by weak van der Waals’ forces with no cross-links.' },
+        { stmt: '“Alkenes decolourize purple acidified potassium permanganate solution immediately to form a colourless diol.”', isTrue: true, fact: 'TRUE! E.g. ethene + [O] + H₂O → ethane-1,2-diol (HO–CH₂–CH₂–OH, colourless).' }
+      ];
+
+      const ORDER_DRILLS = [
+        {
+          id: 'ord_tower',
+          title: 'Petroleum Fractions: Lowest Boiling Point (Top) → Highest Boiling Point (Bottom)',
+          steps: [
+            'Refinery gas',
+            'Petrol & Naphtha',
+            'Kerosene',
+            'Diesel oil',
+            'Fuel oil → Lubricating oils/waxes → Bitumen'
+          ],
+          fact: 'Top to bottom: Refinery gas (<40 °C, C₁–C₄) → Petrol/Naphtha (40–170 °C, C₅–C₁₀) → Kerosene (170–250 °C, C₁₁–C₁₄) → Diesel oil (250–350 °C, C₁₄–C₂₅) → Fuel oil / Lubricating oils & waxes / Bitumen (>350 °C, C₂₅+).'
+        },
+        {
+          id: 'ord_radical',
+          title: 'Free Radical Substitution of CH₄ + Cl₂ (4 Stages in Order)',
+          steps: [
+            'Initiation: Cl₂ splits under UV light → 2Cl• free radicals',
+            'Propagation (1): Cl• + CH₄ → •CH₃ + HCl',
+            'Propagation (2): •CH₃ + Cl₂ → CH₃Cl + Cl• (chain continues)',
+            'Termination: two radicals combine (e.g. •CH₃ + Cl• → CH₃Cl, or 2 •CH₃ → C₂H₆)'
+          ],
+          fact: 'Initiation (makes radicals) → Propagation (consumes 1 radical, makes 1 radical) → Termination (2 radicals combine).'
+        },
+        {
+          id: 'ord_crack',
+          title: 'Lab Cracking of Liquid Paraffin & Safe Shutdown (4 Steps)',
+          steps: [
+            'Soak mineral wool in liquid paraffin at bottom of tube and place Al₂O₃ / porcelain in middle',
+            'Heat the Al₂O₃ / porcelain catalyst strongly first, then heat the paraffin occasionally',
+            'Discard the first few tubes of gas (air), then collect cracked alkene gas over water',
+            'Remove delivery tube from water BEFORE turning off the Bunsen burner (prevent suck-back)'
+          ],
+          fact: 'Always heat catalyst strongly first, discard initial air bubbles, and remove delivery tube BEFORE stopping heating!'
+        },
+        {
+          id: 'ord_iupac',
+          title: 'IUPAC Naming of a Branched Alkane (4 Rules in Order)',
+          steps: [
+            'Find the longest continuous carbon chain as the parent alkane',
+            'Number the parent chain from the end giving substituents the lowest locants',
+            'Use di-/tri-/tetra- for identical substituents (commas between numbers, hyphens to letters)',
+            'List different substituents in alphabetical order (ignoring di-/tri-)'
+          ],
+          fact: 'Longest chain → lowest locant numbering → di-/tri- prefixes → alphabetical order!'
+        },
+        {
+          id: 'ord_esp',
+          title: 'How an Electrostatic Precipitator Removes Smoke (4 Steps)',
+          steps: [
+            'Waste flue gas containing smoke particulates enters the precipitator chamber',
+            'Gas passes through a negatively charged metal wire grid',
+            'Smoke particulates pick up electrons and become negatively charged',
+            'Negatively charged particulates are attracted to and collected on positively charged plates'
+          ],
+          fact: 'Flue gas enters → passes (−) wire grid → smoke becomes (−) → sticks to (+) collecting plates!'
+        }
+      ];
+
+      // ===================================================================
+      // 6. 3-PART CONFIGURATION
+      // ===================================================================
+      const PARTS = {
+        part1: {
+          logo: '⛽',
+          sub: 'Part 1 · Ch 20–21: Petroleum Fractions, Air Pollution & IUPAC Naming',
+          types: [
+            { id: 'petroleum', ch: 'Ch 20.1–20.4', title: 'Petroleum Fractions, Trends & Uses',  example: '8 fractions (<40 to >350 °C), viscosity, sootiness (10)', style: 'pet', star: true },
+            { id: 'pollution', ch: 'Ch 20.5–20.8', title: 'Air Pollutants, Acid Rain & Control', example: 'CO, SO₂, NOₓ, pH < 5.6, cat. converter, FGD, ESP (11)',   style: 'poll', star: true },
+            { id: 'series',    ch: 'Ch 21.3',      title: 'Identify Homologous Series (1-Tap)',  example: 'Alkane / Alkene / Alkanol / Alkanoic acid (12)',         style: 'cls', chip: '1-Tap' },
+            { id: 'iupac',     ch: 'Ch 21.4–21.10',title: 'IUPAC Naming & Homologous Trends',    example: 'meth- to oct-, general formulas, locants, C1 –COOH (9)', style: 'iupac', star: true }
+          ],
+          defaultSelected: ['petroleum', 'pollution', 'series', 'iupac'],
+          presets: [
+            { label: 'All Ch 20–21', ids: ['petroleum', 'pollution', 'series', 'iupac'] },
+            { label: 'Ch 20 Only',   ids: ['petroleum', 'pollution'] },
+            { label: 'Ch 21 Naming', ids: ['series', 'iupac'] },
+            { label: 'Clear',        ids: [] }
+          ]
+        },
+        part2: {
+          logo: '🔗',
+          sub: 'Part 2 · Ch 22–23: Alkane Substitution, Cracking, Alkenes & Addition Polymers',
+          types: [
+            { id: 'alkane_sub',   ch: 'Ch 22.1',      title: 'Alkane Substitution & Free Radicals',  example: 'UV light, steamy fumes, init./prop./term., C₂H₆ (6)',   style: 'alk', star: true },
+            { id: 'crack_alkene', ch: 'Ch 22.2–22.3', title: 'Cracking & Alkene Addition Tests',     example: 'Al₂O₃, suck-back, Br₂(dark), KMnO₄/H⁺ purple→clear (8)', style: 'crk', star: true },
+            { id: 'alk_vs_ene',   ch: 'Ch 22',        title: 'Alkane vs Alkene Classifier (1-Tap)',  example: '1-tap classify: Alkane / Alkene / Both (10)',            style: 'cls', chip: '1-Tap' },
+            { id: 'polymers',     ch: 'Ch 23',        title: 'Addition Polymers: Monomers & Uses',   example: 'PE, PP, PVC, PS, Perspex, repeating unit, 3Rs (9)',      style: 'poly', star: true }
+          ],
+          defaultSelected: ['alkane_sub', 'crack_alkene', 'alk_vs_ene', 'polymers'],
+          presets: [
+            { label: 'All Ch 22–23',   ids: ['alkane_sub', 'crack_alkene', 'alk_vs_ene', 'polymers'] },
+            { label: 'Ch 22 Reactions',ids: ['alkane_sub', 'crack_alkene', 'alk_vs_ene'] },
+            { label: 'Ch 23 Polymers', ids: ['polymers'] },
+            { label: 'Clear',          ids: [] }
+          ]
+        },
+        part3: {
+          logo: '🔥',
+          sub: 'Part 3 · Interactive Drills: Tap-to-Match, Spot-the-Trap & Order-the-Steps',
+          types: [
+            { id: 'match', ch: 'Ch 20–23', title: 'Tap-to-Match Boards (Speed Matcher)', example: 'Fractions, pollutants, series, polymers, tests (5 boards)', style: 'match', chip: 'Matcher', span2: true, star: true },
+            { id: 'trap',  ch: 'Ch 20–23', title: 'Spot-the-Trap Cards (True vs Trap!)', example: '16 classic HKDSE organic & fossil fuel exam traps',         style: 'trap',  chip: 'True / Trap' },
+            { id: 'order', ch: 'Ch 20–22', title: 'Order-the-Steps Drills',              example: 'Tower b.p., free radicals, cracking, IUPAC, ESP (5)',       style: 'order', chip: 'Sequence' }
+          ],
+          defaultSelected: ['match', 'trap', 'order'],
+          presets: [
+            { label: 'All Drills',   ids: ['match', 'trap', 'order'] },
+            { label: 'Matcher Only', ids: ['match'] },
+            { label: 'Traps Only',   ids: ['trap'] },
+            { label: 'Order Steps',  ids: ['order'] },
+            { label: 'Clear',        ids: [] }
+          ]
+        }
+      };
+
+      // ===================================================================
+      // 7. QUESTION FACTORY
+      // ===================================================================
+      function makeQuestion(qType, item) {
+        if (qType === 'series') {
+          const map = { alkane: 'Alkane', alkene: 'Alkene', alkanol: 'Alkanol', acid: 'Alkanoic acid' };
+          return {
+            mechanic: 'classify', qType: qType, badge: 'Ch 21.3 · Classify in 1 Tap', badgeCls: 'cls',
+            scopeLabel: 'Homologous Series', lead: 'Which homologous series does this compound belong to?',
+            compactCard: true,
+            promptHTML: '<div class="tile-sym">' + item.formulaHTML + '</div><div class="tile-name">' + escapeHTML(item.sub) + '</div>',
+            summaryPrompt: item.plain, answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: false, bombSec: 8.0,
+            choices: [
+              { label: 'Alkane',        sub: 'CₙH₂ₙ₊₂ (saturated)',  correct: item.cls === 'alkane' },
+              { label: 'Alkene',        sub: 'CₙH₂ₙ (C=C bond)',     correct: item.cls === 'alkene' },
+              { label: 'Alkanol',       sub: '–OH hydroxyl group',   correct: item.cls === 'alkanol' },
+              { label: 'Alkanoic acid', sub: '–COOH carboxyl group', correct: item.cls === 'acid' }
+            ]
+          };
+        }
+        if (qType === 'alk_vs_ene') {
+          const map = { alkane: 'Alkane', alkene: 'Alkene', both: 'Both Alkane & Alkene' };
+          return {
+            mechanic: 'classify', qType: qType, badge: 'Ch 22 · Classify in 1 Tap', badgeCls: 'cls',
+            scopeLabel: 'Alkane vs Alkene', lead: 'Does this description apply to an ALKANE, an ALKENE, or BOTH?',
+            compactCard: false,
+            promptHTML: '<div class="tile-question">' + escapeHTML(item.item) + '</div>',
+            summaryPrompt: item.item.slice(0, 56) + '…', answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: true, bombSec: 8.5,
+            choices: [
+              { label: 'Alkane', sub: 'Saturated (C–C)',   correct: item.cls === 'alkane' },
+              { label: 'Alkene', sub: 'Unsaturated (C=C)', correct: item.cls === 'alkene' },
+              { label: 'Both',   sub: 'Both hydrocarbons', correct: item.cls === 'both' }
+            ]
+          };
+        }
+        if (qType === 'trap') {
+          return {
+            mechanic: 'trap', qType: qType, badge: 'Spot-the-Trap', badgeCls: 'trap',
+            scopeLabel: 'True Fact vs Misconception', lead: 'Is this statement a TRUE fact or a classic exam TRAP?',
+            compactCard: false, promptHTML: '<div class="tile-quote">' + escapeHTML(item.stmt) + '</div>',
+            summaryPrompt: item.stmt.slice(0, 62) + (item.stmt.length > 62 ? '…' : ''),
+            answerHTML: item.isTrue ? 'TRUE FACT' : 'TRAP! (Misconception)', fact: item.fact, bombSec: 9.0,
+            choices: [
+              { label: '✓ TRUE FACT',            sub: 'Chemically accurate',       clsExtra: 'trap-btn-true',  correct: item.isTrue === true },
+              { label: '⚠ TRAP! (Misconception)', sub: 'Wrong or incomplete claim', clsExtra: 'trap-btn-false', correct: item.isTrue === false }
+            ]
+          };
+        }
+        if (qType === 'match') {
+          return {
+            mechanic: 'match', qType: qType, board: item, badge: '⚡ Tap-to-Match', badgeCls: 'match',
+            scopeLabel: item.pairs.length + ' Pairs', lead: 'Tap one item on the left, then tap its matching partner on the right:',
+            compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            summaryPrompt: 'Match: ' + item.title, answerHTML: 'All ' + item.pairs.length + ' pairs matched', fact: item.fact, bombSec: 15.0
+          };
+        }
+        if (qType === 'order') {
+          return {
+            mechanic: 'order', qType: qType, drill: item, badge: '🔢 Order-the-Steps', badgeCls: 'order',
+            scopeLabel: item.steps.length + ' Steps', lead: 'Tap the shuffled steps in the exact correct order (1 → ' + item.steps.length + '):',
+            compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            summaryPrompt: 'Order: ' + item.title,
+            answerHTML: item.steps.map(function (s, i) { return (i + 1) + '. ' + escapeHTML(s); }).join('<br>'),
+            fact: item.fact, bombSec: 15.0
+          };
+        }
+
+        const metaMap = {
+          petroleum:    { badge: 'Ch 20 · Petroleum Fractions', badgeCls: 'pet' },
+          pollution:    { badge: 'Ch 20 · Air Pollution', badgeCls: 'poll' },
+          iupac:        { badge: 'Ch 21 · IUPAC Naming', badgeCls: 'iupac' },
+          alkane_sub:   { badge: 'Ch 22.1 · Alkane Substitution', badgeCls: 'alk' },
+          crack_alkene: { badge: 'Ch 22 · Cracking & Alkenes', badgeCls: 'crk' },
+          polymers:     { badge: 'Ch 23 · Addition Polymers', badgeCls: 'poly' }
+        };
+        const m = metaMap[qType] || { badge: 'Fossil Fuels', badgeCls: 'pet' };
+        return {
+          mechanic: 'mc', qType: qType, badge: m.badge, badgeCls: m.badgeCls,
+          scopeLabel: item.lead, lead: item.lead, compactCard: false,
+          promptHTML: item.promptHTML, summaryPrompt: item.summary,
+          answerHTML: (item.swatch ? swatchHTML(item.swatch) : '') + escapeHTML(item.answer),
+          fact: item.fact, bombSec: 8.5,
+          choices: shuffle([{ label: item.answer, correct: true }].concat(item.wrongs.map(function (w) { return { label: w, correct: false }; })))
+        };
+      }
+
+      function buildDeckForType(qt) {
+        const pools = {
+          petroleum: PETROLEUM_CARDS, pollution: POLLUTION_CARDS, series: SERIES_CLASS_CARDS, iupac: IUPAC_CARDS,
+          alkane_sub: ALKANE_SUB_CARDS, crack_alkene: CRACK_ALKENE_CARDS, alk_vs_ene: ALK_VS_ENE_CARDS, polymers: POLYMER_CARDS,
+          match: MATCH_BOARDS, trap: TRAP_CARDS, order: ORDER_DRILLS
+        };
+        return shuffle(pools[qt] || []);
+      }
+
+      // ===================================================================
+      // 8. STATE, SETUP, TIMERS & GAME ENGINE
+      // ===================================================================
+      let savedScores = {};
+      try { savedScores = JSON.parse(safeGet('ff2b_highscores_v1', '{}')) || {}; } catch (e) { savedScores = {}; }
+
+      const state = {
+        activePart: 'part1',
+        selectedByPart: {
+          part1: new Set(PARTS.part1.defaultSelected),
+          part2: new Set(PARTS.part2.defaultSelected),
+          part3: new Set(PARTS.part3.defaultSelected)
+        },
+        mode: 'endless', highScores: savedScores,
+        score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0,
+        timeLeft: 60, elapsed: 0, timerId: null, bombTimerId: null,
+        bombMax: 8.5, bombLeft: 8.5, bombLastTick: 8.5, bombDetonatedReason: null,
+        currentQ: null, waitingNext: false, pendingEnd: false, exploding: false,
+        missed: [], retryQueue: null, decks: {}, typeBag: [], lastType: null,
+        completedSet: false, askedCount: 0, totalInSet: 0,
+        matchState: null, orderState: null
+      };
+
+      function showView(viewId) { ['setupView', 'gameView', 'summaryView'].forEach(function (id) { el(id).classList.toggle('hidden', id !== viewId); }); }
+      function scoreKey() { return state.activePart + ':' + state.mode; }
+      function updateHighScoreBadge() { el('highScoreValue').textContent = state.highScores[scoreKey()] || 0; }
+      function updateSoundIcons() { el('iconSoundOn').classList.toggle('hidden', !soundEnabled); el('iconSoundOff').classList.toggle('hidden', soundEnabled); }
+
+      function selectPart(partId) {
+        stopAllTimers(); state.activePart = partId; document.body.setAttribute('data-part', partId);
+        document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) { btn.classList.toggle('active', btn.getAttribute('data-part') === partId); });
+        const cfg = PARTS[partId]; el('brandLogo').textContent = cfg.logo; el('brandSub').textContent = cfg.sub;
+        el('setupWarning').classList.add('hidden'); renderSetup(); updateModeUI(); showView('setupView');
+      }
+
+      function renderSetup() {
+        const cfg = PARTS[state.activePart], sel = state.selectedByPart[state.activePart];
+        const presetsEl = el('presetActions'); presetsEl.innerHTML = '';
+        cfg.presets.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mini-btn'; btn.textContent = p.label;
+          btn.addEventListener('click', function () { sel.clear(); p.ids.forEach(function (id) { sel.add(id); }); el('setupWarning').classList.add('hidden'); renderSetup(); });
+          presetsEl.appendChild(btn);
+        });
+        const grid = el('typeGrid'); grid.innerHTML = '';
+        cfg.types.forEach(function (qt) {
+          const active = sel.has(qt.id);
+          const label = document.createElement('label');
+          label.className = 'cat-item ' + qt.style + '-cat' + (qt.span2 ? ' span-2' : '') + (active ? ' active' : '');
+          label.setAttribute('data-deck-id', qt.id);
+          const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = active;
+          cb.addEventListener('change', function () { if (cb.checked) sel.add(qt.id); else sel.delete(qt.id); label.classList.toggle('active', cb.checked); el('setupWarning').classList.add('hidden'); });
+          const starHTML = qt.star ? '<span class="cat-star" title="High-yield topic" aria-label="Starred">★</span>' : '';
+          const chipHTML = qt.chip ? '<span class="mech-chip">' + qt.chip + '</span>' : '';
+          const wrap = document.createElement('div');
+          wrap.innerHTML = '<div class="cat-top">' + starHTML + '<span class="ch-chip">' + qt.ch + '</span><span class="cat-name">' + qt.title + '</span>' + chipHTML + '</div><div class="cat-ex">' + qt.example + '</div>';
+          label.appendChild(cb); label.appendChild(wrap); grid.appendChild(label);
+        });
+        if (window.DSERewards) window.DSERewards.decorateDecks(grid);
+      }
+
+      function updateModeUI() {
+        document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) { btn.classList.toggle('active', btn.getAttribute('data-mode') === state.mode); });
+        updateHighScoreBadge();
+      }
+      document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) { btn.addEventListener('click', function () { selectPart(btn.getAttribute('data-part')); }); });
+      el('soundToggle').addEventListener('click', function () { soundEnabled = !soundEnabled; safeSet('ff2b_sound', soundEnabled ? 'on' : 'off'); updateSoundIcons(); if (soundEnabled) unlockAudio(); });
+      document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) { btn.addEventListener('click', function () { state.mode = btn.getAttribute('data-mode'); updateModeUI(); }); });
+
+      function stopAllTimers() {
+        if (state.timerId !== null) { clearInterval(state.timerId); state.timerId = null; }
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        document.body.classList.remove('bomb-danger-border'); el('bombHud').classList.remove('urgent');
+      }
+      function updateBombUI() {
+        const pct = Math.max(0, Math.min(100, (state.bombLeft / state.bombMax) * 100));
+        el('bombTimerText').textContent = state.bombLeft.toFixed(1) + 's'; el('bombFuseBar').style.width = pct + '%';
+        const urgent = state.bombLeft < 2.5; el('bombHud').classList.toggle('urgent', urgent); document.body.classList.toggle('bomb-danger-border', urgent);
+      }
+      function startBombCountdown(seconds) {
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        state.bombMax = seconds || 8.5; state.bombLeft = state.bombMax; state.bombLastTick = state.bombMax;
+        el('bombSubLabel').textContent = state.bombMax.toFixed(1) + 's for this card'; updateBombUI();
+        state.bombTimerId = setInterval(function () {
+          state.bombLeft = Math.max(0, +(state.bombLeft - 0.05).toFixed(2)); updateBombUI();
+          const step = state.bombLeft < 2.5 ? 0.3 : 1.0;
+          if (state.bombLastTick - state.bombLeft >= step && state.bombLeft > 0.05) { state.bombLastTick = state.bombLeft; sfx.tick(state.bombLeft < 2.5); }
+          if (state.bombLeft <= 0) triggerBoom('Time Out (' + state.bombMax.toFixed(1) + 's)', '(no answer)');
+        }, 50);
+      }
+      function triggerBoom(reason, userRaw) {
+        if (state.exploding) return; state.exploding = true; stopAllTimers(); state.bombDetonatedReason = reason; sfx.boom();
+        if (state.currentQ) state.missed.push({ question: state.currentQ, userAnswer: userRaw || '(no answer)' });
+        if (reason.indexOf('Time Out') === 0) state.total++;
+        const card = el('questionCard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        el('boomReason').textContent = reason; el('boomOverlay').classList.remove('hidden');
+        setTimeout(function () { el('boomOverlay').classList.add('hidden'); state.exploding = false; endGame(); }, 1050);
+      }
+
+      function startGame(retryList) {
+        unlockAudio();
+        const sel = state.selectedByPart[state.activePart];
+        if (!retryList && sel.size === 0) { el('setupWarning').classList.remove('hidden'); return; }
+        stopAllTimers();
+        state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0; state.total = 0; state.elapsed = 0;
+        state.waitingNext = false; state.pendingEnd = false; state.exploding = false; state.bombDetonatedReason = null;
+        state.missed = []; state.retryQueue = retryList ? retryList.slice() : null;
+        state.decks = {}; state.typeBag = []; state.lastType = null; state.completedSet = false; state.askedCount = 0; state.totalInSet = 0;
+        if (!retryList) Array.from(sel).forEach(function (qt) { state.decks[qt] = buildDeckForType(qt); state.totalInSet += state.decks[qt].length; });
+
+        state.timeLeft = state.mode === 'timed-60' ? 60 : 0;
+        el('bombHud').classList.toggle('hidden', state.mode !== 'bomb');
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →'; el('ruleToast').classList.add('hidden');
+        if (window.DSERewards) window.DSERewards.onGameStart({ mode: state.mode });
+        showView('gameView'); nextQuestion();
+
+        state.timerId = setInterval(function () {
+          state.elapsed++;
+          if (state.mode === 'timed-60' && !state.retryQueue && !state.waitingNext) {
+            state.timeLeft--; if (state.timeLeft <= 0) { state.timeLeft = 0; updateHUD(); endGame(); return; }
+          }
+          updateHUD();
+        }, 1000);
+      }
+
+      function updateHUD() {
+        el('hudScore').textContent = state.score; el('hudStreak').textContent = state.streak;
+        const acc = state.total === 0 ? 100 : Math.round((state.correct / state.total) * 100);
+        el('hudAccuracy').textContent = acc + '%';
+        const progEl = el('hudProgress'); progEl.classList.remove('danger');
+        if (state.retryQueue) { el('hudProgressLabel').textContent = 'Left'; progEl.textContent = state.retryQueue.length + 1; }
+        else if (state.mode === 'bomb') { el('hudProgressLabel').textContent = 'Defused'; progEl.textContent = state.correct; }
+        else if (state.mode === 'timed-60') { el('hudProgressLabel').textContent = 'Time'; progEl.textContent = state.timeLeft + 's'; if (state.timeLeft <= 10) progEl.classList.add('danger'); }
+        else if (state.mode === 'goal-15') { const target = Math.min(15, state.totalInSet || 15); el('hudProgressLabel').textContent = 'Goal'; progEl.textContent = state.correct + '/' + target; }
+        else { el('hudProgressLabel').textContent = 'Set'; progEl.textContent = state.askedCount + '/' + state.totalInSet; }
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        const combo = el('comboBadge');
+        if (mult > 1) { combo.textContent = '🔥 x' + mult + ' Combo'; combo.classList.remove('hidden'); } else combo.classList.add('hidden');
+      }
+
+      function getRemainingTypes() { return Object.keys(state.decks).filter(function (qt) { return state.decks[qt] && state.decks[qt].length > 0; }); }
+      function drawNextType(validTypes) {
+        if (validTypes.length === 1) return validTypes[0];
+        state.typeBag = state.typeBag.filter(function (t) { return validTypes.indexOf(t) !== -1; });
+        if (state.typeBag.length === 0) {
+          state.typeBag = shuffle(validTypes);
+          if (state.typeBag.length > 1 && state.typeBag[0] === state.lastType) {
+            const swapIdx = 1 + Math.floor(Math.random() * (state.typeBag.length - 1));
+            const tmp = state.typeBag[0]; state.typeBag[0] = state.typeBag[swapIdx]; state.typeBag[swapIdx] = tmp;
+          }
+        }
+        const t = state.typeBag.shift(); state.lastType = t; return t;
+      }
+
+      function nextQuestion() {
+        state.waitingNext = false; state.pendingEnd = false;
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct'); el('nextBtn').textContent = 'Next (Enter) →';
+        if (state.retryQueue) {
+          if (state.retryQueue.length === 0) { endGame(); return; }
+          state.currentQ = state.retryQueue.shift();
+        } else {
+          const rem = getRemainingTypes();
+          if (rem.length === 0) { state.completedSet = true; endGame(); return; }
+          const qt = drawNextType(rem); state.currentQ = makeQuestion(qt, state.decks[qt].shift()); state.askedCount++;
+        }
+
+        const q = state.currentQ;
+        const badgeEl = el('questionBadge'); badgeEl.textContent = q.badge; badgeEl.className = 'q-action-pill ' + q.badgeCls;
+        el('questionFamily').textContent = q.scopeLabel; el('promptLead').textContent = q.lead;
+        const pCard = el('promptCard'); pCard.className = 'prompt-card' + (q.compactCard ? ' compact' : '');
+        pCard.innerHTML = q.promptHTML; pCard.classList.remove('pop'); void pCard.offsetWidth; pCard.classList.add('pop');
+
+        el('mcArea').classList.add('hidden'); el('matchArea').classList.add('hidden'); el('orderArea').classList.add('hidden');
+        if (q.mechanic === 'match') { el('matchArea').classList.remove('hidden'); renderMatchBoard(q); }
+        else if (q.mechanic === 'order') { el('orderArea').classList.remove('hidden'); renderOrderDrill(q); }
+        else { el('mcArea').classList.remove('hidden'); renderMCChoices(q); }
+
+        if (state.mode === 'bomb') startBombCountdown(q.bombSec);
+        updateHUD();
+      }
+
+      function flashCard(type) { const card = el('questionCard'); card.classList.remove('flash-green', 'flash-red', 'shake'); void card.offsetWidth; if (type === 'green') card.classList.add('flash-green'); else card.classList.add('flash-red', 'shake'); }
+      function showRuleToast(text) { const toast = el('ruleToast'); toast.textContent = '✓ ' + text; toast.classList.remove('hidden'); }
+
+      function finishCorrect(q, bonusPoints, mcIdx) {
+        state.total++; state.correct++; state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        state.score += (bonusPoints || 10) * mult;
+        flashCard('green');
+        if (window.DSERewards) window.DSERewards.onAnswer({ correct: true, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue });
+
+        if (state.mode === 'bomb') { sfx.defuse(); if (q.instantRule) showRuleToast(q.instantRule); else el('ruleToast').classList.add('hidden'); nextQuestion(); return; }
+
+        sfx.correct(state.streak); el('ruleToast').classList.add('hidden'); state.waitingNext = true;
+        if (typeof mcIdx === 'number') document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) { btn.disabled = true; if (q.choices[i].correct) btn.classList.add('correct'); });
+
+        const fb = el('feedbackBox'); fb.classList.add('is-correct');
+        let title = '✓ Correct!';
+        if (q.mechanic === 'match') title = '✓ Flawless match!'; else if (q.mechanic === 'order') title = '✓ Correct order!'; else if (q.mechanic === 'trap') title = '✓ Spot on!';
+        el('feedbackTitle').textContent = title;
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Confirmed order:' : (q.mechanic === 'match' ? 'Matched pairs:' : 'Answer:');
+        el('feedbackAnswer').innerHTML = q.mechanic === 'order' ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || q.instantRule || '';
+
+        const goalReached = state.mode === 'goal-15' && !state.retryQueue && state.correct >= Math.min(15, state.totalInSet || 15);
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        if (goalReached) state.pendingEnd = true;
+        el('nextBtn').textContent = (goalReached || setFinished) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden'); updateHUD();
+      }
+
+      function finishWrong(q, userDisplay, mcIdx) {
+        el('ruleToast').classList.add('hidden'); state.total++;
+        const rwWrong = window.DSERewards ? window.DSERewards.onAnswer({ correct: false, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue }) : null;
+        if (!rwWrong || !rwWrong.shieldUsed) state.streak = 0;
+        if (state.mode === 'bomb') {
+          if (typeof mcIdx === 'number') document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) { btn.disabled = true; if (q.choices[i].correct) btn.classList.add('correct'); else if (i === mcIdx) btn.classList.add('wrong'); });
+          triggerBoom('Wrong Answer', userDisplay); return;
+        }
+        sfx.wrong(); flashCard('red'); state.missed.push({ question: q, userAnswer: userDisplay }); state.waitingNext = true;
+        if (typeof mcIdx === 'number') document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) { btn.disabled = true; if (q.choices[i].correct) btn.classList.add('correct'); else if (i === mcIdx) btn.classList.add('wrong'); });
+        const fb = el('feedbackBox'); fb.classList.remove('is-correct');
+        el('feedbackTitle').textContent = q.mechanic === 'trap' ? (q.choices[0].correct ? 'Actually, that statement is TRUE!' : 'You fell for the exam trap!') : 'Not quite';
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Correct order:' : 'Correct answer:';
+        el('feedbackAnswer').innerHTML = q.mechanic === 'order' ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || '';
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        el('nextBtn').textContent = setFinished ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden'); updateHUD();
+      }
+
+      function renderMCChoices(q) {
+        const area = el('mcArea'); area.innerHTML = ''; area.classList.toggle('cols-3', !!q.cols3);
+        q.choices.forEach(function (choice, idx) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mc-btn' + (choice.clsExtra ? ' ' + choice.clsExtra : '');
+          const subHTML = choice.sub ? '<span class="mc-sub">' + escapeHTML(choice.sub) + '</span>' : '';
+          btn.innerHTML = '<span class="mc-key">' + (idx + 1) + '</span><span>' + escapeHTML(choice.label) + '</span>' + subHTML;
+          btn.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; unlockAudio(); if (choice.correct) finishCorrect(q, 10, idx); else finishWrong(q, choice.label, idx); });
+          area.appendChild(btn);
+        });
+      }
+
+      function renderMatchBoard(q) {
+        const board = q.board, leftItems = shuffle(board.pairs), rightItems = shuffle(board.pairs);
+        state.matchState = { selLeft: null, selRight: null, matched: {}, mistakes: 0 };
+        const wrap = el('matchArea');
+        wrap.innerHTML = '<div class="match-board"><div class="match-col" id="matchLeftCol"><div class="match-col-head">' + escapeHTML(board.leftHead) + '</div></div><div class="match-col" id="matchRightCol"><div class="match-col-head">' + escapeHTML(board.rightHead) + '</div></div></div>';
+        const leftCol = el('matchLeftCol'), rightCol = el('matchRightCol');
+        function tryMatch() {
+          const ms = state.matchState; if (!ms.selLeft || !ms.selRight) return;
+          const lBtn = ms.selLeft, rBtn = ms.selRight, lId = lBtn.getAttribute('data-id'), rId = rBtn.getAttribute('data-id');
+          ms.selLeft = null; ms.selRight = null; lBtn.classList.remove('selected'); rBtn.classList.remove('selected');
+          if (lId === rId) {
+            ms.matched[lId] = true; lBtn.classList.add('matched'); lBtn.disabled = true; rBtn.classList.add('matched'); rBtn.disabled = true; sfx.pairOk();
+            if (Object.keys(ms.matched).length === board.pairs.length) {
+              if (ms.mistakes === 0) finishCorrect(q, 20); else finishWrong(q, ms.mistakes + ' wrong match' + (ms.mistakes > 1 ? 'es' : ''), null);
+            }
+          } else {
+            ms.mistakes++; sfx.wrong(); lBtn.classList.add('wrong-flash'); rBtn.classList.add('wrong-flash');
+            setTimeout(function () { lBtn.classList.remove('wrong-flash'); rBtn.classList.remove('wrong-flash'); }, 340);
+            if (state.mode === 'bomb') triggerBoom('Wrong Match!', lBtn.textContent.trim() + ' ≠ ' + rBtn.textContent.trim());
+          }
+        }
+        leftItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.leftHTML + '</span>';
+          btn.addEventListener('click', function () { if (state.waitingNext || state.exploding || btn.disabled) return; unlockAudio(); if (state.matchState.selLeft) state.matchState.selLeft.classList.remove('selected'); state.matchState.selLeft = btn; btn.classList.add('selected'); tryMatch(); });
+          leftCol.appendChild(btn);
+        });
+        rightItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.rightHTML + '</span>';
+          btn.addEventListener('click', function () { if (state.waitingNext || state.exploding || btn.disabled) return; unlockAudio(); if (state.matchState.selRight) state.matchState.selRight.classList.remove('selected'); state.matchState.selRight = btn; btn.classList.add('selected'); tryMatch(); });
+          rightCol.appendChild(btn);
+        });
+      }
+
+      function renderOrderDrill(q) {
+        const steps = q.drill.steps, shuffled = shuffle(steps.map(function (text, idx) { return { text: text, correctIdx: idx }; }));
+        state.orderState = { chosen: [], bank: shuffled };
+        function drawOrder() {
+          const area = el('orderArea'); area.innerHTML = '';
+          const slotsDiv = document.createElement('div'); slotsDiv.className = 'order-slots';
+          for (let i = 0; i < steps.length; i++) {
+            const slot = document.createElement('div'), picked = state.orderState.chosen[i];
+            slot.className = 'order-slot' + (picked ? ' filled' : '');
+            slot.innerHTML = '<span class="slot-num">' + (i + 1) + '</span><span>' + (picked ? escapeHTML(picked.text) : 'Tap a step below…') + '</span>';
+            if (picked && !state.waitingNext) { slot.title = 'Click to remove'; (function (pos) { slot.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen.splice(pos, 1); drawOrder(); }); })(i); }
+            slotsDiv.appendChild(slot);
+          }
+          const bankDiv = document.createElement('div'); bankDiv.className = 'order-bank';
+          state.orderState.bank.forEach(function (item) {
+            const used = state.orderState.chosen.indexOf(item) !== -1;
+            const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'order-chip';
+            chip.disabled = used || state.waitingNext; chip.textContent = item.text;
+            chip.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; unlockAudio(); state.orderState.chosen.push(item); drawOrder(); });
+            bankDiv.appendChild(chip);
+          });
+          const ctrlDiv = document.createElement('div'); ctrlDiv.className = 'order-controls';
+          const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'mini-btn'; resetBtn.textContent = 'Reset Order';
+          resetBtn.disabled = state.orderState.chosen.length === 0 || state.waitingNext;
+          resetBtn.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen = []; drawOrder(); });
+          const checkBtn = document.createElement('button'); checkBtn.type = 'button'; checkBtn.className = 'order-check-btn'; checkBtn.textContent = 'Check Order ✓';
+          checkBtn.disabled = state.orderState.chosen.length < steps.length || state.waitingNext;
+          checkBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return; unlockAudio();
+            const isAllRight = state.orderState.chosen.every(function (item, i) { return item.correctIdx === i; });
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            if (isAllRight) { state.orderState.chosen.forEach(function (_, i) { if (slotEls[i]) slotEls[i].classList.add('slot-ok'); }); checkBtn.disabled = true; resetBtn.disabled = true; finishCorrect(q, 20, null); }
+            else { state.orderState.chosen.forEach(function (item, i) { if (slotEls[i]) slotEls[i].classList.add(item.correctIdx === i ? 'slot-ok' : 'slot-bad'); }); checkBtn.disabled = true; resetBtn.disabled = true; finishWrong(q, 'Incorrect step order', null); }
+          });
+          ctrlDiv.appendChild(resetBtn); ctrlDiv.appendChild(checkBtn);
+          area.appendChild(slotsDiv); area.appendChild(bankDiv); area.appendChild(ctrlDiv);
+        }
+        drawOrder();
+      }
+
+      function endGame() {
+        stopAllTimers(); if (!state.bombDetonatedReason) sfx.finish();
+        const acc = state.total === 0 ? 0 : Math.round((state.correct / state.total) * 100);
+        const key = scoreKey(), prevBest = state.highScores[key] || 0;
+        let isNew = false;
+        if (state.score > prevBest && !state.retryQueue) { state.highScores[key] = state.score; safeSet('ff2b_highscores_v1', JSON.stringify(state.highScores)); updateHighScoreBadge(); isNew = true; }
+        el('newRecordTag').classList.toggle('hidden', !isNew);
+        const boomEnd = state.mode === 'bomb' && state.bombDetonatedReason; el('boomTag').classList.toggle('hidden', !boomEnd);
+        if (boomEnd) {
+          el('boomTagText').textContent = state.bombDetonatedReason; el('summaryTitle').textContent = 'Bomb Detonated!';
+          el('summarySubtitle').textContent = 'You defused ' + state.correct + ' bomb' + (state.correct === 1 ? '' : 's') + '.';
+          el('sumStat2Label').textContent = 'Defused'; el('sumAccuracy').textContent = state.correct; el('playAgainBtn').textContent = 'Play Bomb Mode Again';
+        } else {
+          el('summaryTitle').textContent = state.completedSet ? 'All Cards Completed!' : 'Round Complete';
+          el('summarySubtitle').textContent = state.completedSet ? 'You finished every item in the selected set (' + state.totalInSet + ' total).' : 'Great Fossil Fuels & Carbon Compounds revision!';
+          el('sumStat2Label').textContent = 'Accuracy'; el('sumAccuracy').textContent = acc + '%'; el('playAgainBtn').textContent = 'Play Again';
+        }
+        el('sumScore').textContent = state.score; el('sumStreak').textContent = state.bestStreak; el('sumTotal').textContent = state.total; el('missedCount').textContent = state.missed.length;
+        const tbody = el('missedTableBody'); tbody.innerHTML = '';
+        if (state.missed.length === 0) { el('missedEmpty').classList.remove('hidden'); el('missedList').classList.add('hidden'); el('retryMissedBtn').classList.add('hidden'); }
+        else {
+          el('missedEmpty').classList.add('hidden'); el('missedList').classList.remove('hidden'); el('retryMissedBtn').classList.remove('hidden');
+          state.missed.forEach(function (item) {
+            const tr = document.createElement('tr'), q = item.question;
+            tr.innerHTML = '<td>' + escapeHTML(q.badge) + '</td><td>' + escapeHTML(q.summaryPrompt) + '</td><td class="td-wrong">' + escapeHTML(item.userAnswer) + '</td><td class="td-right">' + q.answerHTML + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+        if (window.DSERewards) {
+          window.DSERewards.onGameEnd({
+            partId: state.activePart,
+            partLabel: state.activePart.toUpperCase(),
+            decks: Array.from(state.selectedByPart[state.activePart]),
+            mode: state.mode,
+            score: state.score,
+            correct: state.correct,
+            total: state.total,
+            bestStreak: state.bestStreak,
+            completedSet: state.completedSet,
+            isRetry: !!state.retryQueue,
+            boomEnd: !!boomEnd
+          });
+        }
+        showView('summaryView');
+      }
+
+      function advanceFromFeedback() { if (!state.waitingNext) return; if (state.pendingEnd) { state.pendingEnd = false; endGame(); return; } nextQuestion(); }
+      el('startBtn').addEventListener('click', function () { startGame(null); });
+      el('nextBtn').addEventListener('click', advanceFromFeedback);
+      el('quitBtn').addEventListener('click', function () { stopAllTimers(); showView('setupView'); });
+      el('finishNowBtn').addEventListener('click', function () { endGame(); });
+      el('retryMissedBtn').addEventListener('click', function () { startGame(state.missed.map(function (m) { return m.question; })); });
+      el('playAgainBtn').addEventListener('click', function () { startGame(null); });
+      el('backSetupBtn').addEventListener('click', function () { renderSetup(); showView('setupView'); });
+
+      document.addEventListener('keydown', function (e) {
+        if (el('gameView').classList.contains('hidden') || state.exploding) return;
+        if (state.waitingNext && e.key === 'Enter') { e.preventDefault(); advanceFromFeedback(); return; }
+        const usingMC = !el('mcArea').classList.contains('hidden');
+        if (usingMC && !state.waitingNext && state.currentQ && state.currentQ.choices) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (!isNaN(idx) && idx >= 0 && idx < state.currentQ.choices.length) {
+            e.preventDefault(); unlockAudio();
+            const ch = state.currentQ.choices[idx];
+            if (ch.correct) finishCorrect(state.currentQ, 10, idx); else finishWrong(state.currentQ, ch.label, idx);
+          }
+        }
+      });
+
+      if (window.DSERewards) window.DSERewards.init({ appId: 'fossil-fuels', appTitle: 'Fossil Fuels & Carbon Compounds (2B)' });
+      updateSoundIcons();
+      selectPart('part1');
+    });
+  </script>
+</body>
+</html>

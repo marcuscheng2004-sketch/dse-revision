@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planet Earth — HKDSE Chemistry Self-Revision Sprint</title>
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS (100% Offline, Single-File, Embed-Safe)
+       ===================================================================== */
+    :root {
+      --bg-base: #070b14;
+      --bg-panel: #0f172a;
+      --bg-panel-alt: #162036;
+      --bg-input: #0b1220;
+      --border: #24324d;
+      --border-bright: #3b4f75;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-btn-text: #052e16;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --indigo: #818cf8;
+      --violet: #a78bfa;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --rose-glow: rgba(244, 63, 94, 0.45);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    body[data-part="part1"] {
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-btn-text: #052e16;
+      --bg-glow-1: rgba(16, 185, 129, 0.16);
+      --bg-glow-2: rgba(34, 211, 238, 0.13);
+    }
+
+    body[data-part="part2"] {
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.32);
+      --accent-btn-text: #082f49;
+      --bg-glow-1: rgba(56, 189, 248, 0.16);
+      --bg-glow-2: rgba(129, 140, 248, 0.15);
+    }
+
+    body[data-part="part3"] {
+      --accent: #f59e0b;
+      --accent-2: #f43f5e;
+      --accent-glow: rgba(245, 158, 11, 0.32);
+      --accent-btn-text: #090d16;
+      --bg-glow-1: rgba(245, 158, 11, 0.15);
+      --bg-glow-2: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1, rgba(16, 185, 129, 0.16)), transparent 40%),
+        radial-gradient(circle at 85% 85%, var(--bg-glow-2, rgba(34, 211, 238, 0.13)), transparent 40%),
+        var(--bg-base);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.bomb-danger-border {
+      box-shadow: inset 0 0 0 6px var(--rose), inset 0 0 42px rgba(244, 63, 94, 0.55);
+      animation: borderPulse 0.45s ease-in-out infinite;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: inset 0 0 0 5px rgba(244, 63, 94, 0.85), inset 0 0 30px rgba(244, 63, 94, 0.4); }
+      50% { box-shadow: inset 0 0 0 8px rgba(244, 63, 94, 1), inset 0 0 60px rgba(244, 63, 94, 0.75); }
+    }
+
+    .app-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+    sup { font-size: 0.6em; vertical-align: super; line-height: 0; }
+    sub { font-size: 0.6em; vertical-align: sub; line-height: 0; }
+
+    /* =====================================================================
+       HEADER & 3-PART SYLLABUS TABS
+       ===================================================================== */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--accent-btn-text);
+      box-shadow: 0 0 20px var(--accent-glow);
+      flex-shrink: 0;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .brand-title { font-size: 1.24rem; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .best-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .best-pill .star { color: var(--amber); }
+    .best-pill .val { font-family: var(--font-mono); color: var(--cyan); }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .icon-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .suite-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) { .suite-nav { grid-template-columns: 1fr; } }
+
+    .suite-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .suite-tab:hover { border-color: var(--border-bright); color: var(--text); background: var(--bg-panel-alt); }
+
+    .suite-tab.active[data-part="part1"] {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.14));
+      border-color: var(--emerald); color: #fff; box-shadow: 0 0 18px rgba(16, 185, 129, 0.2);
+    }
+
+    .suite-tab.active[data-part="part2"] {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.18));
+      border-color: var(--sky); color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+    }
+
+    .suite-tab.active[data-part="part3"] {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(244, 63, 94, 0.18));
+      border-color: var(--amber); color: #fff; box-shadow: 0 0 18px rgba(245, 158, 11, 0.22);
+    }
+
+    .suite-tab .tab-ch { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+    .suite-tab.active[data-part="part1"] .tab-ch { color: #6ee7b7; }
+    .suite-tab.active[data-part="part2"] .tab-ch { color: #bae6fd; }
+    .suite-tab.active[data-part="part3"] .tab-ch { color: #fde68a; }
+    .suite-tab .tab-title { font-size: 0.85rem; font-weight: 800; margin-top: 1px; }
+
+    /* =====================================================================
+       PANELS & SETUP VIEW
+       ===================================================================== */
+    .panel {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .section-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+    .mini-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-alt);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mini-btn:hover { color: var(--text); border-color: var(--cyan); }
+
+    .qtype-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .qtype-grid { grid-template-columns: 1fr; } }
+
+    .cat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .cat-item.span-2 { grid-column: span 2; }
+    @media (max-width: 640px) { .cat-item.span-2 { grid-column: span 1; } }
+    .cat-item:hover { border-color: var(--border-bright); }
+
+    .cat-item.hazard-cat.active { background: rgba(244, 63, 94, 0.14); border-color: var(--rose); }
+    .cat-item.app-cat.active    { background: rgba(56, 189, 248, 0.14); border-color: var(--sky); }
+    .cat-item.cls-cat.active    { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.chg-cat.active    { background: rgba(167, 139, 250, 0.15); border-color: var(--violet); }
+    .cat-item.air-cat.active    { background: rgba(34, 211, 238, 0.13); border-color: var(--cyan); }
+    .cat-item.flame-cat.active  { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+    .cat-item.test-cat.active   { background: rgba(129, 140, 248, 0.15); border-color: var(--indigo); }
+    .cat-item.ocean-cat.active  { background: rgba(56, 189, 248, 0.14); border-color: var(--sky); }
+    .cat-item.ore-cat.active    { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.lime-cat.active   { background: rgba(167, 139, 250, 0.15); border-color: var(--violet); }
+    .cat-item.match-cat.active  { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.trap-cat.active   { background: rgba(244, 63, 94, 0.14); border-color: var(--rose); }
+    .cat-item.order-cat.active  { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+
+    .cat-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .cat-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .ch-chip {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--cyan);
+      letter-spacing: 0.03em;
+    }
+
+    .mech-chip {
+      font-size: 0.61rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cat-name { font-size: 0.87rem; font-weight: 800; color: var(--text); }
+    .cat-star { color: #facc15; font-size: 0.96rem; line-height: 1; text-shadow: 0 0 8px rgba(250, 204, 21, 0.55); flex-shrink: 0; }
+    .cat-ex { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+    .error-msg { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--rose); }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+
+    /* Mode Grid */
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+    .mode-btn {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mode-btn.span-2 { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.18));
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+    }
+
+    .mode-btn.bomb-mode.active {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(245, 158, 11, 0.25));
+      border-color: var(--rose);
+      box-shadow: 0 0 22px var(--rose-glow);
+    }
+
+    .mode-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .mode-desc { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .badge-hot { font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(244, 63, 94, 0.25); color: #fda4af; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .start-btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: var(--radius-md);
+      border: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: var(--accent-btn-text);
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 28px var(--accent-glow);
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .start-btn:hover { filter: brightness(1.08); }
+    .start-btn:active { transform: scale(0.99); }
+
+    /* =====================================================================
+       GAME VIEW
+       ===================================================================== */
+    .hud-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .hud-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 8px; text-align: center; }
+    .hud-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .hud-val { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
+    .hud-val.score { color: var(--cyan); }
+    .hud-val.streak { color: var(--amber); }
+    .hud-val.acc { color: var(--emerald); }
+    .hud-val.danger { color: var(--rose); }
+
+    .question-card { position: relative; overflow: hidden; padding: 24px 22px; }
+
+    /* Bomb Defusal HUD */
+    .bomb-hud { background: #0a0f1d; border: 1px solid #334155; border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .bomb-hud.urgent { border-color: var(--rose); box-shadow: 0 0 24px var(--rose-glow); }
+    .bomb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .bomb-left { display: flex; align-items: center; gap: 10px; }
+    .bomb-svg { width: 38px; height: 38px; flex-shrink: 0; }
+    .bomb-hud.urgent .bomb-svg { animation: bombShake 0.28s ease-in-out infinite; }
+    @keyframes bombShake { 0%, 100% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.08) rotate(-8deg); } 75% { transform: scale(1.08) rotate(8deg); } }
+    .bomb-status { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+    .bomb-hud.urgent .bomb-status { color: var(--rose); }
+    .bomb-timer { font-family: var(--font-mono); font-size: 2rem; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; line-height: 1; }
+    .bomb-hud.urgent .bomb-timer { color: var(--rose); }
+    .fuse-track { width: 100%; height: 12px; border-radius: 999px; background: #1e293b; overflow: hidden; padding: 2px; }
+    .fuse-bar { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981); transition: width 0.05s linear; }
+
+    .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .q-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .q-action-pill { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 11px; border-radius: 8px; }
+    .q-action-pill.hazard { background: rgba(244, 63, 94, 0.22); color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.55); }
+    .q-action-pill.app    { background: rgba(56, 189, 248, 0.2);  color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .q-action-pill.cls    { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.chg    { background: rgba(167, 139, 250, 0.22);color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.55); }
+    .q-action-pill.air    { background: rgba(34, 211, 238, 0.2);  color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.flame  { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+    .q-action-pill.test   { background: rgba(129, 140, 248, 0.22);color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.55); }
+    .q-action-pill.ocean  { background: rgba(56, 189, 248, 0.2);  color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .q-action-pill.ore    { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.lime   { background: rgba(167, 139, 250, 0.22);color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.55); }
+    .q-action-pill.match  { background: rgba(34, 211, 238, 0.22); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.trap   { background: rgba(244, 63, 94, 0.22);  color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.55); }
+    .q-action-pill.order  { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+
+    .q-cat-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 8px; background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid var(--border); }
+    .combo-pill { font-size: 0.72rem; font-weight: 800; padding: 5px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    /* Instant 1-Line Rule Toast (for Classify-in-One-Tap!) */
+    .rule-toast {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: pop 0.18s ease-out;
+    }
+
+    /* Prompt Stage */
+    .prompt-stage { min-height: 136px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .prompt-lead { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+    .prompt-card {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      padding: 18px 24px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #131f38, #0a1122);
+      border: 2px solid var(--border-bright);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      text-align: center;
+      user-select: none;
+    }
+
+    .prompt-card.compact { width: auto; min-width: 220px; }
+
+    .tile-sym { font-family: var(--font-mono); font-size: clamp(1.9rem, 5.5vw, 2.7rem); font-weight: 900; line-height: 1.12; color: #fff; }
+    .tile-name { font-size: 1.05rem; font-weight: 800; color: #cbd5e1; margin-top: 4px; }
+    .tile-question { font-size: clamp(1.02rem, 3vw, 1.24rem); font-weight: 800; color: #fff; line-height: 1.42; }
+    .tile-quote { font-size: clamp(1.06rem, 3vw, 1.26rem); font-weight: 800; color: #fde68a; line-height: 1.45; font-style: italic; }
+
+    /* Hazard Icon Box */
+    .hazard-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Standard MC Grid */
+    .mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mc-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 540px) { .mc-grid, .mc-grid.cols-3 { grid-template-columns: 1fr; } }
+
+    .mc-btn {
+      position: relative;
+      padding: 16px 14px 16px 26px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+    }
+
+    .mc-btn:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mc-btn:active:not(:disabled) { transform: scale(0.98); }
+    .mc-btn.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); }
+    .mc-btn.wrong { background: rgba(244, 63, 94, 0.22); border-color: var(--rose); }
+    .mc-key { position: absolute; top: 7px; left: 10px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .mc-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+
+    .mc-btn.trap-btn-true:hover:not(:disabled) { border-color: var(--emerald); }
+    .mc-btn.trap-btn-false:hover:not(:disabled) { border-color: var(--rose); }
+
+    /* =====================================================================
+       INTERACTIVE MECHANIC 1: TAP-TO-MATCH BOARD
+       ===================================================================== */
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .match-board { gap: 8px; }
+    }
+
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+
+    .match-col-head {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .match-card {
+      padding: 12px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 54px;
+      transition: all 0.14s;
+    }
+
+    .match-text {
+      display: inline-block;
+      line-height: 1.4;
+    }
+
+    .match-text svg {
+      margin-right: 8px;
+    }
+
+    .match-card:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .match-card.selected { border-color: var(--amber); background: rgba(245, 158, 11, 0.2); box-shadow: 0 0 16px rgba(245, 158, 11, 0.25); }
+    .match-card.matched { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; opacity: 0.65; cursor: default; }
+    .match-card.wrong-flash { border-color: var(--rose); background: rgba(244, 63, 94, 0.26); animation: shake 0.32s ease-in-out; }
+
+    /* =====================================================================
+       INTERACTIVE MECHANIC 2: ORDER-THE-STEPS DRILL
+       ===================================================================== */
+    .order-area { display: flex; flex-direction: column; gap: 12px; }
+
+    .order-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px dashed var(--border-bright);
+    }
+
+    .order-slot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      min-height: 44px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .order-slot.filled {
+      color: #fff;
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    .order-slot.filled:hover { border-color: var(--rose); }
+    .order-slot.slot-ok { border-color: var(--emerald); background: rgba(16, 185, 129, 0.2); color: #a7f3d0; }
+    .order-slot.slot-bad { border-color: var(--rose); background: rgba(244, 63, 94, 0.2); color: #fecdd3; }
+
+    .slot-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .order-bank {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 580px) { .order-bank { grid-template-columns: 1fr; } }
+
+    .order-chip {
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .order-chip:hover:not(:disabled) { border-color: var(--amber); background: var(--bg-panel-alt); }
+    .order-chip:disabled { opacity: 0.28; cursor: default; }
+
+    .order-controls { display: flex; gap: 8px; justify-content: flex-end; }
+
+    .order-check-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-btn-text);
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .order-check-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .feedback-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #fda4af; }
+    .feedback-ans { font-family: var(--font-mono); font-size: 1.04rem; font-weight: 800; color: #fff; margin-left: 6px; }
+    .feedback-fact { margin-top: 5px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.48; }
+    .next-btn { padding: 10px 18px; border-radius: var(--radius-sm); border: 0; background: var(--rose); color: #fff; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+
+    .feedback-box.is-correct {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.48);
+    }
+    .feedback-box.is-correct .feedback-title { color: #6ee7b7; }
+    .feedback-box.is-correct .next-btn { background: var(--emerald); color: #052e16; }
+
+    .game-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 0 4px; }
+    .text-btn { background: none; border: 0; color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .text-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .text-btn.accent { color: var(--cyan); }
+
+    /* Visual Animations */
+    .flash-green { animation: flashGreen 0.4s ease-out; }
+    .flash-red { animation: flashRed 0.45s ease-out; }
+    .shake { animation: shake 0.35s ease-in-out; }
+    .pop { animation: pop 0.2s ease-out; }
+
+    @keyframes flashGreen { 0% { background: rgba(16, 185, 129, 0.24); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes flashRed { 0% { background: rgba(244, 63, 94, 0.28); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    @keyframes pop { 0% { transform: scale(0.95); opacity: 0.6; } 100% { transform: scale(1); opacity: 1; } }
+
+    /* Summary & Boom */
+    .sum-header { text-align: center; margin-bottom: 20px; }
+    .tag-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .tag-record { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag-boom { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .sum-title { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
+    .sum-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+    .sum-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 520px) { .sum-stats { grid-template-columns: repeat(2, 1fr); } }
+
+    .missed-wrap { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: auto; max-height: 260px; margin-top: 10px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    thead th { position: sticky; top: 0; background: var(--bg-panel-alt); color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 700; }
+    .td-wrong { color: #fda4af; }
+    .td-right { color: #6ee7b7; }
+    .flawless-box { padding: 14px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-weight: 700; text-align: center; margin: 10px 0 20px; }
+
+    .sum-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary, .btn-amber, .btn-secondary { flex: 1; min-width: 140px; padding: 13px 16px; border-radius: var(--radius-md); border: 0; font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: filter 0.15s, transform 0.1s; }
+    .btn-primary { background: var(--accent); color: var(--accent-btn-text); }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-secondary { background: var(--bg-panel-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-primary:hover, .btn-amber:hover, .btn-secondary:hover { filter: brightness(1.08); }
+
+    .boom-overlay {
+      position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.92), rgba(244, 63, 94, 0.92) 55%, rgba(127, 29, 29, 0.96));
+      animation: boomBg 1.15s ease-out forwards; pointer-events: none;
+    }
+    @keyframes boomBg { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+    .boom-content { text-align: center; color: #fff; text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); animation: boomZoom 0.9s ease-out forwards; }
+    @keyframes boomZoom { 0% { transform: scale(0.5); } 20% { transform: scale(1.15) rotate(-3deg); } 40% { transform: scale(0.98) rotate(2deg); } 100% { transform: scale(1.12); } }
+    .boom-title { font-size: clamp(4rem, 14vw, 7rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .boom-reason { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px; color: #fef3c7; }
+
+    .footer-note { margin-top: auto; padding-top: 20px; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
+  </style>
+  <link rel="stylesheet" href="rewards.css" />
+</head>
+<body data-part="part1">
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div id="brandLogo" class="brand-logo">🌍</div>
+        <div>
+          <div class="brand-title">Planet Earth</div>
+          <div id="brandSub" class="brand-sub">Part 1 · Ch 2: Matter Classification &amp; The Atmosphere</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="best-pill" title="Best score for active part & mode">
+          <span class="star">★</span>
+          <span>Best:</span>
+          <span id="highScoreValue" class="val">0</span>
+        </div>
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- IN-PAGE 3-PART TABS -->
+    <nav class="suite-nav" id="partTabs" aria-label="Planet Earth Sections">
+      <button type="button" class="suite-tab active" data-part="part1">
+        <span class="tab-ch">Part 1 · Ch 2</span>
+        <span class="tab-title">Matter &amp; Atmosphere</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part2">
+        <span class="tab-ch">Part 2 · Ch 3–4</span>
+        <span class="tab-title">Tests, Ocean, Ores &amp; Lime</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part3">
+        <span class="tab-ch">Part 3 · Interactive</span>
+        <span class="tab-title">Match, Traps &amp; Order Steps</span>
+      </button>
+    </nav>
+
+    <!-- SETUP VIEW -->
+    <section id="setupView" class="panel">
+      <div class="section-head">
+        <span class="section-label">1. Revision Decks &amp; Drills</span>
+        <div id="presetActions" class="mini-actions"></div>
+      </div>
+
+      <div id="typeGrid" class="qtype-grid"></div>
+      <div id="setupWarning" class="error-msg hidden">Please select at least one deck to start.</div>
+
+      <hr class="divider" />
+
+      <div class="section-head">
+        <span class="section-label">2. Game Mode</span>
+      </div>
+      <div class="mode-grid" id="modeSelector">
+        <button type="button" data-mode="bomb" class="mode-btn bomb-mode span-2">
+          <div>
+            <div class="mode-title">💣 Bomb Defusal <span class="badge-hot">8–14s / Q</span></div>
+            <div class="mode-desc">Wrong answer or timeout = BOOM! (Extra time for Match &amp; Order drills)</div>
+          </div>
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+            <circle cx="22" cy="28" r="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"></circle>
+            <rect x="19" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+            <path d="M22 10C22 6 28 5 32 8" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="34" cy="9" r="3" fill="#fde047"></circle>
+          </svg>
+        </button>
+        <button type="button" data-mode="timed-60" class="mode-btn">
+          <div class="mode-title">⚡ Sprint 60s</div>
+          <div class="mode-desc">60-second speed round / matcher</div>
+        </button>
+        <button type="button" data-mode="goal-15" class="mode-btn">
+          <div class="mode-title">Target 15</div>
+          <div class="mode-desc">First to 15 right</div>
+        </button>
+        <button type="button" data-mode="endless" class="mode-btn span-2 active">
+          <div>
+            <div class="mode-title">Full Set Practice</div>
+            <div class="mode-desc">No timer — ends when all selected cards are completed</div>
+          </div>
+          <span style="font-size:1.3rem; font-weight:800; color:#22d3ee;">∞</span>
+        </button>
+      </div>
+
+      <button id="startBtn" class="start-btn" type="button">Start Drill →</button>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="gameView" class="hidden">
+      <div class="hud-grid">
+        <div class="hud-card">
+          <div class="hud-label">Score</div>
+          <div id="hudScore" class="hud-val score">0</div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">Streak</div>
+          <div id="hudStreak" class="hud-val streak">0</div>
+        </div>
+        <div class="hud-card">
+          <div id="hudProgressLabel" class="hud-label">Set</div>
+          <div id="hudProgress" class="hud-val">1/1</div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">Acc.</div>
+          <div id="hudAccuracy" class="hud-val acc">100%</div>
+        </div>
+      </div>
+
+      <div id="questionCard" class="panel question-card">
+        <!-- Bomb Defusal HUD -->
+        <div id="bombHud" class="bomb-hud hidden">
+          <div class="bomb-top">
+            <div class="bomb-left">
+              <svg class="bomb-svg" viewBox="0 0 48 48" fill="none">
+                <circle cx="21" cy="28" r="14" fill="#1e293b" stroke="#f8fafc" stroke-width="2"></circle>
+                <ellipse cx="16" cy="23" rx="4" ry="2.2" transform="rotate(-30 16 23)" fill="rgba(255,255,255,0.28)"></ellipse>
+                <rect x="18" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+                <path d="M21 10C21 6 27 5 32 8" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="34" cy="9" r="4" fill="#f43f5e"></circle>
+                <circle cx="34" cy="9" r="2" fill="#fde047"></circle>
+              </svg>
+              <div>
+                <div class="bomb-status">Defuse Before BOOM!</div>
+                <div id="bombSubLabel" style="font-size:0.72rem; color:#94a3b8;">8.0s per question</div>
+              </div>
+            </div>
+            <div id="bombTimerText" class="bomb-timer">8.0s</div>
+          </div>
+          <div class="fuse-track">
+            <div id="bombFuseBar" class="fuse-bar"></div>
+          </div>
+        </div>
+
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span id="questionBadge" class="q-action-pill hazard">Topic</span>
+            <span id="questionFamily" class="q-cat-pill">Scope</span>
+          </div>
+          <span id="comboBadge" class="combo-pill hidden">🔥 x2 Combo</span>
+        </div>
+
+        <!-- Instant 1-Line Rule Toast (shown immediately after Classify-in-One-Tap answers) -->
+        <div id="ruleToast" class="rule-toast hidden"></div>
+
+        <div class="prompt-stage">
+          <div id="promptLead" class="prompt-lead">Question</div>
+          <div id="promptCard" class="prompt-card"></div>
+        </div>
+
+        <!-- Standard MC / Classify / True-Trap Area -->
+        <div id="mcArea" class="mc-grid"></div>
+
+        <!-- Tap-to-Match Board Area -->
+        <div id="matchArea" class="hidden"></div>
+
+        <!-- Order-the-Steps Area -->
+        <div id="orderArea" class="order-area hidden"></div>
+
+        <!-- Wrong Feedback Box -->
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div style="flex:1; min-width:220px;">
+            <div id="feedbackTitle" class="feedback-title">Not quite</div>
+            <div><span id="feedbackLabel">Correct answer:</span><span id="feedbackAnswer" class="feedback-ans"></span></div>
+            <div id="feedbackFact" class="feedback-fact"></div>
+          </div>
+          <button id="nextBtn" class="next-btn" type="button">Next (Enter) →</button>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <button id="quitBtn" class="text-btn" type="button">← Back to Menu</button>
+        <button id="finishNowBtn" class="text-btn accent" type="button">Finish &amp; Summary</button>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="panel hidden">
+      <div class="sum-header">
+        <div id="newRecordTag" class="tag-pill tag-record hidden">★ New High Score</div>
+        <div id="boomTag" class="tag-pill tag-boom hidden">💥 <span id="boomTagText">Detonated</span></div>
+        <h2 id="summaryTitle" class="sum-title">Round Complete</h2>
+        <p id="summarySubtitle" class="sum-sub">Great Planet Earth revision!</p>
+      </div>
+
+      <div class="sum-stats">
+        <div class="hud-card">
+          <div class="hud-label">Score</div>
+          <div id="sumScore" class="hud-val score">0</div>
+        </div>
+        <div class="hud-card">
+          <div id="sumStat2Label" class="hud-label">Accuracy</div>
+          <div id="sumAccuracy" class="hud-val acc">0%</div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">Best Streak</div>
+          <div id="sumStreak" class="hud-val streak">0</div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">Answered</div>
+          <div id="sumTotal" class="hud-val">0</div>
+        </div>
+      </div>
+
+      <div class="section-label">Review Missed Questions (<span id="missedCount">0</span>)</div>
+      <div id="missedEmpty" class="flawless-box hidden">Flawless run! Zero mistakes.</div>
+      <div id="missedList" class="missed-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Prompt</th>
+              <th>Your Answer</th>
+              <th>Correct</th>
+            </tr>
+          </thead>
+          <tbody id="missedTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="sum-actions">
+        <button id="retryMissedBtn" class="btn-amber hidden" type="button">Retry Missed</button>
+        <button id="playAgainBtn" class="btn-primary" type="button">Play Again</button>
+        <button id="backSetupBtn" class="btn-secondary" type="button">Back to Menu</button>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Planet Earth (HKDSE Ch 2–4) • 100% Self-Contained Offline App • Keys: 1–4 for MC, Enter for Next
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN BOOM OVERLAY -->
+  <div id="boomOverlay" class="boom-overlay hidden">
+    <div class="boom-content">
+      <svg width="110" height="110" viewBox="0 0 100 100" fill="none" style="margin:0 auto 8px; display:block;">
+        <polygon points="50,2 62,28 91,18 76,43 98,58 70,66 78,94 52,78 30,96 32,68 4,60 26,44 10,18 39,29" fill="#fef08a" stroke="#fff" stroke-width="3"></polygon>
+        <polygon points="50,18 58,36 78,30 66,46 80,58 61,62 66,80 50,69 36,80 39,62 20,56 34,46 25,30 43,37" fill="#f97316"></polygon>
+      </svg>
+      <div class="boom-title">BOOM!</div>
+      <div id="boomReason" class="boom-reason">Time Out</div>
+    </div>
+  </div>
+
+  <script src="rewards.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      // ===================================================================
+      // 1. SAFE STORAGE & WEB AUDIO API
+      // ===================================================================
+      function safeGet(key, fallback) {
+        try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      let audioCtx = null;
+      let soundEnabled = safeGet('pe_sound', 'on') !== 'off';
+
+      function unlockAudio() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+
+      function playTone(freq, duration, type, delay, gainVal) {
+        if (!soundEnabled) return;
+        try {
+          const ctx = unlockAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal || 0.08, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        } catch (e) {}
+      }
+
+      const sfx = {
+        correct: function (streak) {
+          const base = Math.min(880, 520 + streak * 24);
+          playTone(base, 0.1, 'triangle', 0, 0.08);
+          playTone(base * 1.25, 0.14, 'triangle', 0.06, 0.07);
+        },
+        pairOk: function () {
+          playTone(680, 0.07, 'sine', 0, 0.06);
+          playTone(880, 0.09, 'sine', 0.05, 0.06);
+        },
+        defuse: function () {
+          playTone(660, 0.08, 'sine', 0, 0.09);
+          playTone(990, 0.12, 'triangle', 0.05, 0.08);
+        },
+        wrong: function () {
+          playTone(210, 0.16, 'sawtooth', 0, 0.06);
+          playTone(165, 0.22, 'sawtooth', 0.09, 0.06);
+        },
+        tick: function (urgent) {
+          playTone(urgent ? 1080 : 760, 0.035, 'square', 0, urgent ? 0.05 : 0.025);
+        },
+        boom: function () {
+          if (!soundEnabled) return;
+          try {
+            const ctx = unlockAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(140, now);
+            osc.frequency.exponentialRampToValueAtTime(28, now + 0.65);
+            gain.gain.setValueAtTime(0.28, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.75);
+
+            const bufLen = Math.floor(ctx.sampleRate * 0.75);
+            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.35));
+            const noise = ctx.createBufferSource();
+            noise.buffer = buf;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(920, now);
+            filter.frequency.exponentialRampToValueAtTime(120, now + 0.65);
+            const nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.22, now);
+            nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            noise.connect(filter);
+            filter.connect(nGain);
+            nGain.connect(ctx.destination);
+            noise.start(now);
+          } catch (e) {}
+        },
+        finish: function () {
+          playTone(523.25, 0.13, 'triangle', 0, 0.08);
+          playTone(659.25, 0.13, 'triangle', 0.1, 0.08);
+          playTone(783.99, 0.24, 'triangle', 0.2, 0.09);
+        }
+      };
+
+      // ===================================================================
+      // 2. HELPERS & INLINE SVG HAZARD PICTOGRAMS
+      // ===================================================================
+      function el(id) { return document.getElementById(id); }
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+      function escapeHTML(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function swatchHTML(color) {
+        return '<span class="swatch" style="background:' + color + ';"></span>';
+      }
+
+      // Crisp inline SVG HKDSE / EDB orange-black hazard warning labels (zero external files!)
+      function hazardSVG(kind, size) {
+        const s = size || 72;
+        const innerMap = {
+          corrosive: '<rect x="18" y="64" width="26" height="7" rx="1.5" fill="#111"/><path d="M56 64 h20 v7 h-10 l-4 3 h-6 z" fill="#111"/><path d="M22 28 l16 8 l-3 6 l-16-8 z" fill="#111"/><path d="M78 28 l-16 8 l3 6 l16-8 z" fill="#111"/><circle cx="33" cy="50" r="3" fill="#111"/><circle cx="67" cy="50" r="3" fill="#111"/><path d="M30 58 q4-4 8 0 M62 58 q4-4 8 0" stroke="#111" stroke-width="2.5" fill="none"/>',
+          toxic: '<circle cx="50" cy="40" r="16" fill="#111"/><circle cx="43" cy="39" r="3.6" fill="#fb923c"/><circle cx="57" cy="39" r="3.6" fill="#fb923c"/><rect x="44" y="51" width="12" height="7" rx="1.5" fill="#111"/><path d="M24 66 L76 48 M24 48 L76 66" stroke="#111" stroke-width="5.5" stroke-linecap="round"/>',
+          explosive: '<circle cx="44" cy="58" r="11" fill="#111"/><path d="M51 49 L68 28 M55 56 L82 52 M48 45 L46 20 M38 48 L22 30 M56 64 L76 74" stroke="#111" stroke-width="4" stroke-linecap="round"/><polygon points="64,34 72,22 76,34 86,32 76,42" fill="#111"/>',
+          flammable: '<path d="M50 18 C64 34 72 46 68 62 C65 73 56 78 50 78 C40 78 31 70 31 58 C31 46 39 39 43 32 C43 40 48 43 50 38 C52 32 47 25 50 18 Z" fill="#111"/><path d="M50 47 C56 54 58 61 55 67 C52 71 47 71 45 67 C42 62 45 54 50 47 Z" fill="#fb923c"/><rect x="26" y="79" width="48" height="4.5" rx="2" fill="#111"/>',
+          oxidizing: '<circle cx="50" cy="60" r="13" fill="none" stroke="#111" stroke-width="5"/><path d="M50 17 C61 29 66 38 62 48 C56 44 44 44 38 48 C35 39 40 31 45 25 C45 31 49 33 50 28 C51 24 48 20 50 17 Z" fill="#111"/><rect x="26" y="79" width="48" height="4.5" rx="2" fill="#111"/>',
+          harmful: '<path d="M26 24 L74 72 M74 24 L26 72" stroke="#111" stroke-width="11" stroke-linecap="round"/><text x="72" y="84" font-family="sans-serif" font-size="16" font-weight="900" fill="#111">n</text>',
+          irritant: '<path d="M26 24 L74 72 M74 24 L26 72" stroke="#111" stroke-width="11" stroke-linecap="round"/><text x="73" y="84" font-family="sans-serif" font-size="17" font-weight="900" fill="#111">i</text>'
+        };
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 100 100" style="display:inline-block;vertical-align:middle;">' +
+          '<rect x="6" y="6" width="88" height="88" rx="10" fill="#fb923c" stroke="#111827" stroke-width="5"/>' +
+          (innerMap[kind] || '') +
+          '</svg>';
+      }
+
+      // ===================================================================
+      // 3. PART 1 DATASETS (CH 2: MATTER CLASSIFICATION & THE ATMOSPHERE)
+      // ===================================================================
+      // Classify-in-One-Tap: Element / Compound / Mixture (18 cards, instant 1-line rule!)
+      const MATTER_CLASS_CARDS = [
+        { item: 'Air', sub: 'N₂, O₂, Ar, CO₂...', cls: 'mixture', rule: 'Air is a MIXTURE — gases are not chemically combined and composition varies slightly.' },
+        { item: 'Sea water', sub: 'Water + dissolved salts', cls: 'mixture', rule: 'Sea water is a MIXTURE (solution) — salt and water can be separated by physical methods.' },
+        { item: 'Distilled water (H₂O)', sub: 'Boils sharply at 100 °C', cls: 'compound', rule: 'Pure water is a COMPOUND — H and O are chemically combined in a fixed 1:8 mass ratio.' },
+        { item: 'Tap water / Mineral water', sub: 'Contains dissolved minerals', cls: 'mixture', rule: 'Tap/mineral water is a MIXTURE — boils over a temperature range due to dissolved minerals.' },
+        { item: 'Sodium chloride (NaCl)', sub: 'Pure common salt', cls: 'compound', rule: 'NaCl is a COMPOUND — sodium and chlorine chemically combined with totally new properties.' },
+        { item: 'Oxygen gas (O₂)', sub: 'Single kind of atom', cls: 'element', rule: 'Oxygen is an ELEMENT — a pure substance that cannot be broken down chemically.' },
+        { item: 'Mercury (Hg)', sub: 'Liquid metal', cls: 'element', rule: 'Mercury is an ELEMENT — cannot be broken down into simpler substances by chemical methods.' },
+        { item: 'Gold (Au)', sub: 'Found free as nuggets', cls: 'element', rule: 'Gold is an ELEMENT — a naturally occurring unreactive pure metal element.' },
+        { item: 'Stainless steel', sub: 'Fe + Cr + Ni + C', cls: 'mixture', rule: 'Stainless steel (an alloy) is a MIXTURE — metals mixed physically without fixed chemical bonds.' },
+        { item: 'Petroleum (crude oil)', sub: 'Hydrocarbons of different b.p.', cls: 'mixture', rule: 'Petroleum is a MIXTURE of different hydrocarbons separated by fractional distillation.' },
+        { item: 'Iron(II) sulphide (FeS)', sub: 'Heated Fe + S strongly', cls: 'compound', rule: 'Iron(II) sulphide is a COMPOUND — not attracted by a magnet (different properties from Fe & S).' },
+        { item: 'Iron filings + Sulphur powder', sub: 'Mixed without heating', cls: 'mixture', rule: 'Unheated Fe + S is a MIXTURE — iron retains its magnetism and can be separated with a magnet.' },
+        { item: 'Ammonia (NH₃)', sub: 'Pure gas', cls: 'compound', rule: 'Ammonia is a COMPOUND — nitrogen and hydrogen chemically combined in fixed proportion.' },
+        { item: 'Granite (rock)', sub: 'Quartz + mica + feldspar', cls: 'mixture', rule: 'Rocks like granite are MIXTURES of two or more minerals.' },
+        { item: 'Milk tea / Ice-cream', sub: 'Milk, water, sugar, flavourings', cls: 'mixture', rule: 'Milk tea & ice-cream are MIXTURES — variable composition, no chemical combination.' },
+        { item: 'Carbon dioxide (CO₂)', sub: 'Pure dry ice / gas', cls: 'compound', rule: 'CO₂ is a COMPOUND — carbon and oxygen chemically combined together.' },
+        { item: 'Argon (Ar)', sub: 'Noble gas in air', cls: 'element', rule: 'Argon is an ELEMENT — pure noble gas made of only Ar atoms.' },
+        { item: 'Ethanol (C₂H₅OH)', sub: 'Pure alcohol', cls: 'compound', rule: 'Pure ethanol is a COMPOUND — C, H and O chemically combined with a sharp boiling point.' }
+      ];
+
+      // Classify-in-One-Tap: Physical vs Chemical Change (16 cards, instant 1-line rule!)
+      const CHANGE_CLASS_CARDS = [
+        { item: 'Melting ice / Boiling water', cls: 'physical', rule: 'PHYSICAL — change of state only; ice, liquid water and steam are all H₂O (no new substance).' },
+        { item: 'Sublimation of dry ice (CO₂) or iodine', cls: 'physical', rule: 'PHYSICAL — solid changes directly to gas; still made of the same CO₂ or I₂ particles.' },
+        { item: 'Fractional distillation of liquid air', cls: 'physical', rule: 'PHYSICAL — separates N₂, Ar and O₂ by boiling points without forming any new substances.' },
+        { item: 'Electrolysis of sea water or water', cls: 'chemical', rule: 'CHEMICAL — electricity decomposes compounds into brand-new substances (H₂, Cl₂, NaOH / H₂, O₂).' },
+        { item: 'Dissolving sugar or salt in water', cls: 'physical', rule: 'PHYSICAL — solute particles spread out in water, no new substance forms (recoverable by evaporation).' },
+        { item: 'Dissolving carbon dioxide in water', cls: 'chemical', rule: 'CHEMICAL (Exam Trap!) — CO₂ reacts with water to produce a NEW substance: carbonic acid.' },
+        { item: 'Dissolving oxygen gas in water', cls: 'physical', rule: 'PHYSICAL — O₂ does not react with water; no new substance is formed.' },
+        { item: 'Heating calcium carbonate (limestone) strongly', cls: 'chemical', rule: 'CHEMICAL — thermal decomposition produces new substances: calcium oxide (CaO) and CO₂.' },
+        { item: 'Heating silver oxide strongly in air', cls: 'chemical', rule: 'CHEMICAL — decomposes into new substances: silver metal and oxygen gas.' },
+        { item: 'Heating a piece of gold strongly in air', cls: 'physical', rule: 'PHYSICAL (Exam Trap!) — gold is unreactive and does not react with air; no new substance forms.' },
+        { item: 'Freshly cut apple turning brown in air', cls: 'chemical', rule: 'CHEMICAL — substances in the apple react with oxygen in air to form brown new substances.' },
+        { item: 'Milk turning sour when left open', cls: 'chemical', rule: 'CHEMICAL — new acidic substances are formed (chemical property of milk).' },
+        { item: 'Grinding a vitamin C tablet into powder', cls: 'physical', rule: 'PHYSICAL — only particle size/shape changes; no new substance is formed.' },
+        { item: 'Burning magnesium ribbon in oxygen', cls: 'chemical', rule: 'CHEMICAL — Mg reacts with O₂ to form a new white compound, magnesium oxide (MgO).' },
+        { item: 'Rusting of wet iron wool in air', cls: 'chemical', rule: 'CHEMICAL — iron reacts with oxygen and water to form a new substance (rust).' },
+        { item: 'Adding water to quicklime (CaO)', cls: 'chemical', rule: 'CHEMICAL — reacts vigorously (releasing heat) to form a new substance: calcium hydroxide (slaked lime).' }
+      ];
+
+      const ATMOSPHERE_CARDS = [
+        { lead: 'Composition of dry air (by volume)', promptHTML: '<div class="tile-question">What is the approximate percentage by volume of <strong>nitrogen, oxygen, and argon</strong> in dry air?</div>', summary: 'Composition of air (%)', answer: 'N₂: 78% • O₂: 21% • Ar: 0.9%', wrongs: ['N₂: 21% • O₂: 78% • Ar: 0.9%', 'N₂: 78% • O₂: 20% • Ar: 2%', 'N₂: 70% • O₂: 28% • Ar: 1%'], fact: 'Dry air: ~78% N₂, ~21% O₂, ~0.9% Ar, ~0.1% other gases (including 0.03–0.04% CO₂).' },
+        { lead: 'Composition of dry air', promptHTML: '<div class="tile-question">What is the approximate percentage by volume of <strong>carbon dioxide (CO<sub>2</sub>)</strong> in air?</div>', summary: 'CO₂ % in air', answer: '0.03% – 0.04%', wrongs: ['0.9%', '1.0%', '4%'], fact: 'CO₂ is only ~0.03–0.04% of air (don’t confuse it with argon, which is 0.9%!).' },
+        { lead: 'Fractional distillation of liquid air', promptHTML: '<div class="tile-question">In Stage 1 (Purification), filtered air is cooled to <strong>−80 °C</strong>. Which two impurities solidify and are removed?</div>', summary: 'Removed at −80 °C', answer: 'Carbon dioxide and water vapour', wrongs: ['Argon and neon', 'Nitrogen and oxygen', 'Dust particles and helium'], fact: 'CO₂ and water vapour freeze into solids at −80 °C and are removed so they won’t block the pipes!' },
+        { lead: 'Fractional distillation of liquid air', promptHTML: '<div class="tile-question">To what temperature is purified air cooled (by repeated compression &amp; expansion) to obtain <strong>liquid air</strong>?</div>', summary: 'Liquefaction temperature', answer: '−200 °C', wrongs: ['−80 °C', '−100 °C', '0 °C'], fact: 'Stage 2 (Liquefaction): Repeated cooling, compression and expansion lowers air to −200 °C.' },
+        { lead: 'Boiling point order', promptHTML: '<div class="tile-question">When liquid air is warmed slowly, in what order do <strong>nitrogen (−196 °C), argon (−186 °C), and oxygen (−183 °C)</strong> boil off?</div>', summary: 'Order collected from liquid air', answer: 'Nitrogen first → Argon → Oxygen last', wrongs: ['Oxygen first → Argon → Nitrogen last', 'Nitrogen first → Oxygen → Argon last', 'Argon first → Nitrogen → Oxygen last'], fact: 'Lowest boiling point boils off first: N₂ (−196 °C) at top of column, then Ar (−186 °C), then O₂ (−183 °C).' },
+        { lead: 'Underlying principle', promptHTML: '<div class="tile-question">Why does <strong>nitrogen</strong> boil off before oxygen during fractional distillation of liquid air?</div>', summary: 'Why N₂ boils off first', answer: 'Nitrogen has a lower boiling point (−196 °C) than oxygen (−183 °C)', wrongs: ['Air contains more nitrogen (78%) than oxygen (21%)', 'Nitrogen is less reactive than oxygen', 'Nitrogen is a compound while oxygen is an element'], fact: 'Classic exam trap! Separation depends on boiling point difference, NOT percentage in air.' },
+        { lead: 'Not obtained from liquid air', promptHTML: '<div class="tile-question">Which gas is <strong>NOT</strong> obtained from the fractionating column during fractional distillation of liquid air?</div>', summary: 'Gas NOT from fractionating column', answer: 'Carbon dioxide', wrongs: ['Nitrogen', 'Oxygen', 'Argon'], fact: 'CO₂ and water vapour are removed as solids at −80 °C during purification before liquefaction.' },
+        { lead: 'Test for oxygen', promptHTML: '<div class="tile-question">What is the standard laboratory test and positive observation for <strong>oxygen gas (O<sub>2</sub>)</strong>?</div>', summary: 'Test for O₂', answer: 'Relights a glowing splint', wrongs: ['Burns with a "pop" sound with a burning splint', 'Turns colourless limewater milky', 'Turns moist blue litmus paper red then white'], fact: 'Oxygen supports combustion strongly and relights a glowing splint.' },
+        { lead: 'Uses of nitrogen', promptHTML: '<div class="tile-question">Why is <strong>nitrogen</strong> (instead of air) used to fill packets of potato chips / biscuits?</div>', summary: 'Why N₂ fills food packets', answer: 'Nitrogen is unreactive (inert atmosphere prevents oxygen from spoiling food)', wrongs: ['Nitrogen is cheaper than air', 'Nitrogen adds salty flavour to chips', 'Oxygen in air makes chips explode'], fact: 'N₂ provides an inert atmosphere so O₂ cannot react with and spoil the food.' },
+        { lead: 'Uses of liquid nitrogen', promptHTML: '<div class="tile-question">Why is <strong>liquid nitrogen</strong> (b.p. −196 °C) used to store living cells and biological tissues?</div>', summary: 'Use of liquid nitrogen', answer: 'As a refrigerant (very low temperature)', wrongs: ['As a fuel for rockets', 'To neutralize acidic solutions', 'To support breathing for divers'], fact: 'Liquid nitrogen’s extremely low boiling point (−196 °C) makes it ideal as a cryo-refrigerant.' },
+        { lead: 'Uses of oxygen', promptHTML: '<div class="tile-question">What is an <strong>oxy-acetylene torch</strong> (oxygen + ethyne) used for?</div>', summary: 'Use of oxy-acetylene torch', answer: 'Cutting and welding metals (burns at very high temperature)', wrongs: ['Food packaging', 'Storing living cells', 'Extinguishing fires'], fact: 'O₂ mixed with ethyne (acetylene) burns intensely to cut and weld metals; O₂ is also used in hospitals & diving tanks.' }
+      ];
+
+      // ===================================================================
+      // 4. PART 2 DATASETS (CH 3-4: TESTS, OCEAN, ORES, LIMESTONE)
+      // ===================================================================
+      const FLAME_CARDS = [
+        { lead: 'Flame test colour', promptHTML: '<div class="tile-sym">K<sup>+</sup></div><div class="tile-name">Potassium compound (e.g. KCl, K<sub>2</sub>CO<sub>3</sub>)</div>', summary: 'Flame colour: Potassium (K⁺)', answer: 'Lilac', swatch: '#c084fc', wrongs: ['Golden yellow', 'Brick-red', 'Bluish green'], fact: 'Potassium compounds give a LILAC flame.' },
+        { lead: 'Flame test colour', promptHTML: '<div class="tile-sym">Na<sup>+</sup></div><div class="tile-name">Sodium compound (e.g. NaCl, Na<sub>2</sub>CO<sub>3</sub>)</div>', summary: 'Flame colour: Sodium (Na⁺)', answer: 'Golden yellow', swatch: '#facc15', wrongs: ['Lilac', 'Brick-red', 'Bluish green'], fact: 'Sodium compounds give a bright GOLDEN YELLOW flame.' },
+        { lead: 'Flame test colour', promptHTML: '<div class="tile-sym">Ca<sup>2+</sup></div><div class="tile-name">Calcium compound (e.g. CaCO<sub>3</sub>, CaCl<sub>2</sub>)</div>', summary: 'Flame colour: Calcium (Ca²⁺)', answer: 'Brick-red', swatch: '#ef4444', wrongs: ['Golden yellow', 'Lilac', 'Bluish green'], fact: 'Calcium compounds (including limestone, chalk & marble) give a BRICK-RED flame.' },
+        { lead: 'Flame test colour', promptHTML: '<div class="tile-sym">Cu<sup>2+</sup></div><div class="tile-name">Copper compound (e.g. CuSO<sub>4</sub>, CuCl<sub>2</sub>)</div>', summary: 'Flame colour: Copper (Cu²⁺)', answer: 'Bluish green', swatch: '#14b8a6', wrongs: ['Brick-red', 'Lilac', 'Golden yellow'], fact: 'Copper compounds give a BLUISH GREEN flame.' },
+        { lead: 'Reverse flame test', promptHTML: '<div class="tile-question">A white rock sample gives a <strong>brick-red</strong> flame in a flame test. Which rock could it be?</div>', summary: 'Brick-red flame → rock', answer: 'Chalk / Limestone / Marble (CaCO₃)', wrongs: ['Rock salt (NaCl)', 'Bauxite (Al₂O₃)', 'Haematite (Fe₂O₃)'], fact: 'A brick-red flame indicates calcium, which is present in chalk, limestone and marble (CaCO₃).' },
+        { lead: 'Flame test procedure', promptHTML: '<div class="tile-question">Which reagent is used to clean and moisten the platinum / nichrome wire before dipping it into the sample?</div>', summary: 'Wire cleaning acid for flame test', answer: 'Concentrated hydrochloric acid (conc. HCl)', wrongs: ['Dilute nitric acid', 'Deionized water only', 'Concentrated sodium hydroxide'], fact: 'Moistening with conc. HCl cleans the wire and helps convert the salt to more volatile chlorides.' },
+        { lead: 'Flame test procedure', promptHTML: '<div class="tile-question">Which Bunsen flame should be used for a flame test, and where is the hottest region?</div>', summary: 'Flame type for flame test', answer: 'Non-luminous flame (top of inner blue cone)', wrongs: ['Luminous yellow flame (air hole closed)', 'Bottom of the burner barrel', 'Candle flame'], fact: 'A non-luminous (blue) flame does not mask the metal’s flame colour and is hottest at the tip of the inner blue cone.' },
+        { lead: 'Exam trap: Mixture flame test', promptHTML: '<div class="tile-question"><strong>Yukisio salt</strong> contains NaCl, K compounds and Ca compounds. Why is <strong>ONLY a golden yellow</strong> flame seen?</div>', summary: 'Why Na masks K & Ca flames', answer: 'The intense golden yellow sodium flame masks the lilac and brick-red flames', wrongs: ['Potassium and calcium do not give flame colours', 'Sodium destroys potassium ions on heating', 'Chloride ions turn all flames yellow'], fact: 'Sodium’s bright golden yellow emission masks the weaker lilac (K) and brick-red (Ca) flames!' }
+      ];
+
+      const TEST_PAIR_CARDS = [
+        { lead: 'Test for water', promptHTML: '<div class="tile-question">What colour change occurs when water is added to <strong>anhydrous copper(II) sulphate</strong>?</div>', summary: 'Anhydrous CuSO₄ + water', answer: 'White → Blue', swatch: '#3b82f6', wrongs: ['Blue → White', 'Blue → Pink', 'Pink → Blue'], fact: 'Anhydrous (water-free) CuSO₄ is white; water turns it blue.' },
+        { lead: 'Test for water', promptHTML: '<div class="tile-question">What colour change occurs when water touches <strong>dry cobalt(II) chloride paper</strong>?</div>', summary: 'Dry CoCl₂ paper + water', answer: 'Blue → Pink', swatch: '#f472b6', wrongs: ['Pink → Blue', 'White → Blue', 'Blue → White'], fact: 'Dry CoCl₂ paper turns from BLUE to PINK in the presence of water (do not hold with bare fingers!).' },
+        { lead: 'Purity test for water (Exam Trap!)', promptHTML: '<div class="tile-question">Anhydrous CuSO<sub>4</sub> and dry CoCl<sub>2</sub> paper only test for the <em>presence</em> of water. How do you prove a liquid is <strong>PURE water</strong>?</div>', summary: 'How to prove water is PURE', answer: 'Check that it boils sharply at 100 °C (or freezes at 0 °C) at 1 atm', wrongs: ['Check that it leaves no residue on evaporation', 'Check that it turns dry CoCl₂ paper pink', 'Check that it is colourless and odourless'], fact: 'Impure water (e.g. salt water) also turns CoCl₂ paper pink, and water + alcohol leaves no residue. Only a sharp b.p. 100 °C / f.p. 0 °C proves purity!' },
+        { lead: 'Negative water test', promptHTML: '<div class="tile-question">Liquid M gives NO colour change with anhydrous CuSO<sub>4</sub>, NO flame colour, and NO ppt with AgNO<sub>3</sub>. What could M be?</div>', summary: 'Negative water/salt test → alcohol', answer: 'Pure alcohol (ethanol)', wrongs: ['Sea water', 'Pure water', 'Sugar solution'], fact: 'Pure alcohol contains no water, so anhydrous CuSO₄ stays white.' },
+        { lead: 'Test for chloride (Cl⁻)', promptHTML: '<div class="tile-question">What reagent and positive observation confirm the presence of <strong>chloride ions (Cl<sup>−</sup>)</strong>?</div>', summary: 'Test for chloride ions', answer: 'Excess dilute nitric acid + silver nitrate solution → white precipitate (AgCl)', wrongs: ['Dilute hydrochloric acid + limewater → milky', 'Silver nitrate solution alone → yellow precipitate', 'Anhydrous copper(II) sulphate → blue'], fact: 'Acidified silver nitrate (excess dilute HNO₃ + AgNO₃) forms an acid-insoluble dense white precipitate of AgCl.' },
+        { lead: 'Why add excess dilute HNO₃?', promptHTML: '<div class="tile-question">In the silver nitrate test for chloride, why must we add <strong>excess dilute nitric acid</strong> first?</div>', summary: 'Role of dilute HNO₃ in Cl⁻ test', answer: 'To prevent other acid-soluble white precipitates (e.g. Ag₂CO₃, Ag₂SO₃) from forming', wrongs: ['To make the white AgCl precipitate dissolve', 'To supply extra chloride ions', 'To colour the flame golden yellow'], fact: 'Carbonate and sulphite ions also give white precipitates with Ag⁺ unless removed first by excess dilute HNO₃.' },
+        { lead: 'Test for carbon dioxide (CO₂)', promptHTML: '<div class="tile-question">What is observed when <strong>carbon dioxide</strong> is bubbled into limewater until it is in <strong>excess</strong>?</div>', summary: 'CO₂ into limewater until excess', answer: 'Turns milky first (CaCO₃), then turns colourless/clear again (Ca(HCO₃)₂)', wrongs: ['Stays milky permanently', 'Turns from pink to blue', 'Relights a glowing splint'], fact: 'CO₂ + Ca(OH)₂ → insoluble white CaCO₃ (milky); excess CO₂ + H₂O → soluble colourless Ca(HCO₃)₂!' },
+        { lead: 'Test for carbonate (CO₃²⁻)', promptHTML: '<div class="tile-question">How do you test a solid sample for the presence of <strong>carbonate</strong>?</div>', summary: 'Test for carbonate ions', answer: 'Add dilute HCl → effervescence (CO₂ gas) that turns limewater milky', wrongs: ['Add AgNO₃(aq) → white precipitate', 'Perform a flame test → brick-red flame', 'Add water → turns blue'], fact: 'CaCO₃ + dil. HCl → CaCl₂ + CO₂ + H₂O. Always state BOTH method (add dil. HCl, pass gas into limewater) AND observation (effervescence, limewater turns milky)!' },
+        { lead: 'Distinguishing O₂ vs CO₂', promptHTML: '<div class="tile-question">Which items can distinguish between colourless <strong>oxygen</strong> and <strong>carbon dioxide</strong>?</div>', summary: 'Distinguishing O₂ and CO₂', answer: 'Glowing splint, burning splint, AND limewater (all three!)', wrongs: ['Limewater only', 'Glowing splint only', 'Dry cobalt(II) chloride paper'], fact: 'O₂ relights a glowing splint & makes a burning splint brighter; CO₂ puts out flames & turns limewater milky.' },
+        { lead: 'Combined deduction', promptHTML: '<div class="tile-question">White solid X gives: (1) <strong>brick-red flame</strong>, (2) <strong>no reaction</strong> with dil. HCl, (3) <strong>white ppt</strong> with acidified AgNO<sub>3</sub>. What is X?</div>', summary: 'Deduce white solid X', answer: 'Calcium chloride (CaCl₂)', wrongs: ['Calcium carbonate (CaCO₃)', 'Sodium chloride (NaCl)', 'Sodium carbonate (Na₂CO₃)'], fact: 'Brick-red → Ca²⁺; no reaction with HCl → NOT carbonate; white ppt with AgNO₃ → Cl⁻ ⇒ CaCl₂!' },
+        { lead: 'Combined deduction', promptHTML: '<div class="tile-question">A colourless liquid tests positive for <strong>Na<sup>+</sup>, Cl<sup>−</sup>, and H<sub>2</sub>O</strong>. Does this PROVE it is sea water?</div>', summary: 'Na⁺ + Cl⁻ + H₂O proves sea water?', answer: 'No — it could just be pure sodium chloride solution (lacking other sea salts)', wrongs: ['Yes — sea water contains only NaCl and water', 'Yes — flame test proves all minerals', 'No — sea water contains no chloride'], fact: 'Sea water also contains MgCl₂, Na₂SO₄, CaCl₂, etc. Testing only Na⁺, Cl⁻ and H₂O cannot distinguish sea water from NaCl(aq).' },
+        { lead: 'Freshly prepared limewater', promptHTML: '<div class="tile-question">Why should <strong>limewater</strong> be freshly prepared and kept stoppered before testing for CO<sub>2</sub>?</div>', summary: 'Why limewater must be fresh', answer: 'Exposed limewater absorbs CO₂ from air and turns milky on its own', wrongs: ['Limewater evaporates completely in 1 minute', 'Oxygen in air turns limewater blue', 'Limewater decomposes into quicklime at room temp.'], fact: 'Ca(OH)₂(aq) reacts readily with atmospheric CO₂ to form white insoluble CaCO₃.' }
+      ];
+
+      const OCEAN_TRIAD_CARDS = [
+        { lead: 'Composition of sea water', promptHTML: '<div class="tile-question">Sea water contains about <strong>3.5%</strong> by mass of dissolved salts. What is the main salt (~68% of total salts)?</div>', summary: 'Main salt in sea water', answer: 'Common salt (sodium chloride, NaCl)', wrongs: ['Magnesium chloride (14.6%)', 'Sodium sulphate (11.4%)', 'Calcium chloride (3.1%)'], fact: 'Sea water has ~3.5% dissolved substances — 68% NaCl, 14.6% MgCl₂, 11.4% Na₂SO₄, 3.1% CaCl₂.' },
+        { lead: 'Solution terminology', promptHTML: '<div class="tile-question">What is a <strong>saturated solution</strong>?</div>', summary: 'Definition of saturated solution', answer: 'A solution where the solvent has dissolved the maximum amount of solute at that temperature', wrongs: ['Any concentrated solution with no undissolved solid', 'A mixture of an insoluble solid suspended in water', 'A solution containing only pure water'], fact: 'Adding more solute to a saturated solution leaves undissolved crystals at the bottom.' },
+        { lead: 'Evaporation vs Crystallization', promptHTML: '<div class="tile-question">Compare <strong>evaporation (heating to dryness)</strong> vs <strong>crystallization</strong> for obtaining salt from sea water:</div>', summary: 'Evaporation vs Crystallization', answer: 'Evaporation → impure powder ; Crystallization → purer regular crystals', wrongs: ['Evaporation → pure crystals ; Crystallization → impure powder', 'Both produce identically pure crystals', 'Crystallization isolates pure water instead of salt'], fact: 'Slow evaporation or slow-cooling crystallization gives higher-purity regular crystals than heating to dryness.' },
+        { lead: 'Crystal size control', promptHTML: '<div class="tile-question">How do you get <strong>LARGE</strong> crystals from a hot saturated copper(II) sulphate solution?</div>', summary: 'How to get large crystals', answer: 'Cool slowly at room temperature (leave on bench)', wrongs: ['Cool rapidly in an ice-water bath', 'Cool under running cold tap water', 'Heat the solution rapidly to dryness'], fact: 'Slow cooling allows crystals to grow large; rapid cooling (ice bath) produces smaller crystals!' },
+        { lead: 'Choosing separation method', promptHTML: '<div class="tile-question">Why is <strong>filtration</strong> preferred over <strong>decantation</strong> for separating mud from muddy sea water?</div>', summary: 'Filtration vs decantation for mud', answer: 'Fine mud particles stay suspended (density close to water) instead of settling', wrongs: ['Mud is soluble in sea water', 'Decantation only works on gases', 'Filtration removes dissolved salt too'], fact: 'Decantation only works roughly for dense insoluble solids (like coarse sand); filtration separates suspended mud.' },
+        { lead: 'Choosing separation method', promptHTML: '<div class="tile-question">Which separation method isolates <strong>pure water</strong> from sea water in the lab?</div>', summary: 'Method for pure water from sea water', answer: 'Distillation (boiling followed by condensation)', wrongs: ['Filtration', 'Crystallization', 'Evaporation'], fact: 'Distillation separates the solvent (pure water distillate) from dissolved non-volatile salts.' },
+        { lead: 'Sea water electrolysis triad', promptHTML: '<div class="tile-question">What are the <strong>THREE useful products</strong> formed from the electrolysis of sea water (brine)?</div>', summary: 'Products of sea water electrolysis', answer: 'Hydrogen gas (H₂), Chlorine gas (Cl₂), and Sodium hydroxide solution (NaOH)', wrongs: ['Hydrogen, Oxygen, and Sodium chloride', 'Sodium metal, Chlorine gas, and Water', 'Oxygen, Chlorine, and Hydrochloric acid'], fact: 'sea water —(electricity)→ H₂(g) + Cl₂(g) + NaOH(aq). Remember: NO oxygen or sodium metal!' },
+        { lead: 'Electrolysis electrodes', promptHTML: '<div class="tile-question">During electrolysis of sea water, which gas forms at the <strong>negative (−)</strong> electrode and which at the <strong>positive (+)</strong> electrode?</div>', summary: 'Electrodes in sea water electrolysis', answer: 'Negative (−): Hydrogen (H₂) • Positive (+): Chlorine (Cl₂)', wrongs: ['Negative (−): Chlorine (Cl₂) • Positive (+): Hydrogen (H₂)', 'Negative (−): Oxygen (O₂) • Positive (+): Hydrogen (H₂)', 'Negative (−): Sodium (Na) • Positive (+): Oxygen (O₂)'], fact: 'H₂ forms at the negative (−) graphite electrode; Cl₂ forms at the positive (+) graphite electrode.' },
+        { lead: 'Uses of Hydrogen (H₂)', promptHTML: '<div class="tile-question">Which set lists everyday industrial uses of <strong>hydrogen (H<sub>2</sub>)</strong> from sea water electrolysis?</div>', summary: 'Industrial uses of H₂', answer: 'Rocket fuel, making margarine, making ammonia (for fertilizers), making HCl', wrongs: ['Sterilizing swimming pools & making PVC', 'Making soap & drain cleaners', 'Filling light bulbs & food packaging'], fact: 'Hydrogen uses: rocket fuel, making margarine, making ammonia (for fertilizers), and making HCl.' },
+        { lead: 'Uses of Chlorine (Cl₂)', promptHTML: '<div class="tile-question">Which set lists everyday industrial uses of <strong>chlorine (Cl<sub>2</sub>)</strong> from sea water electrolysis?</div>', summary: 'Industrial uses of Cl₂', answer: 'Sterilizing swimming pool water, making PVC plastic, making chlorine bleach', wrongs: ['Making soap & neutralizing acidic factory effluent', 'As rocket fuel & making margarine', 'Making cement & glass'], fact: 'Chlorine uses: sterilizing swimming pools/water, making PVC plastic, making chlorine bleach (and HCl).' },
+        { lead: 'Uses of Sodium hydroxide (NaOH)', promptHTML: '<div class="tile-question">Which set lists everyday industrial uses of <strong>sodium hydroxide (NaOH)</strong> from sea water electrolysis?</div>', summary: 'Industrial uses of NaOH', answer: 'Making soap, making drain cleaner, neutralizing acidic factory effluent, making bleach', wrongs: ['As rocket fuel & making ammonia', 'Making PVC plastic & sterilizing pool water', 'Cutting and welding metals'], fact: 'Sodium hydroxide uses: making soap, drain cleaner, neutralizing acidic factory effluent, and making bleach.' }
+      ];
+
+      const ORE_TRIAD_CARDS = [
+        { lead: 'Earth’s crust abundance', promptHTML: '<div class="tile-question">Which TWO elements are the <strong>most abundant by mass</strong> in the Earth’s crust?</div>', summary: 'Top 2 elements in Earth’s crust', answer: 'Oxygen (46.6%) and Silicon (27.7%)', wrongs: ['Iron (5.0%) and Aluminium (8.1%)', 'Nitrogen (78%) and Oxygen (21%)', 'Carbon and Calcium'], fact: 'Earth’s crust by mass: O (46.6%) > Si (27.7%) > Al (8.1%) > Fe (5.0%) > Ca (3.6%).' },
+        { lead: 'Ore → Mineral → Metal triad', promptHTML: '<div class="tile-question"><strong>Bauxite</strong> is the main ore of which metal, and how is it extracted?</div>', summary: 'Bauxite → metal & extraction', answer: 'Aluminium (from Al₂O₃) — by electrolysis of molten ore', wrongs: ['Iron (from Fe₂O₃) — by heating with carbon', 'Lead (from PbS) — by heating with carbon', 'Copper (from CuFeS₂) — by panning'], fact: 'Bauxite (aluminium oxide) yields Aluminium via electrolysis of the molten ore (reactive metal).' },
+        { lead: 'Ore → Mineral → Metal triad', promptHTML: '<div class="tile-question"><strong>Haematite</strong> is the main ore of which metal, and how is it extracted?</div>', summary: 'Haematite → metal & extraction', answer: 'Iron (from iron(III) oxide) — by heating with carbon', wrongs: ['Aluminium (from Al₂O₃) — by electrolysis', 'Gold — by panning', 'Mercury — by heating alone'], fact: 'Haematite (iron(III) oxide) yields Iron by heating with carbon (moderately reactive metal).' },
+        { lead: 'Ore → Mineral → Metal triad', promptHTML: '<div class="tile-question"><strong>Galena</strong> is the main ore of which metal?</div>', summary: 'Galena → metal', answer: 'Lead (major compound: lead(II) sulphide)', wrongs: ['Copper (copper iron sulphide)', 'Iron (iron(III) oxide)', 'Aluminium (aluminium oxide)'], fact: 'Galena is lead(II) sulphide → Lead (extracted by heating lead(II) oxide with carbon).' },
+        { lead: 'Ore → Mineral → Metal triad', promptHTML: '<div class="tile-question"><strong>Copper pyrite</strong> contains copper iron sulphide. Which metal is extracted from it?</div>', summary: 'Copper pyrite → metal', answer: 'Copper', wrongs: ['Iron only', 'Gold', 'Silver'], fact: 'Copper pyrite (copper iron sulphide) is the main ore of Copper.' },
+        { lead: 'Ore → Mineral → Metal triad', promptHTML: '<div class="tile-question"><strong>Rock salt</strong> (sodium chloride) is an ore of which metal, and how is the metal extracted?</div>', summary: 'Rock salt → metal & extraction', answer: 'Sodium — by electrolysis of molten ore', wrongs: ['Calcium — by heating with carbon', 'Silver — by heating alone', 'Gold — by panning'], fact: 'Sodium is a very reactive metal, so it requires electrolysis of its molten ore (NaCl).' },
+        { lead: 'Extraction method matching', promptHTML: '<div class="tile-question">How are very unreactive metals like <strong>gold</strong> (found free in rocks) extracted?</div>', summary: 'Extraction of gold', answer: 'Physical method (mechanical separation / panning)', wrongs: ['Electrolysis of molten ore', 'Heating with carbon', 'Fractional distillation'], fact: 'Gold exists as a free element with high density, so sand/mud is washed away during panning.' },
+        { lead: 'Extraction method matching', promptHTML: '<div class="tile-question">How are unreactive metals like <strong>silver</strong> and <strong>mercury</strong> extracted from their oxide ores?</div>', summary: 'Extraction of Ag and Hg from oxides', answer: 'Heating the metal ore alone strongly (e.g. Ag₂O → Ag + O₂)', wrongs: ['Electrolysis of molten ore', 'Panning in water', 'Dissolving in limewater'], fact: 'Unreactive metal oxides (Ag₂O, HgO) decompose directly into metal + O₂ on strong heating alone.' },
+        { lead: 'Extraction method matching', promptHTML: '<div class="tile-question">How are moderately reactive metals like <strong>zinc, iron and lead</strong> extracted from their oxide ores?</div>', summary: 'Extraction of Zn, Fe, Pb', answer: 'Heating the metal ore with carbon (e.g. PbO + C → Pb + CO₂)', wrongs: ['Heating the metal ore alone', 'Physical panning', 'Electrolysis of molten ore'], fact: 'Carbon removes oxygen from oxides of Zn, Fe and Pb to give the metal + CO₂.' },
+        { lead: 'Extraction method matching', promptHTML: '<div class="tile-question">How are the most reactive metals like <strong>sodium, calcium and aluminium</strong> extracted from their ores?</div>', summary: 'Extraction of Na, Ca, Al', answer: 'Electrolysis of their molten ores', wrongs: ['Heating with carbon', 'Heating alone in air', 'Filtration and crystallization'], fact: 'Na, Ca and Al are too reactive for carbon reduction — only electrolysis of molten ore extracts them.' }
+      ];
+
+      const LIMESTONE_CARDS = [
+        { lead: 'CaCO₃ nickname → chemical name', promptHTML: '<div class="tile-sym">Quicklime</div><div class="tile-name">What is its chemical name &amp; formula?</div>', summary: 'Quicklime chemical identity', answer: 'Calcium oxide (CaO)', wrongs: ['Calcium hydroxide (Ca(OH)₂)', 'Calcium carbonate (CaCO₃)', 'Calcium hydrogencarbonate (Ca(HCO₃)₂)'], fact: 'Limestone (CaCO₃) —(strong heat)→ Quicklime (CaO) + CO₂.' },
+        { lead: 'CaCO₃ nickname → chemical name', promptHTML: '<div class="tile-sym">Slaked lime</div><div class="tile-name">What is its chemical name &amp; formula?</div>', summary: 'Slaked lime chemical identity', answer: 'Solid calcium hydroxide (Ca(OH)₂(s))', wrongs: ['Calcium oxide (CaO)', 'Calcium carbonate (CaCO₃)', 'Calcium chloride (CaCl₂)'], fact: 'Quicklime (CaO) + a little water → Slaked lime (solid Ca(OH)₂), giving off a lot of heat!' },
+        { lead: 'CaCO₃ nickname → chemical name', promptHTML: '<div class="tile-sym">Limewater</div><div class="tile-name">What is limewater chemically?</div>', summary: 'Limewater chemical identity', answer: 'Saturated aqueous calcium hydroxide solution, Ca(OH)₂(aq)', wrongs: ['Aqueous calcium carbonate solution', 'Molten calcium oxide', 'Suspension of marble in water'], fact: 'Ca(OH)₂ is only slightly soluble in water — stir with water and FILTER to get clear colourless limewater.' },
+        { lead: 'Limestone cycle: Step 1', promptHTML: '<div class="tile-question">What happens when <strong>calcium carbonate (limestone)</strong> is heated strongly (thermal decomposition)?</div>', summary: 'Heating CaCO₃ strongly', answer: 'Decomposes into calcium oxide (quicklime) + carbon dioxide (absorbs heat)', wrongs: ['Melts into liquid limewater', 'Turns directly into slaked lime', 'Reacts with nitrogen to form calcium nitride'], fact: 'CaCO₃ —(heat)→ CaO + CO₂. Because it absorbs heat and releases CO₂, limestone is used as a fire-proofing additive!' },
+        { lead: 'Limestone cycle: Step 2', promptHTML: '<div class="tile-question">What happens when <strong>water</strong> is added to <strong>quicklime (calcium oxide)</strong>?</div>', summary: 'Adding water to quicklime (CaO)', answer: 'Forms slaked lime (calcium hydroxide) and gives off a LOT of heat', wrongs: ['No observable change (insoluble)', 'Evolves carbon dioxide gas bubbles', 'Absorbs heat and freezes'], fact: 'CaO + H₂O → Ca(OH)₂ (strongly exothermic!).' },
+        { lead: 'Limestone + water trap', promptHTML: '<div class="tile-question">What happens when <strong>limestone / chalk (CaCO<sub>3</sub>)</strong> is added to pure water?</div>', summary: 'Adding CaCO₃ to pure water', answer: 'No reaction — CaCO₃ is insoluble in water (forms white suspension)', wrongs: ['Dissolves rapidly to form limewater', 'Gives off lots of heat to form quicklime', 'Effervesces to produce CO₂'], fact: 'CaCO₃ is insoluble in water! (Unlike quicklime CaO, which reacts vigorously with water.)' },
+        { lead: 'Limestone + dilute HCl', promptHTML: '<div class="tile-question">What are the products when <strong>calcium carbonate</strong> reacts with <strong>dilute hydrochloric acid</strong>?</div>', summary: 'CaCO₃ + dil. HCl products', answer: 'Calcium chloride + carbon dioxide + water', wrongs: ['Calcium oxide + hydrogen + chlorine', 'Calcium hydroxide + carbon dioxide', 'Calcium hydrogencarbonate only'], fact: 'Observations: CaCO₃ dissolves and effervescence occurs (colourless CO₂ gas evolves).' },
+        { lead: 'Excess CO₂ in limewater', promptHTML: '<div class="tile-question">Why does milky limewater turn <strong>colourless again</strong> when excess CO<sub>2</sub> is bubbled into it?</div>', summary: 'Why milky limewater clears in excess CO₂', answer: 'Insoluble CaCO₃ reacts with excess CO₂ + H₂O to form soluble calcium hydrogencarbonate, Ca(HCO₃)₂', wrongs: ['The CO₂ pushes all the CaCO₃ out of the tube', 'CaCO₃ decomposes back into CaO', 'Ca(OH)₂ turns into HCl'], fact: 'CaCO₃(s) [white ppt] + CO₂(g) + H₂O(l) → Ca(HCO₃)₂(aq) [soluble, colourless].' },
+        { lead: 'Chemical weathering of limestone', promptHTML: '<div class="tile-question">How does slightly acidic rainwater slowly wear away <strong>limestone statues</strong>?</div>', summary: 'Rainwater weathering limestone', answer: 'CO₂ dissolves in rain → carbonic acid → converts CaCO₃ into soluble Ca(HCO₃)₂', wrongs: ['Pure water dissolves CaCO₃ physically', 'Oxygen in air burns limestone into CaO', 'Nitrogen in rain turns CaCO₃ into marble'], fact: 'CO₂ + H₂O → carbonic acid; CaCO₃ + carbonic acid → soluble Ca(HCO₃)₂ (washes away!).' },
+        { lead: 'Uses of limestone', promptHTML: '<div class="tile-question">Which of the following are everyday applications of <strong>limestone (CaCO<sub>3</sub>)</strong>?</div>', summary: 'Everyday uses of limestone', answer: 'Making cement & glass, neutralizing acidic soil/flue gas, removing haematite impurities', wrongs: ['Making PVC plastic & chlorine bleach', 'Rocket fuel & margarine', 'Light bulb filaments & wires'], fact: 'Limestone uses: cement, glass, buildings/statues, neutralizing acidic soil/flue gas, and removing impurities in blast furnaces.' }
+      ];
+
+      // ===================================================================
+      // 5. PART 3 INTERACTIVE MECHANICS: TAP-TO-MATCH, SPOT-THE-TRAP, ORDER-THE-STEPS
+      // ===================================================================
+      const MATCH_BOARDS = [
+        {
+          id: 'match_flame',
+          title: 'Metal Ions ↔ Flame Test Colours',
+          leftHead: 'Metal Compound', rightHead: 'Flame Colour',
+          pairs: [
+            { id: 'k',  leftHTML: 'Potassium (K<sup>+</sup>)', rightHTML: swatchHTML('#c084fc') + 'Lilac' },
+            { id: 'na', leftHTML: 'Sodium (Na<sup>+</sup>)',    rightHTML: swatchHTML('#facc15') + 'Golden yellow' },
+            { id: 'ca', leftHTML: 'Calcium (Ca<sup>2+</sup>)',  rightHTML: swatchHTML('#ef4444') + 'Brick-red' },
+            { id: 'cu', leftHTML: 'Copper (Cu<sup>2+</sup>)',   rightHTML: swatchHTML('#14b8a6') + 'Bluish green' }
+          ],
+          fact: 'Flame colours: K⁺ lilac • Na⁺ golden yellow • Ca²⁺ brick-red • Cu²⁺ bluish green.'
+        },
+        {
+          id: 'match_hazard',
+          title: 'Lab Chemicals ↔ Hazard Warning Icons',
+          leftHead: 'Chemical', rightHead: 'Hazard Icon',
+          pairs: [
+            { id: 'corr', leftHTML: 'Conc. H<sub>2</sub>SO<sub>4</sub> / NaOH', rightHTML: hazardSVG('corrosive', 34) + '<span>Corrosive</span>' },
+            { id: 'tox',  leftHTML: 'Chlorine gas (Cl<sub>2</sub>)',           rightHTML: hazardSVG('toxic', 34) + '<span>Toxic</span>' },
+            { id: 'flam', leftHTML: 'Ethanol / H<sub>2</sub> gas',             rightHTML: hazardSVG('flammable', 34) + '<span>Flammable</span>' },
+            { id: 'ox',   leftHTML: 'Oxygen gas (O<sub>2</sub>)',              rightHTML: hazardSVG('oxidizing', 34) + '<span>Oxidizing</span>' },
+            { id: 'irr',  leftHTML: 'Aqueous NH<sub>3</sub> (glass cleaner)',  rightHTML: hazardSVG('irritant', 34) + '<span>Irritant</span>' }
+          ],
+          fact: 'Remember: O₂ is Oxidizing (NOT flammable); Cl₂ is Toxic; NaOH/conc. acids are Corrosive!'
+        },
+        {
+          id: 'match_tests',
+          title: 'Chemical Tests ↔ Positive Observations',
+          leftHead: 'Reagent / Test', rightHead: 'Positive Result',
+          pairs: [
+            { id: 'cuso4', leftHTML: 'Anhydrous CuSO<sub>4</sub> + H<sub>2</sub>O', rightHTML: 'White → Blue' },
+            { id: 'cocl2', leftHTML: 'Dry CoCl<sub>2</sub> paper + H<sub>2</sub>O', rightHTML: 'Blue → Pink' },
+            { id: 'agno3', leftHTML: 'Acidified AgNO<sub>3</sub> + Cl<sup>−</sup>', rightHTML: 'White precipitate' },
+            { id: 'o2',    leftHTML: 'Glowing splint + O<sub>2</sub>',              rightHTML: 'Relights splint' },
+            { id: 'co2',   leftHTML: 'Limewater + CO<sub>2</sub>',                  rightHTML: 'Turns milky' }
+          ],
+          fact: 'Memorize both water tests (CuSO₄ white→blue; CoCl₂ blue→pink) and remember neither proves purity!'
+        },
+        {
+          id: 'match_sources',
+          title: 'Earth Sources & Ores ↔ Extraction & Products',
+          leftHead: 'Natural Source / Ore', rightHead: 'Extraction → Product',
+          pairs: [
+            { id: 'air',  leftHTML: 'Atmosphere (Liquid air)', rightHTML: 'Fractional dist. → N₂, O₂, Ar' },
+            { id: 'sea',  leftHTML: 'Sea water (Brine)',       rightHTML: 'Electrolysis → H₂, Cl₂, NaOH' },
+            { id: 'baux', leftHTML: 'Bauxite (Al₂O₃)',         rightHTML: 'Molten electrolysis → Al' },
+            { id: 'haem', leftHTML: 'Haematite (Fe₂O₃)',       rightHTML: 'Heat with carbon → Iron' },
+            { id: 'gold', leftHTML: 'Gold ore',                rightHTML: 'Panning (physical) → Gold' }
+          ],
+          fact: 'Reactivity dictates metal extraction: Panning (Au) → Heat alone (Ag/Hg) → Carbon (Fe/Pb/Zn) → Electrolysis (Al/Na/Ca).'
+        },
+        {
+          id: 'match_lime',
+          title: 'Limestone Nicknames ↔ Chemical Identity',
+          leftHead: 'Common Name / Stage', rightHead: 'Chemical Formula',
+          pairs: [
+            { id: 'caco3', leftHTML: 'Limestone / Chalk / Marble', rightHTML: 'CaCO<sub>3</sub> (calcite)' },
+            { id: 'cao',   leftHTML: 'Quicklime',                  rightHTML: 'CaO (calcium oxide)' },
+            { id: 'slake', leftHTML: 'Slaked lime',                rightHTML: 'Ca(OH)<sub>2</sub>(s)' },
+            { id: 'lw',    leftHTML: 'Limewater',                  rightHTML: 'Ca(OH)<sub>2</sub>(aq)' },
+            { id: 'hco3',  leftHTML: 'Excess CO<sub>2</sub> in limewater', rightHTML: 'Ca(HCO<sub>3</sub>)<sub>2</sub>(aq)' }
+          ],
+          fact: 'Chain: CaCO₃ —(heat)→ CaO —(+H₂O)→ Ca(OH)₂(s) —(+H₂O, filter)→ Ca(OH)₂(aq) —(+CO₂)→ CaCO₃ —(+excess CO₂)→ Ca(HCO₃)₂(aq).'
+        }
+      ];
+
+      // Spot-the-Trap Cards (True Fact vs Misconception Trap — 16 high-yield cards!)
+      const TRAP_CARDS = [
+        { stmt: '“Dry cobalt(II) chloride paper turning from blue to pink proves the liquid is PURE water.”', isTrue: false, fact: 'TRAP! Both pure water and impure water (e.g. sea water) turn CoCl₂ paper pink. Only a sharp boiling point of 100 °C (at 1 atm) proves pure water!' },
+        { stmt: '“Heating sea water to dryness (evaporation) produces purer salt than crystallization.”', isTrue: false, fact: 'TRAP! Heating to dryness leaves ALL dissolved impurities trapped as a powder. Crystallization gives purer crystals.' },
+        { stmt: '“Filtration removes both mud and dissolved common salt from muddy sea water.”', isTrue: false, fact: 'TRAP! Dissolved salt particles are tiny enough to pass through filter paper holes into the filtrate — filtration only removes insoluble solids.' },
+        { stmt: '“Nitrogen is collected first from liquid air because air contains the largest percentage (78%) of nitrogen.”', isTrue: false, fact: 'TRAP! Nitrogen boils off first because it has the LOWEST boiling point (−196 °C), NOT because of its percentage.' },
+        { stmt: '“Oxygen gas cylinders should carry the Flammable hazard warning label.”', isTrue: false, fact: 'TRAP! Oxygen supports burning, but does NOT burn itself — its hazard label is OXIDIZING.' },
+        { stmt: '“Rapidly cooling a hot saturated salt solution in an ice-water bath produces LARGER salt crystals.”', isTrue: false, fact: 'TRAP! Rapid cooling produces SMALLER crystals; slow cooling at room temperature gives larger crystals.' },
+        { stmt: '“Adding silver nitrate solution alone (without dilute nitric acid) is sufficient to confirm chloride ions.”', isTrue: false, fact: 'TRAP! You must add excess dilute HNO₃ first to prevent interfering white precipitates like Ag₂CO₃ or Ag₂SO₃.' },
+        { stmt: '“In distillation, cold tap water should enter the Liebig condenser from the TOP opening.”', isTrue: false, fact: 'TRAP! Cooling water must enter from the BOTTOM opening and exit from the TOP so the condenser stays completely filled.' },
+        { stmt: '“In distillation of sea water, the thermometer bulb should be dipped into the boiling sea water.”', isTrue: false, fact: 'TRAP! The bulb must be placed near the side-arm of the still head to measure the temperature of the escaping vapour.' },
+        { stmt: '“A flame test on Yukisio salt (containing Na, K and Ca) clearly shows lilac and brick-red flames.”', isTrue: false, fact: 'TRAP! The bright golden yellow flame of sodium masks the lilac (K) and brick-red (Ca) flames.' },
+        { stmt: '“When excess carbon dioxide is bubbled into limewater, the solution stays milky permanently.”', isTrue: false, fact: 'TRAP! Excess CO₂ converts insoluble white CaCO₃ into soluble colourless calcium hydrogencarbonate, Ca(HCO₃)₂.' },
+        { stmt: '“Dissolving carbon dioxide gas in water is a purely physical change.”', isTrue: false, fact: 'TRAP! CO₂ reacts with water to form a new substance (carbonic acid), so it is a CHEMICAL change.' },
+        // 4 genuine TRUE statements mixed in so students evaluate carefully!
+        { stmt: '“Sublimation of dry ice (solid CO₂) directly into gas is a physical change.”', isTrue: true, fact: 'TRUE! Both solid dry ice and gaseous CO₂ are made of CO₂ molecules — no new substance is formed.' },
+        { stmt: '“Electrolysis of sea water produces hydrogen at the negative (−) electrode and chlorine at the positive (+) electrode.”', isTrue: true, fact: 'TRUE! H₂ forms at the cathode (−), Cl₂ forms at the anode (+), and NaOH(aq) remains in solution.' },
+        { stmt: '“When heating marble chips to bubble CO₂ into limewater, you must remove the delivery tube BEFORE turning off the Bunsen burner.”', isTrue: true, fact: 'TRUE! Removing the delivery tube first prevents cold liquid from sucking back and cracking the hot boiling tube.' },
+        { stmt: '“Anti-bumping granules are added during distillation to prevent violent boiling and splashing of liquid.”', isTrue: true, fact: 'TRUE! Anti-bumping granules promote smooth boiling so unvaporized sea water does not splash into the distillate.' }
+      ];
+
+      // Order-the-Steps Drills (6 classic multi-step lab/industrial procedures!)
+      const ORDER_DRILLS = [
+        {
+          id: 'ord_air',
+          title: 'Fractional Distillation of Liquid Air (4 Stages)',
+          steps: [
+            'Filter air to remove dust particles',
+            'Cool to −80 °C to remove solid CO₂ and water vapour',
+            'Cool, compress & expand repeatedly to −200 °C to liquefy air',
+            'Warm liquid air slowly: N₂ (−196 °C) boils off first, then Ar & O₂'
+          ],
+          fact: 'Purification (dust → −80 °C) → Liquefaction (−200 °C) → Fractional distillation (N₂ first, O₂ last).'
+        },
+        {
+          id: 'ord_cl',
+          title: 'Silver Nitrate Test for Chloride Ions (4 Steps)',
+          steps: [
+            'Dissolve the solid salt sample in deionized water',
+            'Add excess dilute nitric acid (removes interfering CO₃²⁻/SO₃²⁻)',
+            'Add aqueous silver nitrate (AgNO₃) solution',
+            'Observe a dense white precipitate of silver chloride (AgCl)'
+          ],
+          fact: 'Always dissolve → acidify with excess dil. HNO₃ FIRST → add AgNO₃(aq) → white ppt AgCl.'
+        },
+        {
+          id: 'ord_flame',
+          title: 'Performing a Flame Test (4 Steps)',
+          steps: [
+            'Moisten a clean platinum or nichrome wire with concentrated HCl',
+            'Dip the moistened wire into a crushed sample of the solid',
+            'Heat the end of the wire in a non-luminous Bunsen flame',
+            'Observe the characteristic flame colour (e.g. lilac, golden yellow, brick-red, bluish green)'
+          ],
+          fact: 'Conc. HCl cleans wire & forms volatile chlorides → dip sample → heat in non-luminous flame → observe colour.'
+        },
+        {
+          id: 'ord_rocksalt',
+          title: 'Obtaining Pure Salt Crystals from Rock Salt (4 Steps)',
+          steps: [
+            'Grind rock salt in a mortar & pestle and stir into water to dissolve salt',
+            'Filter the mixture to remove insoluble sand as residue',
+            'Heat the salt filtrate to evaporate some water into a hot saturated solution',
+            'Cool slowly to room temp. and filter off the pure salt crystals'
+          ],
+          fact: 'Dissolve → Filter out sand → Concentrate to hot saturated solution → Slow cooling crystallization & filter crystals.'
+        },
+        {
+          id: 'ord_lime',
+          title: 'The Calcium Carbonate (Limestone) Cycle (4 Steps)',
+          steps: [
+            'Heat limestone (CaCO₃) strongly → quicklime (CaO) + CO₂',
+            'Add a little water to quicklime → slaked lime, Ca(OH)₂(s)',
+            'Add more water, stir & filter → clear colourless limewater, Ca(OH)₂(aq)',
+            'Bubble CO₂ into limewater → milky white precipitate of CaCO₃'
+          ],
+          fact: 'CaCO₃ → CaO (quicklime) → Ca(OH)₂(s) (slaked lime) → Ca(OH)₂(aq) (limewater) → CaCO₃ (milky).'
+        },
+        {
+          id: 'ord_carbonate',
+          title: 'Testing a Rock for Carbonate & Stopping Safely (4 Steps)',
+          steps: [
+            'Add dilute hydrochloric acid to the solid sample in a test tube',
+            'Observe effervescence (colourless gas bubbles) and pass gas into limewater',
+            'Confirm limewater turns milky (proving CO₂ and carbonate presence)',
+            'Remove delivery tube from limewater before ending/turning off any heat'
+          ],
+          fact: 'Dilute HCl + carbonate → CO₂ effervescence → limewater milky (and always pull out delivery tube first to avoid suck-back).'
+        }
+      ];
+
+      // ===================================================================
+      // 6. 3-PART CONFIGURATION
+      // ===================================================================
+      const PARTS = {
+        part1: {
+          logo: '🌍',
+          sub: 'Part 1 · Ch 2: Matter Classification & The Atmosphere',
+          types: [
+            { id: 'matter', ch: 'Ch 2.2', title: 'Element / Compound / Mixture',          example: '1-tap classify + instant 1-line rule (18)',       style: 'cls', chip: '1-Tap' },
+            { id: 'change', ch: 'Ch 2.4', title: 'Physical vs Chemical Change',           example: '1-tap classify + instant 1-line rule (16)',       style: 'chg', chip: '1-Tap' },
+            { id: 'air',    ch: 'Ch 2.5–2.7', title: 'Atmosphere, Liquid Air & O₂ Test',  example: '78%/21%/0.9%, −80/−200/−196 °C, glowing splint (11)', style: 'air', span2: true, star: true }
+          ],
+          defaultSelected: ['matter', 'change', 'air'],
+          presets: [
+            { label: 'All',            ids: ['matter', 'change', 'air'] },
+            { label: '1-Tap Classify', ids: ['matter', 'change'] },
+            { label: 'Ch 2 Air',       ids: ['air'] },
+            { label: 'Clear',          ids: [] }
+          ]
+        },
+        part2: {
+          logo: '🌊',
+          sub: 'Part 2 · Ch 3–4: Flame/Water/Ion Tests, Ocean, Metal Ores & Limestone Cycle',
+          types: [
+            { id: 'flame', ch: 'Ch 3.5',     title: 'Flame Test Colours & Procedure',     example: 'K lilac, Na golden yellow, Ca brick-red, Cu (8)', style: 'flame', star: true },
+            { id: 'tests', ch: 'Ch 3.6–4.7', title: 'Water, Gas, Cl⁻ & CO₃²⁻ Tests',      example: 'CuSO₄, CoCl₂, AgNO₃+HNO₃, limewater (12)',        style: 'test',  star: true },
+            { id: 'ocean', ch: 'Ch 3.1–3.8', title: 'Ocean: Separation & Electrolysis',   example: 'Evap vs Cryst, H₂/Cl₂/NaOH & uses (11)',          style: 'ocean', star: true },
+            { id: 'ores',  ch: 'Ch 4.1–4.2', title: 'Earth’s Crust: Ores & Extraction',   example: 'Bauxite→Al, Haematite→Fe, Panning→Au (10)',       style: 'ore' },
+            { id: 'lime',  ch: 'Ch 4.3–4.7', title: 'Calcium Carbonate Nicknames & Cycle',example: 'Limestone → Quicklime → Slaked lime → Limewater (10)', style: 'lime', span2: true, star: true }
+          ],
+          defaultSelected: ['flame', 'tests', 'ocean', 'ores', 'lime'],
+          presets: [
+            { label: 'All',         ids: ['flame', 'tests', 'ocean', 'ores', 'lime'] },
+            { label: 'Tests Only',  ids: ['flame', 'tests'] },
+            { label: 'Ch 3 Ocean',  ids: ['flame', 'tests', 'ocean'] },
+            { label: 'Ch 4 Rocks',  ids: ['ores', 'lime'] },
+            { label: 'Clear',       ids: [] }
+          ]
+        },
+        part3: {
+          logo: '⚡',
+          sub: 'Part 3 · Interactive Drills: Tap-to-Match, Spot-the-Trap & Order-the-Steps',
+          types: [
+            { id: 'match', ch: 'All Ch', title: 'Tap-to-Match Boards (Speed Matcher)', example: 'Flame colours, hazard icons, tests, ores, lime (5 boards)', style: 'match', chip: 'Matcher', span2: true, star: true },
+            { id: 'trap',  ch: 'All Ch', title: 'Spot-the-Trap Cards (True vs Trap!)', example: '16 classic HKDSE misconceptions & traps',                   style: 'trap',  chip: 'True / Trap' },
+            { id: 'order', ch: 'Ch 2–4', title: 'Order-the-Steps Drills',              example: 'Liquid air, Cl⁻ test, flame test, rock salt, lime (6)',     style: 'order', chip: 'Sequence' }
+          ],
+          defaultSelected: ['match', 'trap', 'order'],
+          presets: [
+            { label: 'All Drills',     ids: ['match', 'trap', 'order'] },
+            { label: 'Matcher Only',   ids: ['match'] },
+            { label: 'Traps Only',     ids: ['trap'] },
+            { label: 'Order Steps',    ids: ['order'] },
+            { label: 'Clear',          ids: [] }
+          ]
+        }
+      };
+
+      // ===================================================================
+      // 7. QUESTION FACTORY
+      // ===================================================================
+      function makeQuestion(qType, item) {
+        if (qType === 'matter') {
+          const map = { element: 'Element', compound: 'Compound', mixture: 'Mixture' };
+          return {
+            mechanic: 'classify', qType: qType, badge: 'Ch 2.2 · Classify in 1 Tap', badgeCls: 'cls',
+            scopeLabel: 'Element / Compound / Mixture', lead: 'Classify this substance in one tap:',
+            compactCard: true,
+            promptHTML: '<div class="tile-sym" style="font-size:clamp(1.45rem,4.5vw,2.1rem);">' + escapeHTML(item.item) + '</div><div class="tile-name">' + escapeHTML(item.sub) + '</div>',
+            summaryPrompt: item.item, answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: true, bombSec: 8.0,
+            choices: [
+              { label: 'Element',  sub: '1 kind of atom',     correct: item.cls === 'element' },
+              { label: 'Compound', sub: 'Chemically combined', correct: item.cls === 'compound' },
+              { label: 'Mixture',  sub: 'Physically mixed',    correct: item.cls === 'mixture' }
+            ]
+          };
+        }
+        if (qType === 'change') {
+          const map = { physical: 'Physical change', chemical: 'Chemical change' };
+          return {
+            mechanic: 'classify', qType: qType, badge: 'Ch 2.4 · Classify in 1 Tap', badgeCls: 'chg',
+            scopeLabel: 'Physical vs Chemical Change', lead: 'Is this a physical change or a chemical change?',
+            compactCard: false,
+            promptHTML: '<div class="tile-question">' + escapeHTML(item.item) + '</div>',
+            summaryPrompt: item.item, answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: false, bombSec: 8.0,
+            choices: [
+              { label: 'Physical change', sub: 'No new substance formed',       correct: item.cls === 'physical' },
+              { label: 'Chemical change', sub: 'New substance(s) produced',     correct: item.cls === 'chemical' }
+            ]
+          };
+        }
+        if (qType === 'trap') {
+          return {
+            mechanic: 'trap', qType: qType, badge: 'Spot-the-Trap', badgeCls: 'trap',
+            scopeLabel: 'True Fact vs Misconception', lead: 'Is this statement a TRUE fact or a classic exam TRAP?',
+            compactCard: false,
+            promptHTML: '<div class="tile-quote">' + escapeHTML(item.stmt) + '</div>',
+            summaryPrompt: item.stmt.slice(0, 62) + (item.stmt.length > 62 ? '…' : ''),
+            answerHTML: item.isTrue ? 'TRUE FACT' : 'TRAP! (Misconception)',
+            fact: item.fact, bombSec: 9.0,
+            choices: [
+              { label: '✓ TRUE FACT',            sub: 'Chemically accurate',       clsExtra: 'trap-btn-true',  correct: item.isTrue === true },
+              { label: '⚠ TRAP! (Misconception)', sub: 'Wrong or incomplete claim', clsExtra: 'trap-btn-false', correct: item.isTrue === false }
+            ]
+          };
+        }
+        if (qType === 'match') {
+          return {
+            mechanic: 'match', qType: qType, board: item, badge: '⚡ Tap-to-Match', badgeCls: 'match',
+            scopeLabel: item.pairs.length + ' Pairs', lead: 'Tap one item on the left, then tap its matching partner on the right:',
+            compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            summaryPrompt: 'Match: ' + item.title, answerHTML: 'All ' + item.pairs.length + ' pairs matched',
+            fact: item.fact, bombSec: 14.0
+          };
+        }
+        if (qType === 'order') {
+          return {
+            mechanic: 'order', qType: qType, drill: item, badge: '🔢 Order-the-Steps', badgeCls: 'order',
+            scopeLabel: item.steps.length + ' Steps', lead: 'Tap the shuffled steps in the exact correct order (1 → ' + item.steps.length + '):',
+            compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            summaryPrompt: 'Order: ' + item.title,
+            answerHTML: item.steps.map(function (s, i) { return (i + 1) + '. ' + escapeHTML(s); }).join('<br>'),
+            fact: item.fact, bombSec: 15.0
+          };
+        }
+
+        // Standard 4-option MC decks
+        const metaMap = {
+          air:    { badge: 'Ch 2 · Atmosphere & Air', badgeCls: 'air' },
+          flame:  { badge: 'Ch 3.5 · Flame Tests', badgeCls: 'flame' },
+          tests:  { badge: 'Ch 3–4 · Chemical Tests', badgeCls: 'test' },
+          ocean:  { badge: 'Ch 3 · Ocean & Electrolysis', badgeCls: 'ocean' },
+          ores:   { badge: 'Ch 4 · Ores & Extraction', badgeCls: 'ore' },
+          lime:   { badge: 'Ch 4 · Limestone Cycle', badgeCls: 'lime' }
+        };
+        const m = metaMap[qType] || { badge: 'Planet Earth', badgeCls: 'air' };
+        return {
+          mechanic: 'mc', qType: qType, badge: m.badge, badgeCls: m.badgeCls,
+          scopeLabel: item.lead, lead: item.lead, compactCard: qType === 'flame' && item.swatch && !item.promptHTML.includes('tile-question'),
+          promptHTML: item.promptHTML, summaryPrompt: item.summary,
+          answerHTML: (item.swatch ? swatchHTML(item.swatch) : '') + escapeHTML(item.answer),
+          fact: item.fact, bombSec: 8.0,
+          choices: shuffle([{ label: item.answer, correct: true }].concat(item.wrongs.map(function (w) { return { label: w, correct: false }; })))
+        };
+      }
+
+      function buildDeckForType(qt) {
+        const pools = {
+          matter: MATTER_CLASS_CARDS,
+          change: CHANGE_CLASS_CARDS, air: ATMOSPHERE_CARDS, flame: FLAME_CARDS,
+          tests: TEST_PAIR_CARDS, ocean: OCEAN_TRIAD_CARDS, ores: ORE_TRIAD_CARDS,
+          lime: LIMESTONE_CARDS, match: MATCH_BOARDS, trap: TRAP_CARDS, order: ORDER_DRILLS
+        };
+        return shuffle(pools[qt] || []);
+      }
+
+      // ===================================================================
+      // 8. STATE & SETUP UI
+      // ===================================================================
+      let savedScores = {};
+      try { savedScores = JSON.parse(safeGet('pe_highscores_v1', '{}')) || {}; } catch (e) { savedScores = {}; }
+
+      const state = {
+        activePart: 'part1',
+        selectedByPart: {
+          part1: new Set(PARTS.part1.defaultSelected),
+          part2: new Set(PARTS.part2.defaultSelected),
+          part3: new Set(PARTS.part3.defaultSelected)
+        },
+        mode: 'endless', // Default: Full Set Practice
+        highScores: savedScores,
+        score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0,
+        timeLeft: 60, elapsed: 0, timerId: null, bombTimerId: null,
+        bombMax: 8.0, bombLeft: 8.0, bombLastTick: 8.0, bombDetonatedReason: null,
+        currentQ: null, waitingNext: false, pendingEnd: false, exploding: false,
+        missed: [], retryQueue: null, decks: {}, typeBag: [], lastType: null,
+        completedSet: false, askedCount: 0, totalInSet: 0,
+        matchState: null, orderState: null
+      };
+
+      function showView(viewId) {
+        ['setupView', 'gameView', 'summaryView'].forEach(function (id) {
+          el(id).classList.toggle('hidden', id !== viewId);
+        });
+      }
+      function scoreKey() { return state.activePart + ':' + state.mode; }
+      function updateHighScoreBadge() { el('highScoreValue').textContent = state.highScores[scoreKey()] || 0; }
+      function updateSoundIcons() {
+        el('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+        el('iconSoundOff').classList.toggle('hidden', soundEnabled);
+      }
+
+      function selectPart(partId) {
+        stopAllTimers();
+        state.activePart = partId;
+        document.body.setAttribute('data-part', partId);
+        document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-part') === partId);
+        });
+        const cfg = PARTS[partId];
+        el('brandLogo').textContent = cfg.logo;
+        el('brandSub').textContent = cfg.sub;
+        el('setupWarning').classList.add('hidden');
+        renderSetup();
+        updateModeUI();
+        showView('setupView');
+      }
+
+      function renderSetup() {
+        const cfg = PARTS[state.activePart];
+        const sel = state.selectedByPart[state.activePart];
+
+        const presetsEl = el('presetActions');
+        presetsEl.innerHTML = '';
+        cfg.presets.forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mini-btn';
+          btn.textContent = p.label;
+          btn.addEventListener('click', function () {
+            sel.clear();
+            p.ids.forEach(function (id) { sel.add(id); });
+            el('setupWarning').classList.add('hidden');
+            renderSetup();
+          });
+          presetsEl.appendChild(btn);
+        });
+
+        const grid = el('typeGrid');
+        grid.innerHTML = '';
+        cfg.types.forEach(function (qt) {
+          const active = sel.has(qt.id);
+          const label = document.createElement('label');
+          label.className = 'cat-item ' + qt.style + '-cat' + (qt.span2 ? ' span-2' : '') + (active ? ' active' : '');
+          label.setAttribute('data-deck-id', qt.id);
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = active;
+          cb.addEventListener('change', function () {
+            if (cb.checked) sel.add(qt.id);
+            else sel.delete(qt.id);
+            label.classList.toggle('active', cb.checked);
+            el('setupWarning').classList.add('hidden');
+          });
+          const starHTML = qt.star ? '<span class="cat-star" title="High-yield topic" aria-label="Starred">★</span>' : '';
+          const chipHTML = qt.chip ? '<span class="mech-chip">' + qt.chip + '</span>' : '';
+          const wrap = document.createElement('div');
+          wrap.innerHTML =
+            '<div class="cat-top">' + starHTML + '<span class="ch-chip">' + qt.ch + '</span><span class="cat-name">' + qt.title + '</span>' + chipHTML + '</div>' +
+            '<div class="cat-ex">' + qt.example + '</div>';
+          label.appendChild(cb);
+          label.appendChild(wrap);
+          grid.appendChild(label);
+        });
+        if (window.DSERewards) window.DSERewards.decorateDecks(grid);
+      }
+
+      function updateModeUI() {
+        document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === state.mode);
+        });
+        updateHighScoreBadge();
+      }
+
+      document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { selectPart(btn.getAttribute('data-part')); });
+      });
+
+      el('soundToggle').addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        safeSet('pe_sound', soundEnabled ? 'on' : 'off');
+        updateSoundIcons();
+        if (soundEnabled) unlockAudio();
+      });
+
+      document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.mode = btn.getAttribute('data-mode');
+          updateModeUI();
+        });
+      });
+
+      // ===================================================================
+      // 9. TIMERS & BOMB ENGINE
+      // ===================================================================
+      function stopAllTimers() {
+        if (state.timerId !== null) { clearInterval(state.timerId); state.timerId = null; }
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        document.body.classList.remove('bomb-danger-border');
+        el('bombHud').classList.remove('urgent');
+      }
+
+      function updateBombUI() {
+        const pct = Math.max(0, Math.min(100, (state.bombLeft / state.bombMax) * 100));
+        el('bombTimerText').textContent = state.bombLeft.toFixed(1) + 's';
+        el('bombFuseBar').style.width = pct + '%';
+        const urgent = state.bombLeft < 2.5;
+        el('bombHud').classList.toggle('urgent', urgent);
+        document.body.classList.toggle('bomb-danger-border', urgent);
+      }
+
+      function startBombCountdown(seconds) {
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        state.bombMax = seconds || 8.0;
+        state.bombLeft = state.bombMax;
+        state.bombLastTick = state.bombMax;
+        el('bombSubLabel').textContent = state.bombMax.toFixed(1) + 's for this card';
+        updateBombUI();
+        state.bombTimerId = setInterval(function () {
+          state.bombLeft = Math.max(0, +(state.bombLeft - 0.05).toFixed(2));
+          updateBombUI();
+          const step = state.bombLeft < 2.5 ? 0.3 : 1.0;
+          if (state.bombLastTick - state.bombLeft >= step && state.bombLeft > 0.05) {
+            state.bombLastTick = state.bombLeft;
+            sfx.tick(state.bombLeft < 2.5);
+          }
+          if (state.bombLeft <= 0) triggerBoom('Time Out (' + state.bombMax.toFixed(1) + 's)', '(no answer)');
+        }, 50);
+      }
+
+      function triggerBoom(reason, userRaw) {
+        if (state.exploding) return;
+        state.exploding = true;
+        stopAllTimers();
+        state.bombDetonatedReason = reason;
+        sfx.boom();
+        if (state.currentQ) state.missed.push({ question: state.currentQ, userAnswer: userRaw || '(no answer)' });
+        if (reason.indexOf('Time Out') === 0) state.total++;
+
+        const card = el('questionCard');
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+
+        el('boomReason').textContent = reason;
+        el('boomOverlay').classList.remove('hidden');
+        setTimeout(function () {
+          el('boomOverlay').classList.add('hidden');
+          state.exploding = false;
+          endGame();
+        }, 1050);
+      }
+
+      // ===================================================================
+      // 10. GAME LOOP + ALL MECHANICS (MC, CLASSIFY, TRAP, MATCH, ORDER)
+      // ===================================================================
+      function startGame(retryList) {
+        unlockAudio();
+        const sel = state.selectedByPart[state.activePart];
+        if (!retryList && sel.size === 0) { el('setupWarning').classList.remove('hidden'); return; }
+        stopAllTimers();
+        state.score = 0; state.streak = 0; state.bestStreak = 0;
+        state.correct = 0; state.total = 0; state.elapsed = 0;
+        state.waitingNext = false; state.pendingEnd = false; state.exploding = false; state.bombDetonatedReason = null;
+        state.missed = []; state.retryQueue = retryList ? retryList.slice() : null;
+        state.decks = {}; state.typeBag = []; state.lastType = null;
+        state.completedSet = false; state.askedCount = 0; state.totalInSet = 0;
+
+        if (!retryList) {
+          Array.from(sel).forEach(function (qt) {
+            state.decks[qt] = buildDeckForType(qt);
+            state.totalInSet += state.decks[qt].length;
+          });
+        }
+
+        state.timeLeft = state.mode === 'timed-60' ? 60 : 0;
+        el('bombHud').classList.toggle('hidden', state.mode !== 'bomb');
+        el('feedbackBox').classList.add('hidden');
+        el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →';
+        el('ruleToast').classList.add('hidden');
+        if (window.DSERewards) window.DSERewards.onGameStart({ mode: state.mode });
+        showView('gameView');
+        nextQuestion();
+
+        state.timerId = setInterval(function () {
+          state.elapsed++;
+          if (state.mode === 'timed-60' && !state.retryQueue && !state.waitingNext) {
+            state.timeLeft--;
+            if (state.timeLeft <= 0) { state.timeLeft = 0; updateHUD(); endGame(); return; }
+          }
+          updateHUD();
+        }, 1000);
+      }
+
+      function updateHUD() {
+        el('hudScore').textContent = state.score;
+        el('hudStreak').textContent = state.streak;
+        const acc = state.total === 0 ? 100 : Math.round((state.correct / state.total) * 100);
+        el('hudAccuracy').textContent = acc + '%';
+        const progEl = el('hudProgress');
+        progEl.classList.remove('danger');
+
+        if (state.retryQueue) {
+          el('hudProgressLabel').textContent = 'Left';
+          progEl.textContent = state.retryQueue.length + 1;
+        } else if (state.mode === 'bomb') {
+          el('hudProgressLabel').textContent = 'Defused';
+          progEl.textContent = state.correct;
+        } else if (state.mode === 'timed-60') {
+          el('hudProgressLabel').textContent = 'Time';
+          progEl.textContent = state.timeLeft + 's';
+          if (state.timeLeft <= 10) progEl.classList.add('danger');
+        } else if (state.mode === 'goal-15') {
+          const target = Math.min(15, state.totalInSet || 15);
+          el('hudProgressLabel').textContent = 'Goal';
+          progEl.textContent = state.correct + '/' + target;
+        } else {
+          el('hudProgressLabel').textContent = 'Set';
+          progEl.textContent = state.askedCount + '/' + state.totalInSet;
+        }
+
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        const combo = el('comboBadge');
+        if (mult > 1) { combo.textContent = '🔥 x' + mult + ' Combo'; combo.classList.remove('hidden'); }
+        else combo.classList.add('hidden');
+      }
+
+      function getRemainingTypes() {
+        return Object.keys(state.decks).filter(function (qt) { return state.decks[qt] && state.decks[qt].length > 0; });
+      }
+
+      function drawNextType(validTypes) {
+        if (validTypes.length === 1) return validTypes[0];
+        state.typeBag = state.typeBag.filter(function (t) { return validTypes.indexOf(t) !== -1; });
+        if (state.typeBag.length === 0) {
+          state.typeBag = shuffle(validTypes);
+          if (state.typeBag.length > 1 && state.typeBag[0] === state.lastType) {
+            const swapIdx = 1 + Math.floor(Math.random() * (state.typeBag.length - 1));
+            const tmp = state.typeBag[0]; state.typeBag[0] = state.typeBag[swapIdx]; state.typeBag[swapIdx] = tmp;
+          }
+        }
+        const t = state.typeBag.shift();
+        state.lastType = t;
+        return t;
+      }
+
+      function nextQuestion() {
+        state.waitingNext = false;
+        state.pendingEnd = false;
+        el('feedbackBox').classList.add('hidden');
+        el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →';
+
+        if (state.retryQueue) {
+          if (state.retryQueue.length === 0) { endGame(); return; }
+          state.currentQ = state.retryQueue.shift();
+        } else {
+          const rem = getRemainingTypes();
+          if (rem.length === 0) { state.completedSet = true; endGame(); return; }
+          const qt = drawNextType(rem);
+          state.currentQ = makeQuestion(qt, state.decks[qt].shift());
+          state.askedCount++;
+        }
+
+        const q = state.currentQ;
+        const badgeEl = el('questionBadge');
+        badgeEl.textContent = q.badge;
+        badgeEl.className = 'q-action-pill ' + q.badgeCls;
+        el('questionFamily').textContent = q.scopeLabel;
+        el('promptLead').textContent = q.lead;
+
+        const pCard = el('promptCard');
+        pCard.className = 'prompt-card' + (q.compactCard ? ' compact' : '');
+        pCard.innerHTML = q.promptHTML;
+        pCard.classList.remove('pop');
+        void pCard.offsetWidth;
+        pCard.classList.add('pop');
+
+        // Hide all interaction panes, show the active mechanic
+        el('mcArea').classList.add('hidden');
+        el('matchArea').classList.add('hidden');
+        el('orderArea').classList.add('hidden');
+
+        if (q.mechanic === 'match') {
+          el('matchArea').classList.remove('hidden');
+          renderMatchBoard(q);
+        } else if (q.mechanic === 'order') {
+          el('orderArea').classList.remove('hidden');
+          renderOrderDrill(q);
+        } else {
+          el('mcArea').classList.remove('hidden');
+          renderMCChoices(q);
+        }
+
+        if (state.mode === 'bomb') startBombCountdown(q.bombSec);
+        updateHUD();
+      }
+
+      function flashCard(type) {
+        const card = el('questionCard');
+        card.classList.remove('flash-green', 'flash-red', 'shake');
+        void card.offsetWidth;
+        if (type === 'green') card.classList.add('flash-green');
+        else card.classList.add('flash-red', 'shake');
+      }
+
+      function showRuleToast(text) {
+        const toast = el('ruleToast');
+        toast.textContent = '✓ ' + text;
+        toast.classList.remove('hidden');
+      }
+
+      function finishCorrect(q, bonusPoints, mcIdx) {
+        state.total++;
+        state.correct++;
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        state.score += (bonusPoints || 10) * mult;
+        flashCard('green');
+        if (window.DSERewards) window.DSERewards.onAnswer({ correct: true, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue });
+
+        if (state.mode === 'bomb') {
+          sfx.defuse();
+          if (q.instantRule) showRuleToast(q.instantRule);
+          else el('ruleToast').classList.add('hidden');
+          nextQuestion();
+          return;
+        }
+
+        sfx.correct(state.streak);
+        el('ruleToast').classList.add('hidden');
+        state.waitingNext = true;
+
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+            btn.disabled = true;
+            if (q.choices[i].correct) btn.classList.add('correct');
+          });
+        }
+
+        const fb = el('feedbackBox');
+        fb.classList.add('is-correct');
+
+        let title = '✓ Correct!';
+        if (q.mechanic === 'match') title = '✓ Flawless match!';
+        else if (q.mechanic === 'order') title = '✓ Correct order!';
+        else if (q.mechanic === 'trap') title = '✓ Spot on!';
+
+        el('feedbackTitle').textContent = title;
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Confirmed order:' : (q.mechanic === 'match' ? 'Matched pairs:' : 'Answer:');
+        el('feedbackAnswer').innerHTML = q.mechanic === 'order'
+          ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.55;">' + q.answerHTML + '</div>'
+          : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || q.instantRule || '';
+
+        const goalReached = state.mode === 'goal-15' && !state.retryQueue && state.correct >= Math.min(15, state.totalInSet || 15);
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        if (goalReached) state.pendingEnd = true;
+        el('nextBtn').textContent = (goalReached || setFinished) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function finishWrong(q, userDisplay, mcIdx) {
+        el('ruleToast').classList.add('hidden');
+        state.total++;
+        const rwWrong = window.DSERewards ? window.DSERewards.onAnswer({ correct: false, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue }) : null;
+        if (!rwWrong || !rwWrong.shieldUsed) state.streak = 0;
+
+        if (state.mode === 'bomb') {
+          if (typeof mcIdx === 'number') {
+            document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+              btn.disabled = true;
+              if (q.choices[i].correct) btn.classList.add('correct');
+              else if (i === mcIdx) btn.classList.add('wrong');
+            });
+          }
+          triggerBoom('Wrong Answer', userDisplay);
+          return;
+        }
+
+        sfx.wrong();
+        flashCard('red');
+        state.missed.push({ question: q, userAnswer: userDisplay });
+        state.waitingNext = true;
+
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+            btn.disabled = true;
+            if (q.choices[i].correct) btn.classList.add('correct');
+            else if (i === mcIdx) btn.classList.add('wrong');
+          });
+        }
+
+        const fb = el('feedbackBox');
+        fb.classList.remove('is-correct');
+        el('feedbackTitle').textContent = q.mechanic === 'trap' ? (q.choices[0].correct ? 'Actually, that statement is TRUE!' : 'You fell for the exam trap!') : 'Not quite';
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Correct order:' : 'Correct answer:';
+        el('feedbackAnswer').innerHTML = q.mechanic === 'order' ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || '';
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        el('nextBtn').textContent = setFinished ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      // --- Mechanic A: MC / 1-Tap Classify / Spot-the-Trap ---
+      function renderMCChoices(q) {
+        const area = el('mcArea');
+        area.innerHTML = '';
+        area.classList.toggle('cols-3', !!q.cols3);
+        q.choices.forEach(function (choice, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mc-btn' + (choice.clsExtra ? ' ' + choice.clsExtra : '');
+          const subHTML = choice.sub ? '<span class="mc-sub">' + escapeHTML(choice.sub) + '</span>' : '';
+          btn.innerHTML = '<span class="mc-key">' + (idx + 1) + '</span><span>' + escapeHTML(choice.label) + '</span>' + subHTML;
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            if (choice.correct) finishCorrect(q, 10, idx);
+            else finishWrong(q, choice.label, idx);
+          });
+          area.appendChild(btn);
+        });
+      }
+
+      // --- Mechanic B: Tap-to-Match Board ---
+      function renderMatchBoard(q) {
+        const board = q.board;
+        const leftItems = shuffle(board.pairs);
+        const rightItems = shuffle(board.pairs);
+        state.matchState = { selLeft: null, selRight: null, matched: {}, mistakes: 0 };
+
+        const wrap = el('matchArea');
+        wrap.innerHTML =
+          '<div class="match-board">' +
+            '<div class="match-col" id="matchLeftCol"><div class="match-col-head">' + escapeHTML(board.leftHead) + '</div></div>' +
+            '<div class="match-col" id="matchRightCol"><div class="match-col-head">' + escapeHTML(board.rightHead) + '</div></div>' +
+          '</div>';
+
+        const leftCol = el('matchLeftCol');
+        const rightCol = el('matchRightCol');
+
+        function tryMatch() {
+          const ms = state.matchState;
+          if (!ms.selLeft || !ms.selRight) return;
+          const lBtn = ms.selLeft, rBtn = ms.selRight;
+          const lId = lBtn.getAttribute('data-id'), rId = rBtn.getAttribute('data-id');
+          ms.selLeft = null; ms.selRight = null;
+          lBtn.classList.remove('selected');
+          rBtn.classList.remove('selected');
+
+          if (lId === rId) {
+            ms.matched[lId] = true;
+            lBtn.classList.add('matched'); lBtn.disabled = true;
+            rBtn.classList.add('matched'); rBtn.disabled = true;
+            sfx.pairOk();
+            if (Object.keys(ms.matched).length === board.pairs.length) {
+              if (ms.mistakes === 0) {
+                finishCorrect(q, 20);
+              } else {
+                // Completed with mistakes: give feedback & record missed
+                finishWrong(q, ms.mistakes + ' wrong match' + (ms.mistakes > 1 ? 'es' : ''), null);
+              }
+            }
+          } else {
+            ms.mistakes++;
+            sfx.wrong();
+            lBtn.classList.add('wrong-flash');
+            rBtn.classList.add('wrong-flash');
+            setTimeout(function () {
+              lBtn.classList.remove('wrong-flash');
+              rBtn.classList.remove('wrong-flash');
+            }, 340);
+            if (state.mode === 'bomb') {
+              triggerBoom('Wrong Match!', lBtn.textContent.trim() + ' ≠ ' + rBtn.textContent.trim());
+            }
+          }
+        }
+
+        leftItems.forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'match-card';
+          btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.leftHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selLeft) state.matchState.selLeft.classList.remove('selected');
+            state.matchState.selLeft = btn;
+            btn.classList.add('selected');
+            tryMatch();
+          });
+          leftCol.appendChild(btn);
+        });
+
+        rightItems.forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'match-card';
+          btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.rightHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selRight) state.matchState.selRight.classList.remove('selected');
+            state.matchState.selRight = btn;
+            btn.classList.add('selected');
+            tryMatch();
+          });
+          rightCol.appendChild(btn);
+        });
+      }
+
+      // --- Mechanic C: Order-the-Steps Drill ---
+      function renderOrderDrill(q) {
+        const steps = q.drill.steps;
+        const shuffled = shuffle(steps.map(function (text, idx) { return { text: text, correctIdx: idx }; }));
+        state.orderState = { chosen: [], bank: shuffled };
+
+        function drawOrder() {
+          const area = el('orderArea');
+          area.innerHTML = '';
+
+          const slotsDiv = document.createElement('div');
+          slotsDiv.className = 'order-slots';
+          for (let i = 0; i < steps.length; i++) {
+            const slot = document.createElement('div');
+            const picked = state.orderState.chosen[i];
+            slot.className = 'order-slot' + (picked ? ' filled' : '');
+            slot.innerHTML = '<span class="slot-num">' + (i + 1) + '</span><span>' + (picked ? escapeHTML(picked.text) : 'Tap a step below…') + '</span>';
+            if (picked && !state.waitingNext) {
+              slot.title = 'Click to remove';
+              (function (pos) {
+                slot.addEventListener('click', function () {
+                  if (state.waitingNext || state.exploding) return;
+                  state.orderState.chosen.splice(pos, 1);
+                  drawOrder();
+                });
+              })(i);
+            }
+            slotsDiv.appendChild(slot);
+          }
+
+          const bankDiv = document.createElement('div');
+          bankDiv.className = 'order-bank';
+          state.orderState.bank.forEach(function (item) {
+            const used = state.orderState.chosen.indexOf(item) !== -1;
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'order-chip';
+            chip.disabled = used || state.waitingNext;
+            chip.textContent = item.text;
+            chip.addEventListener('click', function () {
+              if (state.waitingNext || state.exploding) return;
+              unlockAudio();
+              state.orderState.chosen.push(item);
+              drawOrder();
+            });
+            bankDiv.appendChild(chip);
+          });
+
+          const ctrlDiv = document.createElement('div');
+          ctrlDiv.className = 'order-controls';
+          const resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'mini-btn';
+          resetBtn.textContent = 'Reset Order';
+          resetBtn.disabled = state.orderState.chosen.length === 0 || state.waitingNext;
+          resetBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            state.orderState.chosen = [];
+            drawOrder();
+          });
+
+          const checkBtn = document.createElement('button');
+          checkBtn.type = 'button';
+          checkBtn.className = 'order-check-btn';
+          checkBtn.textContent = 'Check Order ✓';
+          checkBtn.disabled = state.orderState.chosen.length < steps.length || state.waitingNext;
+          checkBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            const isAllRight = state.orderState.chosen.every(function (item, i) { return item.correctIdx === i; });
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            if (isAllRight) {
+              state.orderState.chosen.forEach(function (_, i) {
+                if (slotEls[i]) slotEls[i].classList.add('slot-ok');
+              });
+              checkBtn.disabled = true;
+              resetBtn.disabled = true;
+              finishCorrect(q, 20, null);
+            } else {
+              // Highlight each slot green/red
+              state.orderState.chosen.forEach(function (item, i) {
+                if (slotEls[i]) slotEls[i].classList.add(item.correctIdx === i ? 'slot-ok' : 'slot-bad');
+              });
+              checkBtn.disabled = true;
+              resetBtn.disabled = true;
+              finishWrong(q, 'Incorrect step order', null);
+            }
+          });
+
+          ctrlDiv.appendChild(resetBtn);
+          ctrlDiv.appendChild(checkBtn);
+
+          area.appendChild(slotsDiv);
+          area.appendChild(bankDiv);
+          area.appendChild(ctrlDiv);
+        }
+
+        drawOrder();
+      }
+
+      // ===================================================================
+      // 11. SUMMARY VIEW
+      // ===================================================================
+      function endGame() {
+        stopAllTimers();
+        if (!state.bombDetonatedReason) sfx.finish();
+
+        const acc = state.total === 0 ? 0 : Math.round((state.correct / state.total) * 100);
+        const key = scoreKey();
+        const prevBest = state.highScores[key] || 0;
+        let isNew = false;
+        if (state.score > prevBest && !state.retryQueue) {
+          state.highScores[key] = state.score;
+          safeSet('pe_highscores_v1', JSON.stringify(state.highScores));
+          updateHighScoreBadge();
+          isNew = true;
+        }
+
+        el('newRecordTag').classList.toggle('hidden', !isNew);
+        const boomEnd = state.mode === 'bomb' && state.bombDetonatedReason;
+        el('boomTag').classList.toggle('hidden', !boomEnd);
+
+        if (boomEnd) {
+          el('boomTagText').textContent = state.bombDetonatedReason;
+          el('summaryTitle').textContent = 'Bomb Detonated!';
+          el('summarySubtitle').textContent = 'You defused ' + state.correct + ' bomb' + (state.correct === 1 ? '' : 's') + '.';
+          el('sumStat2Label').textContent = 'Defused';
+          el('sumAccuracy').textContent = state.correct;
+          el('playAgainBtn').textContent = 'Play Bomb Mode Again';
+        } else {
+          el('summaryTitle').textContent = state.completedSet ? 'All Cards Completed!' : 'Round Complete';
+          el('summarySubtitle').textContent = state.completedSet
+            ? 'You finished every item in the selected set (' + state.totalInSet + ' total).'
+            : 'Great Planet Earth revision!';
+          el('sumStat2Label').textContent = 'Accuracy';
+          el('sumAccuracy').textContent = acc + '%';
+          el('playAgainBtn').textContent = 'Play Again';
+        }
+
+        el('sumScore').textContent = state.score;
+        el('sumStreak').textContent = state.bestStreak;
+        el('sumTotal').textContent = state.total;
+        el('missedCount').textContent = state.missed.length;
+
+        const tbody = el('missedTableBody');
+        tbody.innerHTML = '';
+        if (state.missed.length === 0) {
+          el('missedEmpty').classList.remove('hidden');
+          el('missedList').classList.add('hidden');
+          el('retryMissedBtn').classList.add('hidden');
+        } else {
+          el('missedEmpty').classList.add('hidden');
+          el('missedList').classList.remove('hidden');
+          el('retryMissedBtn').classList.remove('hidden');
+          state.missed.forEach(function (item) {
+            const tr = document.createElement('tr');
+            const q = item.question;
+            tr.innerHTML =
+              '<td>' + escapeHTML(q.badge) + '</td>' +
+              '<td>' + escapeHTML(q.summaryPrompt) + '</td>' +
+              '<td class="td-wrong">' + escapeHTML(item.userAnswer) + '</td>' +
+              '<td class="td-right">' + q.answerHTML + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+
+        if (window.DSERewards) {
+          window.DSERewards.onGameEnd({
+            partId: state.activePart,
+            partLabel: state.activePart.toUpperCase(),
+            decks: Array.from(state.selectedByPart[state.activePart]),
+            mode: state.mode,
+            score: state.score,
+            correct: state.correct,
+            total: state.total,
+            bestStreak: state.bestStreak,
+            completedSet: state.completedSet,
+            isRetry: !!state.retryQueue,
+            boomEnd: !!boomEnd
+          });
+        }
+        showView('summaryView');
+      }
+
+      // ===================================================================
+      // 12. EVENT LISTENERS & KEYBOARD SHORTCUTS
+      // ===================================================================
+      function advanceFromFeedback() {
+        if (!state.waitingNext) return;
+        if (state.pendingEnd) {
+          state.pendingEnd = false;
+          endGame();
+          return;
+        }
+        nextQuestion();
+      }
+
+      el('startBtn').addEventListener('click', function () { startGame(null); });
+      el('nextBtn').addEventListener('click', advanceFromFeedback);
+      el('quitBtn').addEventListener('click', function () { stopAllTimers(); showView('setupView'); });
+      el('finishNowBtn').addEventListener('click', function () { endGame(); });
+      el('retryMissedBtn').addEventListener('click', function () { startGame(state.missed.map(function (m) { return m.question; })); });
+      el('playAgainBtn').addEventListener('click', function () { startGame(null); });
+      el('backSetupBtn').addEventListener('click', function () { renderSetup(); showView('setupView'); });
+
+      document.addEventListener('keydown', function (e) {
+        if (el('gameView').classList.contains('hidden')) return;
+        if (state.exploding) return;
+
+        if (state.waitingNext && e.key === 'Enter') {
+          e.preventDefault();
+          advanceFromFeedback();
+          return;
+        }
+
+        const usingMC = !el('mcArea').classList.contains('hidden');
+        if (usingMC && !state.waitingNext && state.currentQ && state.currentQ.choices) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (!isNaN(idx) && idx >= 0 && idx < state.currentQ.choices.length) {
+            e.preventDefault();
+            unlockAudio();
+            const ch = state.currentQ.choices[idx];
+            if (ch.correct) finishCorrect(state.currentQ, 10, idx);
+            else finishWrong(state.currentQ, ch.label, idx);
+          }
+        }
+      });
+
+      // ===================================================================
+      // 13. INIT
+      // ===================================================================
+      if (window.DSERewards) window.DSERewards.init({ appId: 'planet-earth', appTitle: 'Planet Earth (1A)' });
+      updateSoundIcons();
+      selectPart('part1');
+    });
+  </script>
+</body>
+</html>

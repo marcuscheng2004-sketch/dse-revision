@@ -1,0 +1,347 @@
+/* =====================================================================
+   SHARED HKDSE CHEMISTRY REWARD SYSTEM (dse-revision)
+   Zero dependencies • Offline-safe • Works across all 6 Chemistry apps
+   ===================================================================== */
+
+.dse-hub-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 13px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid #24324d;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.dse-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: #162036;
+  border: 1px solid #2d3f63;
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+
+.dse-hub-link:hover {
+  border-color: #22d3ee;
+  background: #1d2b48;
+  color: #fff;
+}
+
+.dse-hub-link:active { transform: scale(0.97); }
+
+.dse-hub-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dse-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.38);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #e0e7ff;
+}
+
+.dse-rank-lv {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #22d3ee;
+  font-weight: 900;
+}
+
+.dse-xp-track {
+  width: 66px;
+  height: 7px;
+  border-radius: 999px;
+  background: #1e293b;
+  overflow: hidden;
+}
+
+.dse-xp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22d3ee, #818cf8, #facc15);
+  transition: width 0.35s ease;
+}
+
+.dse-xp-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.dse-daily-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.dse-shield-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  color: #bae6fd;
+  font-size: 0.72rem;
+  font-weight: 800;
+  animation: dsePop 0.22s ease-out;
+}
+
+/* Per-Deck Mastery Badges on Setup Cards */
+.dse-deck-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.dse-deck-badge.tier-gold {
+  background: rgba(250, 204, 21, 0.22);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+}
+
+.dse-deck-badge.tier-silver {
+  background: rgba(203, 213, 225, 0.18);
+  color: #e2e8f0;
+  border: 1px solid rgba(203, 213, 225, 0.45);
+}
+
+.dse-deck-badge.tier-bronze {
+  background: rgba(251, 146, 60, 0.18);
+  color: #fdba74;
+  border: 1px solid rgba(251, 146, 60, 0.45);
+}
+
+/* Overdrive & Hot Streak Card Borders */
+.question-card.dse-streak-hot {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 26px rgba(245, 158, 11, 0.28), 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+}
+
+.question-card.dse-streak-overdrive {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 34px rgba(34, 211, 238, 0.4), inset 0 0 18px rgba(34, 211, 238, 0.12), 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+  animation: dseOverdrivePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes dseOverdrivePulse {
+  0%, 100% { box-shadow: 0 0 26px rgba(34, 211, 238, 0.34), inset 0 0 12px rgba(34, 211, 238, 0.1); }
+  50% { box-shadow: 0 0 42px rgba(167, 139, 250, 0.5), inset 0 0 22px rgba(34, 211, 238, 0.18); }
+}
+
+@keyframes dsePop {
+  0% { transform: scale(0.86); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Floating Toast (Shield Save / Level Up / Gold Crown) */
+.dse-toast-stack {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9995;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  max-width: min(340px, calc(100vw - 32px));
+}
+
+.dse-toast {
+  padding: 11px 15px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 2px solid #22d3ee;
+  color: #f8fafc;
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  animation: dseToastIn 0.25s ease-out;
+}
+
+.dse-toast.toast-gold { border-color: #facc15; color: #fef08a; }
+.dse-toast.toast-shield { border-color: #38bdf8; color: #bae6fd; }
+.dse-toast.toast-level { border-color: #a78bfa; background: linear-gradient(135deg, rgba(49, 46, 129, 0.96), rgba(15, 23, 42, 0.98)); color: #ede9fe; }
+
+@keyframes dseToastIn {
+  0% { transform: translateY(-10px) scale(0.95); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Screenshot-Ready Result Stamp inside #summaryView */
+.dse-stamp-card {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(17, 27, 49, 0.98), rgba(11, 18, 32, 0.98));
+  border: 1.5px solid #334155;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dse-stamp-card.stamp-gold {
+  border-color: rgba(250, 204, 21, 0.65);
+  background: linear-gradient(145deg, rgba(44, 34, 12, 0.55), rgba(15, 23, 42, 0.96));
+}
+
+.dse-stamp-card.stamp-silver {
+  border-color: rgba(148, 163, 184, 0.55);
+}
+
+.dse-stamp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dse-stamp-title {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #22d3ee;
+}
+
+.dse-stamp-tier {
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.dse-stamp-tier.tier-gold {
+  background: rgba(250, 204, 21, 0.22);
+  color: #fde047;
+  border-color: rgba(250, 204, 21, 0.65);
+}
+
+.dse-stamp-tier.tier-silver {
+  background: rgba(203, 213, 225, 0.2);
+  color: #f1f5f9;
+  border-color: rgba(203, 213, 225, 0.5);
+}
+
+.dse-stamp-tier.tier-bronze {
+  background: rgba(251, 146, 60, 0.2);
+  color: #fdba74;
+  border-color: rgba(251, 146, 60, 0.5);
+}
+
+.dse-stamp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.dse-student-input {
+  flex: 1;
+  min-width: 170px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: #070b14;
+  border: 1px solid #2d3f63;
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 700;
+  outline: none;
+}
+
+.dse-student-input:focus { border-color: #22d3ee; }
+
+.dse-stamp-xp {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #fde047;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.dse-stamp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.dse-stamp-code {
+  color: #22d3ee;
+  font-weight: 900;
+}
+
+.dse-copy-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #162036;
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.dse-copy-btn:hover { border-color: #22d3ee; color: #fff; }
+
+/* Confetti Canvas */
+#dseConfettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9990;
+}

@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microscopic World II — HKDSE Chemistry (3A) Self-Revision Sprint</title>
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS (100% Offline, Single-File, Embed-Safe)
+       ===================================================================== */
+    :root {
+      --bg-base: #070b14;
+      --bg-panel: #0f172a;
+      --bg-panel-alt: #162036;
+      --bg-input: #0b1220;
+      --border: #24324d;
+      --border-bright: #3b4f75;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-btn-text: #052e16;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --indigo: #818cf8;
+      --violet: #a78bfa;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --rose-glow: rgba(244, 63, 94, 0.45);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    body[data-part="part1"] {
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-btn-text: #052e16;
+      --bg-glow-1: rgba(16, 185, 129, 0.16);
+      --bg-glow-2: rgba(34, 211, 238, 0.13);
+    }
+
+    body[data-part="part2"] {
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.32);
+      --accent-btn-text: #082f49;
+      --bg-glow-1: rgba(56, 189, 248, 0.16);
+      --bg-glow-2: rgba(129, 140, 248, 0.15);
+    }
+
+    body[data-part="part3"] {
+      --accent: #f59e0b;
+      --accent-2: #f43f5e;
+      --accent-glow: rgba(245, 158, 11, 0.32);
+      --accent-btn-text: #090d16;
+      --bg-glow-1: rgba(245, 158, 11, 0.15);
+      --bg-glow-2: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1, rgba(16, 185, 129, 0.16)), transparent 40%),
+        radial-gradient(circle at 85% 85%, var(--bg-glow-2, rgba(34, 211, 238, 0.13)), transparent 40%),
+        var(--bg-base);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.bomb-danger-border {
+      box-shadow: inset 0 0 0 6px var(--rose), inset 0 0 42px rgba(244, 63, 94, 0.55);
+      animation: borderPulse 0.45s ease-in-out infinite;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: inset 0 0 0 5px rgba(244, 63, 94, 0.85), inset 0 0 30px rgba(244, 63, 94, 0.4); }
+      50% { box-shadow: inset 0 0 0 8px rgba(244, 63, 94, 1), inset 0 0 60px rgba(244, 63, 94, 0.75); }
+    }
+
+    .app-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+    sup { font-size: 0.66em; vertical-align: super; line-height: 0; }
+    sub { font-size: 0.66em; vertical-align: sub; line-height: 0; }
+
+    /* =====================================================================
+       HEADER & 3-PART SYLLABUS TABS
+       ===================================================================== */
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 900; font-size: 1.25rem;
+      color: var(--accent-btn-text);
+      box-shadow: 0 0 20px var(--accent-glow);
+      flex-shrink: 0; transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .brand-title { font-size: 1.24rem; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .best-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: var(--radius-sm); background: var(--bg-panel); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .best-pill .star { color: var(--amber); }
+    .best-pill .val { font-family: var(--font-mono); color: var(--cyan); }
+
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: var(--bg-panel); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .icon-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .suite-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .suite-nav { grid-template-columns: 1fr; } }
+
+    .suite-tab {
+      display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+      padding: 10px 13px; border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); color: var(--text-muted);
+      cursor: pointer; font-family: inherit; transition: all 0.15s;
+    }
+    .suite-tab:hover { border-color: var(--border-bright); color: var(--text); background: var(--bg-panel-alt); }
+    .suite-tab.active[data-part="part1"] { background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.14)); border-color: var(--emerald); color: #fff; box-shadow: 0 0 18px rgba(16, 185, 129, 0.2); }
+    .suite-tab.active[data-part="part2"] { background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.18)); border-color: var(--sky); color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.22); }
+    .suite-tab.active[data-part="part3"] { background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(244, 63, 94, 0.18)); border-color: var(--amber); color: #fff; box-shadow: 0 0 18px rgba(245, 158, 11, 0.22); }
+
+    .suite-tab .tab-ch { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+    .suite-tab.active[data-part="part1"] .tab-ch { color: #6ee7b7; }
+    .suite-tab.active[data-part="part2"] .tab-ch { color: #bae6fd; }
+    .suite-tab.active[data-part="part3"] .tab-ch { color: #fde68a; }
+    .suite-tab .tab-title { font-size: 0.85rem; font-weight: 800; margin-top: 1px; }
+
+    /* =====================================================================
+       PANELS & SETUP VIEW
+       ===================================================================== */
+    .panel {
+      background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .section-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+    .mini-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .mini-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-panel-alt); color: var(--text-muted);
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .mini-btn:hover { color: var(--text); border-color: var(--cyan); }
+
+    .qtype-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .qtype-grid { grid-template-columns: 1fr; } }
+
+    .cat-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      border-radius: var(--radius-md); background: var(--bg-input); border: 1px solid var(--border);
+      cursor: pointer; transition: border-color 0.15s, background 0.15s; user-select: none;
+    }
+    .cat-item.span-2 { grid-column: span 2; }
+    @media (max-width: 640px) { .cat-item.span-2 { grid-column: span 1; } }
+    .cat-item:hover { border-color: var(--border-bright); }
+
+    .cat-item.octet-cat.active  { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.shape-cat.active  { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.cls-cat.active    { background: rgba(167, 139, 250, 0.15); border-color: var(--violet); }
+    .cat-item.polar-cat.active  { background: rgba(56, 189, 248, 0.14); border-color: var(--sky); }
+    .cat-item.en-cat.active     { background: rgba(129, 140, 248, 0.15); border-color: var(--indigo); }
+    .cat-item.imf-cat.active    { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+    .cat-item.hbond-cat.active  { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.ice-cat.active    { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.match-cat.active  { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.trap-cat.active   { background: rgba(244, 63, 94, 0.14); border-color: var(--rose); }
+    .cat-item.order-cat.active  { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+
+    .cat-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .cat-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ch-chip { font-family: var(--font-mono); font-size: 0.63rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(148, 163, 184, 0.15); color: var(--cyan); letter-spacing: 0.03em; }
+    .mech-chip { font-size: 0.61rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(245, 158, 11, 0.22); color: #fde68a; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cat-name { font-size: 0.87rem; font-weight: 800; color: var(--text); }
+    .cat-star { color: #facc15; font-size: 0.96rem; line-height: 1; text-shadow: 0 0 8px rgba(250, 204, 21, 0.55); flex-shrink: 0; }
+    .cat-ex { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+    .error-msg { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--rose); }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+
+    /* Mode Grid */
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mode-btn { padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-input); color: var(--text); text-align: left; cursor: pointer; transition: all 0.15s; }
+    .mode-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mode-btn.span-2 { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; }
+    .mode-btn.active { background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.18)); border-color: var(--cyan); box-shadow: 0 0 18px rgba(34, 211, 238, 0.18); }
+    .mode-btn.bomb-mode.active { background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(245, 158, 11, 0.25)); border-color: var(--rose); box-shadow: 0 0 22px var(--rose-glow); }
+    .mode-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .mode-desc { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .badge-hot { font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(244, 63, 94, 0.25); color: #fda4af; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .start-btn {
+      margin-top: 22px; width: 100%; padding: 15px 20px; border-radius: var(--radius-md); border: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: var(--accent-btn-text);
+      font-size: 1rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+      cursor: pointer; box-shadow: 0 10px 28px var(--accent-glow); transition: transform 0.12s, filter 0.15s;
+    }
+    .start-btn:hover { filter: brightness(1.08); }
+    .start-btn:active { transform: scale(0.99); }
+
+    /* =====================================================================
+       GAME VIEW
+       ===================================================================== */
+    .hud-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .hud-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 8px; text-align: center; }
+    .hud-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .hud-val { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
+    .hud-val.score { color: var(--cyan); }
+    .hud-val.streak { color: var(--amber); }
+    .hud-val.acc { color: var(--emerald); }
+    .hud-val.danger { color: var(--rose); }
+
+    .question-card { position: relative; overflow: hidden; padding: 24px 22px; }
+
+    .bomb-hud { background: #0a0f1d; border: 1px solid #334155; border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .bomb-hud.urgent { border-color: var(--rose); box-shadow: 0 0 24px var(--rose-glow); }
+    .bomb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .bomb-left { display: flex; align-items: center; gap: 10px; }
+    .bomb-svg { width: 38px; height: 38px; flex-shrink: 0; }
+    .bomb-hud.urgent .bomb-svg { animation: bombShake 0.28s ease-in-out infinite; }
+    @keyframes bombShake { 0%, 100% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.08) rotate(-8deg); } 75% { transform: scale(1.08) rotate(8deg); } }
+    .bomb-status { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+    .bomb-hud.urgent .bomb-status { color: var(--rose); }
+    .bomb-timer { font-family: var(--font-mono); font-size: 2rem; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; line-height: 1; }
+    .bomb-hud.urgent .bomb-timer { color: var(--rose); }
+    .fuse-track { width: 100%; height: 12px; border-radius: 999px; background: #1e293b; overflow: hidden; padding: 2px; }
+    .fuse-bar { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981); transition: width 0.05s linear; }
+
+    .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .q-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .q-action-pill { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 11px; border-radius: 8px; }
+    .q-action-pill.octet  { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.shape  { background: rgba(34, 211, 238, 0.2);  color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.cls    { background: rgba(167, 139, 250, 0.22);color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.55); }
+    .q-action-pill.polar  { background: rgba(56, 189, 248, 0.2);  color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .q-action-pill.en     { background: rgba(129, 140, 248, 0.22);color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.55); }
+    .q-action-pill.imf    { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+    .q-action-pill.hbond  { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.ice    { background: rgba(34, 211, 238, 0.2);  color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.match  { background: rgba(34, 211, 238, 0.22); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.trap   { background: rgba(244, 63, 94, 0.22);  color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.55); }
+    .q-action-pill.order  { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+
+    .q-cat-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 8px; background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid var(--border); }
+    .combo-pill { font-size: 0.72rem; font-weight: 800; padding: 5px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    .rule-toast {
+      margin-bottom: 14px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+      animation: pop 0.18s ease-out;
+    }
+
+    .prompt-stage { min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .prompt-lead { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+    .prompt-card {
+      position: relative; width: 100%; max-width: 660px; padding: 18px 24px; border-radius: 18px;
+      background: linear-gradient(155deg, #131f38, #0a1122); border: 2px solid var(--border-bright);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      text-align: center; user-select: none;
+    }
+    .prompt-card.compact { width: auto; min-width: 240px; }
+
+    .tile-sym { font-family: var(--font-mono); font-size: clamp(1.85rem, 5.2vw, 2.55rem); font-weight: 900; line-height: 1.15; color: #fff; }
+    .tile-name { font-size: 0.96rem; font-weight: 700; color: #cbd5e1; margin-top: 5px; }
+    .tile-question { font-size: clamp(1rem, 2.8vw, 1.2rem); font-weight: 800; color: #fff; line-height: 1.44; }
+    .tile-quote { font-size: clamp(1.04rem, 2.9vw, 1.22rem); font-weight: 800; color: #fde68a; line-height: 1.45; font-style: italic; }
+
+    .mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mc-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 540px) { .mc-grid, .mc-grid.cols-3 { grid-template-columns: 1fr; } }
+
+    .mc-btn {
+      position: relative; padding: 15px 14px 15px 28px; border-radius: var(--radius-md);
+      background: var(--bg-input); border: 2px solid var(--border); color: #fff;
+      font-family: var(--font-sans); font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; transition: all 0.12s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+    }
+    .mc-btn:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mc-btn:active:not(:disabled) { transform: scale(0.98); }
+    .mc-btn.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); }
+    .mc-btn.wrong { background: rgba(244, 63, 94, 0.22); border-color: var(--rose); }
+    .mc-key { position: absolute; top: 7px; left: 10px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .mc-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+    .mc-btn.trap-btn-true:hover:not(:disabled) { border-color: var(--emerald); }
+    .mc-btn.trap-btn-false:hover:not(:disabled) { border-color: var(--rose); }
+
+    /* Tap-to-Match */
+    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .match-board { gap: 8px; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-col-head { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); text-align: center; margin-bottom: 2px; }
+    .match-card {
+      padding: 12px 12px; border-radius: var(--radius-md); background: var(--bg-input); border: 2px solid var(--border);
+      color: #fff; font-size: 0.88rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; transition: all 0.14s;
+    }
+    .match-text { display: inline-block; line-height: 1.4; }
+    .match-card:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .match-card.selected { border-color: var(--amber); background: rgba(245, 158, 11, 0.2); box-shadow: 0 0 16px rgba(245, 158, 11, 0.25); }
+    .match-card.matched { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; opacity: 0.65; cursor: default; }
+    .match-card.wrong-flash { border-color: var(--rose); background: rgba(244, 63, 94, 0.26); animation: shake 0.32s ease-in-out; }
+
+    /* Order-the-Steps */
+    .order-area { display: flex; flex-direction: column; gap: 12px; }
+    .order-slots { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius-md); background: rgba(7, 11, 20, 0.65); border: 1px dashed var(--border-bright); }
+    .order-slot { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border); min-height: 44px; font-size: 0.88rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.12s; }
+    .order-slot.filled { color: #fff; border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+    .order-slot.filled:hover { border-color: var(--rose); }
+    .order-slot.slot-ok { border-color: var(--emerald); background: rgba(16, 185, 129, 0.2); color: #a7f3d0; }
+    .order-slot.slot-bad { border-color: var(--rose); background: rgba(244, 63, 94, 0.2); color: #fecdd3; }
+    .slot-num { width: 24px; height: 24px; border-radius: 7px; background: var(--bg-panel-alt); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 900; color: var(--cyan); flex-shrink: 0; }
+    .order-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 580px) { .order-bank { grid-template-columns: 1fr; } }
+    .order-chip { padding: 11px 12px; border-radius: 11px; background: var(--bg-input); border: 2px solid var(--border); color: #fff; font-size: 0.85rem; font-weight: 800; text-align: left; cursor: pointer; transition: all 0.12s; }
+    .order-chip:hover:not(:disabled) { border-color: var(--amber); background: var(--bg-panel-alt); }
+    .order-chip:disabled { opacity: 0.28; cursor: default; }
+    .order-controls { display: flex; gap: 8px; justify-content: flex-end; }
+    .order-check-btn { padding: 10px 20px; border-radius: var(--radius-sm); border: 0; background: var(--accent); color: var(--accent-btn-text); font-size: 0.88rem; font-weight: 900; cursor: pointer; }
+    .order-check-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+      background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .feedback-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #fda4af; }
+    .feedback-ans { font-family: var(--font-mono); font-size: 1.02rem; font-weight: 800; color: #fff; margin-left: 6px; }
+    .feedback-fact { margin-top: 5px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.48; }
+    .next-btn { padding: 10px 18px; border-radius: var(--radius-sm); border: 0; background: var(--rose); color: #fff; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+    .feedback-box.is-correct { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.48); }
+    .feedback-box.is-correct .feedback-title { color: #6ee7b7; }
+    .feedback-box.is-correct .next-btn { background: var(--emerald); color: #052e16; }
+
+    .game-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 0 4px; }
+    .text-btn { background: none; border: 0; color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .text-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .text-btn.accent { color: var(--cyan); }
+
+    .flash-green { animation: flashGreen 0.4s ease-out; }
+    .flash-red { animation: flashRed 0.45s ease-out; }
+    .shake { animation: shake 0.35s ease-in-out; }
+    .pop { animation: pop 0.2s ease-out; }
+    @keyframes flashGreen { 0% { background: rgba(16, 185, 129, 0.24); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes flashRed { 0% { background: rgba(244, 63, 94, 0.28); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    @keyframes pop { 0% { transform: scale(0.95); opacity: 0.6; } 100% { transform: scale(1); opacity: 1; } }
+
+    /* Summary & Boom */
+    .sum-header { text-align: center; margin-bottom: 20px; }
+    .tag-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .tag-record { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag-boom { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .sum-title { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
+    .sum-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+    .sum-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 520px) { .sum-stats { grid-template-columns: repeat(2, 1fr); } }
+
+    .missed-wrap { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: auto; max-height: 260px; margin-top: 10px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    thead th { position: sticky; top: 0; background: var(--bg-panel-alt); color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 700; }
+    .td-wrong { color: #fda4af; }
+    .td-right { color: #6ee7b7; }
+    .flawless-box { padding: 14px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-weight: 700; text-align: center; margin: 10px 0 20px; }
+
+    .sum-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary, .btn-amber, .btn-secondary { flex: 1; min-width: 140px; padding: 13px 16px; border-radius: var(--radius-md); border: 0; font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: filter 0.15s, transform 0.1s; }
+    .btn-primary { background: var(--accent); color: var(--accent-btn-text); }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-secondary { background: var(--bg-panel-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-primary:hover, .btn-amber:hover, .btn-secondary:hover { filter: brightness(1.08); }
+
+    .boom-overlay {
+      position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.92), rgba(244, 63, 94, 0.92) 55%, rgba(127, 29, 29, 0.96));
+      animation: boomBg 1.15s ease-out forwards; pointer-events: none;
+    }
+    @keyframes boomBg { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+    .boom-content { text-align: center; color: #fff; text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); animation: boomZoom 0.9s ease-out forwards; }
+    @keyframes boomZoom { 0% { transform: scale(0.5); } 20% { transform: scale(1.15) rotate(-3deg); } 40% { transform: scale(0.98) rotate(2deg); } 100% { transform: scale(1.12); } }
+    .boom-title { font-size: clamp(4rem, 14vw, 7rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .boom-reason { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px; color: #fef3c7; }
+
+    .footer-note { margin-top: auto; padding-top: 20px; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
+  </style>
+  <link rel="stylesheet" href="rewards.css" />
+</head>
+<body data-part="part1">
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div id="brandLogo" class="brand-logo">◈</div>
+        <div>
+          <div class="brand-title">Microscopic World II (3A)</div>
+          <div id="brandSub" class="brand-sub">Part 1 · Ch 24: Non-Octet Structures &amp; Shapes of Molecules</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="best-pill" title="Best score for active part & mode">
+          <span class="star">★</span>
+          <span>Best:</span>
+          <span id="highScoreValue" class="val">0</span>
+        </div>
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- IN-PAGE 3-PART TABS -->
+    <nav class="suite-nav" id="partTabs" aria-label="Microscopic World II Sections">
+      <button type="button" class="suite-tab active" data-part="part1">
+        <span class="tab-ch">Part 1 · Ch 24</span>
+        <span class="tab-title">Non-Octet &amp; VSEPR Shapes</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part2">
+        <span class="tab-ch">Part 2 · Ch 25–27</span>
+        <span class="tab-title">Polarity, IMF &amp; Ice</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part3">
+        <span class="tab-ch">Part 3 · Interactive</span>
+        <span class="tab-title">Match, Traps &amp; Ranking</span>
+      </button>
+    </nav>
+
+    <!-- SETUP VIEW -->
+    <section id="setupView" class="panel">
+      <div class="section-head">
+        <span class="section-label">1. Revision Decks &amp; Drills</span>
+        <div id="presetActions" class="mini-actions"></div>
+      </div>
+
+      <div id="typeGrid" class="qtype-grid"></div>
+      <div id="setupWarning" class="error-msg hidden">Please select at least one deck to start.</div>
+
+      <hr class="divider" />
+
+      <div class="section-head">
+        <span class="section-label">2. Game Mode</span>
+      </div>
+      <div class="mode-grid" id="modeSelector">
+        <button type="button" data-mode="bomb" class="mode-btn bomb-mode span-2">
+          <div>
+            <div class="mode-title">💣 Bomb Defusal <span class="badge-hot">8–15s / Q</span></div>
+            <div class="mode-desc">Wrong answer or timeout = BOOM! (Extra time for Match &amp; Ranking drills)</div>
+          </div>
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+            <circle cx="22" cy="28" r="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"></circle>
+            <rect x="19" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+            <path d="M22 10C22 6 28 5 32 8" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="34" cy="9" r="3" fill="#fde047"></circle>
+          </svg>
+        </button>
+        <button type="button" data-mode="timed-60" class="mode-btn">
+          <div class="mode-title">⚡ Sprint 60s</div>
+          <div class="mode-desc">60-second speed round / matcher</div>
+        </button>
+        <button type="button" data-mode="goal-15" class="mode-btn">
+          <div class="mode-title">Target 15</div>
+          <div class="mode-desc">First to 15 right</div>
+        </button>
+        <button type="button" data-mode="endless" class="mode-btn span-2 active">
+          <div>
+            <div class="mode-title">Full Set Practice</div>
+            <div class="mode-desc">No timer — ends when all selected cards are completed</div>
+          </div>
+          <span style="font-size:1.3rem; font-weight:800; color:#22d3ee;">∞</span>
+        </button>
+      </div>
+
+      <button id="startBtn" class="start-btn" type="button">Start Drill →</button>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="gameView" class="hidden">
+      <div class="hud-grid">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="hudScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div class="hud-label">Streak</div><div id="hudStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div id="hudProgressLabel" class="hud-label">Set</div><div id="hudProgress" class="hud-val">1/1</div></div>
+        <div class="hud-card"><div class="hud-label">Acc.</div><div id="hudAccuracy" class="hud-val acc">100%</div></div>
+      </div>
+
+      <div id="questionCard" class="panel question-card">
+        <div id="bombHud" class="bomb-hud hidden">
+          <div class="bomb-top">
+            <div class="bomb-left">
+              <svg class="bomb-svg" viewBox="0 0 48 48" fill="none">
+                <circle cx="21" cy="28" r="14" fill="#1e293b" stroke="#f8fafc" stroke-width="2"></circle>
+                <ellipse cx="16" cy="23" rx="4" ry="2.2" transform="rotate(-30 16 23)" fill="rgba(255,255,255,0.28)"></ellipse>
+                <rect x="18" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+                <path d="M21 10C21 6 27 5 32 8" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="34" cy="9" r="4" fill="#f43f5e"></circle>
+                <circle cx="34" cy="9" r="2" fill="#fde047"></circle>
+              </svg>
+              <div>
+                <div class="bomb-status">Defuse Before BOOM!</div>
+                <div id="bombSubLabel" style="font-size:0.72rem; color:#94a3b8;">8.0s per question</div>
+              </div>
+            </div>
+            <div id="bombTimerText" class="bomb-timer">8.0s</div>
+          </div>
+          <div class="fuse-track"><div id="bombFuseBar" class="fuse-bar"></div></div>
+        </div>
+
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span id="questionBadge" class="q-action-pill octet">Topic</span>
+            <span id="questionFamily" class="q-cat-pill">Scope</span>
+          </div>
+          <span id="comboBadge" class="combo-pill hidden">🔥 x2 Combo</span>
+        </div>
+
+        <div id="ruleToast" class="rule-toast hidden"></div>
+
+        <div class="prompt-stage">
+          <div id="promptLead" class="prompt-lead">Question</div>
+          <div id="promptCard" class="prompt-card"></div>
+        </div>
+
+        <div id="mcArea" class="mc-grid"></div>
+        <div id="matchArea" class="hidden"></div>
+        <div id="orderArea" class="order-area hidden"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div style="flex:1; min-width:220px;">
+            <div id="feedbackTitle" class="feedback-title">Not quite</div>
+            <div><span id="feedbackLabel">Correct answer:</span><span id="feedbackAnswer" class="feedback-ans"></span></div>
+            <div id="feedbackFact" class="feedback-fact"></div>
+          </div>
+          <button id="nextBtn" class="next-btn" type="button">Next (Enter) →</button>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <button id="quitBtn" class="text-btn" type="button">← Back to Menu</button>
+        <button id="finishNowBtn" class="text-btn accent" type="button">Finish &amp; Summary</button>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="panel hidden">
+      <div class="sum-header">
+        <div id="newRecordTag" class="tag-pill tag-record hidden">★ New High Score</div>
+        <div id="boomTag" class="tag-pill tag-boom hidden">💥 <span id="boomTagText">Detonated</span></div>
+        <h2 id="summaryTitle" class="sum-title">Round Complete</h2>
+        <p id="summarySubtitle" class="sum-sub">Great Microscopic World II revision!</p>
+      </div>
+
+      <div class="sum-stats">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="sumScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div id="sumStat2Label" class="hud-label">Accuracy</div><div id="sumAccuracy" class="hud-val acc">0%</div></div>
+        <div class="hud-card"><div class="hud-label">Best Streak</div><div id="sumStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div class="hud-label">Answered</div><div id="sumTotal" class="hud-val">0</div></div>
+      </div>
+
+      <div class="section-label">Review Missed Questions (<span id="missedCount">0</span>)</div>
+      <div id="missedEmpty" class="flawless-box hidden">Flawless run! Zero mistakes.</div>
+      <div id="missedList" class="missed-wrap">
+        <table>
+          <thead><tr><th>Topic</th><th>Prompt</th><th>Your Answer</th><th>Correct</th></tr></thead>
+          <tbody id="missedTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="sum-actions">
+        <button id="retryMissedBtn" class="btn-amber hidden" type="button">Retry Missed</button>
+        <button id="playAgainBtn" class="btn-primary" type="button">Play Again</button>
+        <button id="backSetupBtn" class="btn-secondary" type="button">Back to Menu</button>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Microscopic World II (HKDSE 3A · Ch 24–27) • 100% Self-Contained Offline App • Keys: 1–4 for MC, Enter for Next
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN BOOM OVERLAY -->
+  <div id="boomOverlay" class="boom-overlay hidden">
+    <div class="boom-content">
+      <svg width="110" height="110" viewBox="0 0 100 100" fill="none" style="margin:0 auto 8px; display:block;">
+        <polygon points="50,2 62,28 91,18 76,43 98,58 70,66 78,94 52,78 30,96 32,68 4,60 26,44 10,18 39,29" fill="#fef08a" stroke="#fff" stroke-width="3"></polygon>
+        <polygon points="50,18 58,36 78,30 66,46 80,58 61,62 66,80 50,69 36,80 39,62 20,56 34,46 25,30 43,37" fill="#f97316"></polygon>
+      </svg>
+      <div class="boom-title">BOOM!</div>
+      <div id="boomReason" class="boom-reason">Time Out</div>
+    </div>
+  </div>
+
+  <script src="rewards.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      // ===================================================================
+      // 1. SAFE STORAGE & WEB AUDIO API
+      // ===================================================================
+      function safeGet(key, fallback) { try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; } }
+      function safeSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+      let audioCtx = null;
+      let soundEnabled = safeGet('mw2_sound', 'on') !== 'off';
+
+      function unlockAudio() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+
+      function playTone(freq, duration, type, delay, gainVal) {
+        if (!soundEnabled) return;
+        try {
+          const ctx = unlockAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal || 0.08, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + duration + 0.03);
+        } catch (e) {}
+      }
+
+      const sfx = {
+        correct: function (streak) {
+          const base = Math.min(880, 520 + streak * 24);
+          playTone(base, 0.1, 'triangle', 0, 0.08);
+          playTone(base * 1.25, 0.14, 'triangle', 0.06, 0.07);
+        },
+        pairOk: function () { playTone(680, 0.07, 'sine', 0, 0.06); playTone(880, 0.09, 'sine', 0.05, 0.06); },
+        defuse: function () { playTone(660, 0.08, 'sine', 0, 0.09); playTone(990, 0.12, 'triangle', 0.05, 0.08); },
+        wrong: function () { playTone(210, 0.16, 'sawtooth', 0, 0.06); playTone(165, 0.22, 'sawtooth', 0.09, 0.06); },
+        tick: function (urgent) { playTone(urgent ? 1080 : 760, 0.035, 'square', 0, urgent ? 0.05 : 0.025); },
+        boom: function () {
+          if (!soundEnabled) return;
+          try {
+            const ctx = unlockAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(140, now);
+            osc.frequency.exponentialRampToValueAtTime(28, now + 0.65);
+            gain.gain.setValueAtTime(0.28, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.75);
+            const bufLen = Math.floor(ctx.sampleRate * 0.75);
+            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.35));
+            const noise = ctx.createBufferSource(); noise.buffer = buf;
+            const filter = ctx.createBiquadFilter(); filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(920, now); filter.frequency.exponentialRampToValueAtTime(120, now + 0.65);
+            const nGain = ctx.createGain(); nGain.gain.setValueAtTime(0.22, now); nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination); noise.start(now);
+          } catch (e) {}
+        },
+        finish: function () {
+          playTone(523.25, 0.13, 'triangle', 0, 0.08);
+          playTone(659.25, 0.13, 'triangle', 0.1, 0.08);
+          playTone(783.99, 0.24, 'triangle', 0.2, 0.09);
+        }
+      };
+
+      // ===================================================================
+      // 2. HELPERS
+      // ===================================================================
+      function el(id) { return document.getElementById(id); }
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+      function escapeHTML(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // ===================================================================
+      // 3. PART 1 DATASETS (CH 24: NON-OCTET STRUCTURES & VSEPR SHAPES)
+      // ===================================================================
+      const OCTET_CLASS_CARDS = [
+        { formulaHTML: 'BeCl<sub>2</sub>', plain: 'BeCl₂', sub: 'Beryllium chloride (g)', cls: 'less', rule: 'LESS than 8 e⁻ — Be has only 4 outermost shell electrons (2 bond pairs).' },
+        { formulaHTML: 'BF<sub>3</sub>',   plain: 'BF₃',   sub: 'Boron trifluoride',      cls: 'less', rule: 'LESS than 8 e⁻ — B has only 6 outermost shell electrons (electron deficient).' },
+        { formulaHTML: 'NO',               plain: 'NO',    sub: 'Nitrogen monoxide',      cls: 'less', rule: 'LESS than 8 e⁻ — N has 7 outermost shell electrons (an odd-electron molecule).' },
+        { formulaHTML: 'NO<sub>2</sub>',   plain: 'NO₂',   sub: 'Nitrogen dioxide',       cls: 'less', rule: 'LESS than 8 e⁻ — N forms 1 double bond (N=O) and 1 dative covalent bond (N→O), leaving 1 unpaired electron (7 outermost e⁻ total; dimerizes to N₂O₄).' },
+        { formulaHTML: 'CH<sub>4</sub>',   plain: 'CH₄',   sub: 'Methane',                cls: 'octet', rule: 'OCTET (8 e⁻) — C shares 4 pairs of electrons to attain 8 outermost electrons.' },
+        { formulaHTML: 'NH<sub>3</sub>',   plain: 'NH₃',   sub: 'Ammonia',                cls: 'octet', rule: 'OCTET (8 e⁻) — N has 3 bond pairs + 1 lone pair = 8 outermost electrons.' },
+        { formulaHTML: 'H<sub>2</sub>O',   plain: 'H₂O',   sub: 'Water',                  cls: 'octet', rule: 'OCTET (8 e⁻) — O has 2 bond pairs + 2 lone pairs = 8 outermost electrons.' },
+        { formulaHTML: 'CO<sub>2</sub>',   plain: 'CO₂',   sub: 'Carbon dioxide',         cls: 'octet', rule: 'OCTET (8 e⁻) — C forms two double bonds (8 outermost electrons).' },
+        { formulaHTML: 'PCl<sub>5</sub>',  plain: 'PCl₅',  sub: 'Phosphorus pentachloride', cls: 'more', rule: 'MORE than 8 e⁻ — P (Period 3) has 10 outermost shell electrons (5 bond pairs).' },
+        { formulaHTML: 'SF<sub>6</sub>',   plain: 'SF₆',   sub: 'Sulphur hexafluoride',   cls: 'more', rule: 'MORE than 8 e⁻ — S (Period 3) has 12 outermost shell electrons (6 bond pairs).' },
+        { formulaHTML: 'SO<sub>3</sub>',   plain: 'SO₃',   sub: 'Sulphur trioxide',       cls: 'more', rule: 'MORE than 8 e⁻ — S forms three S=O double bonds (12 outermost electrons).' },
+        { formulaHTML: 'H<sub>2</sub>SO<sub>4</sub>', plain: 'H₂SO₄', sub: 'Sulphuric acid molecule', cls: 'more', rule: 'MORE than 8 e⁻ — Central S atom forms 2 S=O and 2 S–O bonds (12 outermost electrons).' }
+      ];
+
+      const OCTET_MC_CARDS = [
+        { lead: 'Central atom electron count', promptHTML: '<div class="tile-sym">BeCl<sub>2</sub></div><div class="tile-name">How many outermost shell electrons surround the central Be atom?</div>', summary: 'Outermost e⁻ around Be in BeCl₂', answer: '4 electrons (2 bond pairs)', wrongs: ['2 electrons', '6 electrons', '8 electrons'], fact: 'Be (Group II) shares 2 electrons with 2 Cl atoms, giving only 4 outermost electrons around Be.' },
+        { lead: 'Central atom electron count', promptHTML: '<div class="tile-sym">BF<sub>3</sub></div><div class="tile-name">How many outermost shell electrons surround the central B atom?</div>', summary: 'Outermost e⁻ around B in BF₃', answer: '6 electrons (3 bond pairs)', wrongs: ['4 electrons', '8 electrons', '10 electrons'], fact: 'B (Group III) shares 3 electrons with 3 F atoms → 6 outermost electrons (electron-deficient).' },
+        { lead: 'Dative covalent bond with BF₃', promptHTML: '<div class="tile-question">When <strong>NH<sub>3</sub></strong> reacts with electron-deficient <strong>BF<sub>3</sub></strong> to form <strong>NH<sub>3</sub>BF<sub>3</sub></strong>, what bond forms between N and B?</div>', summary: 'Bond formed in NH₃BF₃', answer: 'A dative covalent bond (N donates its lone pair to B)', wrongs: ['An ionic bond (complete electron transfer)', 'A hydrogen bond', 'A metallic bond'], fact: 'N in NH₃ donates its lone pair to electron-deficient B in BF₃, so B finally attains an octet (8 e⁻)!' },
+        { lead: 'Expanded octet', promptHTML: '<div class="tile-sym">PCl<sub>5</sub></div><div class="tile-name">How many outermost shell electrons surround the central P atom?</div>', summary: 'Outermost e⁻ around P in PCl₅', answer: '10 electrons (5 bond pairs)', wrongs: ['6 electrons', '8 electrons', '12 electrons'], fact: 'P is in Period 3, so it can accommodate more than 8 outermost electrons (5 bond pairs = 10 e⁻).' },
+        { lead: 'Expanded octet', promptHTML: '<div class="tile-sym">SF<sub>6</sub></div><div class="tile-name">How many outermost shell electrons surround the central S atom?</div>', summary: 'Outermost e⁻ around S in SF₆', answer: '12 electrons (6 bond pairs)', wrongs: ['8 electrons', '10 electrons', '14 electrons'], fact: 'S (Period 3) forms 6 single bonds with F atoms → 12 outermost shell electrons.' },
+        { lead: 'Period 2 vs Period 3 rule', promptHTML: '<div class="tile-question">Why can phosphorus form <strong>PCl<sub>5</sub></strong>, whereas nitrogen CANNOT form <strong>NCl<sub>5</sub></strong>?</div>', summary: 'Why PCl₅ exists but NCl₅ does not', answer: 'N is in Period 2 (max 8 outermost e⁻), whereas P is in Period 3 and can expand beyond 8 e⁻', wrongs: ['Nitrogen is a non-metal while phosphorus is a metal', 'Chlorine is too small to bond with nitrogen', 'Nitrogen has no lone pairs of electrons'], fact: 'Elements in Period 2 (like N, O, F) cannot have more than 8 outermost shell electrons; Period 3+ elements (P, S) can.' },
+        { lead: 'Odd-electron molecule', promptHTML: '<div class="tile-question">Why does brown <strong>NO<sub>2</sub></strong> gas readily dimerize reversibly to colourless <strong>N<sub>2</sub>O<sub>4</sub></strong>?</div>', summary: 'Why NO₂ dimerizes to N₂O₄', answer: 'N in NO₂ forms 1 double bond and 1 dative covalent bond, leaving 7 outermost e⁻ (1 unpaired e⁻) that pairs up', wrongs: ['NO₂ has 12 outermost electrons around N', 'NO₂ is an ionic compound', 'NO₂ forms strong hydrogen bonds'], fact: 'In NO₂, central N forms 1 double bond (N=O) and 1 dative covalent bond (N→O), leaving 1 unpaired electron (7 outermost e⁻); two NO₂ molecules share their unpaired electrons to form N₂O₄ (octet).' }
+      ];
+
+      const SHAPE_CARDS = [
+        { lead: 'VSEPR Shape & Bond Angle', promptHTML: '<div class="tile-sym">BeCl<sub>2</sub> / CO<sub>2</sub> / HCN</div><div class="tile-name">2 electron-pair regions (0 lone pairs) around central atom</div>', summary: 'Shape & angle of BeCl₂ / CO₂', answer: 'Linear (180°)', wrongs: ['V-shaped (104.5°)', 'Trigonal planar (120°)', 'Tetrahedral (109.5°)'], fact: '2 bond-pair regions (note: a double or triple bond counts as ONE region!) repel to 180° → Linear.' },
+        { lead: 'VSEPR Shape & Bond Angle', promptHTML: '<div class="tile-sym">BF<sub>3</sub> / HCHO / SO<sub>3</sub></div><div class="tile-name">3 electron-pair regions (0 lone pairs) around central atom</div>', summary: 'Shape & angle of BF₃ / HCHO / SO₃', answer: 'Trigonal planar (120°)', wrongs: ['Trigonal pyramidal (107°)', 'Tetrahedral (109.5°)', 'Linear (180°)'], fact: '3 bond-pair regions with 0 lone pairs arrange in one flat plane at 120° → Trigonal planar.' },
+        { lead: 'VSEPR Shape & Bond Angle', promptHTML: '<div class="tile-sym">CH<sub>4</sub> / CCl<sub>4</sub> / SiCl<sub>4</sub></div><div class="tile-name">4 bond pairs, 0 lone pairs around central atom</div>', summary: 'Shape & angle of CH₄ / CCl₄', answer: 'Tetrahedral (109.5°)', wrongs: ['Square planar (90°)', 'Trigonal pyramidal (107°)', 'Trigonal planar (120°)'], fact: '4 bond pairs with 0 lone pairs arrange in 3D space (non-planar!) at 109.5° → Tetrahedral.' },
+        { lead: 'VSEPR Shape & Bond Angle', promptHTML: '<div class="tile-sym">NH<sub>3</sub> / PCl<sub>3</sub> / NF<sub>3</sub></div><div class="tile-name">3 bond pairs, 1 lone pair around central atom</div>', summary: 'Shape & angle of NH₃ / PCl₃', answer: 'Trigonal pyramidal (~107°)', wrongs: ['Trigonal planar (120°)', 'Tetrahedral (109.5°)', 'V-shaped (104.5°)'], fact: 'Electron-pair arrangement is tetrahedral, but molecular shape (bonded atoms only) is trigonal pyramidal; 1 lone pair pushes bond angle down to ~107°.' },
+        { lead: 'VSEPR Shape & Bond Angle', promptHTML: '<div class="tile-sym">H<sub>2</sub>O / H<sub>2</sub>S / SCl<sub>2</sub></div><div class="tile-name">2 bond pairs, 2 lone pairs around central atom</div>', summary: 'Shape & angle of H₂O / SCl₂', answer: 'V-shaped (~104.5°)', wrongs: ['Linear (180°)', 'Trigonal pyramidal (107°)', 'Tetrahedral (109.5°)'], fact: '2 lone pairs exert even greater repulsion than 1 lone pair, squeezing the bond angle from 109.5° down to ~104.5° → V-shaped.' },
+        { lead: 'VSEPR Shape & Bond Angle', promptHTML: '<div class="tile-sym">PCl<sub>5</sub> / PBr<sub>5</sub></div><div class="tile-name">5 bond pairs, 0 lone pairs around central atom</div>', summary: 'Shape & angles of PCl₅', answer: 'Trigonal bipyramidal (90° and 120°)', wrongs: ['Octahedral (90°)', 'Tetrahedral (109.5°)', 'Trigonal planar (120°)'], fact: '3 equatorial atoms form a 120° triangle; 2 axial atoms stand perpendicular (90°) above and below the triangle.' },
+        { lead: 'VSEPR Shape & Bond Angle', promptHTML: '<div class="tile-sym">SF<sub>6</sub> / SBr<sub>6</sub></div><div class="tile-name">6 bond pairs, 0 lone pairs around central atom</div>', summary: 'Shape & angle of SF₆', answer: 'Octahedral (90°)', wrongs: ['Trigonal bipyramidal (90° & 120°)', 'Tetrahedral (109.5°)', 'Hexagonal planar (60°)'], fact: '6 bond pairs with 0 lone pairs point along ±x, ±y, ±z axes with all adjacent angles 90° → Octahedral.' },
+        { lead: 'VSEPR Repulsion Order', promptHTML: '<div class="tile-question">Arrange the strength of electron-pair repulsions from <strong>STRONGEST to WEAKEST</strong>:</div>', summary: 'VSEPR repulsion strength order', answer: 'lone pair–lone pair > lone pair–bond pair > bond pair–bond pair', wrongs: ['bond pair–bond pair > lone pair–bond pair > lone pair–lone pair', 'lone pair–bond pair > lone pair–lone pair > bond pair–bond pair', 'All three repulsions are exactly equal'], fact: 'A lone pair is attracted by only ONE nucleus, so it sits closer to the central atom and repels more strongly than a bond pair!' },
+        { lead: 'Comparing CH₄, NH₃, H₂O', promptHTML: '<div class="tile-question">Why do <strong>CH<sub>4</sub> (109.5°), NH<sub>3</sub> (107°), and H<sub>2</sub>O (104.5°)</strong> have decreasing bond angles even though all three have 4 electron pairs?</div>', summary: 'Why angle drops CH₄ → NH₃ → H₂O', answer: 'Increasing number of lone pairs (0 → 1 → 2) exerts stronger repulsion on bond pairs', wrongs: ['Oxygen is smaller than carbon', 'Hydrogen bonding compresses the O–H bonds', 'H₂O has only 2 electron pairs around O'], fact: 'CH₄ (0 lp, 109.5°) → NH₃ (1 lp, ~107°) → H₂O (2 lp, ~104.5°): more lone pairs squeeze bond pairs closer together.' },
+        { lead: 'Multiple bonds in VSEPR', promptHTML: '<div class="tile-question">How is a <strong>double bond (C=O)</strong> or <strong>triple bond (C≡N)</strong> treated when predicting molecular shape using VSEPR theory?</div>', summary: 'Double/triple bonds in VSEPR', answer: 'Treated as ONE electron-pair region', wrongs: ['Treated as two or three separate regions', 'Ignored completely', 'Treated as a lone pair'], fact: 'In CO₂ (O=C=O), 2 double bonds = 2 regions → linear (180°). In HCHO (H₂C=O), 3 regions → trigonal planar (120°).' },
+        { lead: 'Planar vs Non-Planar', promptHTML: '<div class="tile-question">Which of the following molecules is <strong>PLANAR</strong> (all atoms lie in the same plane)?</div>', summary: 'Identify planar molecule', answer: 'Methanal (HCHO) — trigonal planar', wrongs: ['Methane (CH₄) — tetrahedral', 'Ammonia (NH₃) — trigonal pyramidal', 'Sulphur hexafluoride (SF₆) — octahedral'], fact: 'Linear (CO₂, HCN), trigonal planar (BF₃, HCHO, COCl₂, SO₃), and V-shaped (H₂O) molecules are planar; tetrahedral, pyramidal, trigonal bipyramidal and octahedral are 3D non-planar.' },
+        { lead: 'Shape of NH₃ vs BF₃', promptHTML: '<div class="tile-question">Both <strong>BF<sub>3</sub></strong> and <strong>NH<sub>3</sub></strong> have 3 atoms bonded to the central atom. Why is BF<sub>3</sub> trigonal planar while NH<sub>3</sub> is trigonal pyramidal?</div>', summary: 'Why BF₃ is planar but NH₃ is pyramidal', answer: 'B in BF₃ has 0 lone pairs (3 regions), while N in NH₃ has 1 lone pair (4 regions)', wrongs: ['Fluorine is more electronegative than hydrogen', 'Boron is a metal while nitrogen is a non-metal', 'NH₃ has double bonds'], fact: 'Always count lone pairs on the central atom! 3 bp + 0 lp → trigonal planar; 3 bp + 1 lp → trigonal pyramidal.' }
+      ];
+
+      // ===================================================================
+      // 4. PART 2 DATASETS (CH 25–27: POLARITY, IMF & ICE)
+      // ===================================================================
+      const POLAR_CLASS_CARDS = [
+        { formulaHTML: 'CO<sub>2</sub>',     plain: 'CO₂',     sub: 'Linear (O=C=O)',                cls: 'nonpolar', rule: 'NON-POLAR — two identical polar C=O bonds are linear (180°), so polarities cancel out.' },
+        { formulaHTML: 'BF<sub>3</sub>',     plain: 'BF₃',     sub: 'Trigonal planar (120°)',        cls: 'nonpolar', rule: 'NON-POLAR — three identical polar B–F bonds arranged symmetrically at 120° cancel out.' },
+        { formulaHTML: 'CCl<sub>4</sub>',    plain: 'CCl₄',    sub: 'Tetrahedral (109.5°)',          cls: 'nonpolar', rule: 'NON-POLAR — four identical polar C–Cl bonds arranged symmetrically (tetrahedral) cancel out.' },
+        { formulaHTML: 'CH<sub>4</sub>',     plain: 'CH₄',     sub: 'Tetrahedral (109.5°)',          cls: 'nonpolar', rule: 'NON-POLAR — four identical C–H bonds arranged symmetrically cancel out.' },
+        { formulaHTML: 'BeCl<sub>2</sub>',   plain: 'BeCl₂',   sub: 'Linear (180°)',                 cls: 'nonpolar', rule: 'NON-POLAR — two identical polar Be–Cl bonds at 180° cancel out.' },
+        { formulaHTML: 'PCl<sub>5</sub>',    plain: 'PCl₅',    sub: 'Trigonal bipyramidal',          cls: 'nonpolar', rule: 'NON-POLAR — five identical polar P–Cl bonds arranged symmetrically cancel out.' },
+        { formulaHTML: 'SF<sub>6</sub>',     plain: 'SF₆',     sub: 'Octahedral (90°)',              cls: 'nonpolar', rule: 'NON-POLAR — six identical polar S–F bonds arranged symmetrically cancel out.' },
+        { formulaHTML: 'CS<sub>2</sub>',     plain: 'CS₂',     sub: 'Linear (S=C=S)',                cls: 'nonpolar', rule: 'NON-POLAR — linear symmetrical molecule; bond polarities cancel out.' },
+        { formulaHTML: 'H<sub>2</sub>O',     plain: 'H₂O',     sub: 'V-shaped (~104.5°)',            cls: 'polar',    rule: 'POLAR — V-shaped geometry means the two polar O–H bonds do NOT cancel out!' },
+        { formulaHTML: 'NH<sub>3</sub>',     plain: 'NH₃',     sub: 'Trigonal pyramidal (~107°)',    cls: 'polar',    rule: 'POLAR — trigonal pyramidal geometry means the three polar N–H bonds do NOT cancel out!' },
+        { formulaHTML: 'CHCl<sub>3</sub>',   plain: 'CHCl₃',   sub: 'Tetrahedral (trichloromethane)',cls: 'polar',    rule: 'POLAR — even though tetrahedral, C–H and C–Cl bond polarities are NOT identical so they do not cancel!' },
+        { formulaHTML: 'CH<sub>2</sub>Cl<sub>2</sub>', plain: 'CH₂Cl₂', sub: 'Tetrahedral (dichloromethane)', cls: 'polar', rule: 'POLAR — C–H and C–Cl bonds have different polarities, so polarities do not cancel out.' },
+        { formulaHTML: 'HCl',                plain: 'HCl',     sub: 'Diatomic (Cl more EN than H)',  cls: 'polar',    rule: 'POLAR — single polar covalent bond between atoms of different electronegativity.' },
+        { formulaHTML: 'SCl<sub>2</sub>',    plain: 'SCl₂',    sub: 'V-shaped (2 bp, 2 lp)',         cls: 'polar',    rule: 'POLAR — V-shaped molecule with two polar S–Cl bonds that do not cancel out.' },
+        { formulaHTML: 'COF<sub>2</sub>',    plain: 'COF₂',    sub: 'Trigonal planar',               cls: 'polar',    rule: 'POLAR — trigonal planar, but C=O and C–F bond polarities are unequal so they do not cancel!' },
+        { formulaHTML: 'PCl<sub>3</sub>',    plain: 'PCl₃',    sub: 'Trigonal pyramidal (3 bp, 1 lp)', cls: 'polar',  rule: 'POLAR — trigonal pyramidal geometry means the three polar P–Cl bonds do not cancel out.' }
+      ];
+
+      const EN_JET_CARDS = [
+        { lead: 'Definition of electronegativity', promptHTML: '<div class="tile-question">What is <strong>electronegativity</strong> of an atom?</div>', summary: 'Definition of electronegativity', answer: 'The power of an atom to attract electrons to itself in a bonding situation', wrongs: ['The energy needed to remove an electron from a gaseous atom', 'The total number of electrons in an atom', 'The charge of a simple ion formed by an atom'], fact: 'Measured on Pauling’s electronegativity scale; higher EN pulls shared bonding electrons closer (δ⁻).' },
+        { lead: 'Most electronegative element', promptHTML: '<div class="tile-question">Which element is the <strong>most electronegative</strong> on Pauling’s scale (value 3.98)?</div>', summary: 'Most electronegative element', answer: 'Fluorine (F)', wrongs: ['Oxygen (O)', 'Chlorine (Cl)', 'Nitrogen (N)'], fact: 'Top order to memorise: F (3.98) > O (3.44) > Cl (3.16) > N (3.04) > S (2.58) > C (2.55) > H (2.20).' },
+        { lead: 'Periodic table EN trend', promptHTML: '<div class="tile-question">How does <strong>electronegativity</strong> generally change across a period (left → right) and down a group?</div>', summary: 'Electronegativity trend', answer: 'Increases across a period; decreases down a group', wrongs: ['Decreases across a period; increases down a group', 'Increases both across a period and down a group', 'Stays constant down a group'], fact: 'Across a period: smaller atomic radius & higher nuclear charge → stronger attraction. Down a group: larger radius & more shells → weaker attraction.' },
+        { lead: 'Partial charges (δ⁺ / δ⁻)', promptHTML: '<div class="tile-question">In a polar <strong>C–Cl</strong> bond, which atom carries the partial negative charge (<strong>δ<sup>−</sup></strong>)?</div>', summary: 'Partial charge in C–Cl', answer: 'Chlorine (Cl is more electronegative than C)', wrongs: ['Carbon (C is more electronegative than Cl)', 'Neither atom carries a partial charge', 'Both atoms carry δ⁻'], fact: 'EN: Cl (3.16) > C (2.55), so shared electrons are pulled towards Cl → C(δ⁺)–Cl(δ⁻).' },
+        { lead: 'Bond polarity ranking', promptHTML: '<div class="tile-question">Which covalent bond is the <strong>MOST polar</strong> (largest electronegativity difference)?</div>', summary: 'Most polar bond', answer: 'H–F', wrongs: ['H–O', 'H–Cl', 'H–C'], fact: 'ΔEN order: H–H (0) < C–H (0.35) < Cl–H (0.96) < O–H (1.24) < F–H (1.78).' },
+        { lead: 'Deflection of a liquid jet', promptHTML: '<div class="tile-question">A positively charged rod AND a negatively charged rod are each brought near a fine jet of <strong>water (H<sub>2</sub>O)</strong>. What is observed?</div>', summary: 'Water jet near + and − charged rods', answer: 'The water jet deflects TOWARDS BOTH the positive rod and the negative rod', wrongs: ['Attracted to the positive rod, repelled by the negative rod', 'Repelled by both rods', 'No deflection at all'], fact: 'Polar H₂O molecules rotate so the oppositely charged end (δ⁻ O or δ⁺ H) faces the rod → ALWAYS attracted towards BOTH + and − rods!' },
+        { lead: 'Liquid jet test: Polar vs Non-polar', promptHTML: '<div class="tile-question">Which liquid jet shows <strong>NO deflection</strong> when a charged plastic rod is brought close to it?</div>', summary: 'Liquid jet with NO deflection', answer: 'Tetrachloromethane (CCl₄) or hexane', wrongs: ['Water (H₂O)', 'Trichloromethane (CHCl₃)', 'Ethanol (C₂H₅OH)'], fact: 'Non-polar liquids (CCl₄, hexane, pentane, cyclohexane) are NOT deflected by a charged rod.' },
+        { lead: 'Degree of jet deflection', promptHTML: '<div class="tile-question">Water (H<sub>2</sub>O) deflects MORE strongly towards a charged rod than trichloromethane (CHCl<sub>3</sub>). Why?</div>', summary: 'Why H₂O deflects more than CHCl₃', answer: 'Water molecules are more polar than trichloromethane molecules', wrongs: ['Water has a higher molar mass than CHCl₃', 'CHCl₃ is completely non-polar', 'Water is an ionic compound'], fact: 'Greater molecular polarity → stronger electrostatic attraction to the charged rod → larger deflection.' }
+      ];
+
+      const HBOND_CLASS_CARDS = [
+        { formulaHTML: 'H<sub>2</sub>O',       plain: 'H₂O',      sub: 'Water',                cls: 'yes', rule: 'YES — H is directly bonded to O, and O has 2 lone pairs (forms 2 H-bonds per molecule on average!).' },
+        { formulaHTML: 'HF',                   plain: 'HF',       sub: 'Hydrogen fluoride',    cls: 'yes', rule: 'YES — H is directly bonded to F, and F has 3 lone pairs (forms 1 H-bond per molecule on average).' },
+        { formulaHTML: 'NH<sub>3</sub>',       plain: 'NH₃',      sub: 'Ammonia',              cls: 'yes', rule: 'YES — H is directly bonded to N, and N has 1 lone pair (forms 1 H-bond per molecule on average).' },
+        { formulaHTML: 'C<sub>2</sub>H<sub>5</sub>OH', plain: 'C₂H₅OH', sub: 'Ethanol',         cls: 'yes', rule: 'YES — contains an –OH group (H bonded directly to O with lone pairs).' },
+        { formulaHTML: 'CH<sub>3</sub>COOH',   plain: 'CH₃COOH',  sub: 'Ethanoic acid',        cls: 'yes', rule: 'YES — contains an –OH group (in –COOH), forming strong intermolecular hydrogen bonds.' },
+        { formulaHTML: 'H<sub>2</sub>O<sub>2</sub>', plain: 'H₂O₂', sub: 'Hydrogen peroxide',  cls: 'yes', rule: 'YES — has two O–H bonds and lone pairs on O → extensive hydrogen bonding.' },
+        { formulaHTML: 'HCl',                  plain: 'HCl',      sub: 'Hydrogen chloride',    cls: 'no',  rule: 'NO — Cl is NOT F, O, or N (too large / lower EN than F, O, N) → van der Waals’ forces only!' },
+        { formulaHTML: 'H<sub>2</sub>S',       plain: 'H₂S',      sub: 'Hydrogen sulphide',    cls: 'no',  rule: 'NO — S is not F, O, or N → van der Waals’ forces only (much lower b.p. than H₂O).' },
+        { formulaHTML: 'PH<sub>3</sub>',       plain: 'PH₃',      sub: 'Phosphine',            cls: 'no',  rule: 'NO — P is not F, O, or N → van der Waals’ forces only (much lower b.p. than NH₃).' },
+        { formulaHTML: 'CH<sub>3</sub>F',      plain: 'CH₃F',     sub: 'Fluoromethane',        cls: 'no',  rule: 'NO (Exam Trap!) — H atoms are bonded to C, NOT directly to F! No δ⁺ H on F/O/N.' },
+        { formulaHTML: 'CH<sub>3</sub>OCH<sub>3</sub>', plain: 'CH₃OCH₃', sub: 'Methoxymethane', cls: 'no', rule: 'NO (Exam Trap!) — All H atoms are bonded to C, NOT to O! Cannot H-bond with itself.' },
+        { formulaHTML: 'CH<sub>3</sub>COCH<sub>3</sub>', plain: 'CH₃COCH₃', sub: 'Propanone',   cls: 'no',  rule: 'NO with itself (all H on C), though its O lone pairs CAN form H-bonds with water when mixed!' }
+      ];
+
+      const IMF_MC_CARDS = [
+        { lead: 'Relative bond strengths', promptHTML: '<div class="tile-question">Arrange the typical strengths from <strong>STRONGEST to WEAKEST</strong>:</div>', summary: 'Strength: covalent vs H-bond vs VDW', answer: 'Covalent bond ≫ Hydrogen bond > Van der Waals’ forces (for similar molecular size)', wrongs: ['Hydrogen bond > Covalent bond > Van der Waals’ forces', 'Van der Waals’ forces > Hydrogen bond > Covalent bond', 'Covalent bond ≈ Hydrogen bond > Van der Waals’ forces'], fact: 'Covalent bonds (100–1000 kJ mol⁻¹) are inside molecules; H-bonds (20–40 kJ mol⁻¹) & VDW (0.01–50 kJ mol⁻¹) act between molecules.' },
+        { lead: 'Factor 1: Molecular size (VDW)', promptHTML: '<div class="tile-question">Why does boiling point increase down Group VII: <strong>F<sub>2</sub> &lt; Cl<sub>2</sub> &lt; Br<sub>2</sub> &lt; I<sub>2</sub></strong>?</div>', summary: 'Why b.p. increases F₂ → I₂', answer: 'Molecular size (number of electrons) increases → stronger van der Waals’ forces', wrongs: ['Covalent bond strength increases down the group', 'Hydrogen bonding becomes stronger down the group', 'Electronegativity increases down the group'], fact: 'Larger molecules have more electrons → greater chance of uneven electron distribution → stronger VDW forces.' },
+        { lead: 'Factor 2: Molecular shape (VDW)', promptHTML: '<div class="tile-question"><strong>Pentane</strong> (straight-chain, 36.1 °C) has a higher boiling point than <strong>dimethylpropane</strong> (branched, 9.5 °C) despite the same formula C<sub>5</sub>H<sub>12</sub>. Why?</div>', summary: 'Pentane vs dimethylpropane b.p.', answer: 'Straight-chain pentane has a greater area of contact between molecules → stronger VDW forces', wrongs: ['Pentane has a larger molar mass', 'Pentane forms hydrogen bonds', 'Dimethylpropane has weaker C–C bonds'], fact: 'Rod-shaped straight-chain isomers pack closer with greater surface contact area than spherical branched isomers.' },
+        { lead: 'Factor 3: Polarity (VDW)', promptHTML: '<div class="tile-question"><strong>cis-1,2-dichloroethene</strong> (60.1 °C) has a higher boiling point than <strong>trans-1,2-dichloroethene</strong> (48.7 °C). Why?</div>', summary: 'cis vs trans-1,2-dichloroethene b.p.', answer: 'The cis isomer is polar while the trans isomer is non-polar → cis has stronger VDW forces', wrongs: ['The cis isomer has a larger molecular mass', 'The cis isomer forms hydrogen bonds', 'The trans isomer has weaker C=C bonds'], fact: 'For comparable size & shape, polar molecules have permanent δ⁺/δ⁻ attractions → stronger van der Waals’ forces.' },
+        { lead: 'Two conditions for H-bonding', promptHTML: '<div class="tile-question">Which TWO features are BOTH required for an intermolecular <strong>hydrogen bond</strong> to form?</div>', summary: '2 conditions for hydrogen bonding', answer: 'H atom bonded directly to F, O, or N + lone pair on an F, O, or N atom of another molecule', wrongs: ['Any H atom + any halogen atom (F, Cl, Br, I)', 'Two H atoms bonded to carbon', 'A metal cation + a non-metal anion'], fact: 'Both conditions are essential: (1) H–F, H–O, or H–N bond (highly δ⁺ H) AND (2) lone pair on F, O, or N.' },
+        { lead: 'Why b.p. of H₂O > HF > NH₃', promptHTML: '<div class="tile-question">Even though F is more electronegative than O, <strong>H<sub>2</sub>O (100 °C)</strong> has a much higher boiling point than <strong>HF (20 °C)</strong>. Why?</div>', summary: 'Why H₂O b.p. > HF b.p.', answer: 'H₂O forms 2 hydrogen bonds per molecule on average (2 H & 2 lp), whereas HF forms only 1', wrongs: ['H₂O has a larger molar mass than HF', 'HF cannot form hydrogen bonds', 'O–H covalent bonds are stronger than H–F bonds'], fact: 'Average H-bonds per molecule: H₂O = 2 (2 H + 2 lp), HF = 1 (only 1 H), NH₃ = 1 (only 1 lp)!' },
+        { lead: 'Alcohols: Number of –OH groups', promptHTML: '<div class="tile-question">Why does viscosity &amp; boiling point increase sharply from <strong>propan-1-ol → propane-1,2-diol → propane-1,2,3-triol</strong>?</div>', summary: 'Viscosity/b.p. of 1, 2, 3 –OH alcohols', answer: 'More –OH groups per molecule → more extensive hydrogen bonding (1 → 2 → 3 H-bonds/molecule)', wrongs: ['Carbon chain length doubles each time', 'Ionic bonds form in triols', 'Molecules become non-polar'], fact: 'More –OH groups = more extensive intermolecular H-bonds = higher b.p., higher viscosity, and higher surface tension.' },
+        { lead: 'Ethanol vs Methoxymethane', promptHTML: '<div class="tile-question"><strong>Ethanol (CH<sub>3</sub>CH<sub>2</sub>OH, 78.3 °C)</strong> and <strong>methoxymethane (CH<sub>3</sub>OCH<sub>3</sub>, −24.8 °C)</strong> have the same molecular formula C<sub>2</sub>H<sub>6</sub>O. Why is ethanol’s b.p. over 100 °C higher?</div>', summary: 'Ethanol vs methoxymethane b.p.', answer: 'Ethanol molecules form hydrogen bonds with one another, whereas methoxymethane has only VDW forces', wrongs: ['Ethanol has a much larger molar mass', 'Methoxymethane is non-polar', 'Ethanol has stronger C–C covalent bonds'], fact: 'Classic HKDSE comparison! Ethanol has an –OH group (H-bonding); methoxymethane has all H on C (no self H-bonding).' },
+        { lead: 'Solubility in water', promptHTML: '<div class="tile-question">Why is <strong>ethanol (C<sub>2</sub>H<sub>5</sub>OH)</strong> completely miscible with water, whereas <strong>hexane (C<sub>6</sub>H<sub>14</sub>)</strong> is immiscible?</div>', summary: 'Why ethanol mixes with water but hexane does not', answer: 'Ethanol forms hydrogen bonds with water; hexane is non-polar and cannot overcome water’s strong H-bonds', wrongs: ['Ethanol reacts with water to form an acid', 'Hexane is too dense to mix with water', 'Water has only van der Waals’ forces'], fact: 'Small molecules with –OH or –NH (or O lone pairs like propanone) form H-bonds with water and dissolve readily.' },
+        { lead: 'Large VDW > H-bond exception', promptHTML: '<div class="tile-question"><strong>Bromine (Br<sub>2</sub>, b.p. 59 °C)</strong> has a higher boiling point than <strong>ammonia (NH<sub>3</sub>, b.p. −33 °C)</strong> despite NH<sub>3</sub> having hydrogen bonds. Why?</div>', summary: 'Why Br₂ b.p. > NH₃ b.p.', answer: 'Br₂ has a much larger molecular size (more electrons), so its VDW forces exceed NH₃’s H-bonds', wrongs: ['Br₂ forms stronger hydrogen bonds than NH₃', 'NH₃ cannot form hydrogen bonds', 'Br–Br covalent bonds break during boiling'], fact: 'Exam trap! VDW forces are weaker than H-bonds ONLY for molecules of comparable size; huge molecules like Br₂ or I₂ can have stronger VDW!' },
+        { lead: 'Surface tension & evaporation', promptHTML: '<div class="tile-question">Compare the <strong>surface tension</strong> and <strong>evaporation rate</strong> of water (H<sub>2</sub>O) vs hexane (C<sub>6</sub>H<sub>14</sub>):</div>', summary: 'Water vs hexane surface tension & evaporation', answer: 'Water has HIGHER surface tension and SLOWER evaporation rate (stronger H-bonds)', wrongs: ['Water has LOWER surface tension and FASTER evaporation rate', 'Hexane has higher surface tension and slower evaporation rate', 'Both have identical surface tension'], fact: 'Stronger intermolecular forces pull surface molecules inward (high surface tension) and hinder escape (slow evaporation).' }
+      ];
+
+      const ICE_CARDS = [
+        { lead: 'Molecular crystals', promptHTML: '<div class="tile-question">Ice, iodine (I<sub>2</sub>) and dry ice (CO<sub>2</sub>) are <strong>molecular crystals</strong>. What holds the molecules together in their crystal lattice?</div>', summary: 'Forces holding molecular crystals', answer: 'Weak intermolecular forces (hydrogen bonds in ice; VDW forces in I₂ & CO₂)', wrongs: ['Strong covalent bonds between molecules', 'Electrostatic attraction between ions', 'Metallic bonds'], fact: 'Molecular crystals have ordered arrays of molecules held together by intermolecular forces.' },
+        { lead: 'H-bonds per H₂O in ice', promptHTML: '<div class="tile-question">In the crystal structure of <strong>ice</strong>, how many hydrogen bonds does each H<sub>2</sub>O molecule form with neighbouring water molecules, and in what arrangement?</div>', summary: 'H-bonds per H₂O in ice', answer: '4 hydrogen bonds arranged tetrahedrally', wrongs: ['2 hydrogen bonds arranged linearly', '3 hydrogen bonds arranged in a flat triangle', '6 hydrogen bonds arranged octahedrally'], fact: 'Each H₂O forms 4 H-bonds tetrahedrally (2 via its O lone pairs + 2 via its 2 H atoms).' },
+        { lead: 'Shape of snowflakes', promptHTML: '<div class="tile-question">Why do natural <strong>snowflakes</strong> exhibit a 6-sided (hexagonal) symmetry?</div>', summary: 'Why snowflakes are hexagonal', answer: 'Oxygen atoms in the ice crystal lattice are arranged in hexagonal rings', wrongs: ['Water molecules themselves are hexagonal', 'Each H₂O molecule forms 6 hydrogen bonds', 'Ice has a giant covalent structure like graphite'], fact: 'The repeating tetrahedral H-bond network forms open hexagonal rings of O atoms → hexagonal snowflakes!' },
+        { lead: 'Density of ice vs liquid water', promptHTML: '<div class="tile-question">Why is solid <strong>ice (0.92 g cm<sup>−3</sup>)</strong> LESS dense than liquid <strong>water (1.00 g cm<sup>−3</sup>)</strong> at 0 °C?</div>', summary: 'Why ice is less dense than liquid water', answer: 'Ice has a regular tetrahedral open structure with empty space; on melting, the open structure collapses so molecules pack more closely', wrongs: ['Water molecules shrink in size when ice melts', 'Covalent O–H bonds break when ice melts', 'Air bubbles are chemically bonded inside ice'], fact: 'Always include the key Aristo phrases: "tetrahedral open structure" → on melting, "open structure collapses" → "more closely packed" → smaller volume, higher density!' },
+        { lead: 'Melting of ice: H-bonds', promptHTML: '<div class="tile-question">When ice melts at 0 °C into liquid water, what happens to the <strong>hydrogen bonds</strong> between water molecules?</div>', summary: 'H-bonds when ice melts', answer: 'ONLY SOME hydrogen bonds are broken (liquid water still has H-bonds continuously forming and breaking)', wrongs: ['ALL hydrogen bonds are completely broken', 'NO hydrogen bonds are broken at all', 'O–H covalent bonds inside H₂O molecules are broken'], fact: 'Melting breaks SOME H-bonds so the open structure collapses; boiling at 100 °C overcomes the remaining H-bonds completely.' },
+        { lead: 'High m.p. of ice (0 °C)', promptHTML: '<div class="tile-question">Why is the melting point of ice (0 °C) much higher than that of methane (−182.5 °C) despite similar molar masses?</div>', summary: 'Why ice m.p. ≫ CH₄ m.p.', answer: 'A lot of energy is needed to overcome the strong hydrogen bonds between H₂O molecules (CH₄ has only weak VDW forces)', wrongs: ['O–H covalent bonds are broken when ice melts', 'H₂O has a giant covalent structure', 'CH₄ is an ionic solid'], fact: 'Strong intermolecular H-bonds in ice require far more thermal energy to overcome than the weak VDW forces in CH₄.' }
+      ];
+
+      // ===================================================================
+      // 5. PART 3 INTERACTIVE MECHANICS: TAP-TO-MATCH, SPOT-THE-TRAP, RANKING
+      // ===================================================================
+      const MATCH_BOARDS = [
+        {
+          id: 'match_shapes',
+          title: 'Molecule ↔ VSEPR Molecular Shape',
+          leftHead: 'Molecule', rightHead: 'Molecular Shape',
+          pairs: [
+            { id: 'lin',  leftHTML: 'BeCl<sub>2</sub> / CO<sub>2</sub>', rightHTML: 'Linear' },
+            { id: 'trig', leftHTML: 'BF<sub>3</sub> / HCHO',             rightHTML: 'Trigonal planar' },
+            { id: 'tet',  leftHTML: 'CH<sub>4</sub> / CCl<sub>4</sub>',  rightHTML: 'Tetrahedral' },
+            { id: 'pyr',  leftHTML: 'NH<sub>3</sub> / PCl<sub>3</sub>',  rightHTML: 'Trigonal pyramidal' },
+            { id: 'vsh',  leftHTML: 'H<sub>2</sub>O / SCl<sub>2</sub>',  rightHTML: 'V-shaped' }
+          ],
+          fact: 'Memorise all 5 core shapes plus PCl₅ (trigonal bipyramidal) and SF₆ (octahedral)!'
+        },
+        {
+          id: 'match_angles',
+          title: 'Molecular Shape ↔ Bond Angle',
+          leftHead: 'Shape', rightHead: 'Bond Angle(s)',
+          pairs: [
+            { id: 'a180', leftHTML: 'Linear (CO<sub>2</sub>)',                   rightHTML: '180°' },
+            { id: 'a120', leftHTML: 'Trigonal planar (BF<sub>3</sub>)',          rightHTML: '120°' },
+            { id: 'a109', leftHTML: 'Tetrahedral (CH<sub>4</sub>)',              rightHTML: '109.5°' },
+            { id: 'a107', leftHTML: 'Trigonal pyramidal (NH<sub>3</sub>)',       rightHTML: '~107°' },
+            { id: 'a104', leftHTML: 'V-shaped (H<sub>2</sub>O)',                 rightHTML: '~104.5°' },
+            { id: 'a90',  leftHTML: 'Trigonal bipyramidal (PCl<sub>5</sub>)',    rightHTML: '90° and 120°' }
+          ],
+          fact: '180° → 120° → 109.5° → ~107° → ~104.5°; PCl₅ has 90° & 120°; SF₆ (octahedral) has 90°.'
+        },
+        {
+          id: 'match_octet',
+          title: 'Central Atom Outermost Electrons (Non-Octet)',
+          leftHead: 'Molecule', rightHead: 'Outermost e⁻ on Central Atom',
+          pairs: [
+            { id: 'e4',  leftHTML: 'BeCl<sub>2</sub> (Be)', rightHTML: '4 electrons (&lt; octet)' },
+            { id: 'e6',  leftHTML: 'BF<sub>3</sub> (B)',    rightHTML: '6 electrons (&lt; octet)' },
+            { id: 'e7',  leftHTML: 'NO<sub>2</sub> (N)',    rightHTML: '7 electrons (odd e⁻)' },
+            { id: 'e10', leftHTML: 'PCl<sub>5</sub> (P)',   rightHTML: '10 electrons (&gt; octet)' },
+            { id: 'e12', leftHTML: 'SF<sub>6</sub> (S)',    rightHTML: '12 electrons (&gt; octet)' }
+          ],
+          fact: 'BeCl₂ (4), BF₃ (6), NO/NO₂ (7), PCl₅ (10), SF₆/SO₃/H₂SO₄ (12).'
+        },
+        {
+          id: 'match_jet',
+          title: 'Liquid ↔ Charged Rod Jet & Polarity',
+          leftHead: 'Liquid', rightHead: 'Polarity & Charged Rod Result',
+          pairs: [
+            { id: 'w',   leftHTML: 'Water (H<sub>2</sub>O)',            rightHTML: 'Polar (H-bond) → Strong deflection' },
+            { id: 'eth', leftHTML: 'Ethanol (C<sub>2</sub>H<sub>5</sub>OH)', rightHTML: 'Polar (H-bond) → Deflects & miscible' },
+            { id: 'chl', leftHTML: 'Trichloromethane (CHCl<sub>3</sub>)', rightHTML: 'Polar (no H-bond) → Deflects' },
+            { id: 'ccl', leftHTML: 'Tetrachloromethane (CCl<sub>4</sub>)', rightHTML: 'Non-polar (symmetric) → No deflection' },
+            { id: 'hex', leftHTML: 'Hexane (C<sub>6</sub>H<sub>14</sub>)', rightHTML: 'Non-polar → No deflection & immiscible' }
+          ],
+          fact: 'Polar liquids ALWAYS deflect towards BOTH + and − rods; non-polar liquids (CCl₄, hexane) do NOT deflect!'
+        },
+        {
+          id: 'match_imf',
+          title: 'Physical Property ↔ Key IMF Explanation',
+          leftHead: 'Observation', rightHead: 'Dominant Reason',
+          pairs: [
+            { id: 'h2o', leftHTML: 'b.p. H<sub>2</sub>O (100 °C) &gt; HF (20 °C)', rightHTML: '2 H-bonds/molecule vs 1 H-bond' },
+            { id: 'pen', leftHTML: 'b.p. Pentane &gt; Dimethylpropane',            rightHTML: 'Greater contact area (straight chain)' },
+            { id: 'cis', leftHTML: 'b.p. cis- &gt; trans-1,2-dichloroethene',      rightHTML: 'Polar vs non-polar (VDW)' },
+            { id: 'hal', leftHTML: 'b.p. I<sub>2</sub> &gt; Br<sub>2</sub> &gt; Cl<sub>2</sub>', rightHTML: 'Larger molecular size (more e⁻)' },
+            { id: 'ice', leftHTML: 'Ice floats on liquid water',                   rightHTML: 'Open tetrahedral H-bond structure' }
+          ],
+          fact: 'Match every physical property explanation to the exact Aristo keyword: H-bonds/molecule, contact area, polarity, molecular size, or open structure!'
+        }
+      ];
+
+      const TRAP_CARDS = [
+        { stmt: '“CCl₄ is a polar molecule because each C–Cl bond is polar.”', isTrue: false, fact: 'TRAP! Although C–Cl bonds are polar, CCl₄ is symmetrically tetrahedral so the four bond polarities cancel out → NON-POLAR molecule!' },
+        { stmt: '“When a positively charged rod is brought near a water jet, it attracts the jet; a negatively charged rod repels it.”', isTrue: false, fact: 'TRAP! A water jet is attracted TOWARDS BOTH a positively charged rod AND a negatively charged rod because polar H₂O molecules rotate to face the rod with their opposite δ charge!' },
+        { stmt: '“Hydrogen chloride (HCl) forms hydrogen bonds between its molecules because Cl is highly electronegative.”', isTrue: false, fact: 'TRAP! Hydrogen bonding requires H bonded directly to F, O, or N only — NOT Cl! HCl has only van der Waals’ forces.' },
+        { stmt: '“Fluoromethane (CH₃F) forms hydrogen bonds among its own molecules because it contains both H and F atoms.”', isTrue: false, fact: 'TRAP! In CH₃F, the H atoms are bonded to C, NOT directly to F! Thus CH₃F cannot form H-bonds with itself.' },
+        { stmt: '“When liquid water boils into steam at 100 °C, the strong O–H covalent bonds break.”', isTrue: false, fact: 'TRAP! Boiling only overcomes intermolecular hydrogen bonds; covalent O–H bonds inside H₂O molecules remain intact!' },
+        { stmt: '“Ammonia (NH₃) has a trigonal planar shape with a bond angle of 120°.”', isTrue: false, fact: 'TRAP! N in NH₃ has 1 lone pair + 3 bond pairs → trigonal PYRAMIDAL (~107°), NOT trigonal planar (BF₃ is trigonal planar).' },
+        { stmt: '“In VSEPR theory, the C=O double bond in CO₂ counts as two separate electron-pair regions.”', isTrue: false, fact: 'TRAP! A double or triple bond counts as ONE electron-pair region, so CO₂ has 2 regions → linear (180°).' },
+        { stmt: '“Hydrogen bonds are ALWAYS stronger than van der Waals’ forces in every pair of substances.”', isTrue: false, fact: 'TRAP! Only for comparable molecular sizes! Very large molecules (like Br₂ or I₂) can have stronger VDW forces than H-bonds in smaller molecules (like NH₃ or ice).' },
+        { stmt: '“When ice melts into liquid water at 0 °C, ALL hydrogen bonds between water molecules are broken.”', isTrue: false, fact: 'TRAP! Only SOME hydrogen bonds are broken when ice melts; liquid water still has H-bonds continuously forming and breaking.' },
+        { stmt: '“Methoxymethane (CH₃OCH₃) can form hydrogen bonds among its own molecules.”', isTrue: false, fact: 'TRAP! All H atoms in CH₃OCH₃ are bonded to C, not O — no self H-bonding (unlike its isomer ethanol, CH₃CH₂OH).' },
+        { stmt: '“Nitrogen can form NCl₅ just like phosphorus forms PCl₅.”', isTrue: false, fact: 'TRAP! Nitrogen is in Period 2 and cannot accommodate more than 8 outermost electrons, so NCl₅ does not exist.' },
+        { stmt: '“CO₂ is non-polar because carbon and oxygen have the same electronegativity.”', isTrue: false, fact: 'TRAP! C=O bonds ARE polar (O is much more EN than C), but the linear (180°) shape causes the two identical bond polarities to cancel out!' },
+        // 4 genuine TRUE statements
+        { stmt: '“Trichloromethane (CHCl₃) is a polar molecule even though it has a tetrahedral shape.”', isTrue: true, fact: 'TRUE! C–H and C–Cl bonds do not have identical polarities, so the bond polarities do not cancel out.' },
+        { stmt: '“Water has a higher boiling point than HF because each H₂O molecule forms 2 hydrogen bonds on average whereas HF forms only 1.”', isTrue: true, fact: 'TRUE! H₂O has 2 H atoms and 2 lone pairs (2 H-bonds/molecule), whereas HF has only 1 H atom (1 H-bond/molecule).' },
+        { stmt: '“In ice, each water molecule is tetrahedrally bonded to 4 neighbouring water molecules by hydrogen bonds.”', isTrue: true, fact: 'TRUE! This tetrahedral arrangement creates an open structure with hexagonal O rings, making ice less dense than water.' },
+        { stmt: '“BF₃ reacts with NH₃ by forming a dative covalent bond so that boron attains an octet structure.”', isTrue: true, fact: 'TRUE! N donates its lone pair to electron-deficient B (6 e⁻ → 8 e⁻) to form NH₃BF₃.' }
+      ];
+
+      const ORDER_DRILLS = [
+        {
+          id: 'ord_angles',
+          title: 'Rank Molecular Bond Angles: Largest → Smallest (5 Molecules)',
+          steps: [
+            'CO₂',
+            'BF₃',
+            'CH₄',
+            'NH₃',
+            'H₂O'
+          ],
+          fact: 'CO₂ (linear, 180°) > BF₃ (trigonal planar, 120°) > CH₄ (tetrahedral, 109.5°) > NH₃ (trigonal pyramidal, ~107°) > H₂O (V-shaped, ~104.5°).'
+        },
+        {
+          id: 'ord_g6',
+          title: 'Rank Group VI Hydrides by Boiling Point: Highest → Lowest (Group VI down the group: O, S, Se, Te)',
+          steps: [
+            'H₂O',
+            'H₂Te',
+            'H₂Se',
+            'H₂S'
+          ],
+          fact: 'H₂O (100 °C, extensive hydrogen bonding) > H₂Te (−2 °C) > H₂Se (−41 °C) > H₂S (−60 °C). From H₂S to H₂Te, larger molecular size gives stronger van der Waals’ forces.'
+        },
+        {
+          id: 'ord_g7',
+          title: 'Rank Hydrogen Halides by Boiling Point: Highest → Lowest (Group VII down the group: F, Cl, Br, I)',
+          steps: [
+            'HF',
+            'HI',
+            'HBr',
+            'HCl'
+          ],
+          fact: 'HF (20 °C, hydrogen bonding) > HI (−35 °C) > HBr (−67 °C) > HCl (−85 °C). From HCl to HI, larger molecular size gives stronger van der Waals’ forces.'
+        },
+        {
+          id: 'ord_org',
+          title: 'Rank C₂/C₃ Compounds by Boiling Point: Highest → Lowest',
+          steps: [
+            'Ethanol (CH₃CH₂OH)',
+            'Methoxymethane (CH₃OCH₃)',
+            'Propane (CH₃CH₂CH₃)',
+            'Ethane (CH₃CH₃)'
+          ],
+          fact: 'Ethanol (78.3 °C, hydrogen bonding) > Methoxymethane (−24.8 °C, polar VDW) > Propane (−42.1 °C, larger non-polar VDW) > Ethane (−88.6 °C, smaller non-polar VDW).'
+        },
+        {
+          id: 'ord_ice',
+          title: 'Explaining Why Ice Floats on Liquid Water (4 Logical Steps)',
+          steps: [
+            'In ice, each H₂O forms 4 H-bonds tetrahedrally, creating an open structure with empty space',
+            'When ice melts, molecules gain relative motion and some H-bonds break',
+            'The open structure collapses so water molecules pack more closely together',
+            'Liquid water occupies a smaller volume for the same mass → higher density than ice'
+          ],
+          fact: 'Full-mark HKDSE essay chain: 4 tetrahedral H-bonds (open structure) → some H-bonds break on melting → open structure collapses → closer packing → higher density.'
+        }
+      ];
+
+      // ===================================================================
+      // 6. 3-PART CONFIGURATION
+      // ===================================================================
+      const PARTS = {
+        part1: {
+          logo: '◈',
+          sub: 'Part 1 · Ch 24: Non-Octet Structures & Shapes of Molecules (VSEPR)',
+          types: [
+            { id: 'octet_cls', ch: 'Ch 24.1', title: 'Octet vs Non-Octet (<8 / 8 / >8 e⁻)', example: '1-tap classify: BeCl₂, BF₃, PCl₅, SF₆, SO₃ (12)', style: 'cls', chip: '1-Tap' },
+            { id: 'octet_mc',  ch: 'Ch 24.1', title: 'Non-Octet Rules & Dative NH₃BF₃',     example: 'Electron counts, Period 2 vs 3, NO₂ dimer (7)',   style: 'octet', star: true },
+            { id: 'shapes',    ch: 'Ch 24.2', title: 'VSEPR Shapes & Exact Bond Angles',    example: '180°, 120°, 109.5°, 107°, 104.5°, 90°/120°, 90° (12)', style: 'shape', span2: true, star: true }
+          ],
+          defaultSelected: ['octet_cls', 'octet_mc', 'shapes'],
+          presets: [
+            { label: 'All Ch 24',   ids: ['octet_cls', 'octet_mc', 'shapes'] },
+            { label: 'Non-Octet',   ids: ['octet_cls', 'octet_mc'] },
+            { label: 'VSEPR Only',  ids: ['shapes'] },
+            { label: 'Clear',       ids: [] }
+          ]
+        },
+        part2: {
+          logo: '⚡',
+          sub: 'Part 2 · Ch 25–27: Polarity, Intermolecular Forces & Structure of Ice',
+          types: [
+            { id: 'polar_cls', ch: 'Ch 25.3', title: 'Polar vs Non-Polar Molecules',         example: '1-tap classify: CO₂, CCl₄, H₂O, CHCl₃, COF₂ (16)', style: 'polar', chip: '1-Tap', star: true },
+            { id: 'en_jet',    ch: 'Ch 25',   title: 'Electronegativity & Charged Rod Jet',  example: 'F > O > Cl > N, δ⁺/δ⁻, polar jet deflects both (8)', style: 'en', star: true },
+            { id: 'hbond_cls', ch: 'Ch 26.4', title: 'Can It Form Self H-Bonds? (Yes / No)', example: '1-tap classify: H₂O, HF, CH₃F, HCl, CH₃OCH₃ (12)', style: 'hbond', chip: '1-Tap' },
+            { id: 'imf_mc',    ch: 'Ch 26',   title: 'VDW Forces & Hydrogen Bonding Effects',example: 'Size, shape, polarity, H₂O > HF, solubility (11)',  style: 'imf', star: true },
+            { id: 'ice_mc',    ch: 'Ch 27',   title: 'Structure & Properties of Ice',        example: '4 tetrahedral H-bonds, hexagonal, open structure (6)', style: 'ice', span2: true, star: true }
+          ],
+          defaultSelected: ['polar_cls', 'en_jet', 'hbond_cls', 'imf_mc', 'ice_mc'],
+          presets: [
+            { label: 'All Ch 25–27', ids: ['polar_cls', 'en_jet', 'hbond_cls', 'imf_mc', 'ice_mc'] },
+            { label: 'Ch 25 Polarity', ids: ['polar_cls', 'en_jet'] },
+            { label: 'Ch 26–27 IMF & Ice', ids: ['hbond_cls', 'imf_mc', 'ice_mc'] },
+            { label: '1-Tap Only',   ids: ['polar_cls', 'hbond_cls'] },
+            { label: 'Clear',        ids: [] }
+          ]
+        },
+        part3: {
+          logo: '🧪',
+          sub: 'Part 3 · Interactive Drills: Tap-to-Match, Spot-the-Trap & Ranking',
+          types: [
+            { id: 'match', ch: 'Ch 24–27', title: 'Tap-to-Match Boards (Speed Matcher)', example: 'Shapes, bond angles, non-octet e⁻, jets, IMF (5 boards)', style: 'match', chip: 'Matcher', span2: true, star: true },
+            { id: 'trap',  ch: 'Ch 24–27', title: 'Spot-the-Trap Cards (True vs Trap!)', example: '16 classic HKDSE polarity, H-bond & VSEPR traps',           style: 'trap',  chip: 'True / Trap' },
+            { id: 'order', ch: 'Ch 24–27', title: 'Ranking & Logic Chain Drills',        example: 'Bond angles, Group VI/VII b.p., C₂/C₃ b.p., ice density (5)', style: 'order', chip: 'Sequence' }
+          ],
+          defaultSelected: ['match', 'trap', 'order'],
+          presets: [
+            { label: 'All Drills',    ids: ['match', 'trap', 'order'] },
+            { label: 'Matcher Only',  ids: ['match'] },
+            { label: 'Traps Only',    ids: ['trap'] },
+            { label: 'Ranking Steps', ids: ['order'] },
+            { label: 'Clear',         ids: [] }
+          ]
+        }
+      };
+
+      // ===================================================================
+      // 7. QUESTION FACTORY
+      // ===================================================================
+      function makeQuestion(qType, item) {
+        if (qType === 'octet_cls') {
+          const map = { less: '< 8 e⁻ (Electron-deficient)', octet: '= 8 e⁻ (Octet)', more: '> 8 e⁻ (Expanded octet)' };
+          return {
+            mechanic: 'classify', qType: qType, badge: 'Ch 24.1 · Classify in 1 Tap', badgeCls: 'cls',
+            scopeLabel: 'Central Atom Outermost Electrons', lead: 'How many outermost electrons surround the central atom?',
+            compactCard: true,
+            promptHTML: '<div class="tile-sym">' + item.formulaHTML + '</div><div class="tile-name">' + escapeHTML(item.sub) + '</div>',
+            summaryPrompt: item.plain, answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: true, bombSec: 8.0,
+            choices: [
+              { label: '< 8 electrons', sub: 'Non-octet (deficient)', correct: item.cls === 'less' },
+              { label: '= 8 electrons', sub: 'Obeys octet rule',      correct: item.cls === 'octet' },
+              { label: '> 8 electrons', sub: 'Expanded octet',        correct: item.cls === 'more' }
+            ]
+          };
+        }
+        if (qType === 'polar_cls') {
+          const map = { polar: 'Polar molecule', nonpolar: 'Non-polar molecule' };
+          return {
+            mechanic: 'classify', qType: qType, badge: 'Ch 25.3 · Classify in 1 Tap', badgeCls: 'polar',
+            scopeLabel: 'Polar vs Non-Polar Molecule', lead: 'Is this molecule POLAR or NON-POLAR overall?',
+            compactCard: true,
+            promptHTML: '<div class="tile-sym">' + item.formulaHTML + '</div><div class="tile-name">' + escapeHTML(item.sub) + '</div>',
+            summaryPrompt: item.plain, answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: false, bombSec: 8.0,
+            choices: [
+              { label: 'Polar molecule',     sub: 'Bond polarities do NOT cancel', correct: item.cls === 'polar' },
+              { label: 'Non-polar molecule', sub: 'Symmetrical / no polar bonds',  correct: item.cls === 'nonpolar' }
+            ]
+          };
+        }
+        if (qType === 'hbond_cls') {
+          const map = { yes: 'YES — Forms H-bonds with itself', no: 'NO — Van der Waals’ forces only' };
+          return {
+            mechanic: 'classify', qType: qType, badge: 'Ch 26.4 · Classify in 1 Tap', badgeCls: 'hbond',
+            scopeLabel: 'Self Hydrogen Bonding', lead: 'Can molecules of this pure substance form HYDROGEN BONDS with one another?',
+            compactCard: true,
+            promptHTML: '<div class="tile-sym">' + item.formulaHTML + '</div><div class="tile-name">' + escapeHTML(item.sub) + '</div>',
+            summaryPrompt: item.plain, answerHTML: escapeHTML(map[item.cls]), fact: item.rule, instantRule: item.rule,
+            cols3: false, bombSec: 8.0,
+            choices: [
+              { label: '✓ YES (Hydrogen bonds)', sub: 'H directly on F, O, or N',      correct: item.cls === 'yes' },
+              { label: '✗ NO (VDW forces only)', sub: 'No H–F / H–O / H–N bond',       correct: item.cls === 'no' }
+            ]
+          };
+        }
+        if (qType === 'trap') {
+          return {
+            mechanic: 'trap', qType: qType, badge: 'Spot-the-Trap', badgeCls: 'trap',
+            scopeLabel: 'True Fact vs Misconception', lead: 'Is this statement a TRUE fact or a classic exam TRAP?',
+            compactCard: false,
+            promptHTML: '<div class="tile-quote">' + escapeHTML(item.stmt) + '</div>',
+            summaryPrompt: item.stmt.slice(0, 62) + (item.stmt.length > 62 ? '…' : ''),
+            answerHTML: item.isTrue ? 'TRUE FACT' : 'TRAP! (Misconception)',
+            fact: item.fact, bombSec: 9.0,
+            choices: [
+              { label: '✓ TRUE FACT',            sub: 'Chemically accurate',       clsExtra: 'trap-btn-true',  correct: item.isTrue === true },
+              { label: '⚠ TRAP! (Misconception)', sub: 'Wrong or incomplete claim', clsExtra: 'trap-btn-false', correct: item.isTrue === false }
+            ]
+          };
+        }
+        if (qType === 'match') {
+          return {
+            mechanic: 'match', qType: qType, board: item, badge: '⚡ Tap-to-Match', badgeCls: 'match',
+            scopeLabel: item.pairs.length + ' Pairs', lead: 'Tap one item on the left, then tap its matching partner on the right:',
+            compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            summaryPrompt: 'Match: ' + item.title, answerHTML: 'All ' + item.pairs.length + ' pairs matched',
+            fact: item.fact, bombSec: 15.0
+          };
+        }
+        if (qType === 'order') {
+          return {
+            mechanic: 'order', qType: qType, drill: item, badge: '🔢 Order & Rank', badgeCls: 'order',
+            scopeLabel: item.steps.length + ' Items', lead: 'Tap the shuffled items in the exact correct order (1 → ' + item.steps.length + '):',
+            compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            summaryPrompt: 'Order: ' + item.title,
+            answerHTML: item.steps.map(function (s, i) { return (i + 1) + '. ' + escapeHTML(s); }).join('<br>'),
+            fact: item.fact, bombSec: 15.0
+          };
+        }
+
+        const metaMap = {
+          octet_mc: { badge: 'Ch 24.1 · Non-Octet', badgeCls: 'octet' },
+          shapes:   { badge: 'Ch 24.2 · VSEPR Shapes', badgeCls: 'shape' },
+          en_jet:   { badge: 'Ch 25 · EN & Liquid Jets', badgeCls: 'en' },
+          imf_mc:   { badge: 'Ch 26 · VDW & H-Bonding', badgeCls: 'imf' },
+          ice_mc:   { badge: 'Ch 27 · Structure of Ice', badgeCls: 'ice' }
+        };
+        const m = metaMap[qType] || { badge: 'Microscopic World II', badgeCls: 'shape' };
+        return {
+          mechanic: 'mc', qType: qType, badge: m.badge, badgeCls: m.badgeCls,
+          scopeLabel: item.lead, lead: item.lead, compactCard: item.promptHTML.indexOf('tile-sym') !== -1,
+          promptHTML: item.promptHTML, summaryPrompt: item.summary,
+          answerHTML: escapeHTML(item.answer), fact: item.fact, bombSec: 8.5,
+          choices: shuffle([{ label: item.answer, correct: true }].concat(item.wrongs.map(function (w) { return { label: w, correct: false }; })))
+        };
+      }
+
+      function buildDeckForType(qt) {
+        const pools = {
+          octet_cls: OCTET_CLASS_CARDS, octet_mc: OCTET_MC_CARDS, shapes: SHAPE_CARDS,
+          polar_cls: POLAR_CLASS_CARDS, en_jet: EN_JET_CARDS, hbond_cls: HBOND_CLASS_CARDS,
+          imf_mc: IMF_MC_CARDS, ice_mc: ICE_CARDS,
+          match: MATCH_BOARDS, trap: TRAP_CARDS, order: ORDER_DRILLS
+        };
+        return shuffle(pools[qt] || []);
+      }
+
+      // ===================================================================
+      // 8. STATE, SETUP, TIMERS & GAME ENGINE (IDENTICAL PROVEN ENGINE)
+      // ===================================================================
+      let savedScores = {};
+      try { savedScores = JSON.parse(safeGet('mw2_highscores_v1', '{}')) || {}; } catch (e) { savedScores = {}; }
+
+      const state = {
+        activePart: 'part1',
+        selectedByPart: {
+          part1: new Set(PARTS.part1.defaultSelected),
+          part2: new Set(PARTS.part2.defaultSelected),
+          part3: new Set(PARTS.part3.defaultSelected)
+        },
+        mode: 'endless',
+        highScores: savedScores,
+        score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0,
+        timeLeft: 60, elapsed: 0, timerId: null, bombTimerId: null,
+        bombMax: 8.5, bombLeft: 8.5, bombLastTick: 8.5, bombDetonatedReason: null,
+        currentQ: null, waitingNext: false, pendingEnd: false, exploding: false,
+        missed: [], retryQueue: null, decks: {}, typeBag: [], lastType: null,
+        completedSet: false, askedCount: 0, totalInSet: 0,
+        matchState: null, orderState: null
+      };
+
+      function showView(viewId) {
+        ['setupView', 'gameView', 'summaryView'].forEach(function (id) { el(id).classList.toggle('hidden', id !== viewId); });
+      }
+      function scoreKey() { return state.activePart + ':' + state.mode; }
+      function updateHighScoreBadge() { el('highScoreValue').textContent = state.highScores[scoreKey()] || 0; }
+      function updateSoundIcons() {
+        el('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+        el('iconSoundOff').classList.toggle('hidden', soundEnabled);
+      }
+
+      function selectPart(partId) {
+        stopAllTimers();
+        state.activePart = partId;
+        document.body.setAttribute('data-part', partId);
+        document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-part') === partId);
+        });
+        const cfg = PARTS[partId];
+        el('brandLogo').textContent = cfg.logo;
+        el('brandSub').textContent = cfg.sub;
+        el('setupWarning').classList.add('hidden');
+        renderSetup();
+        updateModeUI();
+        showView('setupView');
+      }
+
+      function renderSetup() {
+        const cfg = PARTS[state.activePart];
+        const sel = state.selectedByPart[state.activePart];
+        const presetsEl = el('presetActions');
+        presetsEl.innerHTML = '';
+        cfg.presets.forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'mini-btn'; btn.textContent = p.label;
+          btn.addEventListener('click', function () {
+            sel.clear(); p.ids.forEach(function (id) { sel.add(id); });
+            el('setupWarning').classList.add('hidden'); renderSetup();
+          });
+          presetsEl.appendChild(btn);
+        });
+
+        const grid = el('typeGrid');
+        grid.innerHTML = '';
+        cfg.types.forEach(function (qt) {
+          const active = sel.has(qt.id);
+          const label = document.createElement('label');
+          label.className = 'cat-item ' + qt.style + '-cat' + (qt.span2 ? ' span-2' : '') + (active ? ' active' : '');
+          label.setAttribute('data-deck-id', qt.id);
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = active;
+          cb.addEventListener('change', function () {
+            if (cb.checked) sel.add(qt.id); else sel.delete(qt.id);
+            label.classList.toggle('active', cb.checked);
+            el('setupWarning').classList.add('hidden');
+          });
+          const starHTML = qt.star ? '<span class="cat-star" title="High-yield topic" aria-label="Starred">★</span>' : '';
+          const chipHTML = qt.chip ? '<span class="mech-chip">' + qt.chip + '</span>' : '';
+          const wrap = document.createElement('div');
+          wrap.innerHTML = '<div class="cat-top">' + starHTML + '<span class="ch-chip">' + qt.ch + '</span><span class="cat-name">' + qt.title + '</span>' + chipHTML + '</div><div class="cat-ex">' + qt.example + '</div>';
+          label.appendChild(cb); label.appendChild(wrap); grid.appendChild(label);
+        });
+        if (window.DSERewards) window.DSERewards.decorateDecks(grid);
+      }
+
+      function updateModeUI() {
+        document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === state.mode);
+        });
+        updateHighScoreBadge();
+      }
+
+      document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { selectPart(btn.getAttribute('data-part')); });
+      });
+      el('soundToggle').addEventListener('click', function () {
+        soundEnabled = !soundEnabled; safeSet('mw2_sound', soundEnabled ? 'on' : 'off');
+        updateSoundIcons(); if (soundEnabled) unlockAudio();
+      });
+      document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { state.mode = btn.getAttribute('data-mode'); updateModeUI(); });
+      });
+
+      function stopAllTimers() {
+        if (state.timerId !== null) { clearInterval(state.timerId); state.timerId = null; }
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        document.body.classList.remove('bomb-danger-border');
+        el('bombHud').classList.remove('urgent');
+      }
+
+      function updateBombUI() {
+        const pct = Math.max(0, Math.min(100, (state.bombLeft / state.bombMax) * 100));
+        el('bombTimerText').textContent = state.bombLeft.toFixed(1) + 's';
+        el('bombFuseBar').style.width = pct + '%';
+        const urgent = state.bombLeft < 2.5;
+        el('bombHud').classList.toggle('urgent', urgent);
+        document.body.classList.toggle('bomb-danger-border', urgent);
+      }
+
+      function startBombCountdown(seconds) {
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        state.bombMax = seconds || 8.5; state.bombLeft = state.bombMax; state.bombLastTick = state.bombMax;
+        el('bombSubLabel').textContent = state.bombMax.toFixed(1) + 's for this card';
+        updateBombUI();
+        state.bombTimerId = setInterval(function () {
+          state.bombLeft = Math.max(0, +(state.bombLeft - 0.05).toFixed(2));
+          updateBombUI();
+          const step = state.bombLeft < 2.5 ? 0.3 : 1.0;
+          if (state.bombLastTick - state.bombLeft >= step && state.bombLeft > 0.05) { state.bombLastTick = state.bombLeft; sfx.tick(state.bombLeft < 2.5); }
+          if (state.bombLeft <= 0) triggerBoom('Time Out (' + state.bombMax.toFixed(1) + 's)', '(no answer)');
+        }, 50);
+      }
+
+      function triggerBoom(reason, userRaw) {
+        if (state.exploding) return;
+        state.exploding = true; stopAllTimers(); state.bombDetonatedReason = reason; sfx.boom();
+        if (state.currentQ) state.missed.push({ question: state.currentQ, userAnswer: userRaw || '(no answer)' });
+        if (reason.indexOf('Time Out') === 0) state.total++;
+        const card = el('questionCard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        el('boomReason').textContent = reason; el('boomOverlay').classList.remove('hidden');
+        setTimeout(function () { el('boomOverlay').classList.add('hidden'); state.exploding = false; endGame(); }, 1050);
+      }
+
+      function startGame(retryList) {
+        unlockAudio();
+        const sel = state.selectedByPart[state.activePart];
+        if (!retryList && sel.size === 0) { el('setupWarning').classList.remove('hidden'); return; }
+        stopAllTimers();
+        state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0; state.total = 0; state.elapsed = 0;
+        state.waitingNext = false; state.pendingEnd = false; state.exploding = false; state.bombDetonatedReason = null;
+        state.missed = []; state.retryQueue = retryList ? retryList.slice() : null;
+        state.decks = {}; state.typeBag = []; state.lastType = null; state.completedSet = false; state.askedCount = 0; state.totalInSet = 0;
+
+        if (!retryList) {
+          Array.from(sel).forEach(function (qt) { state.decks[qt] = buildDeckForType(qt); state.totalInSet += state.decks[qt].length; });
+        }
+
+        state.timeLeft = state.mode === 'timed-60' ? 60 : 0;
+        el('bombHud').classList.toggle('hidden', state.mode !== 'bomb');
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →'; el('ruleToast').classList.add('hidden');
+        if (window.DSERewards) window.DSERewards.onGameStart({ mode: state.mode });
+        showView('gameView');
+        nextQuestion();
+
+        state.timerId = setInterval(function () {
+          state.elapsed++;
+          if (state.mode === 'timed-60' && !state.retryQueue && !state.waitingNext) {
+            state.timeLeft--;
+            if (state.timeLeft <= 0) { state.timeLeft = 0; updateHUD(); endGame(); return; }
+          }
+          updateHUD();
+        }, 1000);
+      }
+
+      function updateHUD() {
+        el('hudScore').textContent = state.score;
+        el('hudStreak').textContent = state.streak;
+        const acc = state.total === 0 ? 100 : Math.round((state.correct / state.total) * 100);
+        el('hudAccuracy').textContent = acc + '%';
+        const progEl = el('hudProgress'); progEl.classList.remove('danger');
+
+        if (state.retryQueue) { el('hudProgressLabel').textContent = 'Left'; progEl.textContent = state.retryQueue.length + 1; }
+        else if (state.mode === 'bomb') { el('hudProgressLabel').textContent = 'Defused'; progEl.textContent = state.correct; }
+        else if (state.mode === 'timed-60') { el('hudProgressLabel').textContent = 'Time'; progEl.textContent = state.timeLeft + 's'; if (state.timeLeft <= 10) progEl.classList.add('danger'); }
+        else if (state.mode === 'goal-15') { const target = Math.min(15, state.totalInSet || 15); el('hudProgressLabel').textContent = 'Goal'; progEl.textContent = state.correct + '/' + target; }
+        else { el('hudProgressLabel').textContent = 'Set'; progEl.textContent = state.askedCount + '/' + state.totalInSet; }
+
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        const combo = el('comboBadge');
+        if (mult > 1) { combo.textContent = '🔥 x' + mult + ' Combo'; combo.classList.remove('hidden'); }
+        else combo.classList.add('hidden');
+      }
+
+      function getRemainingTypes() {
+        return Object.keys(state.decks).filter(function (qt) { return state.decks[qt] && state.decks[qt].length > 0; });
+      }
+
+      function drawNextType(validTypes) {
+        if (validTypes.length === 1) return validTypes[0];
+        state.typeBag = state.typeBag.filter(function (t) { return validTypes.indexOf(t) !== -1; });
+        if (state.typeBag.length === 0) {
+          state.typeBag = shuffle(validTypes);
+          if (state.typeBag.length > 1 && state.typeBag[0] === state.lastType) {
+            const swapIdx = 1 + Math.floor(Math.random() * (state.typeBag.length - 1));
+            const tmp = state.typeBag[0]; state.typeBag[0] = state.typeBag[swapIdx]; state.typeBag[swapIdx] = tmp;
+          }
+        }
+        const t = state.typeBag.shift(); state.lastType = t; return t;
+      }
+
+      function nextQuestion() {
+        state.waitingNext = false; state.pendingEnd = false;
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →';
+
+        if (state.retryQueue) {
+          if (state.retryQueue.length === 0) { endGame(); return; }
+          state.currentQ = state.retryQueue.shift();
+        } else {
+          const rem = getRemainingTypes();
+          if (rem.length === 0) { state.completedSet = true; endGame(); return; }
+          const qt = drawNextType(rem);
+          state.currentQ = makeQuestion(qt, state.decks[qt].shift());
+          state.askedCount++;
+        }
+
+        const q = state.currentQ;
+        const badgeEl = el('questionBadge'); badgeEl.textContent = q.badge; badgeEl.className = 'q-action-pill ' + q.badgeCls;
+        el('questionFamily').textContent = q.scopeLabel;
+        el('promptLead').textContent = q.lead;
+
+        const pCard = el('promptCard'); pCard.className = 'prompt-card' + (q.compactCard ? ' compact' : '');
+        pCard.innerHTML = q.promptHTML; pCard.classList.remove('pop'); void pCard.offsetWidth; pCard.classList.add('pop');
+
+        el('mcArea').classList.add('hidden'); el('matchArea').classList.add('hidden'); el('orderArea').classList.add('hidden');
+        if (q.mechanic === 'match') { el('matchArea').classList.remove('hidden'); renderMatchBoard(q); }
+        else if (q.mechanic === 'order') { el('orderArea').classList.remove('hidden'); renderOrderDrill(q); }
+        else { el('mcArea').classList.remove('hidden'); renderMCChoices(q); }
+
+        if (state.mode === 'bomb') startBombCountdown(q.bombSec);
+        updateHUD();
+      }
+
+      function flashCard(type) {
+        const card = el('questionCard'); card.classList.remove('flash-green', 'flash-red', 'shake'); void card.offsetWidth;
+        if (type === 'green') card.classList.add('flash-green'); else card.classList.add('flash-red', 'shake');
+      }
+      function showRuleToast(text) { const toast = el('ruleToast'); toast.textContent = '✓ ' + text; toast.classList.remove('hidden'); }
+
+      function finishCorrect(q, bonusPoints, mcIdx) {
+        state.total++; state.correct++; state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        state.score += (bonusPoints || 10) * mult;
+        flashCard('green');
+        if (window.DSERewards) window.DSERewards.onAnswer({ correct: true, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue });
+
+        if (state.mode === 'bomb') {
+          sfx.defuse();
+          if (q.instantRule) showRuleToast(q.instantRule); else el('ruleToast').classList.add('hidden');
+          nextQuestion(); return;
+        }
+
+        sfx.correct(state.streak); el('ruleToast').classList.add('hidden'); state.waitingNext = true;
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) { btn.disabled = true; if (q.choices[i].correct) btn.classList.add('correct'); });
+        }
+
+        const fb = el('feedbackBox'); fb.classList.add('is-correct');
+        let title = '✓ Correct!';
+        if (q.mechanic === 'match') title = '✓ Flawless match!';
+        else if (q.mechanic === 'order') title = '✓ Correct order!';
+        else if (q.mechanic === 'trap') title = '✓ Spot on!';
+
+        el('feedbackTitle').textContent = title;
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Confirmed order:' : (q.mechanic === 'match' ? 'Matched pairs:' : 'Answer:');
+        el('feedbackAnswer').innerHTML = q.mechanic === 'order' ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || q.instantRule || '';
+
+        const goalReached = state.mode === 'goal-15' && !state.retryQueue && state.correct >= Math.min(15, state.totalInSet || 15);
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        if (goalReached) state.pendingEnd = true;
+        el('nextBtn').textContent = (goalReached || setFinished) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function finishWrong(q, userDisplay, mcIdx) {
+        el('ruleToast').classList.add('hidden'); state.total++;
+        const rwWrong = window.DSERewards ? window.DSERewards.onAnswer({ correct: false, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue }) : null;
+        if (!rwWrong || !rwWrong.shieldUsed) state.streak = 0;
+        if (state.mode === 'bomb') {
+          if (typeof mcIdx === 'number') {
+            document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+              btn.disabled = true;
+              if (q.choices[i].correct) btn.classList.add('correct');
+              else if (i === mcIdx) btn.classList.add('wrong');
+            });
+          }
+          triggerBoom('Wrong Answer', userDisplay); return;
+        }
+
+        sfx.wrong(); flashCard('red'); state.missed.push({ question: q, userAnswer: userDisplay }); state.waitingNext = true;
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+            btn.disabled = true;
+            if (q.choices[i].correct) btn.classList.add('correct');
+            else if (i === mcIdx) btn.classList.add('wrong');
+          });
+        }
+
+        const fb = el('feedbackBox'); fb.classList.remove('is-correct');
+        el('feedbackTitle').textContent = q.mechanic === 'trap' ? (q.choices[0].correct ? 'Actually, that statement is TRUE!' : 'You fell for the exam trap!') : 'Not quite';
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Correct order:' : 'Correct answer:';
+        el('feedbackAnswer').innerHTML = q.mechanic === 'order' ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || '';
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        el('nextBtn').textContent = setFinished ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function renderMCChoices(q) {
+        const area = el('mcArea'); area.innerHTML = ''; area.classList.toggle('cols-3', !!q.cols3);
+        q.choices.forEach(function (choice, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'mc-btn' + (choice.clsExtra ? ' ' + choice.clsExtra : '');
+          const subHTML = choice.sub ? '<span class="mc-sub">' + escapeHTML(choice.sub) + '</span>' : '';
+          btn.innerHTML = '<span class="mc-key">' + (idx + 1) + '</span><span>' + escapeHTML(choice.label) + '</span>' + subHTML;
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            if (choice.correct) finishCorrect(q, 10, idx); else finishWrong(q, choice.label, idx);
+          });
+          area.appendChild(btn);
+        });
+      }
+
+      function renderMatchBoard(q) {
+        const board = q.board;
+        const leftItems = shuffle(board.pairs), rightItems = shuffle(board.pairs);
+        state.matchState = { selLeft: null, selRight: null, matched: {}, mistakes: 0 };
+        const wrap = el('matchArea');
+        wrap.innerHTML =
+          '<div class="match-board">' +
+            '<div class="match-col" id="matchLeftCol"><div class="match-col-head">' + escapeHTML(board.leftHead) + '</div></div>' +
+            '<div class="match-col" id="matchRightCol"><div class="match-col-head">' + escapeHTML(board.rightHead) + '</div></div>' +
+          '</div>';
+        const leftCol = el('matchLeftCol'), rightCol = el('matchRightCol');
+
+        function tryMatch() {
+          const ms = state.matchState;
+          if (!ms.selLeft || !ms.selRight) return;
+          const lBtn = ms.selLeft, rBtn = ms.selRight;
+          const lId = lBtn.getAttribute('data-id'), rId = rBtn.getAttribute('data-id');
+          ms.selLeft = null; ms.selRight = null; lBtn.classList.remove('selected'); rBtn.classList.remove('selected');
+
+          if (lId === rId) {
+            ms.matched[lId] = true; lBtn.classList.add('matched'); lBtn.disabled = true; rBtn.classList.add('matched'); rBtn.disabled = true;
+            sfx.pairOk();
+            if (Object.keys(ms.matched).length === board.pairs.length) {
+              if (ms.mistakes === 0) finishCorrect(q, 20);
+              else finishWrong(q, ms.mistakes + ' wrong match' + (ms.mistakes > 1 ? 'es' : ''), null);
+            }
+          } else {
+            ms.mistakes++; sfx.wrong(); lBtn.classList.add('wrong-flash'); rBtn.classList.add('wrong-flash');
+            setTimeout(function () { lBtn.classList.remove('wrong-flash'); rBtn.classList.remove('wrong-flash'); }, 340);
+            if (state.mode === 'bomb') triggerBoom('Wrong Match!', lBtn.textContent.trim() + ' ≠ ' + rBtn.textContent.trim());
+          }
+        }
+
+        leftItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.leftHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selLeft) state.matchState.selLeft.classList.remove('selected');
+            state.matchState.selLeft = btn; btn.classList.add('selected'); tryMatch();
+          });
+          leftCol.appendChild(btn);
+        });
+
+        rightItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.rightHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selRight) state.matchState.selRight.classList.remove('selected');
+            state.matchState.selRight = btn; btn.classList.add('selected'); tryMatch();
+          });
+          rightCol.appendChild(btn);
+        });
+      }
+
+      function renderOrderDrill(q) {
+        const steps = q.drill.steps;
+        const shuffled = shuffle(steps.map(function (text, idx) { return { text: text, correctIdx: idx }; }));
+        state.orderState = { chosen: [], bank: shuffled };
+
+        function drawOrder() {
+          const area = el('orderArea'); area.innerHTML = '';
+          const slotsDiv = document.createElement('div'); slotsDiv.className = 'order-slots';
+          for (let i = 0; i < steps.length; i++) {
+            const slot = document.createElement('div');
+            const picked = state.orderState.chosen[i];
+            slot.className = 'order-slot' + (picked ? ' filled' : '');
+            slot.innerHTML = '<span class="slot-num">' + (i + 1) + '</span><span>' + (picked ? escapeHTML(picked.text) : 'Tap an item below…') + '</span>';
+            if (picked && !state.waitingNext) {
+              slot.title = 'Click to remove';
+              (function (pos) {
+                slot.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen.splice(pos, 1); drawOrder(); });
+              })(i);
+            }
+            slotsDiv.appendChild(slot);
+          }
+
+          const bankDiv = document.createElement('div'); bankDiv.className = 'order-bank';
+          state.orderState.bank.forEach(function (item) {
+            const used = state.orderState.chosen.indexOf(item) !== -1;
+            const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'order-chip';
+            chip.disabled = used || state.waitingNext; chip.textContent = item.text;
+            chip.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; unlockAudio(); state.orderState.chosen.push(item); drawOrder(); });
+            bankDiv.appendChild(chip);
+          });
+
+          const ctrlDiv = document.createElement('div'); ctrlDiv.className = 'order-controls';
+          const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'mini-btn'; resetBtn.textContent = 'Reset Order';
+          resetBtn.disabled = state.orderState.chosen.length === 0 || state.waitingNext;
+          resetBtn.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen = []; drawOrder(); });
+
+          const checkBtn = document.createElement('button'); checkBtn.type = 'button'; checkBtn.className = 'order-check-btn'; checkBtn.textContent = 'Check Order ✓';
+          checkBtn.disabled = state.orderState.chosen.length < steps.length || state.waitingNext;
+          checkBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            const isAllRight = state.orderState.chosen.every(function (item, i) { return item.correctIdx === i; });
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            if (isAllRight) {
+              state.orderState.chosen.forEach(function (_, i) { if (slotEls[i]) slotEls[i].classList.add('slot-ok'); });
+              checkBtn.disabled = true; resetBtn.disabled = true; finishCorrect(q, 20, null);
+            } else {
+              state.orderState.chosen.forEach(function (item, i) { if (slotEls[i]) slotEls[i].classList.add(item.correctIdx === i ? 'slot-ok' : 'slot-bad'); });
+              checkBtn.disabled = true; resetBtn.disabled = true; finishWrong(q, 'Incorrect order', null);
+            }
+          });
+
+          ctrlDiv.appendChild(resetBtn); ctrlDiv.appendChild(checkBtn);
+          area.appendChild(slotsDiv); area.appendChild(bankDiv); area.appendChild(ctrlDiv);
+        }
+        drawOrder();
+      }
+
+      function endGame() {
+        stopAllTimers();
+        if (!state.bombDetonatedReason) sfx.finish();
+        const acc = state.total === 0 ? 0 : Math.round((state.correct / state.total) * 100);
+        const key = scoreKey(), prevBest = state.highScores[key] || 0;
+        let isNew = false;
+        if (state.score > prevBest && !state.retryQueue) {
+          state.highScores[key] = state.score; safeSet('mw2_highscores_v1', JSON.stringify(state.highScores));
+          updateHighScoreBadge(); isNew = true;
+        }
+        el('newRecordTag').classList.toggle('hidden', !isNew);
+        const boomEnd = state.mode === 'bomb' && state.bombDetonatedReason;
+        el('boomTag').classList.toggle('hidden', !boomEnd);
+
+        if (boomEnd) {
+          el('boomTagText').textContent = state.bombDetonatedReason;
+          el('summaryTitle').textContent = 'Bomb Detonated!';
+          el('summarySubtitle').textContent = 'You defused ' + state.correct + ' bomb' + (state.correct === 1 ? '' : 's') + '.';
+          el('sumStat2Label').textContent = 'Defused'; el('sumAccuracy').textContent = state.correct;
+          el('playAgainBtn').textContent = 'Play Bomb Mode Again';
+        } else {
+          el('summaryTitle').textContent = state.completedSet ? 'All Cards Completed!' : 'Round Complete';
+          el('summarySubtitle').textContent = state.completedSet ? 'You finished every item in the selected set (' + state.totalInSet + ' total).' : 'Great Microscopic World II revision!';
+          el('sumStat2Label').textContent = 'Accuracy'; el('sumAccuracy').textContent = acc + '%';
+          el('playAgainBtn').textContent = 'Play Again';
+        }
+
+        el('sumScore').textContent = state.score; el('sumStreak').textContent = state.bestStreak;
+        el('sumTotal').textContent = state.total; el('missedCount').textContent = state.missed.length;
+
+        const tbody = el('missedTableBody'); tbody.innerHTML = '';
+        if (state.missed.length === 0) {
+          el('missedEmpty').classList.remove('hidden'); el('missedList').classList.add('hidden'); el('retryMissedBtn').classList.add('hidden');
+        } else {
+          el('missedEmpty').classList.add('hidden'); el('missedList').classList.remove('hidden'); el('retryMissedBtn').classList.remove('hidden');
+          state.missed.forEach(function (item) {
+            const tr = document.createElement('tr'), q = item.question;
+            tr.innerHTML = '<td>' + escapeHTML(q.badge) + '</td><td>' + escapeHTML(q.summaryPrompt) + '</td><td class="td-wrong">' + escapeHTML(item.userAnswer) + '</td><td class="td-right">' + q.answerHTML + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+        if (window.DSERewards) {
+          window.DSERewards.onGameEnd({
+            partId: state.activePart,
+            partLabel: state.activePart.toUpperCase(),
+            decks: Array.from(state.selectedByPart[state.activePart]),
+            mode: state.mode,
+            score: state.score,
+            correct: state.correct,
+            total: state.total,
+            bestStreak: state.bestStreak,
+            completedSet: state.completedSet,
+            isRetry: !!state.retryQueue,
+            boomEnd: !!boomEnd
+          });
+        }
+        showView('summaryView');
+      }
+
+      function advanceFromFeedback() {
+        if (!state.waitingNext) return;
+        if (state.pendingEnd) { state.pendingEnd = false; endGame(); return; }
+        nextQuestion();
+      }
+
+      el('startBtn').addEventListener('click', function () { startGame(null); });
+      el('nextBtn').addEventListener('click', advanceFromFeedback);
+      el('quitBtn').addEventListener('click', function () { stopAllTimers(); showView('setupView'); });
+      el('finishNowBtn').addEventListener('click', function () { endGame(); });
+      el('retryMissedBtn').addEventListener('click', function () { startGame(state.missed.map(function (m) { return m.question; })); });
+      el('playAgainBtn').addEventListener('click', function () { startGame(null); });
+      el('backSetupBtn').addEventListener('click', function () { renderSetup(); showView('setupView'); });
+
+      document.addEventListener('keydown', function (e) {
+        if (el('gameView').classList.contains('hidden') || state.exploding) return;
+        if (state.waitingNext && e.key === 'Enter') { e.preventDefault(); advanceFromFeedback(); return; }
+        const usingMC = !el('mcArea').classList.contains('hidden');
+        if (usingMC && !state.waitingNext && state.currentQ && state.currentQ.choices) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (!isNaN(idx) && idx >= 0 && idx < state.currentQ.choices.length) {
+            e.preventDefault(); unlockAudio();
+            const ch = state.currentQ.choices[idx];
+            if (ch.correct) finishCorrect(state.currentQ, 10, idx); else finishWrong(state.currentQ, ch.label, idx);
+          }
+        }
+      });
+
+      if (window.DSERewards) window.DSERewards.init({ appId: 'microscopic-world-2', appTitle: 'Microscopic World II (3A)' });
+      updateSoundIcons();
+      selectPart('part1');
+    });
+  </script>
+</body>
+</html>
