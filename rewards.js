@@ -42,7 +42,7 @@
       book: '1C · Ch 10–13',
       title: 'Metals',
       subtitle: 'Earth\'s Crust, Reactivity Series Drag & Rank, Extraction & Rusting',
-      file: 'metal-sprint.html',
+      file: 'metal.html',
       icon: 'Fe',
       accent: '#f59e0b',
       deckIds: ['rank_full13', 'rank_crust4', 'crust', 'ores', 'extract', 'concept', 'react', 'reactions', 'rusting']

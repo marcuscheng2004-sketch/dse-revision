@@ -411,7 +411,7 @@
 }
 
 .dse-emoji-burst.is-wrong {
-  animation: dseFloatWrong 0.85s ease-out forwards;
+  animation: dseFloatWrong 0.95s ease-in-out forwards;
 }
 
 .dse-emoji-burst.is-mini {
@@ -426,11 +426,11 @@
 }
 
 @keyframes dseFloatWrong {
-  0%   { opacity: 0; transform: translate(0, 6px) scale(0.6) rotate(0deg); }
-  18%  { opacity: 1; transform: translate(-5px, -6px) scale(1.18) rotate(-10deg); }
-  36%  { opacity: 1; transform: translate(5px, -14px) scale(1.12) rotate(10deg); }
-  58%  { opacity: 1; transform: translate(-3px, -24px) scale(1.04) rotate(-6deg); }
-  100% { opacity: 0; transform: translate(0, -40px) scale(0.92) rotate(0deg); }
+  0%   { opacity: 0; transform: translate(0, 4px) scale(0.82) rotate(0deg); }
+  22%  { opacity: 1; transform: translate(-2px, -6px) scale(1.06) rotate(-3deg); }
+  50%  { opacity: 1; transform: translate(2px, -16px) scale(1.03) rotate(3deg); }
+  76%  { opacity: 0.85; transform: translate(-1px, -26px) scale(1) rotate(-2deg); }
+  100% { opacity: 0; transform: translate(0, -34px) scale(0.95) rotate(0deg); }
 }
 
 /* Confetti Canvas */
