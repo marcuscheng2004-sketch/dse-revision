@@ -336,6 +336,37 @@
 
 .dse-copy-btn:hover { border-color: #22d3ee; color: #fff; }
 
+/* Match & Order Give Up Controls */
+.match-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.giveup-btn {
+  padding: 8px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.12);
+  color: #fda4af;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.giveup-btn:hover:not(:disabled) {
+  background: rgba(244, 63, 94, 0.24);
+  border-color: #f43f5e;
+  color: #fff;
+}
+
+.giveup-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 /* Confetti Canvas */
 #dseConfettiCanvas {
   position: fixed;

@@ -1127,7 +1127,7 @@
             mechanic: 'match', qType: qType, board: item, badge: '⚡ Tap-to-Match', badgeCls: 'match',
             scopeLabel: item.pairs.length + ' Pairs', lead: 'Tap one item on the left, then tap its matching partner on the right:',
             compactCard: false, promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
-            summaryPrompt: 'Match: ' + item.title, answerHTML: 'All ' + item.pairs.length + ' pairs matched',
+            summaryPrompt: 'Match: ' + item.title, answerHTML: item.pairs.map(function (p) { return p.leftHTML + ' ↔ ' + p.rightHTML; }).join('<br>'),
             fact: item.fact, bombSec: 15.0
           };
         }
@@ -1449,7 +1449,7 @@
 
         el('feedbackTitle').textContent = title;
         el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Confirmed order:' : (q.mechanic === 'match' ? 'Matched pairs:' : 'Answer:');
-        el('feedbackAnswer').innerHTML = q.mechanic === 'order' ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackAnswer').innerHTML = (q.mechanic === 'order' || q.mechanic === 'match') ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.6;">' + q.answerHTML + '</div>' : q.answerHTML;
         el('feedbackFact').textContent = q.fact || q.instantRule || '';
 
         const goalReached = state.mode === 'goal-15' && !state.retryQueue && state.correct >= Math.min(15, state.totalInSet || 15);
@@ -1486,8 +1486,8 @@
 
         const fb = el('feedbackBox'); fb.classList.remove('is-correct');
         el('feedbackTitle').textContent = q.mechanic === 'trap' ? (q.choices[0].correct ? 'Actually, that statement is TRUE!' : 'You fell for the exam trap!') : 'Not quite';
-        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Correct order:' : 'Correct answer:';
-        el('feedbackAnswer').innerHTML = q.mechanic === 'order' ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Correct order:' : (q.mechanic === 'match' ? 'Correct pairs:' : 'Correct answer:');
+        el('feedbackAnswer').innerHTML = (q.mechanic === 'order' || q.mechanic === 'match') ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.6;">' + q.answerHTML + '</div>' : q.answerHTML;
         el('feedbackFact').textContent = q.fact || '';
         const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
         el('nextBtn').textContent = setFinished ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
@@ -1567,6 +1567,21 @@
           });
           rightCol.appendChild(btn);
         });
+        const mCtrl = document.createElement('div');
+        mCtrl.className = 'match-controls';
+        const giveUpMatchBtn = document.createElement('button');
+        giveUpMatchBtn.type = 'button';
+        giveUpMatchBtn.className = 'giveup-btn';
+        giveUpMatchBtn.textContent = '🏳 Give Up & Show Answer';
+        giveUpMatchBtn.addEventListener('click', function () {
+          if (state.waitingNext || state.exploding) return;
+          unlockAudio();
+          wrap.querySelectorAll('.match-card').forEach(function (b) { b.disabled = true; b.classList.remove('selected'); });
+          giveUpMatchBtn.disabled = true;
+          finishWrong(q, 'Gave up', null);
+        });
+        mCtrl.appendChild(giveUpMatchBtn);
+        wrap.appendChild(mCtrl);
       }
 
       function renderOrderDrill(q) {
@@ -1621,7 +1636,21 @@
             }
           });
 
-          ctrlDiv.appendChild(resetBtn); ctrlDiv.appendChild(checkBtn);
+          const giveUpOrderBtn = document.createElement('button');
+          giveUpOrderBtn.type = 'button';
+          giveUpOrderBtn.className = 'giveup-btn';
+          giveUpOrderBtn.textContent = '🏳 Give Up';
+          giveUpOrderBtn.disabled = state.waitingNext;
+          giveUpOrderBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true;
+            bankDiv.querySelectorAll('.order-chip').forEach(function (c) { c.disabled = true; });
+            finishWrong(q, 'Gave up', null);
+          });
+          ctrlDiv.appendChild(giveUpOrderBtn);
+          ctrlDiv.appendChild(resetBtn);
+          ctrlDiv.appendChild(checkBtn);
           area.appendChild(slotsDiv); area.appendChild(bankDiv); area.appendChild(ctrlDiv);
         }
         drawOrder();
