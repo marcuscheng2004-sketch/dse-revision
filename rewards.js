@@ -707,6 +707,34 @@
     }
   }
 
+  function renderDisclaimer() {
+    try {
+      if (document.getElementById('dseDisclaimer')) return;
+      const host = document.querySelector('.app-shell') || document.querySelector('.shell');
+      if (!host) return;
+      const box = document.createElement('div');
+      box.id = 'dseDisclaimer';
+      box.className = 'dse-disclaimer';
+      box.innerHTML =
+        '<strong>Disclaimer:</strong> Questions are generated based on the <strong>Aristo HKDSE Chemistry</strong> textbook and reviewed by Marcus. ';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dse-disclaimer-link';
+      btn.textContent = 'Ask me for anything else ↗';
+      btn.addEventListener('click', function () {
+        const email = getTeacherEmail();
+        const subj = '[HKDSE Chem] Question / Feedback' + (cfg.appTitle ? (' — ' + cfg.appTitle) : '');
+        const body = 'Hi Marcus,\n\nI have a question / suggestion regarding the HKDSE Chemistry revision app:\n\n';
+        const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email) +
+          '&su=' + encodeURIComponent(subj) +
+          '&body=' + encodeURIComponent(body);
+        try { if (typeof window.open === 'function') window.open(url, '_blank', 'noopener'); } catch (e) {}
+      });
+      box.appendChild(btn);
+      host.appendChild(box);
+    } catch (e) {}
+  }
+
   function renderHubBar() {
     const data = loadData();
     const rank = getRankInfo(data.xp);
@@ -890,6 +918,7 @@
     init: function (options) {
       cfg = Object.assign({ appId: '', appTitle: '' }, options || {});
       renderHubBar();
+      renderDisclaimer();
       ensurePrevButton();
       bindGlobalHelperListeners();
     },
@@ -1040,7 +1069,12 @@
       getTeacherEmail: getTeacherEmail,
       getHistory: function () { return session.history.slice(); },
       openPrevModal: openPrevModal,
-      closePrevModal: closePrevModal
+      closePrevModal: closePrevModal,
+      renderDisclaimer: renderDisclaimer
     }
   };
+
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('DOMContentLoaded', renderDisclaimer);
+  }
 })();
