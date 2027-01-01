@@ -86,6 +86,26 @@
       icon: '⚖️',
       accent: '#f43f5e',
       deckIds: ['rate_graph', 'prog_cls', 'factor_cat', 'mv_concept', 'mv_calc', 'eqm_kc', 'shift_cls', 'colour_ind', 'match', 'trap', 'order']
+    },
+    {
+      id: 'carbon-compounds',
+      book: '4B · Ch 42–46',
+      title: 'Chemistry of Carbon Compounds',
+      subtitle: 'Homologous Series, Isomerism, Functional Group Reactions, Reflux & Aspirin/Polymers',
+      file: 'carbon-compounds.html',
+      icon: '⌬',
+      accent: '#10b981',
+      deckIds: ['series_props', 'iso_cls', 'iso_mc', 'reagents', 'lab_prep', 'substances', 'match', 'trap', 'order']
+    },
+    {
+      id: 'patterns-chemical-world',
+      book: '4B · Ch 47–49',
+      title: 'Patterns in the Chemical World',
+      subtitle: 'Periodic Trends (Li → Ar), Period 3 Oxides & Transition Metal Colours, States & Catalysts',
+      file: 'patterns-chemical-world.html',
+      icon: '🌈',
+      accent: '#38bdf8',
+      deckIds: ['p3_trends', 'struct_cls', 'oxide_cls', 'oxides_mc', 'tm_mc', 'match', 'trap', 'order']
     }
   ];
 
@@ -254,7 +274,438 @@
 
   // Runtime state for the currently open app
   let cfg = { appId: '', appTitle: '' };
-  let session = { shieldReady: false, shieldEarnedThisRun: false };
+  let session = {
+    shieldReady: false,
+    shieldEarnedThisRun: false,
+    mode: 'endless',
+    history: [],
+    prevIndex: -1,
+    prevModalOpen: false,
+    listenersBound: false
+  };
+
+  // Teacher email (base64-encoded so basic HTML scrapers don't harvest it)
+  function getTeacherEmail() {
+    try { return atob('bWFyY3VzdGhlZHNldHV0b3JAZ21haWwuY29t'); }
+    catch (e) { return 'marcusthedsetutor@gmail.com'; }
+  }
+
+  function toSubUnicode(str) {
+    const map = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','−':'₋' };
+    return String(str).replace(/[0-9+\-−]/g, function (c) { return map[c] || c; });
+  }
+
+  function toSupUnicode(str) {
+    const map = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻' };
+    return String(str).replace(/[0-9+\-−]/g, function (c) { return map[c] || c; });
+  }
+
+  function htmlToPlainText(html) {
+    if (!html) return '';
+    let s = String(html);
+    s = s.replace(/<svg[\s\S]*?<\/svg>/gi, ' ');
+    s = s.replace(/<sub[^>]*>([\s\S]*?)<\/sub>/gi, function (_, inner) { return toSubUnicode(inner.replace(/<[^>]+>/g, '')); });
+    s = s.replace(/<sup[^>]*>([\s\S]*?)<\/sup>/gi, function (_, inner) { return toSupUnicode(inner.replace(/<[^>]+>/g, '')); });
+    s = s.replace(/<br\s*\/?>/gi, '\n');
+    s = s.replace(/<\/(div|p|li|tr)>/gi, '\n');
+    s = s.replace(/<[^>]+>/g, '');
+    s = s.replace(/&nbsp;/g, ' ')
+         .replace(/&amp;/g, '&')
+         .replace(/&lt;/g, '<')
+         .replace(/&gt;/g, '>')
+         .replace(/&quot;/g, '"')
+         .replace(/&#39;/g, "'");
+    return s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]{2,}/g, ' ').trim();
+  }
+
+  function copyTextSafe(text, onDone) {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          if (onDone) onDone(true);
+        }).catch(function () {
+          fallbackCopy(text, onDone);
+        });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text, onDone);
+  }
+
+  function fallbackCopy(text, onDone) {
+    let ok = false;
+    try {
+      if (document.body && typeof document.createElement === 'function') {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        if (ta.style) { ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.left = '-9999px'; }
+        document.body.appendChild(ta);
+        if (typeof ta.select === 'function') ta.select();
+        if (typeof document.execCommand === 'function') ok = !!document.execCommand('copy');
+        if (ta.parentNode) ta.parentNode.removeChild(ta);
+      }
+    } catch (e) {}
+    if (onDone) onDone(ok);
+  }
+
+  function buildPlainQuestionBlock(entry) {
+    const lines = [];
+    lines.push('[HKDSE Chemistry — ' + (cfg.appTitle || 'Revision Drill') + ']');
+    const topicLine = entry.badge + (entry.scope ? (' (' + entry.scope + ')') : '');
+    if (topicLine) lines.push('Topic: ' + topicLine);
+    lines.push('Question: ' + (entry.promptText || '(See diagram in app)'));
+    if (entry.userAnswer) lines.push('My Answer: ' + entry.userAnswer + (entry.isCorrect ? ' (Correct)' : ' (Incorrect)'));
+    if (entry.answerText) lines.push('Correct Answer: ' + entry.answerText);
+    if (entry.factText) lines.push('Explanation: ' + entry.factText);
+    return lines.join('\n');
+  }
+
+  function buildGeminiPrompt(entry) {
+    return (
+      'I am studying HKDSE Chemistry (' + (cfg.appTitle || 'Self-Revision') + '). ' +
+      'Please explain this question clearly and concisely, staying strictly within the HKDSE Chemistry syllabus (avoid university-level mechanisms or out-of-syllabus terms).\n\n' +
+      buildPlainQuestionBlock(entry) +
+      '\n\nPlease explain why the correct answer is right' +
+      (entry.isCorrect ? ' and give a quick memory tip.' : ', why my answer was wrong, and give a quick memory tip.')
+    );
+  }
+
+  function buildGmailComposeUrl(entry) {
+    const email = getTeacherEmail();
+    const subject = '[HKDSE Chem Q] ' + (cfg.appTitle || 'Chemistry') + (entry.badge ? (' — ' + entry.badge) : '');
+    let body =
+      'Hi Marcus,\n\n' +
+      'I am confused about this question from the HKDSE Chemistry revision app:\n\n' +
+      buildPlainQuestionBlock(entry) +
+      '\n\nMy question:\n(Write what you are unsure about here)\n';
+    if (body.length > 1450) body = body.slice(0, 1400) + '\n...\n\nMy question:\n';
+    return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email) +
+      '&su=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+  }
+
+  function buildHelpBarElement(entry) {
+    const bar = document.createElement('div');
+    bar.className = 'dse-help-bar';
+
+    const lbl = document.createElement('span');
+    lbl.className = 'dse-help-label';
+    lbl.textContent = 'Confused?';
+    bar.appendChild(lbl);
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'dse-help-btn';
+    copyBtn.textContent = '📋 Copy Question';
+    copyBtn.addEventListener('click', function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      copyTextSafe(buildPlainQuestionBlock(entry), function () {
+        copyBtn.textContent = '✓ Copied!';
+        showToast('📋 Question copied to clipboard!', 'shield');
+        setTimeout(function () { copyBtn.textContent = '📋 Copy Question'; }, 1800);
+      });
+    });
+
+    const gemBtn = document.createElement('button');
+    gemBtn.type = 'button';
+    gemBtn.className = 'dse-help-btn btn-gemini';
+    gemBtn.textContent = '✨ Ask Gemini';
+    gemBtn.addEventListener('click', function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      copyTextSafe(buildGeminiPrompt(entry), function () {
+        showToast('✨ Prompt copied! Press Ctrl+V in Gemini', 'level');
+      });
+      try { if (typeof window.open === 'function') window.open('https://gemini.google.com/app', '_blank', 'noopener'); } catch (err) {}
+    });
+
+    const teachBtn = document.createElement('button');
+    teachBtn.type = 'button';
+    teachBtn.className = 'dse-help-btn btn-teacher';
+    teachBtn.textContent = '✉️ Ask Teacher';
+    teachBtn.addEventListener('click', function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      copyTextSafe(buildPlainQuestionBlock(entry), function () {
+        showToast('✉️ Opening Gmail (question also copied)', 'gold');
+      });
+      try { if (typeof window.open === 'function') window.open(buildGmailComposeUrl(entry), '_blank', 'noopener'); } catch (err) {}
+    });
+
+    bar.appendChild(copyBtn);
+    bar.appendChild(gemBtn);
+    bar.appendChild(teachBtn);
+    return bar;
+  }
+
+  function isHelpAllowedMode(mode) {
+    return mode !== 'bomb' && mode !== 'timed-60';
+  }
+
+  function renderFeedbackHelpBar(entry) {
+    const fb = document.getElementById('feedbackBox');
+    if (!fb) return;
+    const old = fb.querySelector ? fb.querySelector('.dse-help-bar') : null;
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (!isHelpAllowedMode(session.mode) || !entry) return;
+    fb.appendChild(buildHelpBarElement(entry));
+  }
+
+  function clearFeedbackHelpBar() {
+    const fb = document.getElementById('feedbackBox');
+    if (!fb) return;
+    const old = fb.querySelector ? fb.querySelector('.dse-help-bar') : null;
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+  }
+
+  function extractSelectedMcLabel(btn) {
+    if (!btn) return '';
+    const html = btn.innerHTML || '';
+    const withoutKey = html.replace(/<span[^>]*class="mc-key"[^>]*>[\s\S]*?<\/span>/gi, '');
+    const withoutSub = withoutKey.replace(/<span[^>]*class="mc-sub"[^>]*>[\s\S]*?<\/span>/gi, '');
+    return htmlToPlainText(withoutSub);
+  }
+
+  function captureAnsweredCard(isCorrect) {
+    try {
+      const fb = document.getElementById('feedbackBox');
+      if (!fb || (fb.classList && fb.classList.contains('hidden'))) return;
+      const badgeEl = document.getElementById('questionBadge');
+      const scopeEl = document.getElementById('questionFamily') || document.getElementById('questionSubBadge');
+      const leadEl = document.getElementById('promptLead');
+      const promptEl = document.getElementById('promptCard') || document.getElementById('promptStage');
+      const lblEl = document.getElementById('feedbackLabel');
+      const ansEl = document.getElementById('feedbackAnswer');
+      const factEl = document.getElementById('feedbackFact');
+
+      let userAns = '';
+      const mcArea = document.getElementById('mcArea');
+      if (mcArea && mcArea.querySelector) {
+        const pickedWrong = mcArea.querySelector('.mc-btn.wrong');
+        const pickedRight = mcArea.querySelector('.mc-btn.correct');
+        if (pickedWrong) userAns = extractSelectedMcLabel(pickedWrong);
+        else if (isCorrect && pickedRight) userAns = extractSelectedMcLabel(pickedRight);
+      }
+      if (!userAns) {
+        const ansIn = document.getElementById('answerInput');
+        if (ansIn && ansIn.value && String(ansIn.value).trim()) userAns = String(ansIn.value).trim();
+      }
+      if (!userAns) {
+        userAns = isCorrect ? 'Answered correctly' : 'Incorrect / Gave up';
+      }
+
+      const promptHTML = promptEl ? (promptEl.innerHTML || '') : '';
+      const answerHTML = ansEl ? (ansEl.innerHTML || '') : '';
+      const factHTML = factEl ? (factEl.innerHTML || '') : '';
+
+      const entry = {
+        num: session.history.length + 1,
+        isCorrect: !!isCorrect,
+        badge: badgeEl ? String(badgeEl.textContent || '').trim() : '',
+        scope: scopeEl ? String(scopeEl.textContent || '').trim() : '',
+        lead: leadEl ? String(leadEl.textContent || '').trim() : '',
+        promptHTML: promptHTML,
+        promptText: htmlToPlainText(promptHTML),
+        userAnswer: userAns,
+        feedbackLabel: lblEl ? String(lblEl.textContent || '').trim() : 'Correct answer:',
+        answerHTML: answerHTML,
+        answerText: htmlToPlainText(answerHTML),
+        factHTML: factHTML,
+        factText: htmlToPlainText(factHTML)
+      };
+
+      session.history.push(entry);
+      renderFeedbackHelpBar(entry);
+      updatePrevButton();
+    } catch (e) {}
+  }
+
+  function getLatestPrevIndex() {
+    if (!isHelpAllowedMode(session.mode)) return -1;
+    const fb = document.getElementById('feedbackBox');
+    const fbVisible = !!(fb && fb.classList && !fb.classList.contains('hidden'));
+    return fbVisible ? (session.history.length - 2) : (session.history.length - 1);
+  }
+
+  function ensurePrevButton() {
+    let btn = document.getElementById('dsePrevBtn');
+    if (btn) return btn;
+    const finishBtn = document.getElementById('finishNowBtn');
+    if (!finishBtn || !finishBtn.parentNode) return null;
+    btn = document.createElement('button');
+    btn.id = 'dsePrevBtn';
+    btn.type = 'button';
+    btn.className = 'dse-prev-btn';
+    btn.textContent = '← Previous';
+    btn.disabled = true;
+    btn.addEventListener('click', function () {
+      const idx = getLatestPrevIndex();
+      if (idx >= 0) openPrevModal(idx);
+    });
+    finishBtn.parentNode.insertBefore(btn, finishBtn);
+    return btn;
+  }
+
+  function updatePrevButton() {
+    const btn = ensurePrevButton();
+    if (!btn) return;
+    const allowed = isHelpAllowedMode(session.mode);
+    if (btn.classList) btn.classList.toggle('hidden', !allowed);
+    const maxIdx = getLatestPrevIndex();
+    btn.disabled = !allowed || maxIdx < 0;
+    btn.textContent = (allowed && maxIdx >= 0) ? ('← Previous (' + (maxIdx + 1) + ')') : '← Previous';
+  }
+
+  function closePrevModal() {
+    session.prevModalOpen = false;
+    const bd = document.getElementById('dsePrevBackdrop');
+    if (bd && bd.parentNode) bd.parentNode.removeChild(bd);
+  }
+
+  function openPrevModal(idx) {
+    const maxIdx = getLatestPrevIndex();
+    if (idx < 0 || idx > maxIdx || !session.history[idx]) return;
+    session.prevIndex = idx;
+    session.prevModalOpen = true;
+    const entry = session.history[idx];
+
+    closePrevModal();
+    session.prevModalOpen = true;
+
+    const bd = document.createElement('div');
+    bd.id = 'dsePrevBackdrop';
+    bd.className = 'dse-prev-backdrop';
+    bd.addEventListener('click', function (e) {
+      if (e && e.target === bd) closePrevModal();
+    });
+
+    const modal = document.createElement('div');
+    modal.className = 'dse-prev-modal';
+
+    // Header
+    const head = document.createElement('div');
+    head.className = 'dse-prev-head';
+    const headLeft = document.createElement('div');
+    headLeft.className = 'dse-prev-head-left';
+
+    const tag = document.createElement('span');
+    tag.className = 'dse-prev-tag';
+    tag.textContent = 'Review · Q' + (idx + 1) + ' of ' + (maxIdx + 1);
+    const st = document.createElement('span');
+    st.className = 'dse-prev-status ' + (entry.isCorrect ? 'is-ok' : 'is-bad');
+    st.textContent = entry.isCorrect ? '✓ Correct' : '✕ Missed';
+    headLeft.appendChild(tag);
+    headLeft.appendChild(st);
+
+    const retBtn = document.createElement('button');
+    retBtn.type = 'button';
+    retBtn.className = 'dse-prev-return';
+    retBtn.textContent = 'Return to Current →';
+    retBtn.addEventListener('click', closePrevModal);
+
+    head.appendChild(headLeft);
+    head.appendChild(retBtn);
+    modal.appendChild(head);
+
+    // Meta line
+    if (entry.badge || entry.scope) {
+      const meta = document.createElement('div');
+      meta.className = 'dse-prev-meta';
+      meta.textContent = entry.badge + (entry.scope ? (' · ' + entry.scope) : '');
+      modal.appendChild(meta);
+    }
+
+    // Prompt card (preserves SVG diagrams!)
+    const promptBox = document.createElement('div');
+    promptBox.className = 'dse-prev-prompt';
+    promptBox.innerHTML = (entry.lead ? ('<div class="dse-prev-lead">' + entry.lead.replace(/</g, '&lt;') + '</div>') : '') + entry.promptHTML;
+    modal.appendChild(promptBox);
+
+    // Answer & Explanation box (preserves explanation SVG diagrams!)
+    const ansBox = document.createElement('div');
+    ansBox.className = 'dse-prev-answer-box' + (entry.isCorrect ? '' : ' was-wrong');
+    ansBox.innerHTML =
+      '<div class="dse-prev-row"><strong>Your answer:</strong><span>' + String(entry.userAnswer || '').replace(/</g, '&lt;') + '</span></div>' +
+      '<div class="dse-prev-row"><strong>' + String(entry.feedbackLabel || 'Correct answer:').replace(/</g, '&lt;') + '</strong><span>' + entry.answerHTML + '</span></div>' +
+      (entry.factHTML ? ('<div class="dse-prev-fact">' + entry.factHTML + '</div>') : '');
+    ansBox.appendChild(buildHelpBarElement(entry));
+    modal.appendChild(ansBox);
+
+    // Bottom navigation (Older / Newer / Return)
+    const nav = document.createElement('div');
+    nav.className = 'dse-prev-nav';
+    const olderBtn = document.createElement('button');
+    olderBtn.type = 'button';
+    olderBtn.className = 'dse-prev-nav-btn';
+    olderBtn.textContent = '← Older';
+    olderBtn.disabled = idx <= 0;
+    olderBtn.addEventListener('click', function () { openPrevModal(idx - 1); });
+
+    const newerBtn = document.createElement('button');
+    newerBtn.type = 'button';
+    newerBtn.className = 'dse-prev-nav-btn';
+    newerBtn.textContent = 'Newer →';
+    newerBtn.disabled = idx >= maxIdx;
+    newerBtn.addEventListener('click', function () { openPrevModal(idx + 1); });
+
+    const retBtn2 = document.createElement('button');
+    retBtn2.type = 'button';
+    retBtn2.className = 'dse-prev-return';
+    retBtn2.textContent = 'Return to Current →';
+    retBtn2.addEventListener('click', closePrevModal);
+
+    nav.appendChild(olderBtn);
+    nav.appendChild(newerBtn);
+    nav.appendChild(retBtn2);
+    modal.appendChild(nav);
+
+    bd.appendChild(modal);
+    if (document.body) document.body.appendChild(bd);
+  }
+
+  function bindGlobalHelperListeners() {
+    if (session.listenersBound) return;
+    session.listenersBound = true;
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        closePrevModal();
+        clearFeedbackHelpBar();
+        setTimeout(updatePrevButton, 20);
+      });
+    }
+    ['quitBtn', 'quizQuitBtn', 'finishNowBtn'].forEach(function (id) {
+      const b = document.getElementById(id);
+      if (b) b.addEventListener('click', closePrevModal);
+    });
+    if (typeof document.addEventListener === 'function') {
+      document.addEventListener('keydown', function (e) {
+        if (session.prevModalOpen) {
+          if (e.key === 'Escape') {
+            if (e.preventDefault) e.preventDefault();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            closePrevModal();
+            return;
+          }
+          if (e.key === 'ArrowLeft' && session.prevIndex > 0) {
+            if (e.preventDefault) e.preventDefault();
+            openPrevModal(session.prevIndex - 1);
+            return;
+          }
+          if (e.key === 'ArrowRight' && session.prevIndex < getLatestPrevIndex()) {
+            if (e.preventDefault) e.preventDefault();
+            openPrevModal(session.prevIndex + 1);
+            return;
+          }
+          if (e.key === 'Enter' || /^[1-9]$/.test(e.key)) {
+            if (e.preventDefault) e.preventDefault();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            return;
+          }
+        } else if (e.key === 'Enter') {
+          setTimeout(updatePrevButton, 25);
+        }
+      }, true);
+    }
+  }
 
   function renderHubBar() {
     const data = loadData();
@@ -439,6 +890,8 @@
     init: function (options) {
       cfg = Object.assign({ appId: '', appTitle: '' }, options || {});
       renderHubBar();
+      ensurePrevButton();
+      bindGlobalHelperListeners();
     },
 
     decorateDecks: decorateDecks,
@@ -446,12 +899,22 @@
     onGameStart: function (info) {
       session.shieldReady = false;
       session.shieldEarnedThisRun = false;
-      updateStreakVisuals(0, info && info.mode);
+      session.mode = (info && info.mode) || 'endless';
+      session.history = [];
+      session.prevIndex = -1;
+      closePrevModal();
+      clearFeedbackHelpBar();
+      updatePrevButton();
+      updateStreakVisuals(0, session.mode);
     },
 
     onAnswer: function (info) {
       const mode = info.mode || 'endless';
+      session.mode = mode;
       spawnEmojiBurst(!!info.correct, info.streak || 0);
+      if (mode !== 'bomb') {
+        setTimeout(function () { captureAnsweredCard(!!info.correct); }, 0);
+      }
       if (info.correct) {
         if (info.streak === 10 && mode !== 'bomb' && !session.shieldEarnedThisRun) {
           session.shieldReady = true;
@@ -473,6 +936,8 @@
     },
 
     onGameEnd: function (info) {
+      closePrevModal();
+      clearFeedbackHelpBar();
       updateStreakVisuals(0, info.mode);
       const data = loadData();
       const prevRank = getRankInfo(data.xp);
@@ -564,6 +1029,18 @@
     resetAll: function () {
       saveData(defaultData());
       renderHubBar();
+    },
+
+    // Exposed helpers for testing & inspection
+    _helpers: {
+      htmlToPlainText: htmlToPlainText,
+      buildPlainQuestionBlock: buildPlainQuestionBlock,
+      buildGeminiPrompt: buildGeminiPrompt,
+      buildGmailComposeUrl: buildGmailComposeUrl,
+      getTeacherEmail: getTeacherEmail,
+      getHistory: function () { return session.history.slice(); },
+      openPrevModal: openPrevModal,
+      closePrevModal: closePrevModal
     }
   };
 })();

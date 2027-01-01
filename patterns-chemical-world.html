@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patterns in the Chemical World — HKDSE Chemistry (4B)</title>
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS (100% Offline, Single-File, 3-Part Topic XII)
+       ===================================================================== */
+    :root {
+      --bg-base: #070b14;
+      --bg-panel: #0f172a;
+      --bg-panel-alt: #162036;
+      --bg-input: #0b1220;
+      --border: #24324d;
+      --border-bright: #3b4f75;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.32);
+      --accent-btn-text: #082f49;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --indigo: #818cf8;
+      --violet: #a78bfa;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --rose-glow: rgba(244, 63, 94, 0.45);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    body[data-part="part1"] {
+      --accent: #38bdf8; --accent-2: #22d3ee; --accent-glow: rgba(56, 189, 248, 0.32); --accent-btn-text: #082f49;
+      --bg-glow-1: rgba(56, 189, 248, 0.16); --bg-glow-2: rgba(34, 211, 238, 0.13);
+    }
+    body[data-part="part2"] {
+      --accent: #f59e0b; --accent-2: #10b981; --accent-glow: rgba(245, 158, 11, 0.32); --accent-btn-text: #1c1004;
+      --bg-glow-1: rgba(245, 158, 11, 0.16); --bg-glow-2: rgba(16, 185, 129, 0.13);
+    }
+    body[data-part="part3"] {
+      --accent: #a78bfa; --accent-2: #f43f5e; --accent-glow: rgba(167, 139, 250, 0.32); --accent-btn-text: #1e1b4b;
+      --bg-glow-1: rgba(167, 139, 250, 0.15); --bg-glow-2: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1, rgba(56, 189, 248, 0.16)), transparent 40%),
+        radial-gradient(circle at 85% 85%, var(--bg-glow-2, rgba(34, 211, 238, 0.13)), transparent 40%),
+        var(--bg-base);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.bomb-danger-border {
+      box-shadow: inset 0 0 0 6px var(--rose), inset 0 0 42px rgba(244, 63, 94, 0.55);
+      animation: borderPulse 0.45s ease-in-out infinite;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: inset 0 0 0 5px rgba(244, 63, 94, 0.85), inset 0 0 30px rgba(244, 63, 94, 0.4); }
+      50% { box-shadow: inset 0 0 0 8px rgba(244, 63, 94, 1), inset 0 0 60px rgba(244, 63, 94, 0.75); }
+    }
+
+    .app-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+    sup { font-size: 0.66em; vertical-align: super; line-height: 0; }
+    sub { font-size: 0.66em; vertical-align: sub; line-height: 0; }
+
+    .swatch {
+      display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5); vertical-align: -1px; margin-right: 6px; flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       HEADER & 3-PART SYLLABUS TABS
+       ===================================================================== */
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 900; font-size: 1.25rem;
+      color: var(--accent-btn-text);
+      box-shadow: 0 0 20px var(--accent-glow);
+      flex-shrink: 0; transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .brand-title { font-size: 1.22rem; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .best-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: var(--radius-sm); background: var(--bg-panel); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .best-pill .star { color: var(--amber); }
+    .best-pill .val { font-family: var(--font-mono); color: var(--cyan); }
+
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: var(--bg-panel); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .icon-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .suite-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 600px) { .suite-nav { grid-template-columns: 1fr; } }
+
+    .suite-tab {
+      display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+      padding: 10px 12px; border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); color: var(--text-muted);
+      cursor: pointer; font-family: inherit; transition: all 0.15s;
+    }
+    .suite-tab:hover { border-color: var(--border-bright); color: var(--text); background: var(--bg-panel-alt); }
+    .suite-tab.active[data-part="part1"] { background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(34, 211, 238, 0.16)); border-color: var(--sky); color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.22); }
+    .suite-tab.active[data-part="part2"] { background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(16, 185, 129, 0.16)); border-color: var(--amber); color: #fff; box-shadow: 0 0 18px rgba(245, 158, 11, 0.22); }
+    .suite-tab.active[data-part="part3"] { background: linear-gradient(135deg, rgba(167, 139, 250, 0.24), rgba(244, 63, 94, 0.18)); border-color: var(--violet); color: #fff; box-shadow: 0 0 18px rgba(167, 139, 250, 0.22); }
+
+    .suite-tab .tab-ch { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+    .suite-tab.active[data-part="part1"] .tab-ch { color: #bae6fd; }
+    .suite-tab.active[data-part="part2"] .tab-ch { color: #fde68a; }
+    .suite-tab.active[data-part="part3"] .tab-ch { color: #ddd6fe; }
+    .suite-tab .tab-title { font-size: 0.86rem; font-weight: 800; margin-top: 1px; }
+
+    /* =====================================================================
+       PANELS & SETUP VIEW
+       ===================================================================== */
+    .panel {
+      background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .section-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+    .mini-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .mini-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-panel-alt); color: var(--text-muted);
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .mini-btn:hover { color: var(--text); border-color: var(--cyan); }
+
+    .qtype-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .qtype-grid { grid-template-columns: 1fr; } }
+
+    .cat-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      border-radius: var(--radius-md); background: var(--bg-input); border: 1px solid var(--border);
+      cursor: pointer; transition: border-color 0.15s, background 0.15s; user-select: none;
+    }
+    .cat-item.span-2 { grid-column: span 2; }
+    @media (max-width: 640px) { .cat-item.span-2 { grid-column: span 1; } }
+    .cat-item:hover { border-color: var(--border-bright); }
+
+    .cat-item.trend-cat.active { background: rgba(56, 189, 248, 0.14); border-color: var(--sky); }
+    .cat-item.cls-cat.active   { background: rgba(167, 139, 250, 0.15); border-color: var(--violet); }
+    .cat-item.oxide-cat.active { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+    .cat-item.tm-cat.active    { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.match-cat.active { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.trap-cat.active  { background: rgba(244, 63, 94, 0.14); border-color: var(--rose); }
+    .cat-item.order-cat.active { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+
+    .cat-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .cat-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ch-chip { font-family: var(--font-mono); font-size: 0.63rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(148, 163, 184, 0.15); color: var(--cyan); letter-spacing: 0.03em; }
+    .mech-chip { font-size: 0.61rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(245, 158, 11, 0.22); color: #fde68a; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cat-name { font-size: 0.87rem; font-weight: 800; color: var(--text); }
+    .cat-star { color: #facc15; font-size: 0.96rem; line-height: 1; text-shadow: 0 0 8px rgba(250, 204, 21, 0.55); flex-shrink: 0; }
+    .cat-ex { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+    .error-msg { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--rose); }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+
+    /* Mode Grid */
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mode-btn { padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-input); color: var(--text); text-align: left; cursor: pointer; transition: all 0.15s; }
+    .mode-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mode-btn.span-2 { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; }
+    .mode-btn.active { background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.18)); border-color: var(--cyan); box-shadow: 0 0 18px rgba(34, 211, 238, 0.18); }
+    .mode-btn.bomb-mode.active { background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(245, 158, 11, 0.25)); border-color: var(--rose); box-shadow: 0 0 22px var(--rose-glow); }
+    .mode-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .mode-desc { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .badge-hot { font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(244, 63, 94, 0.25); color: #fda4af; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .start-btn {
+      margin-top: 22px; width: 100%; padding: 15px 20px; border-radius: var(--radius-md); border: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: var(--accent-btn-text);
+      font-size: 1rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+      cursor: pointer; box-shadow: 0 10px 28px var(--accent-glow); transition: transform 0.12s, filter 0.15s;
+    }
+    .start-btn:hover { filter: brightness(1.08); }
+    .start-btn:active { transform: scale(0.99); }
+
+    /* =====================================================================
+       GAME VIEW
+       ===================================================================== */
+    .hud-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .hud-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 8px; text-align: center; }
+    .hud-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .hud-val { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
+    .hud-val.score { color: var(--cyan); }
+    .hud-val.streak { color: var(--amber); }
+    .hud-val.acc { color: var(--emerald); }
+    .hud-val.danger { color: var(--rose); }
+
+    .question-card { position: relative; overflow: hidden; padding: 24px 22px; }
+
+    .bomb-hud { background: #0a0f1d; border: 1px solid #334155; border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .bomb-hud.urgent { border-color: var(--rose); box-shadow: 0 0 24px var(--rose-glow); }
+    .bomb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .bomb-left { display: flex; align-items: center; gap: 10px; }
+    .bomb-svg { width: 38px; height: 38px; flex-shrink: 0; }
+    .bomb-hud.urgent .bomb-svg { animation: bombShake 0.28s ease-in-out infinite; }
+    @keyframes bombShake { 0%, 100% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.08) rotate(-8deg); } 75% { transform: scale(1.08) rotate(8deg); } }
+    .bomb-status { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+    .bomb-hud.urgent .bomb-status { color: var(--rose); }
+    .bomb-timer { font-family: var(--font-mono); font-size: 2rem; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; line-height: 1; }
+    .bomb-hud.urgent .bomb-timer { color: var(--rose); }
+    .fuse-track { width: 100%; height: 12px; border-radius: 999px; background: #1e293b; overflow: hidden; padding: 2px; }
+    .fuse-bar { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981); transition: width 0.05s linear; }
+
+    .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .q-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .q-action-pill { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 11px; border-radius: 8px; }
+    .q-action-pill.trend { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .q-action-pill.cls   { background: rgba(167, 139, 250, 0.22);color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.55); }
+    .q-action-pill.oxide { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+    .q-action-pill.tm    { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.match { background: rgba(34, 211, 238, 0.22); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.trap  { background: rgba(244, 63, 94, 0.22);  color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.55); }
+    .q-action-pill.order { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+
+    .q-cat-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 8px; background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid var(--border); }
+    .combo-pill { font-size: 0.72rem; font-weight: 800; padding: 5px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    .rule-toast {
+      margin-bottom: 14px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+      animation: pop 0.18s ease-out;
+    }
+
+    .prompt-stage { min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .prompt-lead { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+    .prompt-card {
+      position: relative; width: 100%; max-width: 680px; padding: 18px 24px; border-radius: 18px;
+      background: linear-gradient(155deg, #131f38, #0a1122); border: 2px solid var(--border-bright);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      text-align: center; user-select: none;
+    }
+    .prompt-card.compact { width: auto; min-width: 240px; }
+
+    .tile-sym { font-family: var(--font-mono); font-size: clamp(1.4rem, 4.4vw, 2rem); font-weight: 900; line-height: 1.25; color: #fff; }
+    .tile-name { font-size: 0.92rem; font-weight: 700; color: #cbd5e1; margin-top: 6px; }
+    .tile-question { font-size: clamp(0.98rem, 2.7vw, 1.15rem); font-weight: 800; color: #fff; line-height: 1.46; }
+    .tile-quote { font-size: clamp(1.02rem, 2.8vw, 1.18rem); font-weight: 800; color: #fde68a; line-height: 1.45; font-style: italic; }
+
+    .mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mc-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 540px) { .mc-grid, .mc-grid.cols-3 { grid-template-columns: 1fr; } }
+
+    .mc-btn {
+      position: relative; padding: 15px 14px 15px 28px; border-radius: var(--radius-md);
+      background: var(--bg-input); border: 2px solid var(--border); color: #fff;
+      font-family: var(--font-sans); font-size: 0.92rem; font-weight: 800;
+      cursor: pointer; transition: all 0.12s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+    }
+    .mc-btn:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mc-btn:active:not(:disabled) { transform: scale(0.98); }
+    .mc-btn.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); }
+    .mc-btn.wrong { background: rgba(244, 63, 94, 0.22); border-color: var(--rose); }
+    .mc-key { position: absolute; top: 7px; left: 10px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .mc-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+    .mc-btn.trap-btn-true:hover:not(:disabled) { border-color: var(--emerald); }
+    .mc-btn.trap-btn-false:hover:not(:disabled) { border-color: var(--rose); }
+
+    /* Tap-to-Match */
+    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .match-board { gap: 8px; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-col-head { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); text-align: center; margin-bottom: 2px; }
+    .match-card {
+      padding: 12px 12px; border-radius: var(--radius-md); background: var(--bg-input); border: 2px solid var(--border);
+      color: #fff; font-size: 0.85rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; transition: all 0.14s;
+    }
+    .match-text { display: inline-block; line-height: 1.4; }
+    .match-card:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .match-card.selected { border-color: var(--amber); background: rgba(245, 158, 11, 0.2); box-shadow: 0 0 16px rgba(245, 158, 11, 0.25); }
+    .match-card.matched { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; opacity: 0.65; cursor: default; }
+    .match-card.wrong-flash { border-color: var(--rose); background: rgba(244, 63, 94, 0.26); animation: shake 0.32s ease-in-out; }
+
+    /* Order-the-Steps */
+    .order-area { display: flex; flex-direction: column; gap: 12px; }
+    .order-slots { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius-md); background: rgba(7, 11, 20, 0.65); border: 1px dashed var(--border-bright); }
+    .order-slot { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border); min-height: 44px; font-size: 0.86rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.12s; }
+    .order-slot.filled { color: #fff; border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+    .order-slot.filled:hover { border-color: var(--rose); }
+    .order-slot.slot-ok { border-color: var(--emerald); background: rgba(16, 185, 129, 0.2); color: #a7f3d0; }
+    .order-slot.slot-bad { border-color: var(--rose); background: rgba(244, 63, 94, 0.2); color: #fecdd3; }
+    .slot-num { width: 24px; height: 24px; border-radius: 7px; background: var(--bg-panel-alt); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 900; color: var(--cyan); flex-shrink: 0; }
+    .order-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 580px) { .order-bank { grid-template-columns: 1fr; } }
+    .order-chip { padding: 11px 12px; border-radius: 11px; background: var(--bg-input); border: 2px solid var(--border); color: #fff; font-size: 0.84rem; font-weight: 800; text-align: left; cursor: pointer; transition: all 0.12s; }
+    .order-chip:hover:not(:disabled) { border-color: var(--amber); background: var(--bg-panel-alt); }
+    .order-chip:disabled { opacity: 0.28; cursor: default; }
+    .order-controls { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+    .order-controls .giveup-btn { margin-right: auto; }
+    .order-check-btn { padding: 10px 20px; border-radius: var(--radius-sm); border: 0; background: var(--accent); color: var(--accent-btn-text); font-size: 0.88rem; font-weight: 900; cursor: pointer; }
+    .order-check-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Give Up Button (inlined so it always styles cleanly both offline and online) */
+    .match-controls { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(148, 163, 184, 0.22); }
+    .giveup-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 10px;
+      border: 1.5px solid rgba(244, 63, 94, 0.5);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(159, 18, 57, 0.24));
+      color: #fecdd3; font-family: inherit; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.02em;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .giveup-btn:hover:not(:disabled) { background: linear-gradient(135deg, rgba(244, 63, 94, 0.32), rgba(225, 29, 72, 0.34)); border-color: #fb7185; color: #fff; transform: translateY(-1px); }
+    .giveup-btn:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+    .giveup-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+    .match-reveal-num {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px;
+      margin-right: 7px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 900; color: #090d16; flex-shrink: 0;
+    }
+    .match-card.revealed { opacity: 1 !important; cursor: default; color: #fff; }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+      background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .feedback-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #fda4af; }
+    .feedback-ans { font-family: var(--font-mono); font-size: 0.96rem; font-weight: 800; color: #fff; margin-left: 6px; }
+    .feedback-fact { margin-top: 5px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.5; }
+    .next-btn { padding: 10px 18px; border-radius: var(--radius-sm); border: 0; background: var(--rose); color: #fff; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+    .feedback-box.is-correct { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.48); }
+    .feedback-box.is-correct .feedback-title { color: #6ee7b7; }
+    .feedback-box.is-correct .next-btn { background: var(--emerald); color: #052e16; }
+
+    .game-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 0 4px; }
+    .text-btn { background: none; border: 0; color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .text-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .text-btn.accent { color: var(--cyan); }
+
+    .flash-green { animation: flashGreen 0.4s ease-out; }
+    .flash-red { animation: flashRed 0.45s ease-out; }
+    .shake { animation: shake 0.35s ease-in-out; }
+    .pop { animation: pop 0.2s ease-out; }
+    @keyframes flashGreen { 0% { background: rgba(16, 185, 129, 0.24); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes flashRed { 0% { background: rgba(244, 63, 94, 0.28); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    @keyframes pop { 0% { transform: scale(0.95); opacity: 0.6; } 100% { transform: scale(1); opacity: 1; } }
+
+    /* Summary & Boom */
+    .sum-header { text-align: center; margin-bottom: 20px; }
+    .tag-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .tag-record { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag-boom { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .sum-title { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
+    .sum-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+    .sum-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 520px) { .sum-stats { grid-template-columns: repeat(2, 1fr); } }
+
+    .missed-wrap { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: auto; max-height: 260px; margin-top: 10px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    thead th { position: sticky; top: 0; background: var(--bg-panel-alt); color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 700; }
+    .td-wrong { color: #fda4af; }
+    .td-right { color: #6ee7b7; }
+    .flawless-box { padding: 14px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-weight: 700; text-align: center; margin: 10px 0 20px; }
+
+    .sum-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary, .btn-amber, .btn-secondary { flex: 1; min-width: 140px; padding: 13px 16px; border-radius: var(--radius-md); border: 0; font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: filter 0.15s, transform 0.1s; }
+    .btn-primary { background: var(--accent); color: var(--accent-btn-text); }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-secondary { background: var(--bg-panel-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-primary:hover, .btn-amber:hover, .btn-secondary:hover { filter: brightness(1.08); }
+
+    .boom-overlay {
+      position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.92), rgba(244, 63, 94, 0.92) 55%, rgba(127, 29, 29, 0.96));
+      animation: boomBg 1.15s ease-out forwards; pointer-events: none;
+    }
+    @keyframes boomBg { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+    .boom-content { text-align: center; color: #fff; text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); animation: boomZoom 0.9s ease-out forwards; }
+    @keyframes boomZoom { 0% { transform: scale(0.5); } 20% { transform: scale(1.15) rotate(-3deg); } 40% { transform: scale(0.98) rotate(2deg); } 100% { transform: scale(1.12); } }
+    .boom-title { font-size: clamp(4rem, 14vw, 7rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .boom-reason { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px; color: #fef3c7; }
+
+    .footer-note { margin-top: auto; padding-top: 20px; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
+  </style>
+  <link rel="stylesheet" href="rewards.css?v=3" />
+</head>
+<body data-part="part1">
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div id="brandLogo" class="brand-logo">⚛</div>
+        <div>
+          <div class="brand-title">Patterns in the Chemical World (4B)</div>
+          <div id="brandSub" class="brand-sub">Part 1 · Ch 47: Periodic Trends from Li to Ar</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="best-pill" title="Best score for active part & mode">
+          <span class="star">★</span>
+          <span>Best:</span>
+          <span id="highScoreValue" class="val">0</span>
+        </div>
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- IN-PAGE 3-PART TABS -->
+    <nav class="suite-nav" id="partTabs" aria-label="Topic XII Sections">
+      <button type="button" class="suite-tab active" data-part="part1">
+        <span class="tab-ch">Part 1 · Ch 47</span>
+        <span class="tab-title">Periodicity (Li → Ar)</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part2">
+        <span class="tab-ch">Part 2 · Ch 48–49</span>
+        <span class="tab-title">Oxides &amp; Transition Metals</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part3">
+        <span class="tab-ch">Part 3 · Interactive</span>
+        <span class="tab-title">Match, Traps &amp; Rankings</span>
+      </button>
+    </nav>
+
+    <!-- SETUP VIEW -->
+    <section id="setupView" class="panel">
+      <div class="section-head">
+        <span class="section-label">1. Revision Decks &amp; Drills</span>
+        <div id="presetActions" class="mini-actions"></div>
+      </div>
+
+      <div id="typeGrid" class="qtype-grid"></div>
+      <div id="setupWarning" class="error-msg hidden">Please select at least one deck to start.</div>
+
+      <hr class="divider" />
+
+      <div class="section-head">
+        <span class="section-label">2. Game Mode</span>
+      </div>
+      <div class="mode-grid" id="modeSelector">
+        <button type="button" data-mode="bomb" class="mode-btn bomb-mode span-2">
+          <div>
+            <div class="mode-title">💣 Bomb Defusal <span class="badge-hot">9–15s / Q</span></div>
+            <div class="mode-desc">Wrong answer or timeout = BOOM! (Extra time for Match &amp; Rankings)</div>
+          </div>
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+            <circle cx="22" cy="28" r="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"></circle>
+            <rect x="19" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+            <path d="M22 10C22 6 28 5 32 8" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="34" cy="9" r="3" fill="#fde047"></circle>
+          </svg>
+        </button>
+        <button type="button" data-mode="timed-60" class="mode-btn">
+          <div class="mode-title">⚡ Sprint 60s</div>
+          <div class="mode-desc">60-second speed round / matcher</div>
+        </button>
+        <button type="button" data-mode="goal-15" class="mode-btn">
+          <div class="mode-title">Target 15</div>
+          <div class="mode-desc">First to 15 right</div>
+        </button>
+        <button type="button" data-mode="endless" class="mode-btn span-2 active">
+          <div>
+            <div class="mode-title">Full Set Practice</div>
+            <div class="mode-desc">No timer — ends when all selected cards are completed</div>
+          </div>
+          <span style="font-size:1.3rem; font-weight:800; color:#22d3ee;">∞</span>
+        </button>
+      </div>
+
+      <button id="startBtn" class="start-btn" type="button">Start Drill →</button>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="gameView" class="hidden">
+      <div class="hud-grid">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="hudScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div class="hud-label">Streak</div><div id="hudStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div id="hudProgressLabel" class="hud-label">Set</div><div id="hudProgress" class="hud-val">1/1</div></div>
+        <div class="hud-card"><div class="hud-label">Acc.</div><div id="hudAccuracy" class="hud-val acc">100%</div></div>
+      </div>
+
+      <div id="questionCard" class="panel question-card">
+        <div id="bombHud" class="bomb-hud hidden">
+          <div class="bomb-top">
+            <div class="bomb-left">
+              <svg class="bomb-svg" viewBox="0 0 48 48" fill="none">
+                <circle cx="21" cy="28" r="14" fill="#1e293b" stroke="#f8fafc" stroke-width="2"></circle>
+                <ellipse cx="16" cy="23" rx="4" ry="2.2" transform="rotate(-30 16 23)" fill="rgba(255,255,255,0.28)"></ellipse>
+                <rect x="18" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+                <path d="M21 10C21 6 27 5 32 8" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="34" cy="9" r="4" fill="#f43f5e"></circle>
+                <circle cx="34" cy="9" r="2" fill="#fde047"></circle>
+              </svg>
+              <div>
+                <div class="bomb-status">Defuse Before BOOM!</div>
+                <div id="bombSubLabel" style="font-size:0.72rem; color:#94a3b8;">9.0s per question</div>
+              </div>
+            </div>
+            <div id="bombTimerText" class="bomb-timer">9.0s</div>
+          </div>
+          <div class="fuse-track"><div id="bombFuseBar" class="fuse-bar"></div></div>
+        </div>
+
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span id="questionBadge" class="q-action-pill trend">Topic</span>
+            <span id="questionFamily" class="q-cat-pill">Scope</span>
+          </div>
+          <span id="comboBadge" class="combo-pill hidden">🔥 x2 Combo</span>
+        </div>
+
+        <div id="ruleToast" class="rule-toast hidden"></div>
+
+        <div class="prompt-stage">
+          <div id="promptLead" class="prompt-lead">Question</div>
+          <div id="promptCard" class="prompt-card"></div>
+        </div>
+
+        <div id="mcArea" class="mc-grid"></div>
+        <div id="matchArea" class="hidden"></div>
+        <div id="orderArea" class="order-area hidden"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div style="flex:1; min-width:220px;">
+            <div id="feedbackTitle" class="feedback-title">Not quite</div>
+            <div><span id="feedbackLabel">Correct answer:</span><span id="feedbackAnswer" class="feedback-ans"></span></div>
+            <div id="feedbackFact" class="feedback-fact"></div>
+          </div>
+          <button id="nextBtn" class="next-btn" type="button">Next (Enter) →</button>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <button id="quitBtn" class="text-btn" type="button">← Back to Menu</button>
+        <button id="finishNowBtn" class="text-btn accent" type="button">Finish &amp; Summary</button>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="panel hidden">
+      <div class="sum-header">
+        <div id="newRecordTag" class="tag-pill tag-record hidden">★ New High Score</div>
+        <div id="boomTag" class="tag-pill tag-boom hidden">💥 <span id="boomTagText">Detonated</span></div>
+        <h2 id="summaryTitle" class="sum-title">Round Complete</h2>
+        <p id="summarySubtitle" class="sum-sub">Great Topic XII revision!</p>
+      </div>
+
+      <div class="sum-stats">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="sumScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div id="sumStat2Label" class="hud-label">Accuracy</div><div id="sumAccuracy" class="hud-val acc">0%</div></div>
+        <div class="hud-card"><div class="hud-label">Best Streak</div><div id="sumStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div class="hud-label">Answered</div><div id="sumTotal" class="hud-val">0</div></div>
+      </div>
+
+      <div class="section-label">Review Missed Questions (<span id="missedCount">0</span>)</div>
+      <div id="missedEmpty" class="flawless-box hidden">Flawless run! Zero mistakes.</div>
+      <div id="missedList" class="missed-wrap">
+        <table>
+          <thead><tr><th>Topic</th><th>Prompt</th><th>Your Answer</th><th>Correct</th></tr></thead>
+          <tbody id="missedTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="sum-actions">
+        <button id="retryMissedBtn" class="btn-amber hidden" type="button">Retry Missed</button>
+        <button id="playAgainBtn" class="btn-primary" type="button">Play Again</button>
+        <button id="backSetupBtn" class="btn-secondary" type="button">Change Decks</button>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      HKDSE Chemistry Topic XII · Book 4B (Ch 47–49) · 100% Offline Self-Revision Drill · Keyboard: 1–4 to answer, Enter for next
+    </footer>
+  </div>
+
+  <!-- BOOM OVERLAY -->
+  <div id="boomOverlay" class="boom-overlay hidden">
+    <div class="boom-content">
+      <div class="boom-title">BOOM!</div>
+      <div id="boomReason" class="boom-reason">Wrong Answer</div>
+    </div>
+  </div>
+
+  <script src="rewards.js?v=3"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      function sw(color) { return '<span class="swatch" style="background:' + color + ';"></span>'; }
+
+      /* ===================================================================
+         DIAGRAM (Period 3 Melting Point Trend — Ch 47)
+         =================================================================== */
+      const SVG_P3_MP =
+        '<svg viewBox="0 0 380 185" style="width:100%;max-width:360px;height:auto;display:block;margin:8px auto 0;background:#070d1a;border:1px solid #24324d;border-radius:12px;">' +
+          // Axes
+          '<line x1="42" y1="150" x2="358" y2="150" stroke="#64748b" stroke-width="1.8"/>' +
+          '<line x1="42" y1="18" x2="42" y2="150" stroke="#64748b" stroke-width="1.8"/>' +
+          '<text x="16" y="88" fill="#94a3b8" font-size="10" font-weight="800" transform="rotate(-90 16 88)" text-anchor="middle">Melting point</text>' +
+          // Region bands
+          '<rect x="46" y="20" width="110" height="128" fill="rgba(56,189,248,0.06)"/>' +
+          '<rect x="160" y="20" width="44" height="128" fill="rgba(245,158,11,0.08)"/>' +
+          '<rect x="208" y="20" width="146" height="128" fill="rgba(167,139,250,0.06)"/>' +
+          // Polyline: Na(132), Mg(96), Al(94), Si(32), P(136), S(128), Cl(143), Ar(147)
+          '<polyline points="62,132 102,96 142,93 182,30 222,137 262,127 302,143 342,147" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round"/>' +
+          // Points
+          '<circle cx="62" cy="132" r="4" fill="#38bdf8"/>' +
+          '<circle cx="102" cy="96" r="4" fill="#38bdf8"/>' +
+          '<circle cx="142" cy="93" r="4" fill="#38bdf8"/>' +
+          '<circle cx="182" cy="30" r="5" fill="#f59e0b"/>' +
+          '<circle cx="222" cy="137" r="4" fill="#a78bfa"/>' +
+          '<circle cx="262" cy="127" r="5" fill="#facc15"/>' +
+          '<circle cx="302" cy="143" r="4" fill="#a78bfa"/>' +
+          '<circle cx="342" cy="147" r="4" fill="#94a3b8"/>' +
+          // Peak and bump callouts
+          '<text x="182" y="22" fill="#fde68a" font-size="10" font-weight="900" text-anchor="middle">Peak (Si)</text>' +
+          '<text x="262" y="118" fill="#facc15" font-size="9.5" font-weight="900" text-anchor="middle">S₈ bump</text>' +
+          // X labels
+          '<text x="62" y="166" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="middle">Na</text>' +
+          '<text x="102" y="166" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="middle">Mg</text>' +
+          '<text x="142" y="166" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="middle">Al</text>' +
+          '<text x="182" y="166" fill="#fbbf24" font-size="10" font-weight="900" text-anchor="middle">Si</text>' +
+          '<text x="222" y="166" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="middle">P</text>' +
+          '<text x="262" y="166" fill="#facc15" font-size="10" font-weight="900" text-anchor="middle">S</text>' +
+          '<text x="302" y="166" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="middle">Cl</text>' +
+          '<text x="342" y="166" fill="#94a3b8" font-size="10" font-weight="800" text-anchor="middle">Ar</text>' +
+        '</svg>';
+
+      /* ===================================================================
+         PART 1 · CH 47: PERIODICITY (LI TO AR)
+         =================================================================== */
+      const P3_TRENDS_ITEMS = [
+        {
+          promptHTML: '<div class="tile-question">Why does the melting point of Period 3 elements peak sharply at <strong>silicon (Si)</strong>?</div>' + SVG_P3_MP,
+          summary: 'Why Period 3 m.p. peaks at Si',
+          choices: [
+            { label: 'Si has a giant covalent structure requiring a large amount of energy to break strong covalent bonds', correct: true },
+            { label: 'Si has the strongest metallic bonds with 4 delocalized electrons per atom' },
+            { label: 'Si consists of giant ionic lattices of Si⁴⁺ and Si⁴⁻ ions', html: 'Si consists of giant ionic lattices of Si<sup>4+</sup> and Si<sup>4−</sup> ions' },
+            { label: 'Si forms the largest simple molecules with the strongest van der Waals\' forces' }
+          ],
+          answerHTML: 'Giant covalent structure — strong covalent bonds throughout the network',
+          fact: 'Across both Period 2 and Period 3, melting point rises to a maximum at Group IV (C in Period 2, Si in Period 3) because of their giant covalent structures.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Among the Period 3 non-metals (P, S, Cl, Ar), why does <strong>sulphur</strong> have a HIGHER melting point than <strong>phosphorus</strong>?</div>' + SVG_P3_MP,
+          summary: 'Why S₈ has higher m.p. than P₄',
+          choices: [
+            { label: 'S₈ has a larger molecular size than P₄, so van der Waals\' forces between S₈ molecules are stronger', html: 'S<sub>8</sub> has a larger molecular size than P<sub>4</sub> → stronger van der Waals\' forces', correct: true },
+            { label: 'Sulphur has a giant covalent structure whereas phosphorus is simple molecular' },
+            { label: 'S–S covalent bonds are much stronger than P–P covalent bonds' },
+            { label: 'Sulphur molecules can form intermolecular hydrogen bonds' }
+          ],
+          answerHTML: 'S<sub>8</sub> has larger molecular size than P<sub>4</sub> → stronger van der Waals\' forces',
+          fact: 'Classic HKDSE exam favourite! Molecular size order: S₈ > P₄ > Cl₂ > Ar (monatomic). Larger molecular size → stronger intermolecular van der Waals\' forces → higher melting point!'
+        },
+        {
+          promptHTML: '<div class="tile-question">Why does the melting point increase from <strong>Na → Mg → Al</strong> across Period 3?</div>' + SVG_P3_MP,
+          summary: 'Why m.p. increases Na → Mg → Al',
+          choices: [
+            { label: 'More outermost shell electrons are delocalized per atom, with higher cation charge & smaller atomic size → stronger metallic bond', correct: true },
+            { label: 'Their structures change from simple molecular to giant covalent' },
+            { label: 'The van der Waals\' forces between metal atoms become stronger' },
+            { label: 'Aluminium forms covalent bonds while sodium forms ionic bonds' }
+          ],
+          answerHTML: 'More delocalized electrons (+1 → +2 → +3) &amp; smaller atomic radius → stronger metallic bond',
+          fact: 'Na (+1, 1e⁻), Mg (+2, 2e⁻), Al (+3, 3e⁻): stronger electrostatic attraction between the sea of delocalized electrons and higher-charged metal cations!'
+        },
+        {
+          promptHTML: '<div class="tile-question">How does the <strong>electrical conductivity</strong> of Period 3 metals change from Na → Mg → Al?</div>',
+          summary: 'Electrical conductivity Na → Mg → Al',
+          choices: [
+            { label: 'Increases (Al > Mg > Na) because more delocalized electrons are available per atom', correct: true },
+            { label: 'Decreases (Na > Mg > Al) because Na is the most reactive metal' },
+            { label: 'Stays identical because all three have giant metallic structures' },
+            { label: 'Drops to zero at aluminium because Al is a semi-metal' }
+          ],
+          answerHTML: 'Increases: Al > Mg > Na (more delocalized electrons per atom)',
+          fact: 'Al contributes 3 outermost electrons per atom to the delocalized electron sea, Mg contributes 2, and Na contributes 1 — so Al is the best electrical conductor in Period 3.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which sequence correctly describes the <strong>structure change</strong> across Period 3 from Na to Ar?</div>',
+          summary: 'Structure progression across Period 3',
+          choices: [
+            { label: 'Giant metallic (Na, Mg, Al) → Giant covalent (Si) → Simple molecular (P, S, Cl, Ar)', correct: true },
+            { label: 'Giant ionic → Giant metallic → Simple molecular' },
+            { label: 'Giant metallic (Na, Mg) → Giant covalent (Al, Si) → Simple molecular (P, S, Cl, Ar)' },
+            { label: 'Simple molecular → Giant covalent → Giant metallic' }
+          ],
+          answerHTML: 'Giant metallic → Giant covalent → Simple molecular',
+          fact: 'Across Period 2 it is the same pattern: Giant metallic (Li, Be) → Giant covalent (B, C) → Simple molecular (N₂, O₂, F₂, Ne).'
+        },
+        {
+          promptHTML: '<div class="tile-question">How does <strong>silicon (Si)</strong> behave in terms of electrical conductivity at room temperature?</div>',
+          summary: 'Electrical conductivity of Si',
+          choices: [
+            { label: 'It is a semi-conductor (poor conductor at room temperature; conductivity increases when heated)', correct: true },
+            { label: 'It is a better electrical conductor than aluminium' },
+            { label: 'It conducts electricity ONLY when molten or dissolved in water' },
+            { label: 'It is a complete insulator under all temperatures' }
+          ],
+          answerHTML: 'Semi-conductor (conductivity increases with temperature)',
+          fact: 'In silicon\'s giant covalent lattice, outermost electrons are held in covalent bonds, but a few electrons gain enough energy to become mobile — especially when warmed.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which Period 2 non-metal allotrope is an EXCEPTION that conducts electricity well despite having a giant covalent structure?</div>',
+          summary: 'Conducting giant covalent allotrope in Period 2',
+          choices: [
+            { label: 'Graphite (an allotrope of carbon)', correct: true },
+            { label: 'Diamond (an allotrope of carbon)' },
+            { label: 'Boron' },
+            { label: 'Solid nitrogen (N₂)', html: 'Solid nitrogen (N<sub>2</sub>)' }
+          ],
+          answerHTML: 'Graphite (carbon)',
+          fact: 'In graphite, each C atom forms only 3 covalent bonds in flat hexagonal layers, leaving 1 delocalized electron per C atom free to move along the layers!'
+        },
+        {
+          promptHTML: '<div class="tile-question">Why do Group 0 elements (Ne in Period 2, Ar in Period 3) have the LOWEST melting points in their respective periods?</div>',
+          summary: 'Why Ne and Ar have lowest m.p.',
+          choices: [
+            { label: 'They exist as tiny monatomic molecules held together by very weak van der Waals\' forces', correct: true },
+            { label: 'They form unstable covalent bonds that break easily' },
+            { label: 'They have the largest atomic radii in their periods' },
+            { label: 'They have zero electrons in their outermost shells' }
+          ],
+          answerHTML: 'Small monatomic molecules with very weak van der Waals\' forces',
+          fact: 'Ne and Ar exist as single atoms (monatomic) with small molecular size and the weakest intermolecular attractions in their period.'
+        },
+        {
+          promptHTML: '<div class="tile-question">How does <strong>metallic character</strong> change across a period (from left to right, e.g. Li → Ne or Na → Ar)?</div>',
+          summary: 'Metallic character across a period',
+          choices: [
+            { label: 'Decreases from metals → metalloids (semi-metals) → non-metals', correct: true },
+            { label: 'Increases steadily from Group I to Group 0' },
+            { label: 'Peaks at Group IV and drops on both sides' },
+            { label: 'Remains unchanged across a period' }
+          ],
+          answerHTML: 'Decreases (metals → semi-metals → non-metals)',
+          fact: 'Nuclear charge increases across a period while electron shells remain the same, so atoms hold outermost electrons more tightly and lose electrons less readily.'
+        }
+      ];
+
+      // 1-Tap Classify: Structure of Elements Li to Ar
+      const STRUCT_CLS_ITEMS = [
+        { symHTML: 'Li', name: 'Lithium (Period 2, Group I)', ans: 'metal', summary: 'Structure of Li', rule: 'Li is a Group I metal → Giant metallic structure.' },
+        { symHTML: 'Be', name: 'Beryllium (Period 2, Group II)', ans: 'metal', summary: 'Structure of Be', rule: 'Be is a Group II metal → Giant metallic structure.' },
+        { symHTML: 'B', name: 'Boron (Period 2, Group III)', ans: 'covalent', summary: 'Structure of B', rule: 'Boron (semi-metal) has a Giant covalent structure with a very high melting point!' },
+        { symHTML: 'C', name: 'Carbon — diamond / graphite (Period 2, Group IV)', ans: 'covalent', summary: 'Structure of C', rule: 'Both diamond and graphite have Giant covalent structures.' },
+        { symHTML: 'N<sub>2</sub>', name: 'Nitrogen (Period 2, Group V)', ans: 'molecular', summary: 'Structure of N₂', rule: 'Discrete diatomic N₂ molecules held by weak van der Waals\' forces → Simple molecular structure.' },
+        { symHTML: 'F<sub>2</sub>', name: 'Fluorine (Period 2, Group VII)', ans: 'molecular', summary: 'Structure of F₂', rule: 'Discrete diatomic F₂ molecules → Simple molecular structure.' },
+        { symHTML: 'Na', name: 'Sodium (Period 3, Group I)', ans: 'metal', summary: 'Structure of Na', rule: 'Na is a Group I metal → Giant metallic structure.' },
+        { symHTML: 'Mg', name: 'Magnesium (Period 3, Group II)', ans: 'metal', summary: 'Structure of Mg', rule: 'Mg is a Group II metal → Giant metallic structure.' },
+        { symHTML: 'Al', name: 'Aluminium (Period 3, Group III)', ans: 'metal', summary: 'Structure of Al', rule: 'Unlike boron above it, Al is a metal → Giant metallic structure!' },
+        { symHTML: 'Si', name: 'Silicon (Period 3, Group IV)', ans: 'covalent', summary: 'Structure of Si', rule: 'Silicon has a 3D tetrahedral Giant covalent structure (like diamond).' },
+        { symHTML: 'P<sub>4</sub>', name: 'White phosphorus (Period 3, Group V)', ans: 'molecular', summary: 'Structure of P₄', rule: 'Discrete tetrahedral P₄ molecules → Simple molecular structure.' },
+        { symHTML: 'S<sub>8</sub>', name: 'Sulphur (Period 3, Group VI)', ans: 'molecular', summary: 'Structure of S₈', rule: 'Discrete crown-shaped S₈ molecules → Simple molecular structure.' }
+      ];
+
+      /* ===================================================================
+         PART 2 · CH 48–49: PERIOD 3 OXIDES & TRANSITION METALS
+         =================================================================== */
+      // 1-Tap Classify: Basic / Amphoteric / Acidic (all 7 Period 3 oxides)
+      const OXIDE_CLS_ITEMS = [
+        { symHTML: 'Na<sub>2</sub>O', name: 'Sodium oxide (giant ionic)', ans: 'basic', summary: 'Nature of Na₂O', rule: 'Na₂O reacts vigorously with water to form strongly alkaline NaOH(aq) → Basic oxide.' },
+        { symHTML: 'MgO', name: 'Magnesium oxide (giant ionic)', ans: 'basic', summary: 'Nature of MgO', rule: 'MgO reacts slowly with water to form slightly alkaline Mg(OH)₂(aq) and reacts with acids → Basic oxide.' },
+        { symHTML: 'Al<sub>2</sub>O<sub>3</sub>', name: 'Aluminium oxide (giant ionic)', ans: 'amphoteric', summary: 'Nature of Al₂O₃', rule: 'Al₂O₃ is insoluble in water, but reacts with BOTH acids (→ Al³⁺) and alkalis (→ [Al(OH)₄]⁻) → Amphoteric oxide!' },
+        { symHTML: 'SiO<sub>2</sub>', name: 'Silicon dioxide (giant covalent)', ans: 'acidic', summary: 'Nature of SiO₂', rule: 'SiO₂ is insoluble in water, but reacts with hot conc. NaOH(aq) to form Na₂SiO₃ + H₂O → Acidic oxide!' },
+        { symHTML: 'P<sub>4</sub>O<sub>10</sub>', name: 'Phosphorus pentoxide (simple molecular)', ans: 'acidic', summary: 'Nature of P₄O₁₀', rule: 'P₄O₁₀ reacts vigorously with water to form phosphoric acid (H₃PO₄(aq)) → Acidic oxide.' },
+        { symHTML: 'SO<sub>2</sub>', name: 'Sulphur dioxide (simple molecular)', ans: 'acidic', summary: 'Nature of SO₂', rule: 'SO₂ dissolves in water to form sulphurous acid (H₂SO₃(aq)) → Acidic oxide.' },
+        { symHTML: 'Cl<sub>2</sub>O', name: 'Dichlorine monoxide (simple molecular)', ans: 'acidic', summary: 'Nature of Cl₂O', rule: 'Cl₂O dissolves in water to form hypochlorous acid (HOCl(aq)) → Acidic oxide.' }
+      ];
+
+      const OXIDES_MC_ITEMS = [
+        {
+          promptHTML: '<div class="tile-question">How do the <strong>bonding and structure</strong> of Period 3 oxides change across Na<sub>2</sub>O → Cl<sub>2</sub>O?</div>',
+          summary: 'Bonding & structure of Period 3 oxides',
+          choices: [
+            { label: 'Giant ionic (Na₂O, MgO, Al₂O₃) → Giant covalent (SiO₂) → Simple molecular (P₄O₁₀, SO₂, Cl₂O)', html: 'Giant ionic (Na<sub>2</sub>O, MgO, Al<sub>2</sub>O<sub>3</sub>) → Giant covalent (SiO<sub>2</sub>) → Simple molecular (P<sub>4</sub>O<sub>10</sub>, SO<sub>2</sub>, Cl<sub>2</sub>O)', correct: true },
+            { label: 'Giant metallic → Giant ionic → Simple molecular' },
+            { label: 'Giant ionic (Na₂O, MgO) → Giant covalent (Al₂O₃, SiO₂) → Simple molecular', html: 'Giant ionic (Na<sub>2</sub>O, MgO) → Giant covalent (Al<sub>2</sub>O<sub>3</sub>, SiO<sub>2</sub>) → Simple molecular' },
+            { label: 'All Period 3 oxides have giant ionic structures with high melting points' }
+          ],
+          answerHTML: 'Giant ionic (Na<sub>2</sub>O, MgO, Al<sub>2</sub>O<sub>3</sub>) → Giant covalent (SiO<sub>2</sub>) → Simple molecular (P<sub>4</sub>O<sub>10</sub>, SO<sub>2</sub>, Cl<sub>2</sub>O)',
+          fact: 'As electronegativity increases across Period 3, the electronegativity difference with oxygen shrinks — so bonding changes from predominantly ionic to covalent!'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which TWO Period 3 oxides are <strong>insoluble in water</strong> and do NOT react with water?</div>',
+          summary: 'Water-insoluble Period 3 oxides',
+          choices: [
+            { label: 'Al₂O₃ and SiO₂', html: 'Al<sub>2</sub>O<sub>3</sub> and SiO<sub>2</sub>', correct: true },
+            { label: 'MgO and Al₂O₃', html: 'MgO and Al<sub>2</sub>O<sub>3</sub>' },
+            { label: 'SiO₂ and P₄O₁₀', html: 'SiO<sub>2</sub> and P<sub>4</sub>O<sub>10</sub>' },
+            { label: 'Na₂O and MgO', html: 'Na<sub>2</sub>O and MgO' }
+          ],
+          answerHTML: 'Al<sub>2</sub>O<sub>3</sub> and SiO<sub>2</sub>',
+          fact: 'Al₂O₃ has very strong ionic bonds in its lattice and SiO₂ has a strong giant covalent network, so neither dissolves in or reacts with water!'
+        },
+        {
+          promptHTML: '<div class="tile-question">What product is formed when <strong>aluminium oxide (Al<sub>2</sub>O<sub>3</sub>)</strong> reacts with excess <strong>NaOH(aq)</strong> (showing its acidic side as an amphoteric oxide)?</div>',
+          summary: 'Al₂O₃ + NaOH(aq) equation',
+          choices: [
+            { label: 'Sodium aluminate / tetrahydroxoaluminate, Na[Al(OH)₄](aq)', html: 'Na[Al(OH)<sub>4</sub>](aq) — sodium aluminate', correct: true },
+            { label: 'Aluminium hydroxide precipitate, Al(OH)₃(s)', html: 'Al(OH)<sub>3</sub>(s) precipitate' },
+            { label: 'Sodium metal + Al(OH)₃', html: 'Na(s) + Al(OH)<sub>3</sub>(s)' },
+            { label: 'No reaction occurs between Al₂O₃ and NaOH(aq)', html: 'No reaction occurs' }
+          ],
+          answerHTML: 'Al<sub>2</sub>O<sub>3</sub>(s) + 2NaOH(aq) + 3H<sub>2</sub>O(l) → 2Na[Al(OH)<sub>4</sub>](aq)',
+          fact: 'Al₂O₃ is amphoteric: with dilute acid it gives Al³⁺(aq) + H₂O; with NaOH(aq) it gives soluble [Al(OH)₄]⁻(aq)!'
+        },
+        {
+          promptHTML: '<div class="tile-question">How can you demonstrate experimentally that <strong>silicon dioxide (SiO<sub>2</sub>)</strong> is an <strong>acidic oxide</strong> even though it is insoluble in water?</div>',
+          summary: 'Acidic reaction of SiO₂',
+          choices: [
+            { label: 'Heat it with hot concentrated NaOH(aq) → forms sodium silicate (Na₂SiO₃) + H₂O', html: 'React with hot conc. NaOH(aq) → Na<sub>2</sub>SiO<sub>3</sub>(aq) + H<sub>2</sub>O(l)', correct: true },
+            { label: 'Add dilute HCl(aq) → evolves hydrogen gas' },
+            { label: 'Dissolve it in cold water and test with universal indicator' },
+            { label: 'React it with sodium carbonate solution → evolves CO₂', html: 'React with Na<sub>2</sub>CO<sub>3</sub>(aq) → evolves CO<sub>2</sub>' }
+          ],
+          answerHTML: 'SiO<sub>2</sub>(s) + 2NaOH(aq) → Na<sub>2</sub>SiO<sub>3</sub>(aq) + H<sub>2</sub>O(l) (hot conc. NaOH)',
+          fact: 'SiO₂ does not react with water or dilute acids, but neutralizes hot concentrated alkalis (or fused NaOH) to form silicate salt + water!'
+        },
+        {
+          promptHTML: '<div class="tile-question">What acid is formed when <strong>phosphorus pentoxide (P<sub>4</sub>O<sub>10</sub>)</strong> reacts vigorously with water?</div>',
+          summary: 'P₄O₁₀ + H₂O product',
+          choices: [
+            { label: 'Phosphoric acid, H₃PO₄(aq)', html: 'Phosphoric acid, H<sub>3</sub>PO<sub>4</sub>(aq)', correct: true },
+            { label: 'Phosphorous acid, H₃PO₃(aq)', html: 'Phosphorous acid, H<sub>3</sub>PO<sub>3</sub>(aq)' },
+            { label: 'Phosphine gas, PH₃(g)', html: 'Phosphine gas, PH<sub>3</sub>(g)' },
+            { label: 'Phosphoric hydroxide, P(OH)₅(aq)', html: 'P(OH)<sub>5</sub>(aq)' }
+          ],
+          answerHTML: 'H<sub>3</sub>PO<sub>4</sub>(aq) (P<sub>4</sub>O<sub>10</sub> + 6H<sub>2</sub>O → 4H<sub>3</sub>PO<sub>4</sub>)',
+          fact: 'P₄O₁₀ reacts vigorously and exothermically with water to produce an acidic solution of phosphoric acid (H₃PO₄).'
+        },
+        {
+          promptHTML: '<div class="tile-question">What acid is formed when <strong>sulphur dioxide (SO<sub>2</sub>)</strong> dissolves in water?</div>',
+          summary: 'SO₂ + H₂O product',
+          choices: [
+            { label: 'Sulphurous acid, H₂SO₃(aq)', html: 'Sulphurous acid, H<sub>2</sub>SO<sub>3</sub>(aq)', correct: true },
+            { label: 'Sulphuric acid, H₂SO₄(aq)', html: 'Sulphuric acid, H<sub>2</sub>SO<sub>4</sub>(aq)' },
+            { label: 'Hydrogen sulphide, H₂S(aq)', html: 'Hydrogen sulphide, H<sub>2</sub>S(aq)' },
+            { label: 'No acidic solution is formed' }
+          ],
+          answerHTML: 'Sulphurous acid, H<sub>2</sub>SO<sub>3</sub>(aq)',
+          fact: 'Watch the oxidation number! SO₂ (+4) + H₂O ⇌ H₂SO₃ (+4, sulphurous acid). It is SO₃ (+6) that reacts with water to form H₂SO₄ (+6)!'
+        },
+        {
+          promptHTML: '<div class="tile-question">What acid is formed when <strong>dichlorine monoxide (Cl<sub>2</sub>O)</strong> dissolves in water?</div>',
+          summary: 'Cl₂O + H₂O product',
+          choices: [
+            { label: 'Hypochlorous acid, HOCl(aq)', html: 'Hypochlorous acid, HOCl(aq)', correct: true },
+            { label: 'Hydrochloric acid, HCl(aq)', html: 'Hydrochloric acid, HCl(aq)' },
+            { label: 'Chloric(VII) acid, HClO₄(aq)', html: 'HClO<sub>4</sub>(aq)' },
+            { label: 'Chlorine gas and sodium hydroxide' }
+          ],
+          answerHTML: 'Hypochlorous acid, HOCl(aq) (Cl<sub>2</sub>O + H<sub>2</sub>O → 2HOCl)',
+          fact: 'Cl₂O (+1) + H₂O → 2HOCl (+1, hypochlorous acid / chloric(I) acid).'
+        },
+        {
+          promptHTML: '<div class="tile-question">Compare the reactions of <strong>Na<sub>2</sub>O</strong> and <strong>MgO</strong> with water:</div>',
+          summary: 'Na₂O vs MgO with water',
+          choices: [
+            { label: 'Na₂O reacts vigorously → strongly alkaline NaOH(aq); MgO reacts slowly → slightly alkaline Mg(OH)₂(aq)', html: 'Na<sub>2</sub>O reacts vigorously → NaOH(aq); MgO reacts slowly → Mg(OH)<sub>2</sub>(aq)', correct: true },
+            { label: 'MgO reacts vigorously → Mg(OH)₂(aq); Na₂O is insoluble', html: 'MgO reacts vigorously; Na<sub>2</sub>O is insoluble' },
+            { label: 'Both react vigorously to give strongly acidic solutions' },
+            { label: 'Neither Na₂O nor MgO reacts with water', html: 'Neither reacts with water' }
+          ],
+          answerHTML: 'Na<sub>2</sub>O vigorous → strongly alkaline; MgO slow → slightly alkaline',
+          fact: 'Mg(OH)₂ is only slightly soluble in water, so MgO gives a weakly alkaline solution (pH ~9–10), whereas NaOH is very soluble (pH ~13–14).'
+        },
+        {
+          promptHTML: '<div class="tile-question">Why does <strong>SiO<sub>2</sub></strong> have a MUCH higher melting point than <strong>P<sub>4</sub>O<sub>10</sub></strong>, <strong>SO<sub>2</sub></strong> and <strong>Cl<sub>2</sub>O</strong>?</div>',
+          summary: 'Why SiO₂ has much higher m.p. than P₄O₁₀/SO₂/Cl₂O',
+          choices: [
+            { label: 'SiO₂ has a giant covalent structure, while P₄O₁₀, SO₂ and Cl₂O have simple molecular structures', html: 'SiO<sub>2</sub> is giant covalent; P<sub>4</sub>O<sub>10</sub>, SO<sub>2</sub> &amp; Cl<sub>2</sub>O are simple molecular', correct: true },
+            { label: 'SiO₂ has a giant ionic structure with Si⁴⁺ ions', html: 'SiO<sub>2</sub> is giant ionic' },
+            { label: 'SiO₂ molecules are heavier than P₄O₁₀ molecules', html: 'SiO<sub>2</sub> has larger RMM than P<sub>4</sub>O<sub>10</sub>' },
+            { label: 'SiO₂ forms intermolecular hydrogen bonds' }
+          ],
+          answerHTML: 'SiO<sub>2</sub> = giant covalent network; P<sub>4</sub>O<sub>10</sub>, SO<sub>2</sub>, Cl<sub>2</sub>O = simple molecular',
+          fact: 'Melting SiO₂ requires breaking huge numbers of strong Si–O covalent bonds, whereas melting P₄O₁₀, SO₂ or Cl₂O only overcomes weak van der Waals\' forces between molecules.'
+        }
+      ];
+
+      const TM_MC_ITEMS = [
+        {
+          promptHTML: '<div class="tile-question">What are the THREE characteristic chemical properties of <strong>transition metals</strong>?</div>',
+          summary: '3 characteristic properties of transition metals',
+          choices: [
+            { label: 'Form coloured aqueous ions, exhibit variable oxidation states, and act as catalysts', correct: true },
+            { label: 'Low melting points, react vigorously with cold water, and form colourless ions only' },
+            { label: 'Fixed +1 oxidation state, low density, and acidic oxides only' },
+            { label: 'Simple molecular structures, poor conductivity, and volatile liquids' }
+          ],
+          answerHTML: 'Coloured aqueous ions, variable oxidation states &amp; catalytic properties',
+          fact: 'Compared with main-group metals (e.g. Group I & II), transition metals also have higher melting points, higher densities, greater hardness/strength, and are generally less reactive.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Among metals in the first transition series (Sc to Zn), which TWO form <strong>colourless</strong> aqueous ions with <strong>fixed</strong> oxidation states?</div>',
+          summary: 'Colourless & fixed-oxidation-state exceptions in Sc–Zn',
+          choices: [
+            { label: 'Scandium (Sc³⁺, +3) and Zinc (Zn²⁺, +2)', html: 'Scandium (Sc<sup>3+</sup>, +3) and Zinc (Zn<sup>2+</sup>, +2)', correct: true },
+            { label: 'Iron (Fe²⁺) and Copper (Cu²⁺)', html: 'Iron (Fe<sup>2+</sup>) and Copper (Cu<sup>2+</sup>)' },
+            { label: 'Chromium (Cr³⁺) and Manganese (Mn²⁺)', html: 'Chromium (Cr<sup>3+</sup>) and Manganese (Mn<sup>2+</sup>)' },
+            { label: 'Titanium (Ti³⁺) and Nickel (Ni²⁺)', html: 'Titanium (Ti<sup>3+</sup>) and Nickel (Ni<sup>2+</sup>)' }
+          ],
+          answerHTML: 'Sc<sup>3+</sup> (colourless, fixed +3) &amp; Zn<sup>2+</sup> (colourless, fixed +2)',
+          fact: 'Super high-yield exam exception! In the first transition series, ONLY Sc³⁺(aq) and Zn²⁺(aq) are colourless, and Sc (+3) and Zn (+2) only show fixed oxidation states.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the aqueous colours of the four vanadium ions in order of INCREASING oxidation state: <strong>V<sup>2+</sup> → V<sup>3+</sup> → VO<sup>2+</sup> → VO<sub>2</sub><sup>+</sup></strong>?</div>',
+          summary: 'Vanadium ion colours (+2 → +5)',
+          choices: [
+            { label: 'Violet → Green → Blue → Yellow', html: sw('#8b5cf6') + 'Violet → ' + sw('#10b981') + 'Green → ' + sw('#38bdf8') + 'Blue → ' + sw('#facc15') + 'Yellow', correct: true },
+            { label: 'Yellow → Blue → Green → Violet', html: 'Yellow → Blue → Green → Violet' },
+            { label: 'Pink → Orange → Green → Purple', html: 'Pink → Orange → Green → Purple' },
+            { label: 'Green → Yellow → Orange → Blue', html: 'Green → Yellow → Orange → Blue' }
+          ],
+          answerHTML: sw('#8b5cf6') + 'V<sup>2+</sup> Violet → ' + sw('#10b981') + 'V<sup>3+</sup> Green → ' + sw('#38bdf8') + 'VO<sup>2+</sup> Blue → ' + sw('#facc15') + 'VO<sub>2</sub><sup>+</sup> Yellow',
+          fact: 'Memory trick: V-G-B-Y for +2, +3, +4, +5 ("Very Good Boys Yell": Violet → Green → Blue → Yellow)!'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the aqueous colours of <strong>Cr<sup>3+</sup>(aq)</strong>, <strong>CrO<sub>4</sub><sup>2−</sup>(aq)</strong> and <strong>Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>(aq)</strong> respectively?</div>',
+          summary: 'Chromium aqueous ion colours',
+          choices: [
+            { label: 'Green, Yellow, Orange', html: sw('#10b981') + 'Green, ' + sw('#facc15') + 'Yellow, ' + sw('#fb923c') + 'Orange', correct: true },
+            { label: 'Orange, Green, Yellow', html: 'Orange, Green, Yellow' },
+            { label: 'Blue, Yellow, Purple', html: 'Blue, Yellow, Purple' },
+            { label: 'Yellow, Orange, Green', html: 'Yellow, Orange, Green' }
+          ],
+          answerHTML: sw('#10b981') + 'Cr<sup>3+</sup> Green, ' + sw('#facc15') + 'CrO<sub>4</sub><sup>2−</sup> Yellow, ' + sw('#fb923c') + 'Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> Orange',
+          fact: 'Notice both chromate (CrO₄²⁻, yellow) and dichromate (Cr₂O₇²⁻, orange) have Cr in the +6 oxidation state, while Cr³⁺ (+3) is green!'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the aqueous colours of <strong>Mn<sup>2+</sup>(aq)</strong>, <strong>MnO<sub>4</sub><sup>2−</sup>(aq)</strong> and <strong>MnO<sub>4</sub><sup>−</sup>(aq)</strong> respectively?</div>',
+          summary: 'Manganese aqueous ion colours',
+          choices: [
+            { label: 'Very pale pink, Green, Purple', html: sw('#fbcfe8') + 'Very pale pink, ' + sw('#10b981') + 'Green, ' + sw('#a855f7') + 'Purple', correct: true },
+            { label: 'Purple, Green, Very pale pink', html: 'Purple, Green, Very pale pink' },
+            { label: 'Yellow, Orange, Purple', html: 'Yellow, Orange, Purple' },
+            { label: 'Green, Blue, Violet', html: 'Green, Blue, Violet' }
+          ],
+          answerHTML: sw('#fbcfe8') + 'Mn<sup>2+</sup> Very pale pink (+2), ' + sw('#10b981') + 'MnO<sub>4</sub><sup>2−</sup> Green (+6), ' + sw('#a855f7') + 'MnO<sub>4</sub><sup>−</sup> Purple (+7)',
+          fact: 'Watch out for MnO₄²⁻ (manganate(VI), GREEN) vs MnO₄⁻ (permanganate / manganate(VII), PURPLE)! Mn²⁺ (+2) is very pale pink (almost colourless in dilute solution).'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the aqueous colours of <strong>Fe<sup>2+</sup>(aq)</strong>, <strong>Fe<sup>3+</sup>(aq)</strong>, <strong>Co<sup>2+</sup>(aq)</strong> and <strong>Ni<sup>2+</sup>(aq)</strong>?</div>',
+          summary: 'Fe²⁺, Fe³⁺, Co²⁺ & Ni²⁺ ion colours',
+          choices: [
+            { label: 'Pale green, Yellow, Pink, Green', html: sw('#86efac') + 'Pale green, ' + sw('#fde047') + 'Yellow, ' + sw('#f472b6') + 'Pink, ' + sw('#22c55e') + 'Green', correct: true },
+            { label: 'Yellow, Pale green, Blue, Pink', html: 'Yellow, Pale green, Blue, Pink' },
+            { label: 'Blue, Yellow, Green, Pink', html: 'Blue, Yellow, Green, Pink' },
+            { label: 'Green, Purple, Yellow, Blue', html: 'Green, Purple, Yellow, Blue' }
+          ],
+          answerHTML: sw('#86efac') + 'Fe<sup>2+</sup> Pale green, ' + sw('#fde047') + 'Fe<sup>3+</sup> Yellow, ' + sw('#f472b6') + 'Co<sup>2+</sup> Pink, ' + sw('#22c55e') + 'Ni<sup>2+</sup> Green',
+          fact: 'Also remember Cu²⁺(aq) is blue and Ti³⁺(aq) is purple!'
+        },
+        {
+          promptHTML: '<div class="tile-question">In general, how do transition metal ions in <strong>high</strong> vs <strong>low</strong> oxidation states behave in redox reactions?</div>',
+          summary: 'High vs low oxidation state redox behaviour',
+          choices: [
+            { label: 'High oxidation states (e.g. MnO₄⁻, Cr₂O₇²⁻) act as OXIDIZING agents; low states (e.g. Fe²⁺, Cu⁺) act as REDUCING agents', html: 'High states (MnO<sub>4</sub><sup>−</sup>, Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>) → OXIDIZING agents; Low states (Fe<sup>2+</sup>, Cu<sup>+</sup>) → REDUCING agents', correct: true },
+            { label: 'High oxidation states act as REDUCING agents; low states act as OXIDIZING agents' },
+            { label: 'Transition metal ions cannot participate in redox reactions' },
+            { label: 'Both high and low oxidation states act only as catalysts' }
+          ],
+          answerHTML: 'High oxidation state → Oxidizing agent (gets reduced); Low oxidation state → Reducing agent (gets oxidized)',
+          fact: 'MnO₄⁻ (+7) readily gains electrons to drop to Mn²⁺ (+2), so it is a strong oxidizing agent. Fe²⁺ (+2) readily loses an electron to become Fe³⁺ (+3), acting as a reducing agent.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What is observed when a <strong>copper strip</strong> is placed in <strong>iron(III) nitrate solution (Fe(NO<sub>3</sub>)<sub>3</sub>(aq))</strong>?</div>',
+          summary: 'Observation: Cu(s) in Fe(NO₃)₃(aq)',
+          choices: [
+            { label: 'Copper dissolves and the solution changes from yellow to green', correct: true },
+            { label: 'No observable change occurs' },
+            { label: 'Silvery iron deposits on copper and the solution turns colourless' },
+            { label: 'The solution turns from green to purple' }
+          ],
+          answerHTML: 'Copper dissolves; solution changes from yellow to green',
+          fact: 'Cu(s) + 2Fe³⁺(aq) → Cu²⁺(aq) + 2Fe²⁺(aq). Cu is a stronger reducing agent than Fe²⁺ in the Electrochemical Series, reducing yellow Fe³⁺ to pale green Fe²⁺ (with blue Cu²⁺ also contributing to green).'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which transition metal catalyst is used for the <strong>hydrogenation of vegetable oils</strong> (making margarine) and alkenes?</div>',
+          summary: 'Catalyst for hydrogenation of vegetable oils',
+          choices: [
+            { label: 'Nickel (Ni), platinum (Pt) or palladium (Pd)', correct: true },
+            { label: 'Manganese(IV) oxide (MnO₂)', html: 'Manganese(IV) oxide (MnO<sub>2</sub>)' },
+            { label: 'Finely divided iron (Fe)' },
+            { label: 'Copper(II) oxide (CuO)' }
+          ],
+          answerHTML: 'Nickel (Ni) / Platinum (Pt) / Palladium (Pd)',
+          fact: 'Know the classic transition metal catalysts: Ni/Pt/Pd (hydrogenation), finely divided Fe (Haber process), Pt/Pd/Rh (catalytic converters), and MnO₂ (H₂O₂ decomposition).'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which transition metals are used in <strong>catalytic converters</strong> in car exhaust systems to convert CO and nitrogen oxides into harmless CO<sub>2</sub> and N<sub>2</sub>?</div>',
+          summary: 'Catalysts in catalytic converters',
+          choices: [
+            { label: 'Platinum (Pt), palladium (Pd) or rhodium (Rh)', correct: true },
+            { label: 'Iron (Fe) and zinc (Zn)' },
+            { label: 'Sodium (Na) and magnesium (Mg)' },
+            { label: 'Copper (Cu) and silver (Ag)' }
+          ],
+          answerHTML: 'Platinum (Pt), palladium (Pd) or rhodium (Rh)',
+          fact: 'Pt, Pd and Rh catalyse 2CO + 2NO → 2CO₂ + N₂ and 2CO + O₂ → 2CO₂ in car exhaust systems.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What is the biological role of <strong>iron (Fe)</strong> in the human body?</div>',
+          summary: 'Biological role of iron',
+          choices: [
+            { label: 'Essential for synthesizing haemoglobin, which transports oxygen from the lungs', correct: true },
+            { label: 'Essential for synthesizing vitamin B₁₂', html: 'Essential for synthesizing vitamin B<sub>12</sub>' },
+            { label: 'Maintains healthy bones and cartilages only' },
+            { label: 'Regulates growth and reproductive hormones directly' }
+          ],
+          answerHTML: 'Synthesis of haemoglobin (oxygen transport)',
+          fact: 'Remember all four trace transition metals for health: Fe → haemoglobin (O₂ transport); Co → vitamin B₁₂; Mn → healthy bones & cartilages; Zn → growth & reproductive hormones.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which transition metal is essential for the synthesis of <strong>vitamin B<sub>12</sub></strong> (important for making red blood cells, DNA and neurological functions)?</div>',
+          summary: 'Transition metal in vitamin B₁₂',
+          choices: [
+            { label: 'Cobalt (Co)', correct: true },
+            { label: 'Iron (Fe)' },
+            { label: 'Manganese (Mn)' },
+            { label: 'Copper (Cu)' }
+          ],
+          answerHTML: 'Cobalt (Co)',
+          fact: 'Vitamin B₁₂ (cobalamin) contains cobalt at its core!'
+        }
+      ];
+
+      /* ===================================================================
+         PART 3 · INTERACTIVE DRILLS (MATCH, TRAPS & RANKINGS)
+         =================================================================== */
+      const MATCH_BOARDS = [
+        {
+          title: 'Period 3 Oxides ↔ Behaviour in Water (Ch 48)',
+          leftHead: 'Period 3 Oxide', rightHead: 'Reaction with Water',
+          fact: 'Na₂O → NaOH (vigorous); Al₂O₃ & SiO₂ → insoluble (do not react with water); P₄O₁₀ → H₃PO₄; SO₂ → H₂SO₃; Cl₂O → HOCl.',
+          pairs: [
+            { id: 'o1', leftHTML: 'Na<sub>2</sub>O', rightHTML: 'Reacts vigorously → NaOH(aq)' },
+            { id: 'o2', leftHTML: 'Al<sub>2</sub>O<sub>3</sub>', rightHTML: 'Insoluble; amphoteric (reacts with acid &amp; alkali)' },
+            { id: 'o3', leftHTML: 'SiO<sub>2</sub>', rightHTML: 'Insoluble; reacts with hot conc. NaOH(aq)' },
+            { id: 'o4', leftHTML: 'P<sub>4</sub>O<sub>10</sub>', rightHTML: 'Reacts vigorously → H<sub>3</sub>PO<sub>4</sub>(aq)' },
+            { id: 'o5', leftHTML: 'Cl<sub>2</sub>O', rightHTML: 'Dissolves → HOCl(aq)' }
+          ]
+        },
+        {
+          title: 'Vanadium & Manganese Ions ↔ Aqueous Colour (Ch 49)',
+          leftHead: 'Aqueous Ion', rightHead: 'Colour',
+          fact: 'Vanadium (+2 to +5): V²⁺ violet, V³⁺ green, VO²⁺ blue, VO₂⁺ yellow. Manganese: MnO₄²⁻ green (+6), MnO₄⁻ purple (+7).',
+          pairs: [
+            { id: 'v2', leftHTML: 'V<sup>2+</sup>(aq)', rightHTML: sw('#8b5cf6') + 'Violet' },
+            { id: 'v4', leftHTML: 'VO<sup>2+</sup>(aq)', rightHTML: sw('#38bdf8') + 'Blue' },
+            { id: 'v5', leftHTML: 'VO<sub>2</sub><sup>+</sup>(aq)', rightHTML: sw('#facc15') + 'Yellow' },
+            { id: 'm6', leftHTML: 'MnO<sub>4</sub><sup>2−</sup>(aq)', rightHTML: sw('#10b981') + 'Green' },
+            { id: 'm7', leftHTML: 'MnO<sub>4</sub><sup>−</sup>(aq)', rightHTML: sw('#a855f7') + 'Purple' }
+          ]
+        },
+        {
+          title: 'Common Transition Metal Ions ↔ Aqueous Colour (Ch 49)',
+          leftHead: 'Aqueous Ion', rightHead: 'Colour',
+          fact: 'Fe²⁺ pale green, Fe³⁺ yellow, Co²⁺ pink, Ni²⁺ green, Cu²⁺ blue, and Cr₂O₇²⁻ orange (while Sc³⁺ & Zn²⁺ are colourless!).',
+          pairs: [
+            { id: 'fe2', leftHTML: 'Fe<sup>2+</sup>(aq)', rightHTML: sw('#86efac') + 'Pale green' },
+            { id: 'fe3', leftHTML: 'Fe<sup>3+</sup>(aq)', rightHTML: sw('#fde047') + 'Yellow' },
+            { id: 'co2', leftHTML: 'Co<sup>2+</sup>(aq)', rightHTML: sw('#f472b6') + 'Pink' },
+            { id: 'cu2', leftHTML: 'Cu<sup>2+</sup>(aq)', rightHTML: sw('#38bdf8') + 'Blue' },
+            { id: 'zn2', leftHTML: 'Zn<sup>2+</sup>(aq)', rightHTML: sw('#e2e8f0') + 'Colourless' }
+          ]
+        },
+        {
+          title: 'Transition Metal Catalysts ↔ Industrial / Lab Reaction (Ch 49)',
+          leftHead: 'Catalyst', rightHead: 'Catalysed Reaction',
+          fact: 'Transition metals & their compounds provide alternative reaction pathways with lower activation energy.',
+          pairs: [
+            { id: 'c1', leftHTML: 'Finely divided Fe', rightHTML: 'Haber process (N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>)' },
+            { id: 'c2', leftHTML: 'Ni / Pd / Pt', rightHTML: 'Hydrogenation of vegetable oils / alkenes' },
+            { id: 'c3', leftHTML: 'Pt / Pd / Rh', rightHTML: 'Catalytic converter (CO &amp; NO<sub>x</sub> → CO<sub>2</sub> + N<sub>2</sub>)' },
+            { id: 'c4', leftHTML: 'MnO<sub>2</sub>(s)', rightHTML: 'Decomposition of H<sub>2</sub>O<sub>2</sub>(aq)' }
+          ]
+        },
+        {
+          title: 'Trace Transition Metals ↔ Biological Role (Ch 49)',
+          leftHead: 'Element', rightHead: 'Role in Human Health',
+          fact: 'Fe → haemoglobin (O₂ transport); Co → vitamin B₁₂; Mn → bones & cartilages; Zn → growth & reproductive hormones.',
+          pairs: [
+            { id: 'b1', leftHTML: 'Iron (Fe)', rightHTML: 'Synthesis of haemoglobin (O<sub>2</sub> transport)' },
+            { id: 'b2', leftHTML: 'Cobalt (Co)', rightHTML: 'Synthesis of vitamin B<sub>12</sub>' },
+            { id: 'b3', leftHTML: 'Manganese (Mn)', rightHTML: 'Maintains healthy bones &amp; cartilages' },
+            { id: 'b4', leftHTML: 'Zinc (Zn)', rightHTML: 'Proper functioning of growth &amp; reproductive hormones' }
+          ]
+        }
+      ];
+
+      const TRAP_ITEMS = [
+        { stmt: 'Aluminium oxide (Al₂O₃) dissolves in water to form an alkaline solution.', isTrue: false, fact: 'TRAP! Al₂O₃ is INSOLUBLE in water and does not react with water. It is amphoteric because it reacts with both acids and alkalis.' },
+        { stmt: 'Silicon dioxide (SiO₂) has a simple molecular structure just like carbon dioxide (CO₂).', isTrue: false, fact: 'TRAP! CO₂ is simple molecular (gas), whereas SiO₂ has a GIANT COVALENT structure (very high m.p. solid, insoluble in water)!' },
+        { stmt: 'Sulphur (S₈) has a higher melting point than phosphorus (P₄) because S₈ has a larger molecular size and stronger van der Waals\' forces.', isTrue: true, fact: 'TRUE! Both are simple molecular solids, so larger molecular size (S₈ > P₄ > Cl₂ > Ar) means stronger van der Waals\' forces.' },
+        { stmt: 'Sodium is a better electrical conductor than aluminium because sodium is more reactive.', isTrue: false, fact: 'TRAP! Conductivity depends on the number of delocalized electrons per atom: Al (3e⁻) > Mg (2e⁻) > Na (1e⁻)!' },
+        { stmt: 'All metals in the first transition series (Sc to Zn) form coloured ions in aqueous solution.', isTrue: false, fact: 'TRAP! Sc³⁺(aq) and Zn²⁺(aq) are BOTH colourless in aqueous solution!' },
+        { stmt: 'Scandium and zinc show fixed oxidation states (+3 and +2 respectively) in their compounds.', isTrue: true, fact: 'TRUE! Unlike Fe, Mn, Cr, V and Cu, Sc (+3) and Zn (+2) do NOT show variable oxidation states.' },
+        { stmt: 'Sulphur dioxide (SO₂) dissolves in water directly to form sulphuric acid (H₂SO₄).', isTrue: false, fact: 'TRAP! SO₂ + H₂O ⇌ H₂SO₃ (sulphurous acid, +4). Sulphuric acid (H₂SO₄, +6) comes from SO₃ + H₂O!' },
+        { stmt: 'Across Period 3, the bonding of the oxides changes from ionic (Na₂O, MgO, Al₂O₃) to covalent (SiO₂, P₄O₁₀, SO₂, Cl₂O).', isTrue: true, fact: 'TRUE! Increasing electronegativity across Period 3 reduces the electronegativity difference with oxygen.' },
+        { stmt: 'Silicon dioxide (SiO₂) is a neutral oxide because it does not react with water.', isTrue: false, fact: 'TRAP! SiO₂ is an ACIDIC oxide — even though it is insoluble in water, it reacts with hot concentrated NaOH(aq) to form Na₂SiO₃ + H₂O!' },
+        { stmt: 'Manganate(VI) ion (MnO₄²⁻) is purple, whereas permanganate ion (MnO₄⁻) is green.', isTrue: false, fact: 'TRAP! Backwards! MnO₄²⁻ (+6) is GREEN, and MnO₄⁻ (+7, permanganate) is PURPLE!' },
+        { stmt: 'Boron (Period 2, Group III) has a giant covalent structure, whereas aluminium (Period 3, Group III) has a giant metallic structure.', isTrue: true, fact: 'TRUE! That is why boron has a very high m.p. and does not conduct like a metal, while Al is a metallic conductor.' },
+        { stmt: 'Transition metals generally have lower densities and lower melting points than Group I metals.', isTrue: false, fact: 'TRAP! Transition metals have MUCH HIGHER melting points, higher densities, and greater hardness/strength than Group I metals.' },
+        { stmt: 'Silicon conducts electricity better when heated because it is a semi-conductor.', isTrue: true, fact: 'TRUE! Heating gives more electrons enough energy to break free and conduct in silicon.' },
+        { stmt: 'Dichlorine monoxide (Cl₂O) reacts with water to form hydrochloric acid (HCl) only.', isTrue: false, fact: 'TRAP! Cl₂O + H₂O → 2HOCl (hypochlorous acid), NOT HCl!' },
+        { stmt: 'In general, transition metal ions in high oxidation states (like Cr₂O₇²⁻ and MnO₄⁻) tend to act as oxidizing agents.', isTrue: true, fact: 'TRUE! They readily gain electrons to drop to lower oxidation states (Cr³⁺ and Mn²⁺).' }
+      ];
+
+      // Zero hints on chips!
+      const ORDER_DRILLS = [
+        {
+          title: 'Rank Period 3 Simple Molecular Elements by Melting Point (HIGHEST → LOWEST)',
+          steps: [
+            'Sulphur (S₈)',
+            'Phosphorus (P₄)',
+            'Chlorine (Cl₂)',
+            'Argon (Ar)'
+          ],
+          fact: 'Molecular size order is S₈ > P₄ > Cl₂ > Ar, so van der Waals\' forces and melting point decrease in that exact order!'
+        },
+        {
+          title: 'Rank Period 3 Metals by Electrical Conductivity (HIGHEST → LOWEST)',
+          steps: [
+            'Aluminium (Al)',
+            'Magnesium (Mg)',
+            'Sodium (Na)'
+          ],
+          fact: 'Al contributes 3 delocalized electrons per atom, Mg contributes 2, and Na contributes 1 → electrical conductivity Al > Mg > Na.'
+        },
+        {
+          title: 'Order Period 3 Oxides Across the Period (Basic → Amphoteric → Acidic)',
+          steps: [
+            'Sodium oxide (Na₂O)',
+            'Aluminium oxide (Al₂O₃)',
+            'Silicon dioxide (SiO₂)',
+            'Dichlorine monoxide (Cl₂O)'
+          ],
+          fact: 'Acid-base trend across Period 3 oxides: Basic (Na₂O, MgO) → Amphoteric (Al₂O₃) → Acidic (SiO₂, P₄O₁₀, SO₂, Cl₂O).'
+        },
+        {
+          title: 'Rank Manganese Species by Oxidation Number of Mn (HIGHEST → LOWEST)',
+          steps: [
+            'MnO₄⁻',
+            'MnO₄²⁻',
+            'MnO₂',
+            'Mn²⁺'
+          ],
+          fact: 'Oxidation states of Mn: MnO₄⁻ (+7, purple) > MnO₄²⁻ (+6, green) > MnO₂ (+4, black solid) > Mn²⁺ (+2, very pale pink).'
+        }
+      ];
+
+      /* ===================================================================
+         PART CONFIG
+         =================================================================== */
+      const PARTS = {
+        part1: {
+          logo: '⚛',
+          sub: 'Part 1 · Ch 47: Periodic Variation in Structure, Melting Point & Conductivity (Li → Ar)',
+          types: [
+            { id: 'p3_trends', ch: 'Ch 47', star: true, style: 'trend', title: 'Melting Point & Conductivity Trends', example: 'Peak at Si, S₈ > P₄ > Cl₂ > Ar, Na < Mg < Al, graphite & Si (' + P3_TRENDS_ITEMS.length + ' cards)' },
+            { id: 'struct_cls', ch: 'Ch 47', chip: '1-Tap', style: 'cls', title: 'Classify Structure (Li → Ar)', example: 'Giant Metallic vs Giant Covalent vs Simple Molecular (' + STRUCT_CLS_ITEMS.length + ' cards)' }
+          ],
+          presets: [
+            { label: 'All Ch 47', ids: ['p3_trends', 'struct_cls'] },
+            { label: 'Trends Only', ids: ['p3_trends'] },
+            { label: 'Structures 1-Tap', ids: ['struct_cls'] }
+          ],
+          defaults: ['p3_trends', 'struct_cls']
+        },
+        part2: {
+          logo: '🌈',
+          sub: 'Part 2 · Ch 48–49: Period 3 Oxides & General Properties of Transition Metals',
+          types: [
+            { id: 'oxide_cls', ch: 'Ch 48', star: true, chip: '1-Tap', style: 'cls', title: 'Classify Period 3 Oxides', example: 'Basic vs Amphoteric vs Acidic (Na₂O to Cl₂O — ' + OXIDE_CLS_ITEMS.length + ' cards)' },
+            { id: 'oxides_mc', ch: 'Ch 48', star: true, style: 'oxide', title: 'Period 3 Oxides: Water & Reactions', example: 'Ionic → covalent, Al₂O₃ + NaOH, SiO₂ + NaOH, H₃PO₄/H₂SO₃/HOCl (' + OXIDES_MC_ITEMS.length + ' cards)' },
+            { id: 'tm_mc', ch: 'Ch 49', star: true, span2: true, style: 'tm', title: 'Transition Metals: Colours, States & Catalysts', example: 'V/Cr/Mn/Fe/Co/Ni/Cu colours, Sc³⁺/Zn²⁺ traps, catalysts & health (' + TM_MC_ITEMS.length + ' cards)' }
+          ],
+          presets: [
+            { label: 'All Ch 48–49', ids: ['oxide_cls', 'oxides_mc', 'tm_mc'] },
+            { label: 'Ch 48 Oxides', ids: ['oxide_cls', 'oxides_mc'] },
+            { label: 'Ch 49 Transition Metals', ids: ['tm_mc'] }
+          ],
+          defaults: ['oxide_cls', 'oxides_mc', 'tm_mc']
+        },
+        part3: {
+          logo: '⚡',
+          sub: 'Part 3 · Interactive Drills: Tap-to-Match, Spot-the-Trap & Rankings',
+          types: [
+            { id: 'match', ch: '47–49', star: true, chip: 'Match', style: 'match', title: 'Tap-to-Match Boards', example: 'Period 3 oxides, V/Mn & common ion colours, catalysts & health (' + MATCH_BOARDS.length + ' boards)' },
+            { id: 'trap', ch: '47–49', chip: 'T / F', style: 'trap', title: 'Spot-the-Trap Cards', example: 'Al₂O₃/SiO₂ in water, Sc³⁺/Zn²⁺ colourless, MnO₄²⁻ vs MnO₄⁻ (' + TRAP_ITEMS.length + ' cards)' },
+            { id: 'order', ch: '47–49', chip: 'Rank', span2: true, style: 'order', title: 'Rank & Order Drills', example: 'S₈ > P₄ > Cl₂ > Ar, Al > Mg > Na, oxide acidity, Mn states (' + ORDER_DRILLS.length + ' drills)' }
+          ],
+          presets: [
+            { label: 'All Interactive', ids: ['match', 'trap', 'order'] },
+            { label: 'Match Only', ids: ['match'] },
+            { label: 'Traps Only', ids: ['trap'] }
+          ],
+          defaults: ['match', 'trap', 'order']
+        }
+      };
+
+      /* ===================================================================
+         HELPERS & WEB AUDIO
+         =================================================================== */
+      function el(id) { return document.getElementById(id); }
+      function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+      }
+      function escapeHTML(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      let audioCtx = null;
+      let soundEnabled = safeGet('pcw4b_sound') !== 'off';
+      function unlockAudio() {
+        if (!soundEnabled) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+      }
+      function playTone(freq, dur, type, vol, delay) {
+        if (!soundEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime + (delay || 0);
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type || 'sine'; osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now); gain.gain.exponentialRampToValueAtTime(vol || 0.14, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      }
+      const sfx = {
+        correct: function (s) { const b = Math.min(s, 10) * 28; playTone(523 + b, 0.11, 'triangle', 0.14, 0); playTone(659 + b, 0.15, 'triangle', 0.14, 0.06); },
+        pairOk: function () { playTone(620, 0.08, 'triangle', 0.12, 0); playTone(820, 0.1, 'triangle', 0.12, 0.05); },
+        defuse: function () { playTone(740, 0.08, 'triangle', 0.15, 0); playTone(988, 0.13, 'triangle', 0.15, 0.05); },
+        wrong: function () { playTone(210, 0.18, 'sawtooth', 0.12, 0); playTone(155, 0.22, 'sawtooth', 0.12, 0.09); },
+        tick: function (u) { playTone(u ? 1020 : 720, u ? 0.055 : 0.04, u ? 'square' : 'sine', u ? 0.11 : 0.06, 0); },
+        boom: function () {
+          if (!soundEnabled || !audioCtx) return;
+          const now = audioCtx.currentTime, dur = 0.75;
+          const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+          const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 1.8);
+          const n = audioCtx.createBufferSource(); n.buffer = buf;
+          const f = audioCtx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(580, now); f.frequency.exponentialRampToValueAtTime(55, now + dur);
+          const ng = audioCtx.createGain(); ng.gain.setValueAtTime(0.45, now); ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          n.connect(f); f.connect(ng); ng.connect(audioCtx.destination); n.start(now); n.stop(now + dur);
+        },
+        finish: function () { playTone(523, 0.12, 'triangle', 0.13, 0); playTone(659, 0.12, 'triangle', 0.13, 0.1); playTone(784, 0.22, 'triangle', 0.14, 0.2); }
+      };
+
+      /* ===================================================================
+         DECK BUILDER & QUESTION FACTORY
+         =================================================================== */
+      function buildDeckForType(qt) {
+        if (qt === 'p3_trends') return shuffle(P3_TRENDS_ITEMS);
+        if (qt === 'struct_cls') return shuffle(STRUCT_CLS_ITEMS);
+        if (qt === 'oxide_cls') return shuffle(OXIDE_CLS_ITEMS);
+        if (qt === 'oxides_mc') return shuffle(OXIDES_MC_ITEMS);
+        if (qt === 'tm_mc') return shuffle(TM_MC_ITEMS);
+        if (qt === 'match') return shuffle(MATCH_BOARDS);
+        if (qt === 'trap') return shuffle(TRAP_ITEMS);
+        if (qt === 'order') return shuffle(ORDER_DRILLS);
+        return [];
+      }
+
+      function makeMC(item, badge, badgeCls, scopeLabel, lead, bombSec) {
+        return {
+          mechanic: 'mc', badge: badge, badgeCls: badgeCls, scopeLabel: scopeLabel,
+          lead: lead, promptHTML: item.promptHTML,
+          choices: shuffle(item.choices), answerHTML: item.answerHTML,
+          fact: item.fact, summaryPrompt: item.summary, bombSec: bombSec || 10.0
+        };
+      }
+
+      function makeQuestion(qt, item) {
+        if (qt === 'p3_trends') return makeMC(item, 'Periodicity', 'trend', 'Ch 47', 'Periodic variation in melting point, structure & conductivity', 10.0);
+        if (qt === 'oxides_mc') return makeMC(item, 'P3 Oxides', 'oxide', 'Ch 48', 'Period 3 oxides — bonding, water behaviour & reactions', 10.0);
+        if (qt === 'tm_mc') return makeMC(item, 'Transition Metals', 'tm', 'Ch 49', 'Ion colours, oxidation states, catalysts & health', 10.0);
+
+        if (qt === 'struct_cls') {
+          const map = { metal: 'Giant Metallic', covalent: 'Giant Covalent', molecular: 'Simple Molecular' };
+          return {
+            mechanic: 'classify', badge: '1-Tap Classify', badgeCls: 'cls', scopeLabel: 'Ch 47 · Element Structure',
+            lead: 'Classify the structure of this Period 2 / Period 3 element',
+            compactCard: true, cols3: true,
+            promptHTML: '<div class="tile-sym">' + item.symHTML + '</div><div class="tile-name">' + escapeHTML(item.name) + '</div>',
+            choices: [
+              { label: 'Giant Metallic', sub: 'Delocalized e⁻ sea', correct: item.ans === 'metal' },
+              { label: 'Giant Covalent', sub: '3D / 2D covalent network', correct: item.ans === 'covalent' },
+              { label: 'Simple Molecular', sub: 'Discrete molecules + VDW', correct: item.ans === 'molecular' }
+            ],
+            answerHTML: map[item.ans], fact: item.rule, instantRule: item.rule, summaryPrompt: item.summary, bombSec: 9.0
+          };
+        }
+
+        if (qt === 'oxide_cls') {
+          const map = { basic: 'Basic Oxide', amphoteric: 'Amphoteric Oxide', acidic: 'Acidic Oxide' };
+          return {
+            mechanic: 'classify', badge: '1-Tap Classify', badgeCls: 'cls', scopeLabel: 'Ch 48 · Acid-Base Nature',
+            lead: 'Classify the acid-base nature of this Period 3 oxide',
+            compactCard: true, cols3: true,
+            promptHTML: '<div class="tile-sym">' + item.symHTML + '</div><div class="tile-name">' + escapeHTML(item.name) + '</div>',
+            choices: [
+              { label: 'Basic Oxide', sub: 'Reacts with acids', correct: item.ans === 'basic' },
+              { label: 'Amphoteric Oxide', sub: 'Reacts with BOTH', correct: item.ans === 'amphoteric' },
+              { label: 'Acidic Oxide', sub: 'Reacts with alkalis', correct: item.ans === 'acidic' }
+            ],
+            answerHTML: map[item.ans], fact: item.rule, instantRule: item.rule, summaryPrompt: item.summary, bombSec: 9.0
+          };
+        }
+
+        if (qt === 'match') {
+          const ansList = item.pairs.map(function (p) { return p.leftHTML + ' ↔ ' + p.rightHTML; }).join('<br>');
+          return {
+            mechanic: 'match', badge: 'Tap-to-Match', badgeCls: 'match', scopeLabel: 'Topic XII · Speed Board',
+            lead: 'Tap a left card, then tap its matching right card',
+            promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            board: item, answerHTML: ansList, fact: item.fact, summaryPrompt: item.title, bombSec: 15.0
+          };
+        }
+
+        if (qt === 'trap') {
+          return {
+            mechanic: 'trap', badge: 'Spot the Trap', badgeCls: 'trap', scopeLabel: 'Topic XII · True or Trap?',
+            lead: 'Exam misconception check — TRUE or TRAP?',
+            promptHTML: '<div class="tile-quote">“' + escapeHTML(item.stmt) + '”</div>',
+            choices: [
+              { label: '✓ TRUE Statement', clsExtra: 'trap-btn-true', correct: item.isTrue === true },
+              { label: '✕ TRAP (False!)', clsExtra: 'trap-btn-false', correct: item.isTrue === false }
+            ],
+            answerHTML: item.isTrue ? 'TRUE' : 'TRAP (False)', fact: item.fact, instantRule: item.fact,
+            summaryPrompt: item.stmt.slice(0, 56) + (item.stmt.length > 56 ? '…' : ''), bombSec: 9.5
+          };
+        }
+
+        if (qt === 'order') {
+          const ansList = item.steps.map(function (s, i) { return (i + 1) + '. ' + escapeHTML(s); }).join('<br>');
+          return {
+            mechanic: 'order', badge: 'Rank Order', badgeCls: 'order', scopeLabel: 'Topic XII · Ranking',
+            lead: 'Tap the items in the exact order from 1 → ' + item.steps.length,
+            promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            drill: item, answerHTML: ansList, fact: item.fact, summaryPrompt: item.title, bombSec: 15.0
+          };
+        }
+        return null;
+      }
+
+      /* ===================================================================
+         STATE & UI
+         =================================================================== */
+      const state = {
+        activePart: 'part1',
+        selectedByPart: { part1: new Set(PARTS.part1.defaults), part2: new Set(PARTS.part2.defaults), part3: new Set(PARTS.part3.defaults) },
+        mode: 'endless',
+        score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0,
+        timeLeft: 60, elapsed: 0, timerId: null,
+        bombMax: 9.0, bombLeft: 9.0, bombTimerId: null, bombLastTick: 9.0,
+        exploding: false, bombDetonatedReason: null,
+        currentQ: null, waitingNext: false, pendingEnd: false, missed: [], retryQueue: null,
+        decks: {}, typeBag: [], lastType: null, completedSet: false, askedCount: 0, totalInSet: 0,
+        matchState: null, orderState: null,
+        highScores: (function () { try { return JSON.parse(safeGet('pcw4b_highscores_v1') || '{}') || {}; } catch (e) { return {}; } })()
+      };
+
+      function showView(id) {
+        ['setupView', 'gameView', 'summaryView'].forEach(function (v) { el(v).classList.toggle('hidden', v !== id); });
+      }
+      function scoreKey() { return state.activePart + ':' + state.mode; }
+      function updateHighScoreBadge() { el('highScoreValue').textContent = state.highScores[scoreKey()] || 0; }
+      function updateSoundIcons() {
+        el('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+        el('iconSoundOff').classList.toggle('hidden', soundEnabled);
+      }
+
+      function selectPart(partId) {
+        stopAllTimers();
+        state.activePart = partId;
+        document.body.setAttribute('data-part', partId);
+        document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-part') === partId);
+        });
+        const cfg = PARTS[partId];
+        el('brandLogo').textContent = cfg.logo;
+        el('brandSub').textContent = cfg.sub;
+        el('setupWarning').classList.add('hidden');
+        renderSetup();
+        updateModeUI();
+        showView('setupView');
+      }
+
+      function renderSetup() {
+        const cfg = PARTS[state.activePart];
+        const sel = state.selectedByPart[state.activePart];
+        const presetsEl = el('presetActions');
+        presetsEl.innerHTML = '';
+        cfg.presets.forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'mini-btn'; btn.textContent = p.label;
+          btn.addEventListener('click', function () {
+            sel.clear(); p.ids.forEach(function (id) { sel.add(id); });
+            el('setupWarning').classList.add('hidden'); renderSetup();
+          });
+          presetsEl.appendChild(btn);
+        });
+
+        const grid = el('typeGrid');
+        grid.innerHTML = '';
+        cfg.types.forEach(function (qt) {
+          const active = sel.has(qt.id);
+          const label = document.createElement('label');
+          label.className = 'cat-item ' + qt.style + '-cat' + (qt.span2 ? ' span-2' : '') + (active ? ' active' : '');
+          label.setAttribute('data-deck-id', qt.id);
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = active;
+          cb.addEventListener('change', function () {
+            if (cb.checked) sel.add(qt.id); else sel.delete(qt.id);
+            label.classList.toggle('active', cb.checked);
+            el('setupWarning').classList.add('hidden');
+          });
+          const starHTML = qt.star ? '<span class="cat-star" title="High-yield topic" aria-label="Starred">★</span>' : '';
+          const chipHTML = qt.chip ? '<span class="mech-chip">' + qt.chip + '</span>' : '';
+          const wrap = document.createElement('div');
+          wrap.innerHTML = '<div class="cat-top">' + starHTML + '<span class="ch-chip">' + qt.ch + '</span><span class="cat-name">' + qt.title + '</span>' + chipHTML + '</div><div class="cat-ex">' + qt.example + '</div>';
+          label.appendChild(cb); label.appendChild(wrap); grid.appendChild(label);
+        });
+        if (window.DSERewards) window.DSERewards.decorateDecks(grid);
+      }
+
+      function updateModeUI() {
+        document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === state.mode);
+        });
+        updateHighScoreBadge();
+      }
+
+      document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { selectPart(btn.getAttribute('data-part')); });
+      });
+      el('soundToggle').addEventListener('click', function () {
+        soundEnabled = !soundEnabled; safeSet('pcw4b_sound', soundEnabled ? 'on' : 'off');
+        updateSoundIcons(); if (soundEnabled) unlockAudio();
+      });
+      document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { state.mode = btn.getAttribute('data-mode'); updateModeUI(); });
+      });
+
+      function stopAllTimers() {
+        if (state.timerId !== null) { clearInterval(state.timerId); state.timerId = null; }
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        document.body.classList.remove('bomb-danger-border');
+        el('bombHud').classList.remove('urgent');
+      }
+
+      function updateBombUI() {
+        const pct = Math.max(0, Math.min(100, (state.bombLeft / state.bombMax) * 100));
+        el('bombTimerText').textContent = state.bombLeft.toFixed(1) + 's';
+        el('bombFuseBar').style.width = pct + '%';
+        const urgent = state.bombLeft < 2.5;
+        el('bombHud').classList.toggle('urgent', urgent);
+        document.body.classList.toggle('bomb-danger-border', urgent);
+      }
+
+      function startBombCountdown(seconds) {
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        state.bombMax = seconds || 9.0; state.bombLeft = state.bombMax; state.bombLastTick = state.bombMax;
+        el('bombSubLabel').textContent = state.bombMax.toFixed(1) + 's for this card';
+        updateBombUI();
+        state.bombTimerId = setInterval(function () {
+          state.bombLeft = Math.max(0, +(state.bombLeft - 0.05).toFixed(2));
+          updateBombUI();
+          const step = state.bombLeft < 2.5 ? 0.3 : 1.0;
+          if (state.bombLastTick - state.bombLeft >= step && state.bombLeft > 0.05) { state.bombLastTick = state.bombLeft; sfx.tick(state.bombLeft < 2.5); }
+          if (state.bombLeft <= 0) triggerBoom('Time Out (' + state.bombMax.toFixed(1) + 's)', '(no answer)');
+        }, 50);
+      }
+
+      function triggerBoom(reason, userRaw) {
+        if (state.exploding) return;
+        state.exploding = true; stopAllTimers(); state.bombDetonatedReason = reason; sfx.boom();
+        if (state.currentQ) state.missed.push({ question: state.currentQ, userAnswer: userRaw || '(no answer)' });
+        if (reason.indexOf('Time Out') === 0) state.total++;
+        const card = el('questionCard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        el('boomReason').textContent = reason; el('boomOverlay').classList.remove('hidden');
+        setTimeout(function () { el('boomOverlay').classList.add('hidden'); state.exploding = false; endGame(); }, 1050);
+      }
+
+      function startGame(retryList) {
+        unlockAudio();
+        const sel = state.selectedByPart[state.activePart];
+        if (!retryList && sel.size === 0) { el('setupWarning').classList.remove('hidden'); return; }
+        stopAllTimers();
+        state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0; state.total = 0; state.elapsed = 0;
+        state.waitingNext = false; state.pendingEnd = false; state.exploding = false; state.bombDetonatedReason = null;
+        state.missed = []; state.retryQueue = retryList ? retryList.slice() : null;
+        state.decks = {}; state.typeBag = []; state.lastType = null; state.completedSet = false; state.askedCount = 0; state.totalInSet = 0;
+
+        if (!retryList) {
+          Array.from(sel).forEach(function (qt) { state.decks[qt] = buildDeckForType(qt); state.totalInSet += state.decks[qt].length; });
+        }
+
+        state.timeLeft = state.mode === 'timed-60' ? 60 : 0;
+        el('bombHud').classList.toggle('hidden', state.mode !== 'bomb');
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →'; el('ruleToast').classList.add('hidden');
+        if (window.DSERewards) window.DSERewards.onGameStart({ mode: state.mode });
+        showView('gameView');
+        nextQuestion();
+
+        state.timerId = setInterval(function () {
+          state.elapsed++;
+          if (state.mode === 'timed-60' && !state.retryQueue && !state.waitingNext) {
+            state.timeLeft--;
+            if (state.timeLeft <= 0) {
+              state.timeLeft = 0;
+              state.pendingEnd = true;
+              clearInterval(state.timerId); state.timerId = null;
+              if (window.DSERewards) window.DSERewards.showToast("⏱ Time's up! Finish this last question.", 'shield');
+              updateHUD(); return;
+            }
+          }
+          updateHUD();
+        }, 1000);
+      }
+
+      function updateHUD() {
+        el('hudScore').textContent = state.score;
+        el('hudStreak').textContent = state.streak;
+        const acc = state.total === 0 ? 100 : Math.round((state.correct / state.total) * 100);
+        el('hudAccuracy').textContent = acc + '%';
+        const progEl = el('hudProgress'); progEl.classList.remove('danger');
+
+        if (state.retryQueue) { el('hudProgressLabel').textContent = 'Left'; progEl.textContent = state.retryQueue.length + 1; }
+        else if (state.mode === 'bomb') { el('hudProgressLabel').textContent = 'Defused'; progEl.textContent = state.correct; }
+        else if (state.mode === 'timed-60') { el('hudProgressLabel').textContent = 'Time'; progEl.textContent = state.timeLeft + 's'; if (state.timeLeft <= 10) progEl.classList.add('danger'); }
+        else if (state.mode === 'goal-15') { const target = Math.min(15, state.totalInSet || 15); el('hudProgressLabel').textContent = 'Goal'; progEl.textContent = state.correct + '/' + target; }
+        else { el('hudProgressLabel').textContent = 'Set'; progEl.textContent = state.askedCount + '/' + state.totalInSet; }
+
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        const combo = el('comboBadge');
+        if (mult > 1) { combo.textContent = '🔥 x' + mult + ' Combo'; combo.classList.remove('hidden'); }
+        else combo.classList.add('hidden');
+      }
+
+      function getRemainingTypes() {
+        return Object.keys(state.decks).filter(function (qt) { return state.decks[qt] && state.decks[qt].length > 0; });
+      }
+
+      function drawNextType(validTypes) {
+        if (validTypes.length === 1) return validTypes[0];
+        state.typeBag = state.typeBag.filter(function (t) { return validTypes.indexOf(t) !== -1; });
+        if (state.typeBag.length === 0) {
+          state.typeBag = shuffle(validTypes);
+          if (state.typeBag.length > 1 && state.typeBag[0] === state.lastType) {
+            const swapIdx = 1 + Math.floor(Math.random() * (state.typeBag.length - 1));
+            const tmp = state.typeBag[0]; state.typeBag[0] = state.typeBag[swapIdx]; state.typeBag[swapIdx] = tmp;
+          }
+        }
+        const t = state.typeBag.shift(); state.lastType = t; return t;
+      }
+
+      function nextQuestion() {
+        state.waitingNext = false; state.pendingEnd = false;
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →';
+
+        if (state.retryQueue) {
+          if (state.retryQueue.length === 0) { endGame(); return; }
+          state.currentQ = state.retryQueue.shift();
+        } else {
+          const rem = getRemainingTypes();
+          if (rem.length === 0) { state.completedSet = true; endGame(); return; }
+          const qt = drawNextType(rem);
+          state.currentQ = makeQuestion(qt, state.decks[qt].shift());
+          state.askedCount++;
+        }
+
+        const q = state.currentQ;
+        const badgeEl = el('questionBadge'); badgeEl.textContent = q.badge; badgeEl.className = 'q-action-pill ' + q.badgeCls;
+        el('questionFamily').textContent = q.scopeLabel;
+        el('promptLead').textContent = q.lead;
+
+        const pCard = el('promptCard'); pCard.className = 'prompt-card' + (q.compactCard ? ' compact' : '');
+        pCard.innerHTML = q.promptHTML; pCard.classList.remove('pop'); void pCard.offsetWidth; pCard.classList.add('pop');
+
+        el('mcArea').classList.add('hidden'); el('matchArea').classList.add('hidden'); el('orderArea').classList.add('hidden');
+        if (q.mechanic === 'match') { el('matchArea').classList.remove('hidden'); renderMatchBoard(q); }
+        else if (q.mechanic === 'order') { el('orderArea').classList.remove('hidden'); renderOrderDrill(q); }
+        else { el('mcArea').classList.remove('hidden'); renderMCChoices(q); }
+
+        if (state.mode === 'bomb') startBombCountdown(q.bombSec);
+        updateHUD();
+      }
+
+      function flashCard(type) {
+        const card = el('questionCard'); card.classList.remove('flash-green', 'flash-red', 'shake'); void card.offsetWidth;
+        if (type === 'green') card.classList.add('flash-green'); else card.classList.add('flash-red', 'shake');
+      }
+      function showRuleToast(text) { const toast = el('ruleToast'); toast.textContent = '✓ ' + text; toast.classList.remove('hidden'); }
+
+      function finishCorrect(q, bonusPoints, mcIdx) {
+        state.total++; state.correct++; state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        state.score += (bonusPoints || 10) * mult;
+        flashCard('green');
+        if (window.DSERewards) window.DSERewards.onAnswer({ correct: true, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue });
+
+        if (state.mode === 'bomb') {
+          sfx.defuse();
+          if (q.instantRule) showRuleToast(q.instantRule); else el('ruleToast').classList.add('hidden');
+          nextQuestion(); return;
+        }
+
+        sfx.correct(state.streak); el('ruleToast').classList.add('hidden'); state.waitingNext = true;
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) { btn.disabled = true; if (q.choices[i].correct) btn.classList.add('correct'); });
+        }
+
+        const fb = el('feedbackBox'); fb.classList.add('is-correct');
+        let title = '✓ Correct!';
+        if (q.mechanic === 'match') title = '✓ Flawless match!';
+        else if (q.mechanic === 'order') title = '✓ Correct order!';
+        else if (q.mechanic === 'trap') title = '✓ Spot on!';
+
+        el('feedbackTitle').textContent = title;
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Confirmed order:' : (q.mechanic === 'match' ? 'Matched pairs:' : 'Answer:');
+        el('feedbackAnswer').innerHTML = (q.mechanic === 'order' || q.mechanic === 'match') ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.6;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || q.instantRule || '';
+
+        const goalReached = state.mode === 'goal-15' && !state.retryQueue && state.correct >= Math.min(15, state.totalInSet || 15);
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        if (goalReached) state.pendingEnd = true;
+        el('nextBtn').textContent = (goalReached || setFinished || state.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function finishWrong(q, userDisplay, mcIdx) {
+        el('ruleToast').classList.add('hidden'); state.total++;
+        const rwWrong = window.DSERewards ? window.DSERewards.onAnswer({ correct: false, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue }) : null;
+        if (!rwWrong || !rwWrong.shieldUsed) state.streak = 0;
+
+        if (state.mode === 'bomb') {
+          if (typeof mcIdx === 'number') {
+            document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+              btn.disabled = true;
+              if (q.choices[i].correct) btn.classList.add('correct');
+              else if (i === mcIdx) btn.classList.add('wrong');
+            });
+          }
+          triggerBoom('Wrong Answer', userDisplay); return;
+        }
+
+        sfx.wrong(); flashCard('red'); state.missed.push({ question: q, userAnswer: userDisplay }); state.waitingNext = true;
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+            btn.disabled = true;
+            if (q.choices[i].correct) btn.classList.add('correct');
+            else if (i === mcIdx) btn.classList.add('wrong');
+          });
+        }
+
+        const fb = el('feedbackBox'); fb.classList.remove('is-correct');
+        el('feedbackTitle').textContent = q.mechanic === 'trap' ? (q.choices[0].correct ? 'Actually, that statement is TRUE!' : 'You fell for the exam trap!') : 'Not quite';
+        el('feedbackLabel').textContent = q.mechanic === 'order' ? 'Correct order:' : (q.mechanic === 'match' ? 'Correct pairs:' : 'Correct answer:');
+        el('feedbackAnswer').innerHTML = (q.mechanic === 'order' || q.mechanic === 'match') ? '<div style="margin-top:6px;font-size:0.88rem;line-height:1.6;">' + q.answerHTML + '</div>' : q.answerHTML;
+        el('feedbackFact').textContent = q.fact || '';
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        el('nextBtn').textContent = (setFinished || state.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function renderMCChoices(q) {
+        const area = el('mcArea'); area.innerHTML = ''; area.classList.toggle('cols-3', !!q.cols3);
+        q.choices.forEach(function (choice, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'mc-btn' + (choice.clsExtra ? ' ' + choice.clsExtra : '');
+          const subHTML = choice.sub ? '<span class="mc-sub">' + escapeHTML(choice.sub) + '</span>' : '';
+          const labelHTML = choice.html ? choice.html : escapeHTML(choice.label);
+          btn.innerHTML = '<span class="mc-key">' + (idx + 1) + '</span><span>' + labelHTML + '</span>' + subHTML;
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            if (choice.correct) finishCorrect(q, 10, idx); else finishWrong(q, choice.label, idx);
+          });
+          area.appendChild(btn);
+        });
+      }
+
+      function renderMatchBoard(q) {
+        const board = q.board;
+        const leftItems = shuffle(board.pairs), rightItems = shuffle(board.pairs);
+        state.matchState = { selLeft: null, selRight: null, matched: {}, mistakes: 0 };
+        const wrap = el('matchArea');
+        wrap.innerHTML =
+          '<div class="match-board">' +
+            '<div class="match-col" id="matchLeftCol"><div class="match-col-head">' + escapeHTML(board.leftHead) + '</div></div>' +
+            '<div class="match-col" id="matchRightCol"><div class="match-col-head">' + escapeHTML(board.rightHead) + '</div></div>' +
+          '</div>';
+        const leftCol = el('matchLeftCol'), rightCol = el('matchRightCol');
+
+        function tryMatch() {
+          const ms = state.matchState;
+          if (!ms.selLeft || !ms.selRight) return;
+          const lBtn = ms.selLeft, rBtn = ms.selRight;
+          const lId = lBtn.getAttribute('data-id'), rId = rBtn.getAttribute('data-id');
+          ms.selLeft = null; ms.selRight = null; lBtn.classList.remove('selected'); rBtn.classList.remove('selected');
+
+          if (lId === rId) {
+            ms.matched[lId] = true; lBtn.classList.add('matched'); lBtn.disabled = true; rBtn.classList.add('matched'); rBtn.disabled = true;
+            sfx.pairOk();
+            if (Object.keys(ms.matched).length === board.pairs.length) {
+              giveUpMatchBtn.disabled = true;
+              if (ms.mistakes === 0) finishCorrect(q, 20);
+              else finishWrong(q, ms.mistakes + ' wrong match' + (ms.mistakes > 1 ? 'es' : ''), null);
+            }
+          } else {
+            ms.mistakes++; sfx.wrong(); lBtn.classList.add('wrong-flash'); rBtn.classList.add('wrong-flash');
+            setTimeout(function () { lBtn.classList.remove('wrong-flash'); rBtn.classList.remove('wrong-flash'); }, 340);
+            if (state.mode === 'bomb') triggerBoom('Wrong Match!', lBtn.textContent.trim() + ' ≠ ' + rBtn.textContent.trim());
+          }
+        }
+
+        leftItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.leftHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selLeft) state.matchState.selLeft.classList.remove('selected');
+            state.matchState.selLeft = btn; btn.classList.add('selected'); tryMatch();
+          });
+          leftCol.appendChild(btn);
+        });
+
+        rightItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.rightHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selRight) state.matchState.selRight.classList.remove('selected');
+            state.matchState.selRight = btn; btn.classList.add('selected'); tryMatch();
+          });
+          rightCol.appendChild(btn);
+        });
+
+        const mCtrl = document.createElement('div');
+        mCtrl.className = 'match-controls';
+        const giveUpMatchBtn = document.createElement('button');
+        giveUpMatchBtn.type = 'button';
+        giveUpMatchBtn.className = 'giveup-btn';
+        giveUpMatchBtn.textContent = '🏳️ Give up';
+        giveUpMatchBtn.addEventListener('click', function () {
+          if (state.waitingNext || state.exploding) return;
+          unlockAudio();
+          const palette = ['#22d3ee', '#facc15', '#a78bfa', '#34d399', '#fb923c', '#f472b6'];
+          const idToIdx = {};
+          board.pairs.forEach(function (p, idx) { idToIdx[p.id] = idx; });
+          wrap.querySelectorAll('.match-card').forEach(function (b) {
+            b.disabled = true;
+            b.classList.remove('selected', 'matched');
+            b.classList.add('revealed');
+            const idx = idToIdx[b.getAttribute('data-id')];
+            if (idx !== undefined && !b.querySelector('.match-reveal-num')) {
+              const col = palette[idx % palette.length];
+              b.style.borderColor = col;
+              const tag = document.createElement('span');
+              tag.className = 'match-reveal-num';
+              tag.style.background = col;
+              tag.textContent = String(idx + 1);
+              b.insertBefore(tag, b.firstChild);
+            }
+          });
+          giveUpMatchBtn.disabled = true;
+          finishWrong(q, 'Gave up', null);
+        });
+        mCtrl.appendChild(giveUpMatchBtn);
+        wrap.appendChild(mCtrl);
+      }
+
+      function renderOrderDrill(q) {
+        const steps = q.drill.steps;
+        const shuffled = shuffle(steps.map(function (text, idx) { return { text: text, correctIdx: idx }; }));
+        state.orderState = { chosen: [], bank: shuffled };
+
+        function drawOrder() {
+          const area = el('orderArea'); area.innerHTML = '';
+          const slotsDiv = document.createElement('div'); slotsDiv.className = 'order-slots';
+          for (let i = 0; i < steps.length; i++) {
+            const slot = document.createElement('div');
+            const picked = state.orderState.chosen[i];
+            slot.className = 'order-slot' + (picked ? ' filled' : '');
+            slot.innerHTML = '<span class="slot-num">' + (i + 1) + '</span><span>' + (picked ? escapeHTML(picked.text) : 'Tap an item below…') + '</span>';
+            if (picked && !state.waitingNext) {
+              slot.title = 'Click to remove';
+              (function (pos) {
+                slot.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen.splice(pos, 1); drawOrder(); });
+              })(i);
+            }
+            slotsDiv.appendChild(slot);
+          }
+
+          const bankDiv = document.createElement('div'); bankDiv.className = 'order-bank';
+          state.orderState.bank.forEach(function (item) {
+            const used = state.orderState.chosen.indexOf(item) !== -1;
+            const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'order-chip';
+            chip.disabled = used || state.waitingNext; chip.textContent = item.text;
+            chip.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; unlockAudio(); state.orderState.chosen.push(item); drawOrder(); });
+            bankDiv.appendChild(chip);
+          });
+
+          const ctrlDiv = document.createElement('div'); ctrlDiv.className = 'order-controls';
+          const giveUpOrderBtn = document.createElement('button');
+          giveUpOrderBtn.type = 'button'; giveUpOrderBtn.className = 'giveup-btn'; giveUpOrderBtn.textContent = '🏳️ Give up';
+          giveUpOrderBtn.disabled = state.waitingNext;
+          giveUpOrderBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            steps.forEach(function (txt, idx) {
+              if (slotEls[idx]) {
+                slotEls[idx].className = 'order-slot filled slot-ok';
+                slotEls[idx].innerHTML = '<span class="slot-num">' + (idx + 1) + '</span><span>' + escapeHTML(txt) + '</span>';
+              }
+            });
+            checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true;
+            bankDiv.querySelectorAll('.order-chip').forEach(function (c) { c.disabled = true; });
+            finishWrong(q, 'Gave up', null);
+          });
+
+          const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'mini-btn'; resetBtn.textContent = 'Reset Order';
+          resetBtn.disabled = state.orderState.chosen.length === 0 || state.waitingNext;
+          resetBtn.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen = []; drawOrder(); });
+
+          const checkBtn = document.createElement('button'); checkBtn.type = 'button'; checkBtn.className = 'order-check-btn'; checkBtn.textContent = 'Check Order ✓';
+          checkBtn.disabled = state.orderState.chosen.length < steps.length || state.waitingNext;
+          checkBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            const isAllRight = state.orderState.chosen.every(function (item, i) { return item.correctIdx === i; });
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            if (isAllRight) {
+              state.orderState.chosen.forEach(function (_, i) { if (slotEls[i]) slotEls[i].classList.add('slot-ok'); });
+              checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true; finishCorrect(q, 20, null);
+            } else {
+              state.orderState.chosen.forEach(function (item, i) { if (slotEls[i]) slotEls[i].classList.add(item.correctIdx === i ? 'slot-ok' : 'slot-bad'); });
+              checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true; finishWrong(q, 'Incorrect order', null);
+            }
+          });
+
+          ctrlDiv.appendChild(giveUpOrderBtn);
+          ctrlDiv.appendChild(resetBtn);
+          ctrlDiv.appendChild(checkBtn);
+          area.appendChild(slotsDiv); area.appendChild(bankDiv); area.appendChild(ctrlDiv);
+        }
+        drawOrder();
+      }
+
+      function endGame() {
+        stopAllTimers();
+        if (!state.bombDetonatedReason) sfx.finish();
+        const acc = state.total === 0 ? 0 : Math.round((state.correct / state.total) * 100);
+        const key = scoreKey(), prevBest = state.highScores[key] || 0;
+        let isNew = false;
+        if (state.score > prevBest && !state.retryQueue) {
+          state.highScores[key] = state.score; safeSet('pcw4b_highscores_v1', JSON.stringify(state.highScores));
+          updateHighScoreBadge(); isNew = true;
+        }
+        el('newRecordTag').classList.toggle('hidden', !isNew);
+        const boomEnd = state.mode === 'bomb' && state.bombDetonatedReason;
+        el('boomTag').classList.toggle('hidden', !boomEnd);
+
+        if (boomEnd) {
+          el('boomTagText').textContent = state.bombDetonatedReason;
+          el('summaryTitle').textContent = 'Bomb Detonated!';
+          el('summarySubtitle').textContent = 'You defused ' + state.correct + ' bomb' + (state.correct === 1 ? '' : 's') + '.';
+          el('sumStat2Label').textContent = 'Defused'; el('sumAccuracy').textContent = state.correct;
+          el('playAgainBtn').textContent = 'Play Bomb Mode Again';
+        } else {
+          el('summaryTitle').textContent = state.completedSet ? 'All Cards Completed!' : 'Round Complete';
+          el('summarySubtitle').textContent = state.completedSet ? 'You finished every item in the selected set (' + state.totalInSet + ' total).' : 'Great Topic XII revision!';
+          el('sumStat2Label').textContent = 'Accuracy'; el('sumAccuracy').textContent = acc + '%';
+          el('playAgainBtn').textContent = 'Play Again';
+        }
+
+        el('sumScore').textContent = state.score; el('sumStreak').textContent = state.bestStreak;
+        el('sumTotal').textContent = state.total; el('missedCount').textContent = state.missed.length;
+
+        const tbody = el('missedTableBody'); tbody.innerHTML = '';
+        if (state.missed.length === 0) {
+          el('missedEmpty').classList.remove('hidden'); el('missedList').classList.add('hidden'); el('retryMissedBtn').classList.add('hidden');
+        } else {
+          el('missedEmpty').classList.add('hidden'); el('missedList').classList.remove('hidden'); el('retryMissedBtn').classList.remove('hidden');
+          state.missed.forEach(function (item) {
+            const tr = document.createElement('tr'), q = item.question;
+            tr.innerHTML = '<td>' + escapeHTML(q.badge) + '</td><td>' + escapeHTML(q.summaryPrompt) + '</td><td class="td-wrong">' + escapeHTML(item.userAnswer) + '</td><td class="td-right">' + q.answerHTML + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+        if (window.DSERewards) {
+          window.DSERewards.onGameEnd({
+            partId: state.activePart,
+            partLabel: state.activePart.toUpperCase(),
+            decks: Array.from(state.selectedByPart[state.activePart]),
+            mode: state.mode,
+            score: state.score,
+            correct: state.correct,
+            total: state.total,
+            bestStreak: state.bestStreak,
+            completedSet: state.completedSet,
+            isRetry: !!state.retryQueue,
+            boomEnd: !!boomEnd
+          });
+        }
+        showView('summaryView');
+      }
+
+      function advanceFromFeedback() {
+        if (!state.waitingNext) return;
+        if (state.pendingEnd) { state.pendingEnd = false; endGame(); return; }
+        nextQuestion();
+      }
+
+      el('startBtn').addEventListener('click', function () { startGame(null); });
+      el('nextBtn').addEventListener('click', advanceFromFeedback);
+      el('quitBtn').addEventListener('click', function () { stopAllTimers(); showView('setupView'); });
+      el('finishNowBtn').addEventListener('click', function () { endGame(); });
+      el('retryMissedBtn').addEventListener('click', function () { startGame(state.missed.map(function (m) { return m.question; })); });
+      el('playAgainBtn').addEventListener('click', function () { startGame(null); });
+      el('backSetupBtn').addEventListener('click', function () { renderSetup(); showView('setupView'); });
+
+      document.addEventListener('keydown', function (e) {
+        if (el('gameView').classList.contains('hidden') || state.exploding) return;
+        if (state.waitingNext && e.key === 'Enter') { e.preventDefault(); advanceFromFeedback(); return; }
+        const usingMC = !el('mcArea').classList.contains('hidden');
+        if (usingMC && !state.waitingNext && state.currentQ && state.currentQ.choices) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (!isNaN(idx) && idx >= 0 && idx < state.currentQ.choices.length) {
+            e.preventDefault(); unlockAudio();
+            const ch = state.currentQ.choices[idx];
+            if (ch.correct) finishCorrect(state.currentQ, 10, idx); else finishWrong(state.currentQ, ch.label, idx);
+          }
+        }
+      });
+
+      if (window.DSERewards) window.DSERewards.init({ appId: 'patterns-chemical-world', appTitle: 'Patterns in the Chemical World (4B)' });
+      updateSoundIcons();
+      selectPart('part1');
+    });
+  </script>
+</body>
+</html>

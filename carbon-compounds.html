@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemistry of Carbon Compounds — HKDSE Chemistry (4B)</title>
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS (100% Offline, Single-File, 3-Part Topic XI)
+       ===================================================================== */
+    :root {
+      --bg-base: #070b14;
+      --bg-panel: #0f172a;
+      --bg-panel-alt: #162036;
+      --bg-input: #0b1220;
+      --border: #24324d;
+      --border-bright: #3b4f75;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-btn-text: #052e16;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --indigo: #818cf8;
+      --violet: #a78bfa;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --rose-glow: rgba(244, 63, 94, 0.45);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    body[data-part="part1"] {
+      --accent: #10b981; --accent-2: #22d3ee; --accent-glow: rgba(16, 185, 129, 0.32); --accent-btn-text: #052e16;
+      --bg-glow-1: rgba(16, 185, 129, 0.16); --bg-glow-2: rgba(34, 211, 238, 0.13);
+    }
+    body[data-part="part2"] {
+      --accent: #f59e0b; --accent-2: #fb923c; --accent-glow: rgba(245, 158, 11, 0.32); --accent-btn-text: #1c1004;
+      --bg-glow-1: rgba(245, 158, 11, 0.16); --bg-glow-2: rgba(251, 146, 60, 0.13);
+    }
+    body[data-part="part3"] {
+      --accent: #a78bfa; --accent-2: #f43f5e; --accent-glow: rgba(167, 139, 250, 0.32); --accent-btn-text: #1e1b4b;
+      --bg-glow-1: rgba(167, 139, 250, 0.15); --bg-glow-2: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1, rgba(16, 185, 129, 0.16)), transparent 40%),
+        radial-gradient(circle at 85% 85%, var(--bg-glow-2, rgba(34, 211, 238, 0.13)), transparent 40%),
+        var(--bg-base);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.bomb-danger-border {
+      box-shadow: inset 0 0 0 6px var(--rose), inset 0 0 42px rgba(244, 63, 94, 0.55);
+      animation: borderPulse 0.45s ease-in-out infinite;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: inset 0 0 0 5px rgba(244, 63, 94, 0.85), inset 0 0 30px rgba(244, 63, 94, 0.4); }
+      50% { box-shadow: inset 0 0 0 8px rgba(244, 63, 94, 1), inset 0 0 60px rgba(244, 63, 94, 0.75); }
+    }
+
+    .app-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+    sup { font-size: 0.66em; vertical-align: super; line-height: 0; }
+    sub { font-size: 0.66em; vertical-align: sub; line-height: 0; }
+
+    /* =====================================================================
+       HEADER & 3-PART SYLLABUS TABS
+       ===================================================================== */
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 900; font-size: 1.25rem;
+      color: var(--accent-btn-text);
+      box-shadow: 0 0 20px var(--accent-glow);
+      flex-shrink: 0; transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .brand-title { font-size: 1.22rem; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .best-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: var(--radius-sm); background: var(--bg-panel); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .best-pill .star { color: var(--amber); }
+    .best-pill .val { font-family: var(--font-mono); color: var(--cyan); }
+
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: var(--bg-panel); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .icon-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .suite-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 600px) { .suite-nav { grid-template-columns: 1fr; } }
+
+    .suite-tab {
+      display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+      padding: 10px 12px; border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); color: var(--text-muted);
+      cursor: pointer; font-family: inherit; transition: all 0.15s;
+    }
+    .suite-tab:hover { border-color: var(--border-bright); color: var(--text); background: var(--bg-panel-alt); }
+    .suite-tab.active[data-part="part1"] { background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.14)); border-color: var(--emerald); color: #fff; box-shadow: 0 0 18px rgba(16, 185, 129, 0.2); }
+    .suite-tab.active[data-part="part2"] { background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(251, 146, 60, 0.16)); border-color: var(--amber); color: #fff; box-shadow: 0 0 18px rgba(245, 158, 11, 0.22); }
+    .suite-tab.active[data-part="part3"] { background: linear-gradient(135deg, rgba(167, 139, 250, 0.24), rgba(244, 63, 94, 0.18)); border-color: var(--violet); color: #fff; box-shadow: 0 0 18px rgba(167, 139, 250, 0.22); }
+
+    .suite-tab .tab-ch { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+    .suite-tab.active[data-part="part1"] .tab-ch { color: #6ee7b7; }
+    .suite-tab.active[data-part="part2"] .tab-ch { color: #fde68a; }
+    .suite-tab.active[data-part="part3"] .tab-ch { color: #ddd6fe; }
+    .suite-tab .tab-title { font-size: 0.86rem; font-weight: 800; margin-top: 1px; }
+
+    /* =====================================================================
+       PANELS & SETUP VIEW
+       ===================================================================== */
+    .panel {
+      background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .section-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+    .mini-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .mini-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-panel-alt); color: var(--text-muted);
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .mini-btn:hover { color: var(--text); border-color: var(--cyan); }
+
+    .qtype-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .qtype-grid { grid-template-columns: 1fr; } }
+
+    .cat-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      border-radius: var(--radius-md); background: var(--bg-input); border: 1px solid var(--border);
+      cursor: pointer; transition: border-color 0.15s, background 0.15s; user-select: none;
+    }
+    .cat-item.span-2 { grid-column: span 2; }
+    @media (max-width: 640px) { .cat-item.span-2 { grid-column: span 1; } }
+    .cat-item:hover { border-color: var(--border-bright); }
+
+    .cat-item.series-cat.active  { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.iso-cat.active     { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.cls-cat.active     { background: rgba(167, 139, 250, 0.15); border-color: var(--violet); }
+    .cat-item.reagent-cat.active { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+    .cat-item.lab-cat.active     { background: rgba(56, 189, 248, 0.14); border-color: var(--sky); }
+    .cat-item.sub-cat.active     { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .cat-item.match-cat.active   { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
+    .cat-item.trap-cat.active    { background: rgba(244, 63, 94, 0.14); border-color: var(--rose); }
+    .cat-item.order-cat.active   { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); }
+
+    .cat-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .cat-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ch-chip { font-family: var(--font-mono); font-size: 0.63rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(148, 163, 184, 0.15); color: var(--cyan); letter-spacing: 0.03em; }
+    .mech-chip { font-size: 0.61rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(245, 158, 11, 0.22); color: #fde68a; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cat-name { font-size: 0.87rem; font-weight: 800; color: var(--text); }
+    .cat-star { color: #facc15; font-size: 0.96rem; line-height: 1; text-shadow: 0 0 8px rgba(250, 204, 21, 0.55); flex-shrink: 0; }
+    .cat-ex { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+    .error-msg { margin-top: 8px; font-size: 0.82rem; font-weight: 600; color: var(--rose); }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+
+    /* Mode Grid */
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mode-btn { padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-input); color: var(--text); text-align: left; cursor: pointer; transition: all 0.15s; }
+    .mode-btn:hover { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mode-btn.span-2 { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; }
+    .mode-btn.active { background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.18)); border-color: var(--cyan); box-shadow: 0 0 18px rgba(34, 211, 238, 0.18); }
+    .mode-btn.bomb-mode.active { background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(245, 158, 11, 0.25)); border-color: var(--rose); box-shadow: 0 0 22px var(--rose-glow); }
+    .mode-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .mode-desc { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .badge-hot { font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(244, 63, 94, 0.25); color: #fda4af; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .start-btn {
+      margin-top: 22px; width: 100%; padding: 15px 20px; border-radius: var(--radius-md); border: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: var(--accent-btn-text);
+      font-size: 1rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+      cursor: pointer; box-shadow: 0 10px 28px var(--accent-glow); transition: transform 0.12s, filter 0.15s;
+    }
+    .start-btn:hover { filter: brightness(1.08); }
+    .start-btn:active { transform: scale(0.99); }
+
+    /* =====================================================================
+       GAME VIEW
+       ===================================================================== */
+    .hud-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .hud-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 8px; text-align: center; }
+    .hud-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .hud-val { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
+    .hud-val.score { color: var(--cyan); }
+    .hud-val.streak { color: var(--amber); }
+    .hud-val.acc { color: var(--emerald); }
+    .hud-val.danger { color: var(--rose); }
+
+    .question-card { position: relative; overflow: hidden; padding: 24px 22px; }
+
+    .bomb-hud { background: #0a0f1d; border: 1px solid #334155; border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .bomb-hud.urgent { border-color: var(--rose); box-shadow: 0 0 24px var(--rose-glow); }
+    .bomb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .bomb-left { display: flex; align-items: center; gap: 10px; }
+    .bomb-svg { width: 38px; height: 38px; flex-shrink: 0; }
+    .bomb-hud.urgent .bomb-svg { animation: bombShake 0.28s ease-in-out infinite; }
+    @keyframes bombShake { 0%, 100% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.08) rotate(-8deg); } 75% { transform: scale(1.08) rotate(8deg); } }
+    .bomb-status { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+    .bomb-hud.urgent .bomb-status { color: var(--rose); }
+    .bomb-timer { font-family: var(--font-mono); font-size: 2rem; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; line-height: 1; }
+    .bomb-hud.urgent .bomb-timer { color: var(--rose); }
+    .fuse-track { width: 100%; height: 12px; border-radius: 999px; background: #1e293b; overflow: hidden; padding: 2px; }
+    .fuse-bar { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981); transition: width 0.05s linear; }
+
+    .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .q-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .q-action-pill { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 11px; border-radius: 8px; }
+    .q-action-pill.series  { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.iso     { background: rgba(34, 211, 238, 0.2);  color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.cls     { background: rgba(167, 139, 250, 0.22);color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.55); }
+    .q-action-pill.reagent { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+    .q-action-pill.lab     { background: rgba(56, 189, 248, 0.2);  color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .q-action-pill.sub     { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+    .q-action-pill.match   { background: rgba(34, 211, 238, 0.22); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.55); }
+    .q-action-pill.trap    { background: rgba(244, 63, 94, 0.22);  color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.55); }
+    .q-action-pill.order   { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+
+    .q-cat-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 8px; background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid var(--border); }
+    .combo-pill { font-size: 0.72rem; font-weight: 800; padding: 5px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    .rule-toast {
+      margin-bottom: 14px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+      animation: pop 0.18s ease-out;
+    }
+
+    .prompt-stage { min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .prompt-lead { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+    .prompt-card {
+      position: relative; width: 100%; max-width: 680px; padding: 18px 24px; border-radius: 18px;
+      background: linear-gradient(155deg, #131f38, #0a1122); border: 2px solid var(--border-bright);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      text-align: center; user-select: none;
+    }
+    .prompt-card.compact { width: auto; min-width: 240px; }
+
+    .tile-sym { font-family: var(--font-mono); font-size: clamp(1.2rem, 3.8vw, 1.7rem); font-weight: 900; line-height: 1.3; color: #fff; }
+    .tile-name { font-size: 0.9rem; font-weight: 700; color: #cbd5e1; margin-top: 6px; }
+    .tile-question { font-size: clamp(0.98rem, 2.7vw, 1.15rem); font-weight: 800; color: #fff; line-height: 1.46; }
+    .tile-quote { font-size: clamp(1.02rem, 2.8vw, 1.18rem); font-weight: 800; color: #fde68a; line-height: 1.45; font-style: italic; }
+
+    .mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mc-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 540px) { .mc-grid, .mc-grid.cols-3 { grid-template-columns: 1fr; } }
+
+    .mc-btn {
+      position: relative; padding: 15px 14px 15px 28px; border-radius: var(--radius-md);
+      background: var(--bg-input); border: 2px solid var(--border); color: #fff;
+      font-family: var(--font-sans); font-size: 0.92rem; font-weight: 800;
+      cursor: pointer; transition: all 0.12s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+    }
+    .mc-btn:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .mc-btn:active:not(:disabled) { transform: scale(0.98); }
+    .mc-btn.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); }
+    .mc-btn.wrong { background: rgba(244, 63, 94, 0.22); border-color: var(--rose); }
+    .mc-key { position: absolute; top: 7px; left: 10px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .mc-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+    .mc-btn.trap-btn-true:hover:not(:disabled) { border-color: var(--emerald); }
+    .mc-btn.trap-btn-false:hover:not(:disabled) { border-color: var(--rose); }
+
+    /* Tap-to-Match */
+    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .match-board { gap: 8px; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-col-head { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); text-align: center; margin-bottom: 2px; }
+    .match-card {
+      padding: 12px 12px; border-radius: var(--radius-md); background: var(--bg-input); border: 2px solid var(--border);
+      color: #fff; font-size: 0.85rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; transition: all 0.14s;
+    }
+    .match-text { display: inline-block; line-height: 1.4; }
+    .match-card:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-panel-alt); }
+    .match-card.selected { border-color: var(--amber); background: rgba(245, 158, 11, 0.2); box-shadow: 0 0 16px rgba(245, 158, 11, 0.25); }
+    .match-card.matched { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; opacity: 0.65; cursor: default; }
+    .match-card.wrong-flash { border-color: var(--rose); background: rgba(244, 63, 94, 0.26); animation: shake 0.32s ease-in-out; }
+
+    /* Order-the-Steps */
+    .order-area { display: flex; flex-direction: column; gap: 12px; }
+    .order-slots { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius-md); background: rgba(7, 11, 20, 0.65); border: 1px dashed var(--border-bright); }
+    .order-slot { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border); min-height: 44px; font-size: 0.86rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.12s; }
+    .order-slot.filled { color: #fff; border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+    .order-slot.filled:hover { border-color: var(--rose); }
+    .order-slot.slot-ok { border-color: var(--emerald); background: rgba(16, 185, 129, 0.2); color: #a7f3d0; }
+    .order-slot.slot-bad { border-color: var(--rose); background: rgba(244, 63, 94, 0.2); color: #fecdd3; }
+    .slot-num { width: 24px; height: 24px; border-radius: 7px; background: var(--bg-panel-alt); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 900; color: var(--cyan); flex-shrink: 0; }
+    .order-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 580px) { .order-bank { grid-template-columns: 1fr; } }
+    .order-chip { padding: 11px 12px; border-radius: 11px; background: var(--bg-input); border: 2px solid var(--border); color: #fff; font-size: 0.84rem; font-weight: 800; text-align: left; cursor: pointer; transition: all 0.12s; }
+    .order-chip:hover:not(:disabled) { border-color: var(--amber); background: var(--bg-panel-alt); }
+    .order-chip:disabled { opacity: 0.28; cursor: default; }
+    .order-controls { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+    .order-controls .giveup-btn { margin-right: auto; }
+    .order-check-btn { padding: 10px 20px; border-radius: var(--radius-sm); border: 0; background: var(--accent); color: var(--accent-btn-text); font-size: 0.88rem; font-weight: 900; cursor: pointer; }
+    .order-check-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Give Up Button (inlined so it always styles cleanly both offline and online) */
+    .match-controls { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(148, 163, 184, 0.22); }
+    .giveup-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 10px;
+      border: 1.5px solid rgba(244, 63, 94, 0.5);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(159, 18, 57, 0.24));
+      color: #fecdd3; font-family: inherit; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.02em;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .giveup-btn:hover:not(:disabled) { background: linear-gradient(135deg, rgba(244, 63, 94, 0.32), rgba(225, 29, 72, 0.34)); border-color: #fb7185; color: #fff; transform: translateY(-1px); }
+    .giveup-btn:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+    .giveup-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+    .match-reveal-num {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px;
+      margin-right: 7px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 900; color: #090d16; flex-shrink: 0;
+    }
+    .match-card.revealed { opacity: 1 !important; cursor: default; color: #fff; }
+
+    /* 2-Column Property Sorter (Wetting vs Emulsifying) */
+    .twocol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .twocol-grid { grid-template-columns: 1fr; } }
+    .twocol-col { padding: 12px; border-radius: var(--radius-md); background: rgba(7, 11, 20, 0.68); border: 1.5px dashed var(--border-bright); min-height: 112px; display: flex; flex-direction: column; gap: 8px; }
+    .twocol-col.col-wet { border-color: rgba(34, 211, 238, 0.5); }
+    .twocol-col.col-emul { border-color: rgba(245, 158, 11, 0.5); }
+    .twocol-head { font-size: 0.74rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; text-align: center; padding-bottom: 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.18); }
+    .twocol-col.col-wet .twocol-head { color: #67e8f9; }
+    .twocol-col.col-emul .twocol-head { color: #fde68a; }
+    .twocol-empty { font-size: 0.78rem; color: var(--text-muted); text-align: center; margin: auto 0; font-style: italic; }
+    .twocol-placed { padding: 9px 11px; border-radius: 10px; background: rgba(34, 211, 238, 0.12); border: 1px solid var(--cyan); color: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: left; }
+    .twocol-col.col-emul .twocol-placed { background: rgba(245, 158, 11, 0.12); border-color: var(--amber); }
+    .twocol-placed.slot-ok { border-color: var(--emerald) !important; background: rgba(16, 185, 129, 0.2) !important; color: #a7f3d0 !important; }
+    .twocol-placed.slot-bad { border-color: var(--rose) !important; background: rgba(244, 63, 94, 0.2) !important; color: #fecdd3 !important; }
+    .twocol-bank { display: flex; flex-direction: column; gap: 8px; }
+    .twocol-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 11px; background: var(--bg-input); border: 1.5px solid var(--border); flex-wrap: wrap; }
+    .twocol-row.assigned { opacity: 0.35; }
+    .twocol-row-txt { flex: 1; min-width: 200px; font-size: 0.84rem; font-weight: 800; color: #fff; }
+    .twocol-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .twocol-assign-btn { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-bright); background: var(--bg-panel-alt); color: #e2e8f0; font-size: 0.74rem; font-weight: 800; cursor: pointer; transition: all 0.12s; }
+    .twocol-assign-btn.wet-btn:hover:not(:disabled) { border-color: var(--cyan); color: #67e8f9; background: rgba(34, 211, 238, 0.15); }
+    .twocol-assign-btn.emul-btn:hover:not(:disabled) { border-color: var(--amber); color: #fde68a; background: rgba(245, 158, 11, 0.15); }
+    .twocol-assign-btn:disabled { opacity: 0.35; cursor: default; }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+      background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45);
+      display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .feedback-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #fda4af; }
+    .feedback-ans { font-family: var(--font-mono); font-size: 0.96rem; font-weight: 800; color: #fff; margin-left: 6px; }
+    .feedback-fact { margin-top: 5px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.5; }
+    .next-btn { padding: 10px 18px; border-radius: var(--radius-sm); border: 0; background: var(--rose); color: #fff; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+    .feedback-box.is-correct { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.48); }
+    .feedback-box.is-correct .feedback-title { color: #6ee7b7; }
+    .feedback-box.is-correct .next-btn { background: var(--emerald); color: #052e16; }
+
+    .game-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 0 4px; }
+    .text-btn { background: none; border: 0; color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .text-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .text-btn.accent { color: var(--cyan); }
+
+    .flash-green { animation: flashGreen 0.4s ease-out; }
+    .flash-red { animation: flashRed 0.45s ease-out; }
+    .shake { animation: shake 0.35s ease-in-out; }
+    .pop { animation: pop 0.2s ease-out; }
+    @keyframes flashGreen { 0% { background: rgba(16, 185, 129, 0.24); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes flashRed { 0% { background: rgba(244, 63, 94, 0.28); } 100% { background: rgba(15, 23, 42, 0.92); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    @keyframes pop { 0% { transform: scale(0.95); opacity: 0.6; } 100% { transform: scale(1); opacity: 1; } }
+
+    /* Summary & Boom */
+    .sum-header { text-align: center; margin-bottom: 20px; }
+    .tag-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .tag-record { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .tag-boom { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .sum-title { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
+    .sum-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+    .sum-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 520px) { .sum-stats { grid-template-columns: repeat(2, 1fr); } }
+
+    .missed-wrap { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: auto; max-height: 260px; margin-top: 10px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    thead th { position: sticky; top: 0; background: var(--bg-panel-alt); color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 700; }
+    .td-wrong { color: #fda4af; }
+    .td-right { color: #6ee7b7; }
+    .flawless-box { padding: 14px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-weight: 700; text-align: center; margin: 10px 0 20px; }
+
+    .sum-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary, .btn-amber, .btn-secondary { flex: 1; min-width: 140px; padding: 13px 16px; border-radius: var(--radius-md); border: 0; font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: filter 0.15s, transform 0.1s; }
+    .btn-primary { background: var(--accent); color: var(--accent-btn-text); }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-secondary { background: var(--bg-panel-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-primary:hover, .btn-amber:hover, .btn-secondary:hover { filter: brightness(1.08); }
+
+    .boom-overlay {
+      position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.92), rgba(244, 63, 94, 0.92) 55%, rgba(127, 29, 29, 0.96));
+      animation: boomBg 1.15s ease-out forwards; pointer-events: none;
+    }
+    @keyframes boomBg { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+    .boom-content { text-align: center; color: #fff; text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); animation: boomZoom 0.9s ease-out forwards; }
+    @keyframes boomZoom { 0% { transform: scale(0.5); } 20% { transform: scale(1.15) rotate(-3deg); } 40% { transform: scale(0.98) rotate(2deg); } 100% { transform: scale(1.12); } }
+    .boom-title { font-size: clamp(4rem, 14vw, 7rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .boom-reason { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px; color: #fef3c7; }
+
+    .footer-note { margin-top: auto; padding-top: 20px; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
+  </style>
+  <link rel="stylesheet" href="rewards.css?v=3" />
+</head>
+<body data-part="part1">
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div id="brandLogo" class="brand-logo">⌬</div>
+        <div>
+          <div class="brand-title">Chemistry of Carbon Compounds (4B)</div>
+          <div id="brandSub" class="brand-sub">Part 1 · Ch 42–43: Homologous Series, Properties &amp; Isomerism</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="best-pill" title="Best score for active part & mode">
+          <span class="star">★</span>
+          <span>Best:</span>
+          <span id="highScoreValue" class="val">0</span>
+        </div>
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- IN-PAGE 3-PART TABS -->
+    <nav class="suite-nav" id="partTabs" aria-label="Topic XI Sections">
+      <button type="button" class="suite-tab active" data-part="part1">
+        <span class="tab-ch">Part 1 · Ch 42–43</span>
+        <span class="tab-title">Series &amp; Isomerism</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part2">
+        <span class="tab-ch">Part 2 · Ch 44–46</span>
+        <span class="tab-title">Reactions, Reflux &amp; Uses</span>
+      </button>
+      <button type="button" class="suite-tab" data-part="part3">
+        <span class="tab-ch">Part 3 · Interactive</span>
+        <span class="tab-title">Match, Traps &amp; Steps</span>
+      </button>
+    </nav>
+
+    <!-- SETUP VIEW -->
+    <section id="setupView" class="panel">
+      <div class="section-head">
+        <span class="section-label">1. Revision Decks &amp; Drills</span>
+        <div id="presetActions" class="mini-actions"></div>
+      </div>
+
+      <div id="typeGrid" class="qtype-grid"></div>
+      <div id="setupWarning" class="error-msg hidden">Please select at least one deck to start.</div>
+
+      <hr class="divider" />
+
+      <div class="section-head">
+        <span class="section-label">2. Game Mode</span>
+      </div>
+      <div class="mode-grid" id="modeSelector">
+        <button type="button" data-mode="bomb" class="mode-btn bomb-mode span-2">
+          <div>
+            <div class="mode-title">💣 Bomb Defusal <span class="badge-hot">9–15s / Q</span></div>
+            <div class="mode-desc">Wrong answer or timeout = BOOM! (Extra time for Match &amp; Steps)</div>
+          </div>
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+            <circle cx="22" cy="28" r="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"></circle>
+            <rect x="19" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+            <path d="M22 10C22 6 28 5 32 8" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="34" cy="9" r="3" fill="#fde047"></circle>
+          </svg>
+        </button>
+        <button type="button" data-mode="timed-60" class="mode-btn">
+          <div class="mode-title">⚡ Sprint 60s</div>
+          <div class="mode-desc">60-second speed round / matcher</div>
+        </button>
+        <button type="button" data-mode="goal-15" class="mode-btn">
+          <div class="mode-title">Target 15</div>
+          <div class="mode-desc">First to 15 right</div>
+        </button>
+        <button type="button" data-mode="endless" class="mode-btn span-2 active">
+          <div>
+            <div class="mode-title">Full Set Practice</div>
+            <div class="mode-desc">No timer — ends when all selected cards are completed</div>
+          </div>
+          <span style="font-size:1.3rem; font-weight:800; color:#22d3ee;">∞</span>
+        </button>
+      </div>
+
+      <button id="startBtn" class="start-btn" type="button">Start Drill →</button>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="gameView" class="hidden">
+      <div class="hud-grid">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="hudScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div class="hud-label">Streak</div><div id="hudStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div id="hudProgressLabel" class="hud-label">Set</div><div id="hudProgress" class="hud-val">1/1</div></div>
+        <div class="hud-card"><div class="hud-label">Acc.</div><div id="hudAccuracy" class="hud-val acc">100%</div></div>
+      </div>
+
+      <div id="questionCard" class="panel question-card">
+        <div id="bombHud" class="bomb-hud hidden">
+          <div class="bomb-top">
+            <div class="bomb-left">
+              <svg class="bomb-svg" viewBox="0 0 48 48" fill="none">
+                <circle cx="21" cy="28" r="14" fill="#1e293b" stroke="#f8fafc" stroke-width="2"></circle>
+                <ellipse cx="16" cy="23" rx="4" ry="2.2" transform="rotate(-30 16 23)" fill="rgba(255,255,255,0.28)"></ellipse>
+                <rect x="18" y="10" width="6" height="5" rx="1.5" fill="#94a3b8"></rect>
+                <path d="M21 10C21 6 27 5 32 8" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="34" cy="9" r="4" fill="#f43f5e"></circle>
+                <circle cx="34" cy="9" r="2" fill="#fde047"></circle>
+              </svg>
+              <div>
+                <div class="bomb-status">Defuse Before BOOM!</div>
+                <div id="bombSubLabel" style="font-size:0.72rem; color:#94a3b8;">9.0s per question</div>
+              </div>
+            </div>
+            <div id="bombTimerText" class="bomb-timer">9.0s</div>
+          </div>
+          <div class="fuse-track"><div id="bombFuseBar" class="fuse-bar"></div></div>
+        </div>
+
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span id="questionBadge" class="q-action-pill series">Topic</span>
+            <span id="questionFamily" class="q-cat-pill">Scope</span>
+          </div>
+          <span id="comboBadge" class="combo-pill hidden">🔥 x2 Combo</span>
+        </div>
+
+        <div id="ruleToast" class="rule-toast hidden"></div>
+
+        <div class="prompt-stage">
+          <div id="promptLead" class="prompt-lead">Question</div>
+          <div id="promptCard" class="prompt-card"></div>
+        </div>
+
+        <div id="mcArea" class="mc-grid"></div>
+        <div id="matchArea" class="hidden"></div>
+        <div id="orderArea" class="order-area hidden"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div style="flex:1; min-width:220px;">
+            <div id="feedbackTitle" class="feedback-title">Not quite</div>
+            <div><span id="feedbackLabel">Correct answer:</span><span id="feedbackAnswer" class="feedback-ans"></span></div>
+            <div id="feedbackFact" class="feedback-fact"></div>
+          </div>
+          <button id="nextBtn" class="next-btn" type="button">Next (Enter) →</button>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <button id="quitBtn" class="text-btn" type="button">← Back to Menu</button>
+        <button id="finishNowBtn" class="text-btn accent" type="button">Finish &amp; Summary</button>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="panel hidden">
+      <div class="sum-header">
+        <div id="newRecordTag" class="tag-pill tag-record hidden">★ New High Score</div>
+        <div id="boomTag" class="tag-pill tag-boom hidden">💥 <span id="boomTagText">Detonated</span></div>
+        <h2 id="summaryTitle" class="sum-title">Round Complete</h2>
+        <p id="summarySubtitle" class="sum-sub">Great Topic XI revision!</p>
+      </div>
+
+      <div class="sum-stats">
+        <div class="hud-card"><div class="hud-label">Score</div><div id="sumScore" class="hud-val score">0</div></div>
+        <div class="hud-card"><div id="sumStat2Label" class="hud-label">Accuracy</div><div id="sumAccuracy" class="hud-val acc">0%</div></div>
+        <div class="hud-card"><div class="hud-label">Best Streak</div><div id="sumStreak" class="hud-val streak">0</div></div>
+        <div class="hud-card"><div class="hud-label">Answered</div><div id="sumTotal" class="hud-val">0</div></div>
+      </div>
+
+      <div class="section-label">Review Missed Questions (<span id="missedCount">0</span>)</div>
+      <div id="missedEmpty" class="flawless-box hidden">Flawless run! Zero mistakes.</div>
+      <div id="missedList" class="missed-wrap">
+        <table>
+          <thead><tr><th>Topic</th><th>Prompt</th><th>Your Answer</th><th>Correct</th></tr></thead>
+          <tbody id="missedTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="sum-actions">
+        <button id="retryMissedBtn" class="btn-amber hidden" type="button">Retry Missed</button>
+        <button id="playAgainBtn" class="btn-primary" type="button">Play Again</button>
+        <button id="backSetupBtn" class="btn-secondary" type="button">Change Decks</button>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      HKDSE Chemistry Topic XI · Book 4B (Ch 42–46) · 100% Offline Self-Revision Drill · Keyboard: 1–4 to answer, Enter for next
+    </footer>
+  </div>
+
+  <!-- BOOM OVERLAY -->
+  <div id="boomOverlay" class="boom-overlay hidden">
+    <div class="boom-content">
+      <div class="boom-title">BOOM!</div>
+      <div id="boomReason" class="boom-reason">Wrong Answer</div>
+    </div>
+  </div>
+
+  <script src="rewards.js?v=3"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      /* ===================================================================
+         DIAGRAM (Heating Under Reflux Set-up — Ch 45 Skill Builder)
+         =================================================================== */
+      const SVG_REFLUX =
+        '<svg viewBox="0 0 360 225" style="width:100%;max-width:340px;height:auto;display:block;margin:8px auto 0;background:#070d1a;border:1px solid #24324d;border-radius:12px;">' +
+          // Water bath beaker
+          '<path d="M98,142 L98,200 Q98,206 104,206 L206,206 Q212,206 212,200 L212,142" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
+          '<rect x="100" y="156" width="110" height="48" rx="4" fill="rgba(56,189,248,0.18)"/>' +
+          '<line x1="100" y1="156" x2="210" y2="156" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+          // Heat wavy arrows
+          '<path d="M135,218 Q132,213 135,209 M155,218 Q152,213 155,209 M175,218 Q172,213 175,209" stroke="#f59e0b" stroke-width="2" fill="none"/>' +
+          '<text x="155" y="222" fill="#fbbf24" font-size="9" font-weight="800" text-anchor="middle">HEAT</text>' +
+          // Pear-shaped flask
+          '<path d="M146,112 L146,142 Q122,162 128,184 Q134,198 155,198 Q176,198 182,184 Q188,162 164,142 L164,112" fill="rgba(16,185,129,0.18)" stroke="#e2e8f0" stroke-width="2"/>' +
+          // Liquid in flask
+          '<path d="M130,170 Q155,167 180,170 Q183,184 176,192 Q155,198 134,192 Q127,184 130,170 Z" fill="rgba(250,204,21,0.34)"/>' +
+          // Anti-bumping granules
+          '<circle cx="149" cy="191" r="2.2" fill="#f8fafc"/><circle cx="156" cy="193" r="2.2" fill="#f8fafc"/><circle cx="162" cy="190" r="2.2" fill="#f8fafc"/>' +
+          // Reflux condenser outer water jacket
+          '<rect x="137" y="24" width="36" height="84" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.8"/>' +
+          // Inner vapour tube (open at top!)
+          '<line x1="147" y1="14" x2="147" y2="116" stroke="#e2e8f0" stroke-width="2"/>' +
+          '<line x1="163" y1="14" x2="163" y2="116" stroke="#e2e8f0" stroke-width="2"/>' +
+          // Open top indicator
+          '<text x="155" y="11" fill="#6ee7b7" font-size="9" font-weight="800" text-anchor="middle">open top</text>' +
+          // Upper side tube (Y = water out)
+          '<line x1="173" y1="36" x2="218" y2="36" stroke="#38bdf8" stroke-width="2.2"/>' +
+          '<polygon points="218,36 211,32 211,40" fill="#38bdf8"/>' +
+          '<text x="224" y="39" fill="#f43f5e" font-size="11" font-weight="900">Tube X (top)</text>' +
+          // Lower side tube (Z = water in)
+          '<line x1="173" y1="96" x2="218" y2="96" stroke="#38bdf8" stroke-width="2.2"/>' +
+          '<polygon points="175,96 182,92 182,100" fill="#38bdf8"/>' +
+          '<text x="224" y="99" fill="#38bdf8" font-size="11" font-weight="900">Tube Y (bottom)</text>' +
+          // Labels
+          '<line x1="137" y1="62" x2="96" y2="62" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>' +
+          '<text x="92" y="65" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="end">Condenser</text>' +
+          '<line x1="212" y1="176" x2="242" y2="176" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>' +
+          '<text x="246" y="179" fill="#7dd3fc" font-size="10" font-weight="800">Water bath</text>' +
+          '<line x1="147" y1="191" x2="86" y2="191" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>' +
+          '<text x="82" y="194" fill="#fde68a" font-size="9.5" font-weight="800" text-anchor="end">Granules</text>' +
+        '</svg>';
+
+      const SVG_CHIRAL_CENTER =
+        '<svg viewBox="0 0 320 162" style="width:100%;max-width:305px;height:auto;display:block;margin:10px auto 0;background:#070d1a;border:1px solid #24324d;border-radius:12px;">' +
+          // In-plane bonds
+          '<line x1="160" y1="77" x2="160" y2="41" stroke="#cbd5e1" stroke-width="2.4"/>' +
+          '<line x1="147" y1="100" x2="99" y2="128" stroke="#cbd5e1" stroke-width="2.4"/>' +
+          // Solid wedge (same bond colour)
+          '<polygon points="170,101 215,130 206,140" fill="#cbd5e1"/>' +
+          // Dashed wedge (same bond colour)
+          '<line x1="175" y1="88" x2="177" y2="93" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<line x1="186" y1="84" x2="189" y2="92" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<line x1="197" y1="80" x2="201" y2="91" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<line x1="208" y1="75" x2="213" y2="90" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          // Central chiral C
+          '<circle cx="160" cy="92" r="15" fill="#1e293b" stroke="#facc15" stroke-width="2.2"/>' +
+          '<text x="160" y="97" fill="#fef08a" font-size="14" font-weight="900" text-anchor="middle">C</text>' +
+          // Four different substituent spheres W, X, Y, Z
+          '<circle cx="160" cy="27" r="13" fill="#083344" stroke="#22d3ee" stroke-width="2"/>' +
+          '<text x="160" y="32" fill="#a5f3fc" font-size="12" font-weight="900" text-anchor="middle">W</text>' +
+          '<circle cx="86" cy="136" r="13" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>' +
+          '<text x="86" y="141" fill="#fde68a" font-size="12" font-weight="900" text-anchor="middle">X</text>' +
+          '<circle cx="222" cy="142" r="13" fill="#064e3b" stroke="#34d399" stroke-width="2"/>' +
+          '<text x="222" y="147" fill="#a7f3d0" font-size="12" font-weight="900" text-anchor="middle">Y</text>' +
+          '<circle cx="228" cy="78" r="13" fill="#4c0519" stroke="#f43f5e" stroke-width="2"/>' +
+          '<text x="228" y="83" fill="#fecdd3" font-size="12" font-weight="900" text-anchor="middle">Z</text>' +
+        '</svg>';
+
+      const SVG_CHIRAL_MIRROR =
+        '<svg viewBox="0 0 380 185" style="width:100%;max-width:365px;height:auto;display:block;margin:10px auto 0;background:#070d1a;border:1px solid #24324d;border-radius:12px;">' +
+          // Mirror plane
+          '<line x1="190" y1="14" x2="190" y2="156" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4"/>' +
+          '<text x="190" y="172" fill="#38bdf8" font-size="9.5" font-weight="800" text-anchor="middle">mirror plane</text>' +
+          // LEFT ENANTIOMER (C at 98, 92) — uniform bond colour #cbd5e1
+          '<line x1="98" y1="78" x2="98" y2="42" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<line x1="86" y1="100" x2="49" y2="124" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<polygon points="107,102 145,130 136,139" fill="#cbd5e1"/>' +
+          '<line x1="112" y1="88" x2="114" y2="93" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<line x1="122" y1="84" x2="125" y2="92" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<line x1="132" y1="80" x2="136" y2="91" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<line x1="142" y1="76" x2="147" y2="90" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<circle cx="98" cy="92" r="13.5" fill="#1e293b" stroke="#facc15" stroke-width="2"/>' +
+          '<text x="98" y="97" fill="#fef08a" font-size="13" font-weight="900" text-anchor="middle">C</text>' +
+          '<text x="98" y="34" fill="#34d399" font-size="12.5" font-weight="900" text-anchor="middle">OH</text>' +
+          '<text x="32" y="135" fill="#fbbf24" font-size="12" font-weight="900" text-anchor="middle">CH<tspan dy="3" font-size="8.5">3</tspan></text>' +
+          '<text x="155" y="146" fill="#38bdf8" font-size="11.5" font-weight="900" text-anchor="middle">C<tspan dy="3" font-size="8">2</tspan><tspan dy="-3">H</tspan><tspan dy="3" font-size="8">5</tspan></text>' +
+          '<text x="158" y="83" fill="#e2e8f0" font-size="12" font-weight="900" text-anchor="middle">H</text>' +
+          // RIGHT ENANTIOMER (exact mirror reflection: x\' = 380 - x, C at 282, 92)
+          '<line x1="282" y1="78" x2="282" y2="42" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<line x1="294" y1="100" x2="331" y2="124" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<polygon points="273,102 235,130 244,139" fill="#cbd5e1"/>' +
+          '<line x1="268" y1="88" x2="266" y2="93" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<line x1="258" y1="84" x2="255" y2="92" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<line x1="248" y1="80" x2="244" y2="91" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<line x1="238" y1="76" x2="233" y2="90" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<circle cx="282" cy="92" r="13.5" fill="#1e293b" stroke="#facc15" stroke-width="2"/>' +
+          '<text x="282" y="97" fill="#fef08a" font-size="13" font-weight="900" text-anchor="middle">C</text>' +
+          '<text x="282" y="34" fill="#34d399" font-size="12.5" font-weight="900" text-anchor="middle">OH</text>' +
+          '<text x="348" y="135" fill="#fbbf24" font-size="12" font-weight="900" text-anchor="middle">CH<tspan dy="3" font-size="8.5">3</tspan></text>' +
+          '<text x="225" y="146" fill="#38bdf8" font-size="11.5" font-weight="900" text-anchor="middle">C<tspan dy="3" font-size="8">2</tspan><tspan dy="-3">H</tspan><tspan dy="3" font-size="8">5</tspan></text>' +
+          '<text x="222" y="83" fill="#e2e8f0" font-size="12" font-weight="900" text-anchor="middle">H</text>' +
+          // Labels
+          '<text x="90" y="172" fill="#94a3b8" font-size="9" font-weight="700" text-anchor="middle">Enantiomer I</text>' +
+          '<text x="290" y="172" fill="#94a3b8" font-size="9" font-weight="700" text-anchor="middle">Enantiomer II</text>' +
+        '</svg>';
+
+      const SVG_ACHIRAL_PROPAN2OL =
+        '<svg viewBox="0 0 320 165" style="width:100%;max-width:305px;height:auto;display:block;margin:10px auto 0;background:#070d1a;border:1px solid #24324d;border-radius:12px;">' +
+          '<line x1="160" y1="77" x2="160" y2="41" stroke="#cbd5e1" stroke-width="2.4"/>' +
+          '<line x1="147" y1="100" x2="100" y2="128" stroke="#cbd5e1" stroke-width="2.4"/>' +
+          '<polygon points="170,101 215,130 206,140" fill="#cbd5e1"/>' +
+          '<line x1="175" y1="88" x2="177" y2="93" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<line x1="186" y1="84" x2="189" y2="92" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<line x1="197" y1="80" x2="201" y2="91" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<line x1="208" y1="75" x2="213" y2="90" stroke="#cbd5e1" stroke-width="2.2"/>' +
+          '<circle cx="160" cy="92" r="14.5" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>' +
+          '<text x="160" y="97" fill="#fff" font-size="14" font-weight="900" text-anchor="middle">C</text>' +
+          '<text x="160" y="33" fill="#34d399" font-size="13" font-weight="900" text-anchor="middle">OH</text>' +
+          '<text x="82" y="139" fill="#fbbf24" font-size="13" font-weight="900" text-anchor="middle">CH<tspan dy="3" font-size="9">3</tspan></text>' +
+          '<text x="232" y="144" fill="#fbbf24" font-size="13" font-weight="900" text-anchor="middle">CH<tspan dy="3" font-size="9">3</tspan></text>' +
+          '<text x="228" y="83" fill="#e2e8f0" font-size="13" font-weight="900" text-anchor="middle">H</text>' +
+          '<text x="160" y="158" fill="#94a3b8" font-size="9" font-weight="700" text-anchor="middle">Propan-2-ol (3D tetrahedral view)</text>' +
+        '</svg>';
+
+      const SVG_DETERGENT_EXPLAIN =
+        '<svg viewBox="0 0 560 192" style="width:100%;max-width:540px;height:auto;display:block;margin:10px 0 2px;background:#070d1a;border:1px solid #24324d;border-radius:12px;">' +
+          // LEFT PANEL: WETTING PROPERTY
+          '<rect x="8" y="8" width="234" height="176" rx="10" fill="rgba(34,211,238,0.06)" stroke="rgba(34,211,238,0.45)" stroke-width="1.4"/>' +
+          '<text x="125" y="26" fill="#67e8f9" font-size="10.5" font-weight="900" text-anchor="middle">1. WETTING PROPERTY</text>' +
+          // Top mini: water alone beads up
+          '<line x1="36" y1="80" x2="214" y2="80" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M98,79 C94,55 156,55 152,79 Z" fill="rgba(56,189,248,0.45)" stroke="#38bdf8" stroke-width="1.8"/>' +
+          '<text x="125" y="48" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">Water alone (high surface tension)</text>' +
+          // Down arrow
+          '<line x1="125" y1="88" x2="125" y2="108" stroke="#22d3ee" stroke-width="2"/>' +
+          '<polygon points="125,112 120,104 130,104" fill="#22d3ee"/>' +
+          '<text x="132" y="102" fill="#a5f3fc" font-size="8" font-weight="800">+ detergent</text>' +
+          // Bottom mini: spreads flat
+          '<line x1="36" y1="156" x2="214" y2="156" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M52,155 Q125,134 198,155 Z" fill="rgba(34,211,238,0.48)" stroke="#22d3ee" stroke-width="1.8"/>' +
+          '<text x="125" y="130" fill="#a5f3fc" font-size="8.5" font-weight="800" text-anchor="middle">Lowers surface tension → wets cloth</text>' +
+          '<text x="125" y="172" fill="#94a3b8" font-size="8" font-weight="700" text-anchor="middle">Water spreads evenly over fabric</text>' +
+          // RIGHT PANEL: EMULSIFYING PROPERTY
+          '<rect x="254" y="8" width="298" height="176" rx="10" fill="rgba(245,158,11,0.06)" stroke="rgba(245,158,11,0.45)" stroke-width="1.4"/>' +
+          '<text x="403" y="26" fill="#fde68a" font-size="10.5" font-weight="900" text-anchor="middle">2. EMULSIFYING PROPERTY</text>' +
+          // Stage A: grease on cloth + tails in grease, heads in water
+          '<line x1="268" y1="146" x2="378" y2="146" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M292,145 C292,108 354,108 354,145 Z" fill="rgba(245,158,11,0.45)" stroke="#f59e0b" stroke-width="1.8"/>' +
+          '<text x="323" y="137" fill="#fef3c7" font-size="8.5" font-weight="900" text-anchor="middle">GREASE</text>' +
+          // Tadpole detergent ions (tails in grease, negative heads outside)
+          '<line x1="306" y1="122" x2="294" y2="104" stroke="#fbbf24" stroke-width="2"/><circle cx="291" cy="100" r="5" fill="#22d3ee"/><text x="291" y="103" fill="#082f49" font-size="8" font-weight="900" text-anchor="middle">−</text>' +
+          '<line x1="323" y1="118" x2="323" y2="96" stroke="#fbbf24" stroke-width="2"/><circle cx="323" cy="91" r="5" fill="#22d3ee"/><text x="323" y="94" fill="#082f49" font-size="8" font-weight="900" text-anchor="middle">−</text>' +
+          '<line x1="340" y1="122" x2="352" y2="104" stroke="#fbbf24" stroke-width="2"/><circle cx="355" cy="100" r="5" fill="#22d3ee"/><text x="355" y="103" fill="#082f49" font-size="8" font-weight="900" text-anchor="middle">−</text>' +
+          '<text x="323" y="54" fill="#fde68a" font-size="8" font-weight="800" text-anchor="middle">Tails in grease</text>' +
+          '<text x="323" y="66" fill="#67e8f9" font-size="8" font-weight="800" text-anchor="middle">Heads (−) in water</text>' +
+          // Arrow: Stirring / rubbing
+          '<line x1="376" y1="115" x2="416" y2="115" stroke="#34d399" stroke-width="2.2"/>' +
+          '<polygon points="420,115 412,110 412,120" fill="#34d399"/>' +
+          '<text x="398" y="102" fill="#6ee7b7" font-size="8" font-weight="900" text-anchor="middle">Stirring /</text>' +
+          '<text x="398" y="111" fill="#6ee7b7" font-size="8" font-weight="900" text-anchor="middle">rubbing</text>' +
+          // Stage B: 2 lifted repelling droplets (emulsion)
+          '<circle cx="452" cy="96" r="16" fill="rgba(245,158,11,0.45)" stroke="#f59e0b" stroke-width="1.6"/>' +
+          '<circle cx="452" cy="74" r="4.5" fill="#22d3ee"/><circle cx="452" cy="118" r="4.5" fill="#22d3ee"/>' +
+          '<circle cx="430" cy="96" r="4.5" fill="#22d3ee"/><circle cx="474" cy="96" r="4.5" fill="#22d3ee"/>' +
+          '<text x="452" y="99" fill="#fef3c7" font-size="7.5" font-weight="900" text-anchor="middle">oil</text>' +
+          '<circle cx="516" cy="96" r="16" fill="rgba(245,158,11,0.45)" stroke="#f59e0b" stroke-width="1.6"/>' +
+          '<circle cx="516" cy="74" r="4.5" fill="#22d3ee"/><circle cx="516" cy="118" r="4.5" fill="#22d3ee"/>' +
+          '<circle cx="494" cy="96" r="4.5" fill="#22d3ee"/><circle cx="538" cy="96" r="4.5" fill="#22d3ee"/>' +
+          '<text x="516" y="99" fill="#fef3c7" font-size="7.5" font-weight="900" text-anchor="middle">oil</text>' +
+          // Repulsion indicator between droplets
+          '<text x="484" y="64" fill="#f43f5e" font-size="8.5" font-weight="900" text-anchor="middle">← repel →</text>' +
+          '<text x="484" y="148" fill="#a7f3d0" font-size="8.5" font-weight="800" text-anchor="middle">Negatively charged droplets</text>' +
+          '<text x="484" y="161" fill="#94a3b8" font-size="8" font-weight="700" text-anchor="middle">form emulsion &amp; rinse away</text>' +
+        '</svg>';
+
+      const SVG_PREP_ETHYL_ETHANOATE =
+        '<svg viewBox="0 0 560 156" style="width:100%;max-width:540px;height:auto;display:block;margin:10px 0 2px;background:#070d1a;border:1px solid #24324d;border-radius:12px;">' +
+          // Box 1
+          '<rect x="8" y="12" width="122" height="132" rx="10" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.4"/>' +
+          '<text x="69" y="29" fill="#7dd3fc" font-size="9.5" font-weight="900" text-anchor="middle">1. Reflux &amp; Distill</text>' +
+          '<rect x="64" y="38" width="10" height="22" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.5"/>' +
+          '<circle cx="69" cy="70" r="11" fill="rgba(250,204,21,0.3)" stroke="#e2e8f0" stroke-width="1.5"/>' +
+          '<text x="69" y="96" fill="#e2e8f0" font-size="8" font-weight="800" text-anchor="middle">CH<tspan dy="2" font-size="6.5">3</tspan><tspan dy="-2">COOH + C</tspan><tspan dy="2" font-size="6.5">2</tspan><tspan dy="-2">H</tspan><tspan dy="2" font-size="6.5">5</tspan><tspan dy="-2">OH</tspan></text>' +
+          '<text x="69" y="111" fill="#fde68a" font-size="8" font-weight="700" text-anchor="middle">+ conc. H<tspan dy="2" font-size="6.5">2</tspan><tspan dy="-2">SO</tspan><tspan dy="2" font-size="6.5">4</tspan></text>' +
+          '<text x="69" y="128" fill="#94a3b8" font-size="7.8" font-weight="700" text-anchor="middle">distill crude ester</text>' +
+          // Arrow 1->2
+          '<line x1="133" y1="78" x2="146" y2="78" stroke="#22d3ee" stroke-width="2"/><polygon points="149,78 143,74 143,82" fill="#22d3ee"/>' +
+          // Box 2
+          '<rect x="150" y="12" width="122" height="132" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.4"/>' +
+          '<text x="211" y="29" fill="#6ee7b7" font-size="9.5" font-weight="900" text-anchor="middle">2. Wash Na<tspan dy="2" font-size="7">2</tspan><tspan dy="-2">CO</tspan><tspan dy="2" font-size="7">3</tspan><tspan dy="-2">(aq)</tspan></text>' +
+          '<path d="M201,40 L221,40 L214,68 L214,79 L208,79 L208,68 Z" fill="rgba(16,185,129,0.22)" stroke="#e2e8f0" stroke-width="1.5"/>' +
+          '<line x1="204" y1="54" x2="218" y2="54" stroke="#facc15" stroke-width="1.5"/>' +
+          '<text x="211" y="97" fill="#e2e8f0" font-size="8" font-weight="800" text-anchor="middle">Separating funnel</text>' +
+          '<text x="211" y="112" fill="#a7f3d0" font-size="8" font-weight="700" text-anchor="middle">Removes acidic</text>' +
+          '<text x="211" y="126" fill="#94a3b8" font-size="7.8" font-weight="700" text-anchor="middle">impurities (vent CO<tspan dy="2" font-size="6.5">2</tspan><tspan dy="-2">)</tspan></text>' +
+          // Arrow 2->3
+          '<line x1="275" y1="78" x2="288" y2="78" stroke="#22d3ee" stroke-width="2"/><polygon points="291,78 285,74 285,82" fill="#22d3ee"/>' +
+          // Box 3
+          '<rect x="292" y="12" width="122" height="132" rx="10" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1.4"/>' +
+          '<text x="353" y="29" fill="#fde68a" font-size="9.5" font-weight="900" text-anchor="middle">3. CaCl<tspan dy="2" font-size="7">2</tspan><tspan dy="-2">(aq) &amp; Dry</tspan></text>' +
+          '<path d="M342,46 L342,76 L364,76 L364,46" fill="rgba(245,158,11,0.18)" stroke="#e2e8f0" stroke-width="1.5"/>' +
+          '<circle cx="349" cy="72" r="2" fill="#f8fafc"/><circle cx="354" cy="73" r="2" fill="#f8fafc"/><circle cx="358" cy="71" r="2" fill="#f8fafc"/>' +
+          '<text x="353" y="96" fill="#e2e8f0" font-size="8" font-weight="800" text-anchor="middle">CaCl<tspan dy="2" font-size="6.5">2</tspan><tspan dy="-2">(aq): −ethanol</tspan></text>' +
+          '<text x="353" y="112" fill="#fde68a" font-size="8" font-weight="700" text-anchor="middle">Anhydrous CaCl<tspan dy="2" font-size="6.5">2</tspan><tspan dy="-2"> /</tspan></text>' +
+          '<text x="353" y="126" fill="#94a3b8" font-size="7.8" font-weight="700" text-anchor="middle">MgSO<tspan dy="2" font-size="6.5">4</tspan><tspan dy="-2">: dries water</tspan></text>' +
+          // Arrow 3->4
+          '<line x1="417" y1="78" x2="430" y2="78" stroke="#22d3ee" stroke-width="2"/><polygon points="433,78 427,74 427,82" fill="#22d3ee"/>' +
+          // Box 4
+          '<rect x="434" y="12" width="118" height="132" rx="10" fill="rgba(167,139,250,0.1)" stroke="#a78bfa" stroke-width="1.4"/>' +
+          '<text x="493" y="29" fill="#ddd6fe" font-size="9.5" font-weight="900" text-anchor="middle">4. Re-distill</text>' +
+          '<circle cx="482" cy="68" r="10" fill="rgba(167,139,250,0.28)" stroke="#e2e8f0" stroke-width="1.5"/>' +
+          '<line x1="482" y1="42" x2="482" y2="58" stroke="#e2e8f0" stroke-width="1.5"/>' +
+          '<line x1="482" y1="48" x2="508" y2="62" stroke="#38bdf8" stroke-width="2"/>' +
+          '<text x="493" y="96" fill="#e2e8f0" font-size="8" font-weight="800" text-anchor="middle">Filter drying agent</text>' +
+          '<text x="493" y="112" fill="#ddd6fe" font-size="8" font-weight="700" text-anchor="middle">Collect pure</text>' +
+          '<text x="493" y="126" fill="#94a3b8" font-size="7.8" font-weight="700" text-anchor="middle">ethyl ethanoate</text>' +
+        '</svg>';
+
+      const SVG_PREP_BENZOIC_ACID =
+        '<svg viewBox="0 0 560 156" style="width:100%;max-width:540px;height:auto;display:block;margin:10px 0 2px;background:#070d1a;border:1px solid #24324d;border-radius:12px;">' +
+          // Box 1
+          '<rect x="8" y="12" width="122" height="132" rx="10" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.4"/>' +
+          '<text x="69" y="29" fill="#7dd3fc" font-size="9.5" font-weight="900" text-anchor="middle">1. Reflux</text>' +
+          '<rect x="64" y="38" width="10" height="22" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.5"/>' +
+          '<circle cx="69" cy="70" r="11" fill="rgba(56,189,248,0.28)" stroke="#e2e8f0" stroke-width="1.5"/>' +
+          '<text x="69" y="96" fill="#e2e8f0" font-size="8" font-weight="800" text-anchor="middle">Ethyl benzoate +</text>' +
+          '<text x="69" y="110" fill="#7dd3fc" font-size="8" font-weight="700" text-anchor="middle">excess NaOH(aq)</text>' +
+          '<text x="69" y="126" fill="#94a3b8" font-size="7.6" font-weight="700" text-anchor="middle">→ soluble benzoate</text>' +
+          // Arrow 1->2
+          '<line x1="133" y1="78" x2="146" y2="78" stroke="#f59e0b" stroke-width="2"/><polygon points="149,78 143,74 143,82" fill="#f59e0b"/>' +
+          // Box 2
+          '<rect x="150" y="12" width="122" height="132" rx="10" fill="rgba(244,63,94,0.08)" stroke="#f43f5e" stroke-width="1.4"/>' +
+          '<text x="211" y="29" fill="#fda4af" font-size="9.5" font-weight="900" text-anchor="middle">2. Cool &amp; Acidify</text>' +
+          '<path d="M198,48 L198,78 L224,78 L224,48" fill="rgba(244,63,94,0.16)" stroke="#e2e8f0" stroke-width="1.5"/>' +
+          '<circle cx="206" cy="74" r="2.2" fill="#fff"/><circle cx="211" cy="75" r="2.2" fill="#fff"/><circle cx="216" cy="73" r="2.2" fill="#fff"/>' +
+          '<line x1="211" y1="36" x2="211" y2="46" stroke="#fbbf24" stroke-width="2"/>' +
+          '<text x="211" y="96" fill="#e2e8f0" font-size="8" font-weight="800" text-anchor="middle">Add excess conc. HCl</text>' +
+          '<text x="211" y="111" fill="#fda4af" font-size="8" font-weight="700" text-anchor="middle">White solid ppt.</text>' +
+          '<text x="211" y="126" fill="#94a3b8" font-size="7.8" font-weight="700" text-anchor="middle">C<tspan dy="2" font-size="6.5">6</tspan><tspan dy="-2">H</tspan><tspan dy="2" font-size="6.5">5</tspan><tspan dy="-2">COOH(s)</tspan></text>' +
+          // Arrow 2->3
+          '<line x1="275" y1="78" x2="288" y2="78" stroke="#f59e0b" stroke-width="2"/><polygon points="291,78 285,74 285,82" fill="#f59e0b"/>' +
+          // Box 3
+          '<rect x="292" y="12" width="122" height="132" rx="10" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1.4"/>' +
+          '<text x="353" y="29" fill="#fde68a" font-size="9.5" font-weight="900" text-anchor="middle">3. Suction Filter</text>' +
+          '<path d="M342,40 L364,40 L364,51 L356,51 L356,60 L350,60 L350,51 L342,51 Z" fill="rgba(255,255,255,0.16)" stroke="#e2e8f0" stroke-width="1.4"/>' +
+          '<path d="M344,60 L362,60 L367,79 L339,79 Z" fill="none" stroke="#94a3b8" stroke-width="1.5"/>' +
+          '<text x="353" y="96" fill="#e2e8f0" font-size="8" font-weight="800" text-anchor="middle">Suction filtration</text>' +
+          '<text x="353" y="111" fill="#fde68a" font-size="8" font-weight="700" text-anchor="middle">Collect crude white</text>' +
+          '<text x="353" y="126" fill="#94a3b8" font-size="7.8" font-weight="700" text-anchor="middle">solid &amp; wash cold H<tspan dy="2" font-size="6.5">2</tspan><tspan dy="-2">O</tspan></text>' +
+          // Arrow 3->4
+          '<line x1="417" y1="78" x2="430" y2="78" stroke="#f59e0b" stroke-width="2"/><polygon points="433,78 427,74 427,82" fill="#f59e0b"/>' +
+          // Box 4
+          '<rect x="434" y="12" width="118" height="132" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.4"/>' +
+          '<text x="493" y="29" fill="#6ee7b7" font-size="9.5" font-weight="900" text-anchor="middle">4. Recrystallize</text>' +
+          '<polygon points="493,42 503,58 493,74 483,58" fill="rgba(16,185,129,0.32)" stroke="#6ee7b7" stroke-width="1.6"/>' +
+          '<text x="493" y="96" fill="#e2e8f0" font-size="8" font-weight="800" text-anchor="middle">Dissolve in hot H<tspan dy="2" font-size="6.5">2</tspan><tspan dy="-2">O</tspan></text>' +
+          '<text x="493" y="111" fill="#6ee7b7" font-size="8" font-weight="700" text-anchor="middle">Cool &amp; filter →</text>' +
+          '<text x="493" y="126" fill="#94a3b8" font-size="7.8" font-weight="700" text-anchor="middle">pure benzoic acid</text>' +
+        '</svg>';
+
+      const SVG_POLARIMETER =
+        '<svg viewBox="0 0 380 124" style="width:100%;max-width:365px;height:auto;display:block;margin:10px auto 0;background:#070d1a;border:1px solid #24324d;border-radius:12px;">' +
+          // Light beam axis
+          '<line x1="36" y1="56" x2="340" y2="56" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+          // Light source
+          '<circle cx="28" cy="56" r="10" fill="#facc15" opacity="0.9"/>' +
+          '<text x="28" y="84" fill="#94a3b8" font-size="8.5" font-weight="800" text-anchor="middle">Light</text>' +
+          // Polarizer
+          '<rect x="78" y="26" width="10" height="60" rx="3" fill="#1e293b" stroke="#22d3ee" stroke-width="1.8"/>' +
+          '<text x="83" y="102" fill="#22d3ee" font-size="8.5" font-weight="800" text-anchor="middle">Polarizer</text>' +
+          // Vertical plane-polarized wave arrow
+          '<line x1="122" y1="30" x2="122" y2="82" stroke="#22d3ee" stroke-width="2.4"/>' +
+          '<polygon points="122,26 118,34 126,34" fill="#22d3ee"/>' +
+          '<polygon points="122,86 118,78 126,78" fill="#22d3ee"/>' +
+          '<text x="122" y="18" fill="#a5f3fc" font-size="8.5" font-weight="800" text-anchor="middle">0° plane</text>' +
+          // Sample tube
+          '<rect x="154" y="37" width="96" height="38" rx="8" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="2"/>' +
+          '<text x="202" y="54" fill="#e9d5ff" font-size="9" font-weight="800" text-anchor="middle">Enantiomer</text>' +
+          '<text x="202" y="66" fill="#c4b5fd" font-size="8.5" font-weight="700" text-anchor="middle">sample tube</text>' +
+          // Rotated plane-polarized arrow
+          '<line x1="276" y1="78" x2="306" y2="34" stroke="#f59e0b" stroke-width="2.5"/>' +
+          '<polygon points="309,30 301,34 307,39" fill="#f59e0b"/>' +
+          '<polygon points="273,82 281,78 275,73" fill="#f59e0b"/>' +
+          '<text x="296" y="18" fill="#fde68a" font-size="8.5" font-weight="800" text-anchor="middle">rotated (±θ)</text>' +
+          // Analyser / detector
+          '<rect x="336" y="26" width="10" height="60" rx="3" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>' +
+          '<text x="341" y="102" fill="#fde68a" font-size="8.5" font-weight="800" text-anchor="middle">Analyser</text>' +
+        '</svg>';
+
+      /* ===================================================================
+         PART 1 · CH 42–43: HOMOLOGOUS SERIES, PROPERTIES & ISOMERISM
+         =================================================================== */
+      const SERIES_PROPS_ITEMS = [
+        {
+          promptHTML: '<div class="tile-question">Among carbon compounds of comparable relative molecular mass, which homologous series has the HIGHEST boiling point?</div>',
+          summary: 'Highest b.p. series (comparable RMM)',
+          choices: [
+            { label: 'Unsubstituted amides (RCONH₂)', html: 'Unsubstituted amides (RCONH<sub>2</sub>)', correct: true },
+            { label: 'Carboxylic acids (RCOOH)', html: 'Carboxylic acids (RCOOH)' },
+            { label: 'Alcohols (ROH)', html: 'Alcohols (ROH)' },
+            { label: 'Primary amines (RNH₂)', html: 'Primary amines (RNH<sub>2</sub>)' }
+          ],
+          answerHTML: 'Unsubstituted amides (RCONH<sub>2</sub>)',
+          fact: 'Boiling point order (comparable RMM): Unsubstituted amides > Carboxylic acids > Alcohols > Primary amines > Aldehydes / Ketones / Esters / Haloalkanes > Alkanes. Unsubstituted amides form extensive intermolecular hydrogen bonding (2 H atoms on N + lone pairs on O and N).'
+        },
+        {
+          promptHTML: '<div class="tile-question">Why does ethanoic acid (CH<sub>3</sub>COOH) have a higher boiling point than propan-1-ol (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH) of the same relative molecular mass (60.0)?</div>',
+          summary: 'Carboxylic acid vs alcohol b.p.',
+          choices: [
+            { label: 'Carboxylic acid molecules form more extensive hydrogen bonds (including dimers)', correct: true },
+            { label: 'Ethanoic acid has stronger covalent C=O bonds to break during boiling' },
+            { label: 'Propan-1-ol cannot form hydrogen bonds between its molecules' },
+            { label: 'Ethanoic acid has a larger molecular size and stronger van der Waals\' forces only' }
+          ],
+          answerHTML: 'Carboxylic acid molecules form more extensive hydrogen bonds (including dimers)',
+          fact: 'Two carboxylic acid molecules can pair up through two hydrogen bonds to form a dimer, and their –COOH group forms more extensive hydrogen bonds than the –OH group of alcohols.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which of the following compounds has a LOWER boiling point than an alcohol of comparable relative molecular mass, despite being able to form intermolecular hydrogen bonds?</div>',
+          summary: 'H-bonding series with lower b.p. than alcohol',
+          choices: [
+            { label: 'Primary amine (RNH₂)', html: 'Primary amine (RNH<sub>2</sub>)', correct: true },
+            { label: 'Carboxylic acid (RCOOH)', html: 'Carboxylic acid (RCOOH)' },
+            { label: 'Unsubstituted amide (RCONH₂)', html: 'Unsubstituted amide (RCONH<sub>2</sub>)' },
+            { label: 'Aldehyde (RCHO)', html: 'Aldehyde (RCHO)' }
+          ],
+          answerHTML: 'Primary amine (RNH<sub>2</sub>)',
+          fact: 'N is less electronegative than O, so N–H···N hydrogen bonds in primary amines are weaker than O–H···O hydrogen bonds in alcohols. Aldehydes cannot form H-bonds with themselves.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Why are short-chain aldehydes, ketones and esters soluble in water even though they CANNOT form hydrogen bonds between their own molecules?</div>',
+          summary: 'Solubility of aldehydes, ketones & esters',
+          choices: [
+            { label: 'Their oxygen atoms can form hydrogen bonds with water molecules', correct: true },
+            { label: 'They ionize completely in water to form soluble ions' },
+            { label: 'They are completely non-polar and mix freely with water' },
+            { label: 'They react irreversibly with water to form alkanes' }
+          ],
+          answerHTML: 'Their oxygen atoms can form hydrogen bonds with water molecules',
+          fact: 'Lone pairs on the electronegative O atom of C=O (or –COO–) accept hydrogen bonds from H₂O molecules! As the hydrophobic hydrocarbon chain lengthens, water solubility decreases.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which homologous series consists of compounds that are generally INSOLUBLE in water regardless of chain length?</div>',
+          summary: 'Water-insoluble homologous series',
+          choices: [
+            { label: 'Alkanes, alkenes and most haloalkanes', correct: true },
+            { label: 'Short-chain alcohols and carboxylic acids' },
+            { label: 'Short-chain aldehydes and ketones' },
+            { label: 'Short-chain unsubstituted amides and primary amines' }
+          ],
+          answerHTML: 'Alkanes, alkenes and most haloalkanes',
+          fact: 'Alkanes, alkenes and most haloalkanes cannot form hydrogen bonds with water molecules, so they cannot overcome the strong H-bonds between water molecules.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the systematic name and condensed structural formula of <strong>chloroform</strong>?</div>',
+          summary: 'Trivial name: chloroform',
+          choices: [
+            { label: 'Trichloromethane, CHCl₃', html: 'Trichloromethane, CHCl<sub>3</sub>', correct: true },
+            { label: 'Tetrachloromethane, CCl₄', html: 'Tetrachloromethane, CCl<sub>4</sub>' },
+            { label: 'Chloromethane, CH₃Cl', html: 'Chloromethane, CH<sub>3</sub>Cl' },
+            { label: 'Dichloromethane, CH₂Cl₂', html: 'Dichloromethane, CH<sub>2</sub>Cl<sub>2</sub>' }
+          ],
+          answerHTML: 'Trichloromethane (CHCl<sub>3</sub>)',
+          fact: 'Chloroform = trichloromethane (CHCl₃, haloalkane), used as an organic solvent in pharmaceutical extraction and purification.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the systematic name and condensed structural formula of <strong>isopropyl alcohol</strong> (used in hand sanitizers)?</div>',
+          summary: 'Trivial name: isopropyl alcohol',
+          choices: [
+            { label: 'Propan-2-ol, CH₃CH(OH)CH₃', html: 'Propan-2-ol, CH<sub>3</sub>CH(OH)CH<sub>3</sub>', correct: true },
+            { label: 'Propan-1-ol, CH₃CH₂CH₂OH', html: 'Propan-1-ol, CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH' },
+            { label: 'Propanone, CH₃COCH₃', html: 'Propanone, CH<sub>3</sub>COCH<sub>3</sub>' },
+            { label: 'Ethanol, CH₃CH₂OH', html: 'Ethanol, CH<sub>3</sub>CH<sub>2</sub>OH' }
+          ],
+          answerHTML: 'Propan-2-ol (CH<sub>3</sub>CH(OH)CH<sub>3</sub>)',
+          fact: 'Isopropyl alcohol = propan-2-ol (CH₃CH(OH)CH₃), a secondary (2°) alcohol widely used as a disinfectant.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the systematic name and formula of <strong>formaldehyde</strong>?</div>',
+          summary: 'Trivial name: formaldehyde',
+          choices: [
+            { label: 'Methanal, HCHO', html: 'Methanal, HCHO', correct: true },
+            { label: 'Methanoic acid, HCOOH', html: 'Methanoic acid, HCOOH' },
+            { label: 'Ethanal, CH₃CHO', html: 'Ethanal, CH<sub>3</sub>CHO' },
+            { label: 'Methanol, CH₃OH', html: 'Methanol, CH<sub>3</sub>OH' }
+          ],
+          answerHTML: 'Methanal (HCHO)',
+          fact: 'Formaldehyde = methanal (HCHO, simplest aldehyde), used in making urea-methanal polymers.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the systematic name and condensed structural formula of <strong>acetone</strong> (used in nail polish remover)?</div>',
+          summary: 'Trivial name: acetone',
+          choices: [
+            { label: 'Propanone, CH₃COCH₃', html: 'Propanone, CH<sub>3</sub>COCH<sub>3</sub>', correct: true },
+            { label: 'Ethanoic acid, CH₃COOH', html: 'Ethanoic acid, CH<sub>3</sub>COOH' },
+            { label: 'Propanal, CH₃CH₂CHO', html: 'Propanal, CH<sub>3</sub>CH<sub>2</sub>CHO' },
+            { label: 'Methyl ethanoate, CH₃COOCH₃', html: 'Methyl ethanoate, CH<sub>3</sub>COOCH<sub>3</sub>' }
+          ],
+          answerHTML: 'Propanone (CH<sub>3</sub>COCH<sub>3</sub>)',
+          fact: 'Acetone = propanone (CH₃COCH₃, simplest ketone). Do not confuse acetone (ketone) with acetic acid (CH₃COOH, ethanoic acid)!'
+        },
+        {
+          promptHTML: '<div class="tile-question">Why does 2-methylpropane have a LOWER boiling point than its straight-chain isomer butane (both C<sub>4</sub>H<sub>10</sub>)?</div>',
+          summary: 'Branched vs straight-chain alkane b.p.',
+          choices: [
+            { label: 'Branched molecules are more spherical with less contact area and weaker van der Waals\' forces', correct: true },
+            { label: 'Butane can form intermolecular hydrogen bonds' },
+            { label: '2-methylpropane has a smaller relative molecular mass' },
+            { label: 'C–C bonds in branched alkanes are weaker than in straight chains' }
+          ],
+          answerHTML: 'More spherical shape → smaller contact surface area → weaker van der Waals\' forces',
+          fact: 'Both isomers have identical RMM, so molecular shape decides van der Waals\' strength: straight-chain molecules pack closer with larger contact area than spherical branched isomers.'
+        }
+      ];
+
+      // 1-Tap Classify: Chain / Position / Functional Group / Stereoisomers
+      const ISO_CLS_ITEMS = [
+        { pairHTML: 'Butane &amp; 2-methylpropane', formula: 'CH₃CH₂CH₂CH₃  vs  CH₃CH(CH₃)CH₃', ans: 'chain', summary: 'Butane vs 2-methylpropane', rule: 'Same molecular formula (C₄H₁₀), different carbon skeleton → Chain isomers (similar chemical properties).' },
+        { pairHTML: 'Pentane &amp; 2,2-dimethylpropane', formula: 'C₅H₁₂ (straight vs branched)', ans: 'chain', summary: 'Pentane vs 2,2-dimethylpropane', rule: 'Different branching of the carbon chain with no functional group change → Chain isomers.' },
+        { pairHTML: 'Propan-1-ol &amp; propan-2-ol', formula: 'CH₃CH₂CH₂OH  vs  CH₃CH(OH)CH₃', ans: 'position', summary: 'Propan-1-ol vs propan-2-ol', rule: 'Same carbon skeleton and same –OH group, just at different positions (C-1 vs C-2) → Position isomers.' },
+        { pairHTML: 'But-1-ene &amp; but-2-ene', formula: 'CH₂=CHCH₂CH₃  vs  CH₃CH=CHCH₃', ans: 'position', summary: 'But-1-ene vs but-2-ene', rule: 'Same 4-carbon chain, different position of the C=C double bond → Position isomers.' },
+        { pairHTML: '1-chloropropane &amp; 2-chloropropane', formula: 'CH₃CH₂CH₂Cl  vs  CH₃CHClCH₃', ans: 'position', summary: '1-chloropropane vs 2-chloropropane', rule: 'Same carbon chain, –Cl attached at C-1 vs C-2 → Position isomers.' },
+        { pairHTML: 'Propanal &amp; propanone', formula: 'CH₃CH₂CHO  vs  CH₃COCH₃', ans: 'func', summary: 'Propanal vs propanone', rule: 'Same formula (C₃H₆O) but different functional groups (aldehyde vs ketone) → Functional group isomers (different chemical properties!).' },
+        { pairHTML: 'Propanoic acid &amp; methyl ethanoate', formula: 'CH₃CH₂COOH  vs  CH₃COOCH₃', ans: 'func', summary: 'Propanoic acid vs methyl ethanoate', rule: 'Same formula (C₃H₆O₂), carboxylic acid vs ester → Functional group isomers.' },
+        { pairHTML: 'Ethanol &amp; methoxymethane', formula: 'CH₃CH₂OH  vs  CH₃OCH₃', ans: 'func', summary: 'Ethanol vs methoxymethane', rule: 'Same formula (C₂H₆O), alcohol vs ether → Functional group isomers.' },
+        { pairHTML: '<em>cis</em>-but-2-ene &amp; <em>trans</em>-but-2-ene', formula: 'CH₃CH=CHCH₃ (same linkage, different 3D arrangement)', ans: 'stereo', summary: 'cis- vs trans-but-2-ene', rule: 'Same structural formula (same atom linkage), different spatial arrangement around C=C → Stereoisomers (cis-trans isomers).' },
+        { pairHTML: 'Two non-superimposable mirror images of butan-2-ol', formula: 'CH₃CH(OH)CH₂CH₃', svg: SVG_CHIRAL_MIRROR, ans: 'stereo', summary: 'Mirror images of butan-2-ol', rule: 'C-2 is bonded to 4 different groups (–H, –OH, –CH₃, –C₂H₅), forming a pair of enantiomers → Stereoisomers.' }
+      ];
+
+      const ISO_MC_ITEMS = [
+        {
+          promptHTML: '<div class="tile-question">What are the TWO essential conditions for an alkene to exhibit <em>cis-trans</em> (geometrical) isomerism?</div>',
+          summary: 'Conditions for cis-trans isomerism',
+          choices: [
+            { label: 'Restricted rotation about C=C AND each C=C carbon bonded to two different atoms/groups', correct: true },
+            { label: 'At least one chiral carbon AND a C=C double bond' },
+            { label: 'Free rotation about C–C AND two identical groups on each carbon' },
+            { label: 'At least 4 carbon atoms AND a halogen substituent' }
+          ],
+          answerHTML: 'Restricted rotation about C=C + two different atoms/groups on EACH C=C carbon',
+          fact: 'If EITHER carbon of C=C carries two identical atoms/groups (like CH₂=CHCH₃), swapping them gives the exact same molecule — NO cis-trans isomerism!'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which of the following alkenes CAN exhibit <em>cis-trans</em> isomerism?</div>',
+          summary: 'Identify alkene with cis-trans isomers',
+          choices: [
+            { label: '1,2-dichloroethene (CHCl=CHCl)', html: '1,2-dichloroethene (CHCl=CHCl)', correct: true },
+            { label: '1,1-dichloroethene (CCl₂=CH₂)', html: '1,1-dichloroethene (CCl<sub>2</sub>=CH<sub>2</sub>)' },
+            { label: 'Propene (CH₂=CHCH₃)', html: 'Propene (CH<sub>2</sub>=CHCH<sub>3</sub>)' },
+            { label: '2-methylpropene ((CH₃)₂C=CH₂)', html: '2-methylpropene ((CH<sub>3</sub>)<sub>2</sub>C=CH<sub>2</sub>)' }
+          ],
+          answerHTML: '1,2-dichloroethene (CHCl=CHCl)',
+          fact: 'In CHCl=CHCl, each C=C carbon is bonded to –H and –Cl (two different groups). All the other three have a =CH₂ or =C(CH₃)₂ end with two identical groups.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Why does <em>cis</em>-1,2-dichloroethene have a HIGHER boiling point than <em>trans</em>-1,2-dichloroethene?</div>',
+          summary: 'b.p. of cis vs trans-1,2-dichloroethene',
+          choices: [
+            { label: 'The cis isomer is polar (stronger intermolecular forces) while the trans isomer is non-polar', correct: true },
+            { label: 'The cis isomer has a larger relative molecular mass' },
+            { label: 'The cis isomer forms intermolecular hydrogen bonds' },
+            { label: 'The trans isomer has weaker C–Cl covalent bonds' }
+          ],
+          answerHTML: 'cis isomer is polar (stronger intermolecular forces); trans is non-polar',
+          fact: 'The cis isomer is a polar molecule (stronger intermolecular attractions → higher boiling point), whereas the trans isomer is non-polar because its polar C–Cl bonds are symmetrically opposite and cancel each other\'s polarity. (Note: the trans isomer often has a higher MELTING point due to more symmetrical packing!)'
+        },
+        {
+          promptHTML: '<div class="tile-question">What makes the central carbon atom shown a <strong>chiral carbon</strong>?</div>' + SVG_CHIRAL_CENTER,
+          summary: 'Definition of chiral carbon',
+          choices: [
+            { label: 'It is bonded to four DIFFERENT atoms or groups of atoms', correct: true },
+            { label: 'It is part of a C=C double bond with restricted rotation' },
+            { label: 'It is bonded to at least two oxygen atoms' },
+            { label: 'It is bonded to four identical atoms in a tetrahedral shape' }
+          ],
+          answerHTML: 'Bonded to four DIFFERENT atoms or groups',
+          fact: 'A molecule containing one chiral carbon (4 different groups W, X, Y, Z) has no plane of symmetry, so it and its mirror image are non-superimposable (a pair of enantiomers).'
+        },
+        {
+          promptHTML: '<div class="tile-question">Look at the 3D structure of <strong>propan-2-ol</strong> shown. Why is the central carbon atom NOT a chiral carbon?</div>' + SVG_ACHIRAL_PROPAN2OL,
+          summary: 'Why propan-2-ol is NOT chiral',
+          choices: [
+            { label: 'It is bonded to two identical –CH₃ groups (not four different groups)', html: 'It is bonded to two identical –CH<sub>3</sub> groups (not four different groups)', correct: true },
+            { label: 'It does not contain a C=C double bond' },
+            { label: 'It is bonded to an –OH group instead of a halogen' },
+            { label: 'Its bond angles are 120° instead of 109.5°' }
+          ],
+          answerHTML: 'Bonded to two identical –CH<sub>3</sub> groups',
+          fact: 'Because two of the four attached groups are identical (–CH₃ and –CH₃), propan-2-ol has a plane of symmetry and is superimposable on its mirror image (achiral)!'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which of the following molecules contains a <strong>chiral carbon</strong> and therefore exists as a pair of enantiomers?</div>',
+          summary: 'Identify chiral molecule',
+          choices: [
+            { label: 'Butan-2-ol, CH₃CH(OH)CH₂CH₃', html: 'Butan-2-ol, CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub>', correct: true },
+            { label: 'Propan-2-ol, CH₃CH(OH)CH₃', html: 'Propan-2-ol, CH<sub>3</sub>CH(OH)CH<sub>3</sub>' },
+            { label: 'Butan-1-ol, CH₃CH₂CH₂CH₂OH', html: 'Butan-1-ol, CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH' },
+            { label: '2-methylpropan-2-ol, (CH₃)₃COH', html: '2-methylpropan-2-ol, (CH<sub>3</sub>)<sub>3</sub>COH' }
+          ],
+          answerHTML: 'Butan-2-ol (CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub>)',
+          fact: 'C-2 of butan-2-ol is bonded to 4 different groups: –H, –OH, –CH₃ and –CH₂CH₃. Propan-2-ol has two identical –CH₃ groups on C-2.'
+        },
+        {
+          promptHTML: '<div class="tile-question">How do the physical properties of the pair of <strong>enantiomers</strong> shown compare?</div>' + SVG_CHIRAL_MIRROR,
+          summary: 'Physical properties of enantiomers',
+          choices: [
+            { label: 'Identical m.p., b.p. & solubility, EXCEPT they rotate plane-polarized light in opposite directions to the same extent', correct: true },
+            { label: 'Completely different melting points, boiling points and densities' },
+            { label: 'One rotates plane-polarized light twice as much as the other' },
+            { label: 'Neither enantiomer has any effect on plane-polarized light' }
+          ],
+          answerHTML: 'Identical m.p./b.p./solubility; rotate plane-polarized light equally in opposite directions',
+          fact: 'Optical activity is measured with a polarimeter. Enantiomers also have identical chemical properties EXCEPT when interacting with other chiral molecules (e.g. enzymes/receptors in the body).'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which type of isomers usually have DIFFERENT chemical properties because they belong to different homologous series?</div>',
+          summary: 'Isomers with different chemical properties',
+          choices: [
+            { label: 'Functional group isomers', correct: true },
+            { label: 'Chain isomers' },
+            { label: 'Position isomers' },
+            { label: 'Enantiomers (in achiral environments)' }
+          ],
+          answerHTML: 'Functional group isomers',
+          fact: 'For example, propanal (aldehyde) is oxidized by acidified Cr₂O₇²⁻(aq), while its functional group isomer propanone (ketone) is NOT oxidized.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What instrument (illustrated below) is used to measure the rotation of plane-polarized light by an enantiomer?</div>' + SVG_POLARIMETER,
+          summary: 'Instrument for optical activity',
+          choices: [
+            { label: 'Polarimeter', correct: true },
+            { label: 'Colorimeter' },
+            { label: 'Mass spectrometer' },
+            { label: 'Calorimeter' }
+          ],
+          answerHTML: 'Polarimeter',
+          fact: 'A polarimeter passes plane-polarized light through a sample tube and measures the direction (clockwise / anticlockwise) and magnitude of rotation.'
+        }
+      ];
+
+      /* ===================================================================
+         PART 2 · CH 44–46: REACTIONS, SYNTHESIS, REFLUX & SUBSTANCES
+         =================================================================== */
+      const REAGENTS_ITEMS = [
+        {
+          promptHTML: '<div class="tile-question">According to <strong>Markovnikov\'s rule</strong>, what is the MAJOR product when propene (CH<sub>3</sub>CH=CH<sub>2</sub>) reacts with HBr?</div>',
+          summary: 'Markovnikov addition: propene + HBr',
+          choices: [
+            { label: '2-bromopropane (CH₃CHBrCH₃)', html: '2-bromopropane (CH<sub>3</sub>CHBrCH<sub>3</sub>)', correct: true },
+            { label: '1-bromopropane (CH₃CH₂CH₂Br)', html: '1-bromopropane (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Br)' },
+            { label: '1,2-dibromopropane (CH₃CHBrCH₂Br)', html: '1,2-dibromopropane (CH<sub>3</sub>CHBrCH<sub>2</sub>Br)' },
+            { label: 'Propan-2-ol (CH₃CH(OH)CH₃)', html: 'Propan-2-ol (CH<sub>3</sub>CH(OH)CH<sub>3</sub>)' }
+          ],
+          answerHTML: '2-bromopropane (CH<sub>3</sub>CHBrCH<sub>3</sub>)',
+          fact: 'Memory trick: 物以類聚 — H adds to the C=C carbon that already has MORE H atoms (C-1), and Br adds to the carbon with fewer H atoms (C-2).'
+        },
+        {
+          promptHTML: '<div class="tile-question">What reagent and condition convert a <strong>haloalkane</strong> (e.g. 1-bromobutane) into an <strong>alcohol</strong> (butan-1-ol)?</div>',
+          summary: 'Haloalkane → Alcohol',
+          choices: [
+            { label: 'NaOH(aq) or KOH(aq), heat (under reflux)', correct: true },
+            { label: 'Concentrated H₂SO₄, heat', html: 'Concentrated H<sub>2</sub>SO<sub>4</sub>, heat' },
+            { label: 'Acidified K₂Cr₂O₇(aq), heat', html: 'Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq), heat' },
+            { label: 'H₂(g) with Pt catalyst', html: 'H<sub>2</sub>(g) with Pt catalyst' }
+          ],
+          answerHTML: 'NaOH(aq) or KOH(aq), heat',
+          fact: 'This is a substitution reaction: the –OH group from OH⁻(aq) replaces the halogen atom (–X) on the carbon chain.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which reagents &amp; conditions dehydrate an <strong>alcohol</strong> into an <strong>alkene</strong>?</div>',
+          summary: 'Dehydration of alcohol → alkene',
+          choices: [
+            { label: 'Excess conc. H₂SO₄ (heat) OR passing vapour over heated Al₂O₃', html: 'Excess conc. H<sub>2</sub>SO<sub>4</sub> (heat) OR heated Al<sub>2</sub>O<sub>3</sub>', correct: true },
+            { label: 'NaOH(aq), heat under reflux' },
+            { label: 'NaBH₄(aq) at room temperature', html: 'NaBH<sub>4</sub>(aq) at room temperature' },
+            { label: 'PCl₃ at room temperature', html: 'PCl<sub>3</sub> at room temperature' }
+          ],
+          answerHTML: 'Excess conc. H<sub>2</sub>SO<sub>4</sub> (heat) or heated Al<sub>2</sub>O<sub>3</sub>',
+          factHTML: 'Dehydration is an elimination reaction that removes –H and –OH from adjacent carbon atoms as H<sub>2</sub>O to form a C=C double bond. It can be carried out using heated excess conc. H<sub>2</sub>SO<sub>4</sub> as a dehydrating agent, or heated Al<sub>2</sub>O<sub>3</sub> as a catalyst.'
+        },
+        {
+          promptHTML: '<div class="tile-question">How do you convert a <strong>primary (1°) alcohol</strong> into an <strong>aldehyde</strong> (stopping BEFORE it oxidizes to a carboxylic acid)?</div>',
+          summary: '1° alcohol → aldehyde',
+          choices: [
+            { label: 'Warm with acidified K₂Cr₂O₇(aq) and DISTILL out the aldehyde as it forms', html: 'Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq) + DISTILL out immediately', correct: true },
+            { label: 'Heat under REFLUX with excess acidified K₂Cr₂O₇(aq)', html: 'Heat under REFLUX with excess acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq)' },
+            { label: 'Add NaBH₄(aq) at room temperature', html: 'Add NaBH<sub>4</sub>(aq) at room temperature' },
+            { label: 'Heat with concentrated H₂SO₄', html: 'Heat with concentrated H<sub>2</sub>SO<sub>4</sub>' }
+          ],
+          answerHTML: 'Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq) + immediate distillation',
+          fact: 'Aldehydes have a much lower boiling point than 1° alcohols (no H-bonds between aldehyde molecules), so immediate distillation removes the aldehyde before it can be oxidized further to RCOOH.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What is observed when <strong>propan-2-ol</strong> (a 2° alcohol) is heated with acidified potassium dichromate solution?</div>',
+          summary: 'Observation: 2° alcohol + Cr₂O₇²⁻/H⁺',
+          choices: [
+            { label: 'The orange solution turns green', correct: true },
+            { label: 'No observable colour change' },
+            { label: 'The purple solution decolorizes' },
+            { label: 'A white precipitate forms immediately' }
+          ],
+          answerHTML: 'The orange solution turns green',
+          fact: '2° alcohols are oxidized by acidified Cr₂O₇²⁻(aq) (orange) to ketones (propan-2-ol → propanone), reducing Cr₂O₇²⁻ to Cr³⁺(aq) (green). Remember: 3° alcohols give NO reaction!'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which alcohol CANNOT be oxidized by heating with acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq)?</div>',
+          summary: 'Alcohol resistant to oxidation',
+          choices: [
+            { label: '2-methylpropan-2-ol (a tertiary, 3° alcohol)', correct: true },
+            { label: 'Butan-1-ol (a primary, 1° alcohol)' },
+            { label: 'Butan-2-ol (a secondary, 2° alcohol)' },
+            { label: '2-methylpropan-1-ol (a primary, 1° alcohol)' }
+          ],
+          answerHTML: '2-methylpropan-2-ol (3° alcohol)',
+          fact: 'A tertiary (3°) alcohol has NO hydrogen atom attached to the carbon bearing the –OH group, so it cannot be oxidized by acidified K₂Cr₂O₇(aq).'
+        },
+        {
+          promptHTML: '<div class="tile-question">What is the key chemical test difference between an <strong>aldehyde</strong> (RCHO) and a <strong>ketone</strong> (RCOR\') using acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq) with heating?</div>',
+          summary: 'Distinguishing aldehyde vs ketone',
+          choices: [
+            { label: 'Aldehyde turns orange solution green; ketone shows no observable change', correct: true },
+            { label: 'Ketone turns orange solution green; aldehyde shows no observable change' },
+            { label: 'Both turn orange solution green immediately' },
+            { label: 'Neither reacts with acidified K₂Cr₂O₇(aq)', html: 'Neither reacts with acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq)' }
+          ],
+          answerHTML: 'Aldehyde turns orange → green; ketone gives no observable change',
+          fact: 'Aldehydes are oxidized to carboxylic acids by Cr₂O₇²⁻/H⁺ (reducing orange Cr₂O₇²⁻ to green Cr³⁺), whereas ketones resist oxidation.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which reducing agent reduces a <strong>carboxylic acid</strong> (RCOOH) to a <strong>primary alcohol</strong> (RCH<sub>2</sub>OH)?</div>',
+          summary: 'Reduction of carboxylic acid',
+          choices: [
+            { label: '(1) LiAlH₄ in dry ether; (2) H⁺(aq)', html: '(1) LiAlH<sub>4</sub> in dry ether; (2) H<sup>+</sup>(aq)', correct: true },
+            { label: 'NaBH₄(aq) only', html: 'NaBH<sub>4</sub>(aq) only' },
+            { label: 'Acidified K₂Cr₂O₇(aq)', html: 'Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq)' },
+            { label: 'Dilute NaOH(aq), heat' }
+          ],
+          answerHTML: '(1) LiAlH<sub>4</sub> in dry ether; (2) H<sup>+</sup>(aq)',
+          fact: 'KEY EXAM TRAP! NaBH₄(aq) is too mild — it reduces aldehydes and ketones, but CANNOT reduce carboxylic acids! Only LiAlH₄ (in dry ether, followed by H⁺(aq)) reduces RCOOH to 1° alcohols.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What product forms when a <strong>ketone</strong> (e.g. propanone) is reduced with NaBH<sub>4</sub>(aq) OR (1) LiAlH<sub>4</sub>, dry ether; (2) H<sup>+</sup>(aq)?</div>',
+          summary: 'Reduction of ketone',
+          choices: [
+            { label: 'A secondary (2°) alcohol', correct: true },
+            { label: 'A primary (1°) alcohol' },
+            { label: 'A tertiary (3°) alcohol' },
+            { label: 'A carboxylic acid' }
+          ],
+          answerHTML: 'A secondary (2°) alcohol',
+          fact: 'Aldehydes reduce to 1° alcohols; ketones reduce to 2° alcohols. Both NaBH₄(aq) and LiAlH₄ can carry out aldehyde/ketone reductions.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which two-step reagent sequence converts a <strong>carboxylic acid</strong> into an <strong>unsubstituted amide</strong> (RCONH<sub>2</sub>)?</div>',
+          summary: 'Carboxylic acid → Unsubstituted amide',
+          choices: [
+            { label: '(1) PCl₃ (forms acyl chloride), then (2) NH₃', html: '(1) PCl<sub>3</sub>, then (2) NH<sub>3</sub>', correct: true },
+            { label: '(1) Conc. H₂SO₄, then (2) NaOH(aq)', html: '(1) Conc. H<sub>2</sub>SO<sub>4</sub>, then (2) NaOH(aq)' },
+            { label: '(1) LiAlH₄ in dry ether, then (2) H⁺(aq)', html: '(1) LiAlH<sub>4</sub> in dry ether, then (2) H<sup>+</sup>(aq)' },
+            { label: '(1) Br₂ in organic solvent, then (2) H₂O', html: '(1) Br<sub>2</sub> in organic solvent, then (2) H<sub>2</sub>O' }
+          ],
+          answerHTML: '(1) PCl<sub>3</sub>, then (2) NH<sub>3</sub> (or NH<sub>3</sub> followed by heating)',
+          fact: 'PCl₃ converts RCOOH into the much more reactive acyl chloride (RCOCl), which then reacts rapidly with NH₃ to give RCONH₂! (Alternative: neutralize with NH₃ to form RCOO⁻NH₄⁺, then heat strongly.)'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the products and reversibility of <strong>alkaline hydrolysis</strong> of an ester (RCOOR\') with NaOH(aq) under reflux?</div>',
+          summary: 'Alkaline hydrolysis of ester',
+          choices: [
+            { label: 'Carboxylate salt (RCOO⁻Na⁺) + alcohol (R\'OH) — IRREVERSIBLE', html: 'RCOO<sup>−</sup>Na<sup>+</sup> + R\'OH — IRREVERSIBLE', correct: true },
+            { label: 'Carboxylic acid (RCOOH) + alcohol (R\'OH) — REVERSIBLE', html: 'RCOOH + R\'OH — REVERSIBLE' },
+            { label: 'Carboxylic acid (RCOOH) + alkene — IRREVERSIBLE' },
+            { label: 'Unsubstituted amide + alcohol — REVERSIBLE' }
+          ],
+          answerHTML: 'Carboxylate salt (RCOO<sup>−</sup>Na<sup>+</sup>) + alcohol (R\'OH) — IRREVERSIBLE',
+          fact: 'Alkaline hydrolysis goes to completion (irreversible) because the carboxylic acid formed is immediately neutralized by excess NaOH to RCOO⁻Na⁺. To obtain free RCOOH, acidify the cooled mixture with dilute/conc. HCl!'
+        },
+        {
+          promptHTML: '<div class="tile-question">What is observed when an <strong>unsubstituted amide</strong> (RCONH<sub>2</sub>) is heated under reflux with NaOH(aq)?</div>',
+          summary: 'Observation: amide + NaOH(aq) heat',
+          choices: [
+            { label: 'A colourless pungent gas evolves that turns moist red litmus paper blue', correct: true },
+            { label: 'A colourless odourless gas turns limewater milky' },
+            { label: 'The solution changes from orange to green' },
+            { label: 'Reddish-brown fumes are evolved' }
+          ],
+          answerHTML: 'Colourless pungent gas turns moist red litmus paper blue',
+          fact: 'Alkaline hydrolysis of RCONH₂ is irreversible and produces RCOO⁻Na⁺(aq) + NH₃(g) (ammonia, an alkaline gas with a pungent smell).'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the products of <strong>acid hydrolysis</strong> of an unsubstituted amide (RCONH<sub>2</sub>) with dilute HCl(aq) under reflux?</div>',
+          summary: 'Acid hydrolysis of amide',
+          choices: [
+            { label: 'Carboxylic acid (RCOOH) + ammonium ion (NH₄⁺) — IRREVERSIBLE', html: 'RCOOH + NH<sub>4</sub><sup>+</sup> — IRREVERSIBLE', correct: true },
+            { label: 'Carboxylic acid (RCOOH) + ammonia gas (NH₃) — REVERSIBLE', html: 'RCOOH + NH<sub>3</sub> — REVERSIBLE' },
+            { label: 'Carboxylate salt + alcohol — IRREVERSIBLE' },
+            { label: 'Primary amine + water — REVERSIBLE' }
+          ],
+          answerHTML: 'RCOOH + NH<sub>4</sub><sup>+</sup> (irreversible)',
+          fact: 'Unlike acid hydrolysis of esters (which is reversible), BOTH acid and alkaline hydrolysis of amides are IRREVERSIBLE! Under acidic conditions, NH₃ reacts immediately with H⁺ to form NH₄⁺.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Which reagent converts an <strong>alcohol</strong> (ROH) into a <strong>haloalkane</strong> (RX) by substitution?</div>',
+          summary: 'Alcohol → Haloalkane',
+          choices: [
+            { label: 'HX (e.g. NaBr + conc. H₂SO₄) OR PX₃ (e.g. PCl₃ / PBr₃), heat', html: 'HX (or NaX + conc. H<sub>2</sub>SO<sub>4</sub>) OR PX<sub>3</sub>, heat', correct: true },
+            { label: 'NaOH(aq), heat under reflux' },
+            { label: 'Acidified K₂Cr₂O₇(aq), reflux', html: 'Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq), reflux' },
+            { label: 'LiAlH₄ in dry ether', html: 'LiAlH<sub>4</sub> in dry ether' }
+          ],
+          answerHTML: 'HX or PX<sub>3</sub> (heat)',
+          fact: 'The –OH group of an alcohol is replaced by –X using HX (often generated in situ from NaBr + conc. H₂SO₄) or phosphorus trihalide (PX₃).'
+        }
+      ];
+
+      const LAB_PREP_ITEMS = [
+        {
+          promptHTML: '<div class="tile-question">Why is an organic reaction mixture often heated <strong>under reflux</strong>?</div>' + SVG_REFLUX,
+          summary: 'Purpose of heating under reflux',
+          choices: [
+            { label: 'To speed up a slow reaction while preventing loss of volatile reactants/products by evaporation', correct: true },
+            { label: 'To separate liquids of different boiling points into fractions' },
+            { label: 'To remove insoluble solid impurities from a hot solution' },
+            { label: 'To prevent air from entering a sealed pressurized flask' }
+          ],
+          answerHTML: 'Speed up slow reaction without losing volatile liquids by evaporation',
+          fact: 'Organic reactions are slow and involve volatile compounds. The vertical reflux condenser condenses rising hot vapours back into liquid so they drip back into the flask — and its top MUST remain open to avoid pressure build-up!'
+        },
+        {
+          promptHTML: '<div class="tile-question">In the reflux set-up shown, which direction should cooling water flow through the condenser jacket?</div>' + SVG_REFLUX,
+          summary: 'Water flow direction in reflux condenser',
+          choices: [
+            { label: 'Water IN at Tube Y (bottom), water OUT at Tube X (top)', correct: true },
+            { label: 'Water IN at Tube X (top), water OUT at Tube Y (bottom)' },
+            { label: 'Water IN at both tubes simultaneously' },
+            { label: 'Direction does not matter as long as water is cold' }
+          ],
+          answerHTML: 'Water IN at bottom (Y), water OUT at top (X)',
+          fact: 'Entering from the bottom ensures the condenser jacket stays completely filled with cold water for maximum cooling efficiency (counter-current cooling).'
+        },
+        {
+          promptHTML: '<div class="tile-question">Why is a <strong>water bath</strong> used instead of a direct Bunsen flame in the set-up shown, and what replaces it if the mixture boils above 100 °C?</div>' + SVG_REFLUX,
+          summary: 'Water bath vs oil bath',
+          choices: [
+            { label: 'Avoids igniting flammable substances & gives even heating; use an OIL BATH above 100 °C', correct: true },
+            { label: 'Prevents the pear-shaped flask from melting; use an ICE BATH above 100 °C' },
+            { label: 'Speeds up boiling past 200 °C; use a sand bath below 50 °C' },
+            { label: 'Absorbs toxic gases; use a Bunsen burner directly above 100 °C' }
+          ],
+          answerHTML: 'Flammable mixture / even heating; use an OIL BATH if b.p. > 100 °C',
+          fact: 'Many carbon compounds are flammable and must NOT be heated directly with a naked flame. Water baths top out at 100 °C, so an oil bath is used for higher temperatures.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What is the function of the <strong>anti-bumping granules</strong> placed in the pear-shaped flask?</div>' + SVG_REFLUX,
+          summary: 'Function of anti-bumping granules',
+          choices: [
+            { label: 'Ensure smooth, even boiling and prevent bumping / violent splashing', correct: true },
+            { label: 'Catalyse the organic reaction to increase yield' },
+            { label: 'Absorb water formed during esterification' },
+            { label: 'Neutralize excess acid left in the reaction flask' }
+          ],
+          answerHTML: 'Ensure smooth boiling & prevent bumping / splashing',
+          fact: 'Anti-bumping granules provide nucleation sites for small vapour bubbles, preventing sudden superheating (bumping) that could splash liquid up into the condenser.'
+        },
+        {
+          promptHTML: '<div class="tile-question">In the lab preparation of <strong>ethanoic acid</strong> from ethanol + excess acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq), how is the product separated and purified after reflux?</div>',
+          summary: 'Separation of ethanoic acid after reflux',
+          choices: [
+            { label: 'Distillation (followed by fractional distillation to purify)', correct: true },
+            { label: 'Suction filtration followed by recrystallization' },
+            { label: 'Washing with Na₂CO₃(aq) in a separating funnel', html: 'Washing with Na<sub>2</sub>CO<sub>3</sub>(aq) in a separating funnel' },
+            { label: 'Evaporation to dryness over a steam bath' }
+          ],
+          answerHTML: 'Distillation (then fractional distillation)',
+          fact: 'Ethanoic acid is a miscible liquid dissolved in the aqueous reaction mixture, so it is separated from Cr³⁺/inorganic salts by distillation and further purified by fractional distillation.'
+        },
+        {
+          promptHTML: '<div class="tile-question">During purification of crude <strong>ethyl ethanoate</strong> in a separating funnel, why is it shaken with aqueous <strong>sodium carbonate (Na<sub>2</sub>CO<sub>3</sub>(aq))</strong>?</div>',
+          summary: 'Why wash crude ester with Na₂CO₃(aq)',
+          choices: [
+            { label: 'To remove acidic impurities (unreacted ethanoic acid and H₂SO₄)', html: 'To remove acidic impurities (ethanoic acid &amp; H<sub>2</sub>SO<sub>4</sub>)', correct: true },
+            { label: 'To remove traces of water from the ester layer' },
+            { label: 'To remove unreacted ethanol only' },
+            { label: 'To convert the ester back into carboxylic acid' }
+          ],
+          answerHTML: 'Remove acidic impurities (ethanoic acid &amp; H<sub>2</sub>SO<sub>4</sub>)',
+          factHTML: 'Remember the 3-step ester purification sequence: (1) Na<sub>2</sub>CO<sub>3</sub>(aq) removes acids (vent CO<sub>2</sub> pressure!), (2) CaCl<sub>2</sub>(aq) removes unreacted ethanol, (3) anhydrous CaCl<sub>2</sub> or MgSO<sub>4</sub> dries off traces of water before re-distillation!' + SVG_PREP_ETHYL_ETHANOATE
+        },
+        {
+          promptHTML: '<div class="tile-question">In the purification of crude ethyl ethanoate, what is the purpose of adding <strong>anhydrous calcium chloride</strong> (or anhydrous MgSO<sub>4</sub>) before final distillation?</div>',
+          summary: 'Purpose of anhydrous CaCl₂ / MgSO₄',
+          choices: [
+            { label: 'To dry the organic layer (absorb traces of water)', correct: true },
+            { label: 'To neutralize sulphuric acid catalyst' },
+            { label: 'To act as a catalyst for esterification' },
+            { label: 'To precipitate ethyl ethanoate as a white solid' }
+          ],
+          answerHTML: 'Drying agent — absorbs traces of water',
+          factHTML: 'Anhydrous CaCl<sub>2</sub> or MgSO<sub>4</sub> acts as a drying agent. Note the difference: AQUEOUS CaCl<sub>2</sub> removes unreacted ethanol, whereas ANHYDROUS CaCl<sub>2</sub> removes water!' + SVG_PREP_ETHYL_ETHANOATE
+        },
+        {
+          promptHTML: '<div class="tile-question">When preparing <strong>benzoic acid</strong> by refluxing ethyl benzoate with NaOH(aq), why must concentrated HCl be added to the cooled mixture afterwards?</div>',
+          summary: 'Why acidify after refluxing ethyl benzoate + NaOH',
+          choices: [
+            { label: 'To convert soluble sodium benzoate into insoluble white solid benzoic acid', correct: true },
+            { label: 'To dissolve unreacted ethyl benzoate in the aqueous layer' },
+            { label: 'To dehydrate the ethanol by-product into ethene' },
+            { label: 'To raise the pH so that benzoic acid crystallizes faster' }
+          ],
+          answerHTML: 'Convert soluble sodium benzoate → insoluble solid benzoic acid',
+          factHTML: 'Alkaline hydrolysis yields soluble C<sub>6</sub>H<sub>5</sub>COO<sup>−</sup>Na<sup>+</sup>(aq). Adding HCl protonates it to sparingly soluble white solid C<sub>6</sub>H<sub>5</sub>COOH(s), which is then collected by suction filtration and purified by recrystallization!' + SVG_PREP_BENZOIC_ACID
+        },
+        {
+          promptHTML: '<div class="tile-question">How is the <strong>percentage yield</strong> of an organic synthesis calculated?</div>',
+          summary: 'Percentage yield formula',
+          choices: [
+            { label: '(Actual yield ÷ Theoretical yield) × 100%', correct: true },
+            { label: '(Theoretical yield ÷ Actual yield) × 100%' },
+            { label: '(Mass of pure product ÷ Mass of all reactants) × 100%' },
+            { label: '(Actual yield − Theoretical yield) ÷ Actual yield × 100%' }
+          ],
+          answerHTML: '(Actual yield ÷ Theoretical yield) × 100%',
+          fact: 'Organic syntheses rarely achieve 100% yield due to reversible reactions, side reactions, and mechanical losses during transfer, washing, filtration, and distillation.'
+        }
+      ];
+
+      const SUBSTANCES_ITEMS = [
+        {
+          promptHTML: '<div class="tile-question">Which TWO functional groups are present in an <strong>aspirin</strong> (acetylsalicylic acid) molecule?</div>',
+          summary: 'Functional groups in aspirin',
+          choices: [
+            { label: 'Carboxyl group (–COOH) and ester group (–COO–)', correct: true },
+            { label: 'Hydroxyl group (–OH) and carboxyl group (–COOH)' },
+            { label: 'Amide group (–CONH–) and ketone group (>C=O)' },
+            { label: 'Aldehyde group (–CHO) and ester group (–COO–)' }
+          ],
+          answerHTML: 'Carboxyl group (–COOH) &amp; ester group (–COO–)',
+          fact: 'Classic exam trap! Aspirin does NOT contain a free hydroxyl (–OH) group — salicylic acid\'s –OH was esterified to –OCOCH₃, leaving a carboxyl group (–COOH) and an ester group (–COO–) on the benzene ring.'
+        },
+        {
+          promptHTML: '<div class="tile-question">Besides relieving pain and reducing fever/inflammation, what is an important medical use of low-dose <strong>aspirin</strong>?</div>',
+          summary: 'Medical uses of aspirin',
+          choices: [
+            { label: 'Reduces the risk of heart attacks and strokes (prevents blood clots)', correct: true },
+            { label: 'Kills bacterial infections as a broad-spectrum antibiotic' },
+            { label: 'Neutralizes excess stomach acid as an antacid' },
+            { label: 'Treats iron-deficiency anaemia' }
+          ],
+          answerHTML: 'Reduces risk of heart attacks &amp; strokes (in low doses)',
+          fact: 'Aspirin is an analgesic (painkiller), antipyretic (reduces fever), anti-inflammatory, and anti-platelet agent (low doses help prevent heart attacks and strokes).'
+        },
+        {
+          promptHTML: '<div class="tile-question">What reaction produces <strong>soaps</strong> from animal fats or vegetable oils?</div>',
+          summary: 'Making soap (saponification)',
+          choices: [
+            { label: 'Saponification — alkaline hydrolysis of fats/oils with NaOH(aq) or KOH(aq)', correct: true },
+            { label: 'Acid hydrolysis of petroleum alkenes with conc. H₂SO₄', html: 'Acid hydrolysis of petroleum alkenes with conc. H<sub>2</sub>SO<sub>4</sub>' },
+            { label: 'Condensation polymerization of diacids and diamines' },
+            { label: 'Hydrogenation of vegetable oils using Ni catalyst' }
+          ],
+          answerHTML: 'Saponification (alkaline hydrolysis of fats/oils)',
+          fact: 'Fats/oils (triesters) + NaOH(aq) + heat → glycerol + sodium salts of long-chain carboxylic acids (soaps, RCOO⁻Na⁺). Salting-out with conc. NaCl(aq) precipitates the soap.'
+        },
+        {
+          promptHTML: '<div class="tile-question">How do the <strong>hydrophilic ionic heads</strong> of soaps and soapless detergents differ?</div>',
+          summary: 'Ionic heads: soap vs soapless detergent',
+          choices: [
+            { label: 'Soaps have –COO⁻; soapless detergents have –SO₃⁻ or –OSO₃⁻', html: 'Soaps: –COO<sup>−</sup>; Soapless: –SO<sub>3</sub><sup>−</sup> or –OSO<sub>3</sub><sup>−</sup>', correct: true },
+            { label: 'Soaps have –SO₃⁻; soapless detergents have –COO⁻', html: 'Soaps: –SO<sub>3</sub><sup>−</sup>; Soapless: –COO<sup>−</sup>' },
+            { label: 'Soaps have –NH₃⁺; soapless detergents have –OH', html: 'Soaps: –NH<sub>3</sub><sup>+</sup>; Soapless: –OH' },
+            { label: 'Both have identical –COO⁻ ionic heads' }
+          ],
+          answerHTML: 'Soaps: –COO<sup>−</sup> (carboxylate); Soapless: –SO<sub>3</sub><sup>−</sup> / –OSO<sub>3</sub><sup>−</sup>',
+          fact: 'Soaps are made from renewable fats/oils (–COO⁻ head); soapless detergents are made from petroleum hydrocarbons (alkylbenzenesulphonate –SO₃⁻ or alkylsulphate –OSO₃⁻ head).'
+        },
+        {
+          promptHTML: '<div class="tile-question">Why do <strong>soaps</strong> lose their cleansing effectiveness in <strong>hard water</strong>, whereas <strong>soapless detergents</strong> still work well?</div>',
+          summary: 'Soaps vs soapless detergents in hard water',
+          choices: [
+            { label: 'Soaps form insoluble scum with Ca²⁺ / Mg²⁺ ions; soapless detergents form soluble Ca²⁺ / Mg²⁺ salts', html: 'Soaps form insoluble scum with Ca<sup>2+</sup>/Mg<sup>2+</sup>; soapless detergents form soluble salts', correct: true },
+            { label: 'Soaps evaporate immediately in hard water' },
+            { label: 'Hard water neutralizes the hydrocarbon tail of soap' },
+            { label: 'Soapless detergents precipitate Ca²⁺ and Mg²⁺ as white scum', html: 'Soapless detergents precipitate Ca<sup>2+</sup> and Mg<sup>2+</sup> as white scum' }
+          ],
+          answerHTML: 'Soaps form insoluble scum with Ca<sup>2+</sup>/Mg<sup>2+</sup>; soapless detergents do NOT',
+          fact: '2RCOO⁻(aq) + Ca²⁺(aq) → (RCOO)₂Ca(s) (greyish-white scum), wasting soap! Soapless detergents do not form scum with Ca²⁺ or Mg²⁺.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What are the TWO key cleansing roles played by a detergent in water?</div>',
+          summary: 'Wetting & emulsifying roles of detergents',
+          choices: [
+            { label: 'Wetting agent (reduces surface tension of water) AND emulsifying agent (breaks grease into tiny droplets)', correct: true },
+            { label: 'Oxidizing agent AND dehydrating agent' },
+            { label: 'Catalyst AND drying agent' },
+            { label: 'Bleaching agent AND precipitating agent' }
+          ],
+          answerHTML: 'Wetting agent + Emulsifying agent',
+          factHTML: '<strong>Wetting:</strong> Detergent lowers water\'s surface tension so water spreads and wets the cloth.<br><strong>Emulsifying:</strong> Hydrophobic tails dissolve in grease while hydrophilic heads stay in water; <strong>stirring / rubbing</strong> lifts grease into tiny negatively charged droplets that repel to form an emulsion and rinse away!' + SVG_DETERGENT_EXPLAIN
+        },
+        {
+          promptHTML: '<div class="tile-question">How does <strong>condensation polymerization</strong> differ from addition polymerization?</div>',
+          summary: 'Condensation vs addition polymerization',
+          choices: [
+            { label: 'Monomers (usually with 2 functional groups) join with the ELIMINATION of small molecules like H₂O or HCl', html: 'Monomers join with ELIMINATION of small molecules (e.g. H<sub>2</sub>O or HCl)', correct: true },
+            { label: 'Monomers must contain a C=C double bond and no small molecules are lost' },
+            { label: 'Only a single type of alkane monomer can be used' },
+            { label: 'Condensation polymers are always broken down by light instantly' }
+          ],
+          answerHTML: 'Monomers join with elimination of small molecules (H<sub>2</sub>O / HCl)',
+          fact: 'Addition polymerization opens C=C bonds with 100% atom economy (no by-product). Condensation polymerization links bifunctional monomers while eliminating small molecules such as H₂O or HCl.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What linkage joins the monomer units in <strong>nylon</strong>, and what are its typical properties &amp; uses?</div>',
+          summary: 'Nylon linkage, properties & uses',
+          choices: [
+            { label: 'Amide linkage (–CONH–); tough, strong & elastic — ropes, fishing lines, racket strings', correct: true },
+            { label: 'Ester linkage (–COO–); brittle & transparent — drink bottles only' },
+            { label: 'Ether linkage (–O–); soft & spongy — packaging foam' },
+            { label: 'C–C single bonds only; waxy & flexible — plastic bags' }
+          ],
+          answerHTML: 'Amide linkage (–CONH–); strong, tough &amp; elastic (ropes, fishing lines)',
+          fact: 'Nylon is a polyamide formed from a diamine + a dicarboxylic acid (or diacyl chloride), linked by –CONH– amide linkages that form strong inter-chain H-bonds.'
+        },
+        {
+          promptHTML: '<div class="tile-question">What linkage joins the monomer units in <strong>polyesters</strong> (e.g. PET), and what are their common uses?</div>',
+          summary: 'Polyester (PET) linkage & uses',
+          choices: [
+            { label: 'Ester linkage (–COO–); strong, smooth, water-resistant — clothes, sails, drink bottles', correct: true },
+            { label: 'Amide linkage (–CONH–); elastic — fishing nets only' },
+            { label: 'Glycosidic linkage; water-soluble — food thickeners' },
+            { label: 'Double C=C linkage; rubbery — car tyres' }
+          ],
+          answerHTML: 'Ester linkage (–COO–); clothes, sails &amp; drink bottles (PET)',
+          fact: 'Polyesters are formed by condensation polymerization between a diol and a dicarboxylic acid (or diacyl chloride), joined by –COO– ester linkages.'
+        }
+      ];
+
+      /* ===================================================================
+         PART 3 · INTERACTIVE DRILLS (MATCH, TRAPS & ORDER)
+         =================================================================== */
+      const MATCH_BOARDS = [
+        {
+          title: 'Trivial Names ↔ Systematic Names (Ch 42)',
+          leftHead: 'Trivial Name', rightHead: 'Systematic Name & Formula',
+          fact: 'Memorize all 5 trivial names: chloroform (CHCl₃), isopropyl alcohol (propan-2-ol), formaldehyde (HCHO), acetone (CH₃COCH₃), and acetic acid (CH₃COOH).',
+          pairs: [
+            { id: 'c', leftHTML: 'Chloroform', rightHTML: 'Trichloromethane (CHCl<sub>3</sub>)' },
+            { id: 'i', leftHTML: 'Isopropyl alcohol', rightHTML: 'Propan-2-ol (CH<sub>3</sub>CH(OH)CH<sub>3</sub>)' },
+            { id: 'f', leftHTML: 'Formaldehyde', rightHTML: 'Methanal (HCHO)' },
+            { id: 'a', leftHTML: 'Acetone', rightHTML: 'Propanone (CH<sub>3</sub>COCH<sub>3</sub>)' },
+            { id: 'e', leftHTML: 'Acetic acid', rightHTML: 'Ethanoic acid (CH<sub>3</sub>COOH)' }
+          ]
+        },
+        {
+          title: 'Organic Conversions ↔ Reagent & Condition (Ch 44)',
+          leftHead: 'Conversion', rightHead: 'Reagent & Condition',
+          fact: 'LiAlH₄ reduces carboxylic acids; conc. H₂SO₄ dehydrates alcohols; NaOH(aq)/heat substitutes haloalkanes; Cr₂O₇²⁻/H⁺ reflux oxidizes 1° alcohols fully to acids.',
+          pairs: [
+            { id: 'r1', leftHTML: 'RCOOH → RCH<sub>2</sub>OH', rightHTML: '(1) LiAlH<sub>4</sub>, dry ether; (2) H<sup>+</sup>(aq)' },
+            { id: 'r2', leftHTML: 'Alcohol → Alkene', rightHTML: 'Excess conc. H<sub>2</sub>SO<sub>4</sub>, heat' },
+            { id: 'r3', leftHTML: 'Haloalkane → Alcohol', rightHTML: 'NaOH(aq), heat under reflux' },
+            { id: 'r4', leftHTML: '1° Alcohol → Carboxylic acid', rightHTML: 'Excess Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>/H<sup>+</sup>, reflux' },
+            { id: 'r5', leftHTML: 'RCOOH → RCONH<sub>2</sub>', rightHTML: '(1) PCl<sub>3</sub>; (2) NH<sub>3</sub>' }
+          ]
+        },
+        {
+          title: 'Reflux & Ester Lab Apparatus ↔ Function (Ch 45)',
+          leftHead: 'Apparatus / Chemical', rightHead: 'Main Function',
+          fact: 'Know every piece of apparatus in reflux and ethyl ethanoate purification: condenser, water/oil bath, anti-bumping granules, Na₂CO₃(aq), and anhydrous CaCl₂.',
+          pairs: [
+            { id: 'l1', leftHTML: 'Reflux condenser', rightHTML: 'Condenses rising hot vapour back to flask' },
+            { id: 'l2', leftHTML: 'Oil bath', rightHTML: 'Even heating for flammable mixture boiling > 100 °C' },
+            { id: 'l3', leftHTML: 'Anti-bumping granules', rightHTML: 'Ensure smooth boiling without violent splashing' },
+            { id: 'l4', leftHTML: 'Na<sub>2</sub>CO<sub>3</sub>(aq) wash', rightHTML: 'Removes acidic impurities from crude ester' },
+            { id: 'l5', leftHTML: 'Anhydrous CaCl<sub>2</sub>', rightHTML: 'Absorbs traces of water (drying agent)' }
+          ]
+        },
+        {
+          title: 'Ester & Amide Hydrolysis ↔ Products (Ch 44)',
+          leftHead: 'Hydrolysis Reaction', rightHead: 'Products & Reversibility',
+          fact: 'ONLY acid hydrolysis of esters is reversible! Alkaline hydrolysis of esters and BOTH acid & alkaline hydrolyses of amides are irreversible.',
+          pairs: [
+            { id: 'h1', leftHTML: 'Ester + H<sup>+</sup>(aq), heat', rightHTML: 'RCOOH + R\'OH (reversible)' },
+            { id: 'h2', leftHTML: 'Ester + OH<sup>−</sup>(aq), heat', rightHTML: 'RCOO<sup>−</sup> + R\'OH (irreversible)' },
+            { id: 'h3', leftHTML: 'Amide + H<sup>+</sup>(aq), heat', rightHTML: 'RCOOH + NH<sub>4</sub><sup>+</sup> (irreversible)' },
+            { id: 'h4', leftHTML: 'Amide + OH<sup>−</sup>(aq), heat', rightHTML: 'RCOO<sup>−</sup> + NH<sub>3</sub> (irreversible)' }
+          ]
+        },
+        {
+          title: 'Important Organic Substances ↔ Key Feature (Ch 46)',
+          leftHead: 'Substance', rightHead: 'Functional Group / Linkage',
+          fact: 'Aspirin has –COOH & –COO–; soaps have –COO⁻; soapless detergents have –SO₃⁻/–OSO₃⁻; nylon has –CONH–; polyesters (PET) have –COO–.',
+          pairs: [
+            { id: 's1', leftHTML: 'Aspirin', rightHTML: 'Carboxyl (–COOH) &amp; ester (–COO–)' },
+            { id: 's2', leftHTML: 'Soap', rightHTML: 'Carboxylate ionic head (–COO<sup>−</sup>)' },
+            { id: 's3', leftHTML: 'Soapless detergent', rightHTML: 'Sulphonate / sulphate head (–SO<sub>3</sub><sup>−</sup> / –OSO<sub>3</sub><sup>−</sup>)' },
+            { id: 's4', leftHTML: 'Nylon', rightHTML: 'Amide linkage (–CONH–)' },
+            { id: 's5', leftHTML: 'Polyester (PET)', rightHTML: 'Ester linkage (–COO–)' }
+          ]
+        }
+      ];
+
+      const TRAP_ITEMS = [
+        { stmt: 'NaBH₄(aq) can reduce ethanoic acid (CH₃COOH) to ethanol.', isTrue: false, fact: 'TRAP! NaBH₄(aq) only reduces aldehydes and ketones. To reduce carboxylic acids (RCOOH → RCH₂OH), you MUST use (1) LiAlH₄ in dry ether; (2) H⁺(aq)!' },
+        { stmt: 'Heating a primary alcohol under reflux with excess acidified K₂Cr₂O₇(aq) gives a carboxylic acid.', isTrue: true, fact: 'TRUE! Reflux keeps the volatile aldehyde in the flask so excess Cr₂O₇²⁻/H⁺ oxidizes it all the way to RCOOH. (Distill immediately if you want the aldehyde!)' },
+        { stmt: '2-methylpropan-2-ol (a tertiary alcohol) turns acidified K₂Cr₂O₇(aq) from orange to green on heating.', isTrue: false, fact: 'TRAP! Tertiary (3°) alcohols have NO hydrogen atom on the C–OH carbon and CANNOT be oxidized by acidified Cr₂O₇²⁻(aq).' },
+        { stmt: 'Propene (CH₃CH=CH₂) exhibits cis-trans (geometrical) isomerism.', isTrue: false, fact: 'TRAP! One of the C=C carbons in propene is bonded to TWO identical H atoms (=CH₂), so it CANNOT have cis-trans isomers.' },
+        { stmt: 'Propan-2-ol (CH₃CH(OH)CH₃) contains a chiral carbon atom.', isTrue: false, fact: 'TRAP! C-2 of propan-2-ol is bonded to TWO identical –CH₃ groups, so it is NOT chiral! Butan-2-ol IS chiral.' },
+        { stmt: 'Enantiomers have identical boiling points and melting points, but rotate plane-polarized light in opposite directions.', isTrue: true, fact: 'TRUE! They rotate plane-polarized light to the same extent in opposite directions.' },
+        { stmt: 'Among compounds of comparable relative molecular mass, alcohols have a higher boiling point than unsubstituted amides.', isTrue: false, fact: 'TRAP! Unsubstituted amides (RCONH₂) > Carboxylic acids (RCOOH) > Alcohols (ROH) > Primary amines (RNH₂)!' },
+        { stmt: 'Acid hydrolysis of an ester is reversible, whereas alkaline hydrolysis of an ester is irreversible.', isTrue: true, fact: 'TRUE! In alkaline hydrolysis, excess OH⁻ neutralizes the carboxylic acid formed into RCOO⁻, driving the reaction to completion.' },
+        { stmt: 'Both acid hydrolysis and alkaline hydrolysis of an unsubstituted amide are irreversible.', isTrue: true, fact: 'TRUE! Acid hydrolysis traps NH₃ as NH₄⁺; alkaline hydrolysis traps RCOOH as RCOO⁻ — both go to completion!' },
+        { stmt: 'Aspirin contains a carboxyl group (–COOH) and a hydroxyl group (–OH).', isTrue: false, fact: 'TRAP! Aspirin contains a carboxyl group (–COOH) and an ESTER group (–COO–), NOT a free –OH group!' },
+        { stmt: 'In a reflux condenser, cooling water should enter at the TOP and leave at the BOTTOM.', isTrue: false, fact: 'TRAP! Water MUST enter at the BOTTOM and leave at the TOP so the jacket stays completely filled with cold water.' },
+        { stmt: 'The top of a reflux condenser must be sealed with a rubber stopper to prevent vapour escaping.', isTrue: false, fact: 'TRAP! NEVER seal a reflux condenser — heating a closed system causes dangerous pressure build-up and explosion! Keep the top open.' },
+        { stmt: 'Soaps work equally well in hard water because they do not react with Ca²⁺ or Mg²⁺ ions.', isTrue: false, fact: 'TRAP! Soaps react with Ca²⁺ and Mg²⁺ in hard water to form insoluble scum. Soapless detergents do NOT form scum.' },
+        { stmt: 'In the reaction of propene with HBr, 1-bromopropane is the major product.', isTrue: false, fact: 'TRAP! By Markovnikov\'s rule, H adds to the C=C carbon with MORE H atoms, making 2-bromopropane the MAJOR product.' },
+        { stmt: 'An oil bath is used instead of a water bath when heating a flammable reaction mixture that boils above 100 °C.', isTrue: true, fact: 'TRUE! Water baths cannot exceed 100 °C, so an oil bath provides safe, even heating above 100 °C.' },
+        { stmt: 'Polyesters such as PET are formed by addition polymerization of alkenes.', isTrue: false, fact: 'TRAP! Polyesters (and nylon) are CONDENSATION polymers formed by joining bifunctional monomers with the elimination of small molecules (H₂O or HCl).' }
+      ];
+
+      // Zero hints on chips!
+      const ORDER_DRILLS = [
+        {
+          title: 'Rank Boiling Point (Comparable RMM: HIGHEST → LOWEST)',
+          steps: [
+            'Unsubstituted amide (RCONH₂)',
+            'Carboxylic acid (RCOOH)',
+            'Alcohol (ROH)',
+            'Alkane (RH)'
+          ],
+          fact: 'Extensive H-bonding in RCONH₂ > dimeric H-bonding in RCOOH > H-bonding in ROH > weak van der Waals\' forces only in alkanes.'
+        },
+        {
+          title: 'Lab Preparation & Purification of Ethyl Ethanoate (4 Steps)',
+          steps: [
+            'Reflux ethanoic acid, ethanol and conc. H₂SO₄, then distill out crude ester',
+            'Wash crude ester with Na₂CO₃(aq) in a separating funnel',
+            'Wash with CaCl₂(aq), then dry organic layer with anhydrous CaCl₂ / MgSO₄',
+            'Filter off drying agent and re-distill to collect pure ethyl ethanoate'
+          ],
+          factHTML: 'Remember the exact purification order: Na<sub>2</sub>CO<sub>3</sub>(aq) removes acids → CaCl<sub>2</sub>(aq) removes ethanol → anhydrous CaCl<sub>2</sub> / MgSO<sub>4</sub> removes water → re-distill.' + SVG_PREP_ETHYL_ETHANOATE
+        },
+        {
+          title: 'Lab Preparation of Solid Benzoic Acid from Ethyl Benzoate (4 Steps)',
+          steps: [
+            'Heat ethyl benzoate with excess NaOH(aq) under reflux',
+            'Cool the mixture and acidify with excess conc. HCl(aq)',
+            'Collect the precipitated white solid by suction filtration',
+            'Purify the crude solid by recrystallization'
+          ],
+          factHTML: 'Alkaline hydrolysis produces soluble sodium benzoate; acidifying precipitates insoluble benzoic acid; suction filtration collects it; recrystallization purifies it.' + SVG_PREP_BENZOIC_ACID
+        },
+        {
+          type: 'twocol',
+          title: 'Detergent Cleansing Action: Separate Wetting vs Emulsifying Properties',
+          leftCol: '💧 Wetting Property',
+          rightCol: '🫧 Emulsifying Property',
+          items: [
+            { id: 'd1', text: 'Detergent lowers surface tension of water so water wets the cloth', col: 'left' },
+            { id: 'd2', text: 'Hydrophobic tails dissolve in grease while hydrophilic heads stay in water', col: 'right' },
+            { id: 'd3', text: 'Stirring / rubbing lifts grease off the surface as tiny negatively charged droplets', col: 'right' },
+            { id: 'd4', text: 'Like-charged droplets repel to form an emulsion and are rinsed away', col: 'right' }
+          ],
+          factHTML: '<strong>Wetting property:</strong> Lowers water\'s surface tension so water wets the cloth.<br><strong>Emulsifying property:</strong> Tails dissolve in grease, heads stay in water, and <strong>stirring / rubbing</strong> lifts grease into repelling negatively charged droplets (emulsion) that rinse away.' + SVG_DETERGENT_EXPLAIN
+        }
+      ];
+
+      /* ===================================================================
+         PART CONFIG
+         =================================================================== */
+      const PARTS = {
+        part1: {
+          logo: '⌬',
+          sub: 'Part 1 · Ch 42–43: Homologous Series, Boiling Points, Trivial Names & Isomerism',
+          types: [
+            { id: 'series_props', ch: 'Ch 42', star: true, style: 'series', title: 'Series, Boiling Points & Trivial Names', example: 'Amide > acid > alcohol > amine, chloroform, acetone, formaldehyde (' + SERIES_PROPS_ITEMS.length + ' cards)' },
+            { id: 'iso_cls', ch: 'Ch 43', chip: '1-Tap', style: 'cls', title: 'Classify Isomer Type', example: 'Chain, Position, Functional Group or Stereoisomers (' + ISO_CLS_ITEMS.length + ' cards)' },
+            { id: 'iso_mc', ch: 'Ch 43', star: true, span2: true, style: 'iso', title: 'Cis-Trans & Enantiomerism', example: 'C=C restricted rotation, chiral carbon, polarimeter & properties (' + ISO_MC_ITEMS.length + ' cards)' }
+          ],
+          presets: [
+            { label: 'All Ch 42–43', ids: ['series_props', 'iso_cls', 'iso_mc'] },
+            { label: 'Ch 42 Only', ids: ['series_props'] },
+            { label: 'Ch 43 Isomerism', ids: ['iso_cls', 'iso_mc'] }
+          ],
+          defaults: ['series_props', 'iso_cls', 'iso_mc']
+        },
+        part2: {
+          logo: '⚗',
+          sub: 'Part 2 · Ch 44–46: Reactions, Reflux Set-up, Synthesis & Important Substances',
+          types: [
+            { id: 'reagents', ch: 'Ch 44', star: true, style: 'reagent', title: 'Functional Group Reactions & Reagents', example: 'Markovnikov, LiAlH₄ vs NaBH₄, 1°/2°/3° oxidation, hydrolysis (' + REAGENTS_ITEMS.length + ' cards)' },
+            { id: 'lab_prep', ch: 'Ch 45', star: true, style: 'lab', title: 'Reflux Set-up & Lab Syntheses', example: 'Reflux condenser, water/oil bath, ethyl ethanoate & benzoic acid (' + LAB_PREP_ITEMS.length + ' cards)' },
+            { id: 'substances', ch: 'Ch 46', star: true, span2: true, style: 'sub', title: 'Aspirin, Detergents & Condensation Polymers', example: 'Aspirin groups, saponification, hard water scum, nylon & PET (' + SUBSTANCES_ITEMS.length + ' cards)' }
+          ],
+          presets: [
+            { label: 'All Ch 44–46', ids: ['reagents', 'lab_prep', 'substances'] },
+            { label: 'Ch 44 Reagents', ids: ['reagents'] },
+            { label: 'Ch 45–46 Lab & Uses', ids: ['lab_prep', 'substances'] }
+          ],
+          defaults: ['reagents', 'lab_prep', 'substances']
+        },
+        part3: {
+          logo: '⚡',
+          sub: 'Part 3 · Interactive Drills: Tap-to-Match, Spot-the-Trap & Order-the-Steps',
+          types: [
+            { id: 'match', ch: '42–46', star: true, chip: 'Match', style: 'match', title: 'Tap-to-Match Boards', example: 'Trivial names, reagents, reflux apparatus, hydrolysis, polymers (' + MATCH_BOARDS.length + ' boards)' },
+            { id: 'trap', ch: '42–46', chip: 'T / F', style: 'trap', title: 'Spot-the-Trap Cards', example: 'NaBH₄ on acids, 3° alcohol, aspirin –OH, reflux stopper (' + TRAP_ITEMS.length + ' cards)' },
+            { id: 'order', ch: '42–46', chip: 'Order / 2-Col', span2: true, style: 'order', title: 'Order-the-Steps & 2-Column Sort', example: 'Boiling point order, ester & benzoic acid prep, wetting vs emulsifying (' + ORDER_DRILLS.length + ' drills)' }
+          ],
+          presets: [
+            { label: 'All Interactive', ids: ['match', 'trap', 'order'] },
+            { label: 'Match Only', ids: ['match'] },
+            { label: 'Traps Only', ids: ['trap'] }
+          ],
+          defaults: ['match', 'trap', 'order']
+        }
+      };
+
+      /* ===================================================================
+         HELPERS & WEB AUDIO
+         =================================================================== */
+      function el(id) { return document.getElementById(id); }
+      function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+      }
+      function escapeHTML(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      let audioCtx = null;
+      let soundEnabled = safeGet('cc4b_sound') !== 'off';
+      function unlockAudio() {
+        if (!soundEnabled) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+      }
+      function playTone(freq, dur, type, vol, delay) {
+        if (!soundEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime + (delay || 0);
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type || 'sine'; osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now); gain.gain.exponentialRampToValueAtTime(vol || 0.14, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      }
+      const sfx = {
+        correct: function (s) { const b = Math.min(s, 10) * 28; playTone(523 + b, 0.11, 'triangle', 0.14, 0); playTone(659 + b, 0.15, 'triangle', 0.14, 0.06); },
+        pairOk: function () { playTone(620, 0.08, 'triangle', 0.12, 0); playTone(820, 0.1, 'triangle', 0.12, 0.05); },
+        defuse: function () { playTone(740, 0.08, 'triangle', 0.15, 0); playTone(988, 0.13, 'triangle', 0.15, 0.05); },
+        wrong: function () { playTone(210, 0.18, 'sawtooth', 0.12, 0); playTone(155, 0.22, 'sawtooth', 0.12, 0.09); },
+        tick: function (u) { playTone(u ? 1020 : 720, u ? 0.055 : 0.04, u ? 'square' : 'sine', u ? 0.11 : 0.06, 0); },
+        boom: function () {
+          if (!soundEnabled || !audioCtx) return;
+          const now = audioCtx.currentTime, dur = 0.75;
+          const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+          const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 1.8);
+          const n = audioCtx.createBufferSource(); n.buffer = buf;
+          const f = audioCtx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(580, now); f.frequency.exponentialRampToValueAtTime(55, now + dur);
+          const ng = audioCtx.createGain(); ng.gain.setValueAtTime(0.45, now); ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          n.connect(f); f.connect(ng); ng.connect(audioCtx.destination); n.start(now); n.stop(now + dur);
+        },
+        finish: function () { playTone(523, 0.12, 'triangle', 0.13, 0); playTone(659, 0.12, 'triangle', 0.13, 0.1); playTone(784, 0.22, 'triangle', 0.14, 0.2); }
+      };
+
+      /* ===================================================================
+         DECK BUILDER & QUESTION FACTORY
+         =================================================================== */
+      function buildDeckForType(qt) {
+        if (qt === 'series_props') return shuffle(SERIES_PROPS_ITEMS);
+        if (qt === 'iso_cls') return shuffle(ISO_CLS_ITEMS);
+        if (qt === 'iso_mc') return shuffle(ISO_MC_ITEMS);
+        if (qt === 'reagents') return shuffle(REAGENTS_ITEMS);
+        if (qt === 'lab_prep') return shuffle(LAB_PREP_ITEMS);
+        if (qt === 'substances') return shuffle(SUBSTANCES_ITEMS);
+        if (qt === 'match') return shuffle(MATCH_BOARDS);
+        if (qt === 'trap') return shuffle(TRAP_ITEMS);
+        if (qt === 'order') return shuffle(ORDER_DRILLS);
+        return [];
+      }
+
+      function makeMC(item, badge, badgeCls, scopeLabel, lead, bombSec) {
+        return {
+          mechanic: 'mc', badge: badge, badgeCls: badgeCls, scopeLabel: scopeLabel,
+          lead: lead, promptHTML: item.promptHTML,
+          choices: shuffle(item.choices), answerHTML: item.answerHTML,
+          fact: item.fact, factHTML: item.factHTML || null, summaryPrompt: item.summary, bombSec: bombSec || 10.0
+        };
+      }
+
+      function makeQuestion(qt, item) {
+        if (qt === 'series_props') return makeMC(item, 'Series & Props', 'series', 'Ch 42', 'Homologous series, boiling points & trivial names', 10.0);
+        if (qt === 'iso_mc') return makeMC(item, 'Isomerism', 'iso', 'Ch 43', 'Stereoisomerism — cis-trans & enantiomers', 10.0);
+        if (qt === 'reagents') return makeMC(item, 'Reactions', 'reagent', 'Ch 44', 'Functional group inter-conversions & reagents', 10.0);
+        if (qt === 'lab_prep') return makeMC(item, 'Reflux & Lab', 'lab', 'Ch 45', 'Organic synthesis, reflux & purification', 11.0);
+        if (qt === 'substances') return makeMC(item, 'Substances', 'sub', 'Ch 46', 'Aspirin, detergents & condensation polymers', 10.0);
+
+        if (qt === 'iso_cls') {
+          const map = { chain: 'Chain Isomers', position: 'Position Isomers', func: 'Functional Group Isomers', stereo: 'Stereoisomers' };
+          return {
+            mechanic: 'classify', badge: '1-Tap Classify', badgeCls: 'cls', scopeLabel: 'Ch 43 · Isomer Type',
+            lead: 'Classify the type of isomerism shown by this pair',
+            promptHTML: '<div class="tile-sym">' + item.pairHTML + '</div><div class="tile-name">' + escapeHTML(item.formula) + '</div>' + (item.svg || ''),
+            choices: [
+              { label: 'Chain Isomers', sub: 'Different carbon skeleton', correct: item.ans === 'chain' },
+              { label: 'Position Isomers', sub: 'Different group position', correct: item.ans === 'position' },
+              { label: 'Functional Group Isomers', sub: 'Different homologous series', correct: item.ans === 'func' },
+              { label: 'Stereoisomers', sub: 'Cis-trans or enantiomers', correct: item.ans === 'stereo' }
+            ],
+            answerHTML: map[item.ans], fact: item.rule, instantRule: item.rule, summaryPrompt: item.summary, bombSec: 9.0
+          };
+        }
+
+        if (qt === 'match') {
+          const ansList = item.pairs.map(function (p) { return p.leftHTML + ' ↔ ' + p.rightHTML; }).join('<br>');
+          return {
+            mechanic: 'match', badge: 'Tap-to-Match', badgeCls: 'match', scopeLabel: 'Topic XI · Speed Board',
+            lead: 'Tap a left card, then tap its matching right card',
+            promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            board: item, answerHTML: ansList, fact: item.fact, summaryPrompt: item.title, bombSec: 15.0
+          };
+        }
+
+        if (qt === 'trap') {
+          return {
+            mechanic: 'trap', badge: 'Spot the Trap', badgeCls: 'trap', scopeLabel: 'Topic XI · True or Trap?',
+            lead: 'Exam misconception check — TRUE or TRAP?',
+            promptHTML: '<div class="tile-quote">“' + escapeHTML(item.stmt) + '”</div>',
+            choices: [
+              { label: '✓ TRUE Statement', clsExtra: 'trap-btn-true', correct: item.isTrue === true },
+              { label: '✕ TRAP (False!)', clsExtra: 'trap-btn-false', correct: item.isTrue === false }
+            ],
+            answerHTML: item.isTrue ? 'TRUE' : 'TRAP (False)', fact: item.fact, instantRule: item.fact,
+            summaryPrompt: item.stmt.slice(0, 56) + (item.stmt.length > 56 ? '…' : ''), bombSec: 9.5
+          };
+        }
+
+        if (qt === 'order') {
+          if (item.type === 'twocol') {
+            const leftList = item.items.filter(function (x) { return x.col === 'left'; }).map(function (x) { return '• ' + escapeHTML(x.text); }).join('<br>');
+            const rightList = item.items.filter(function (x) { return x.col === 'right'; }).map(function (x) { return '• ' + escapeHTML(x.text); }).join('<br>');
+            const ansHTML = '<strong>' + escapeHTML(item.leftCol) + ':</strong><br>' + leftList + '<br><strong>' + escapeHTML(item.rightCol) + ':</strong><br>' + rightList;
+            return {
+              mechanic: 'order', subType: 'twocol', badge: '2-Column Sort', badgeCls: 'order', scopeLabel: 'Ch 46 · Wetting vs Emulsifying',
+              lead: 'Sort each statement into the Wetting or Emulsifying column',
+              promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+              drill: item, answerHTML: ansHTML, fact: item.fact || null, factHTML: item.factHTML || null, summaryPrompt: item.title, bombSec: 15.0
+            };
+          }
+          const ansList = item.steps.map(function (s, i) { return (i + 1) + '. ' + escapeHTML(s); }).join('<br>');
+          return {
+            mechanic: 'order', badge: 'Order Steps', badgeCls: 'order', scopeLabel: 'Topic XI · Sequence',
+            lead: 'Tap the items in the exact order from 1 → ' + item.steps.length,
+            promptHTML: '<div class="tile-question">' + escapeHTML(item.title) + '</div>',
+            drill: item, answerHTML: ansList, fact: item.fact || null, factHTML: item.factHTML || null, summaryPrompt: item.title, bombSec: 15.0
+          };
+        }
+        return null;
+      }
+
+      /* ===================================================================
+         STATE & UI
+         =================================================================== */
+      const state = {
+        activePart: 'part1',
+        selectedByPart: { part1: new Set(PARTS.part1.defaults), part2: new Set(PARTS.part2.defaults), part3: new Set(PARTS.part3.defaults) },
+        mode: 'endless',
+        score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0,
+        timeLeft: 60, elapsed: 0, timerId: null,
+        bombMax: 9.0, bombLeft: 9.0, bombTimerId: null, bombLastTick: 9.0,
+        exploding: false, bombDetonatedReason: null,
+        currentQ: null, waitingNext: false, pendingEnd: false, missed: [], retryQueue: null,
+        decks: {}, typeBag: [], lastType: null, completedSet: false, askedCount: 0, totalInSet: 0,
+        matchState: null, orderState: null,
+        highScores: (function () { try { return JSON.parse(safeGet('cc4b_highscores_v1') || '{}') || {}; } catch (e) { return {}; } })()
+      };
+
+      function showView(id) {
+        ['setupView', 'gameView', 'summaryView'].forEach(function (v) { el(v).classList.toggle('hidden', v !== id); });
+      }
+      function scoreKey() { return state.activePart + ':' + state.mode; }
+      function updateHighScoreBadge() { el('highScoreValue').textContent = state.highScores[scoreKey()] || 0; }
+      function updateSoundIcons() {
+        el('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+        el('iconSoundOff').classList.toggle('hidden', soundEnabled);
+      }
+
+      function selectPart(partId) {
+        stopAllTimers();
+        state.activePart = partId;
+        document.body.setAttribute('data-part', partId);
+        document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-part') === partId);
+        });
+        const cfg = PARTS[partId];
+        el('brandLogo').textContent = cfg.logo;
+        el('brandSub').textContent = cfg.sub;
+        el('setupWarning').classList.add('hidden');
+        renderSetup();
+        updateModeUI();
+        showView('setupView');
+      }
+
+      function renderSetup() {
+        const cfg = PARTS[state.activePart];
+        const sel = state.selectedByPart[state.activePart];
+        const presetsEl = el('presetActions');
+        presetsEl.innerHTML = '';
+        cfg.presets.forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'mini-btn'; btn.textContent = p.label;
+          btn.addEventListener('click', function () {
+            sel.clear(); p.ids.forEach(function (id) { sel.add(id); });
+            el('setupWarning').classList.add('hidden'); renderSetup();
+          });
+          presetsEl.appendChild(btn);
+        });
+
+        const grid = el('typeGrid');
+        grid.innerHTML = '';
+        cfg.types.forEach(function (qt) {
+          const active = sel.has(qt.id);
+          const label = document.createElement('label');
+          label.className = 'cat-item ' + qt.style + '-cat' + (qt.span2 ? ' span-2' : '') + (active ? ' active' : '');
+          label.setAttribute('data-deck-id', qt.id);
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = active;
+          cb.addEventListener('change', function () {
+            if (cb.checked) sel.add(qt.id); else sel.delete(qt.id);
+            label.classList.toggle('active', cb.checked);
+            el('setupWarning').classList.add('hidden');
+          });
+          const starHTML = qt.star ? '<span class="cat-star" title="High-yield topic" aria-label="Starred">★</span>' : '';
+          const chipHTML = qt.chip ? '<span class="mech-chip">' + qt.chip + '</span>' : '';
+          const wrap = document.createElement('div');
+          wrap.innerHTML = '<div class="cat-top">' + starHTML + '<span class="ch-chip">' + qt.ch + '</span><span class="cat-name">' + qt.title + '</span>' + chipHTML + '</div><div class="cat-ex">' + qt.example + '</div>';
+          label.appendChild(cb); label.appendChild(wrap); grid.appendChild(label);
+        });
+        if (window.DSERewards) window.DSERewards.decorateDecks(grid);
+      }
+
+      function updateModeUI() {
+        document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === state.mode);
+        });
+        updateHighScoreBadge();
+      }
+
+      document.querySelectorAll('#partTabs .suite-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { selectPart(btn.getAttribute('data-part')); });
+      });
+      el('soundToggle').addEventListener('click', function () {
+        soundEnabled = !soundEnabled; safeSet('cc4b_sound', soundEnabled ? 'on' : 'off');
+        updateSoundIcons(); if (soundEnabled) unlockAudio();
+      });
+      document.querySelectorAll('#modeSelector .mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { state.mode = btn.getAttribute('data-mode'); updateModeUI(); });
+      });
+
+      function stopAllTimers() {
+        if (state.timerId !== null) { clearInterval(state.timerId); state.timerId = null; }
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        document.body.classList.remove('bomb-danger-border');
+        el('bombHud').classList.remove('urgent');
+      }
+
+      function updateBombUI() {
+        const pct = Math.max(0, Math.min(100, (state.bombLeft / state.bombMax) * 100));
+        el('bombTimerText').textContent = state.bombLeft.toFixed(1) + 's';
+        el('bombFuseBar').style.width = pct + '%';
+        const urgent = state.bombLeft < 2.5;
+        el('bombHud').classList.toggle('urgent', urgent);
+        document.body.classList.toggle('bomb-danger-border', urgent);
+      }
+
+      function startBombCountdown(seconds) {
+        if (state.bombTimerId !== null) { clearInterval(state.bombTimerId); state.bombTimerId = null; }
+        state.bombMax = seconds || 9.0; state.bombLeft = state.bombMax; state.bombLastTick = state.bombMax;
+        el('bombSubLabel').textContent = state.bombMax.toFixed(1) + 's for this card';
+        updateBombUI();
+        state.bombTimerId = setInterval(function () {
+          state.bombLeft = Math.max(0, +(state.bombLeft - 0.05).toFixed(2));
+          updateBombUI();
+          const step = state.bombLeft < 2.5 ? 0.3 : 1.0;
+          if (state.bombLastTick - state.bombLeft >= step && state.bombLeft > 0.05) { state.bombLastTick = state.bombLeft; sfx.tick(state.bombLeft < 2.5); }
+          if (state.bombLeft <= 0) triggerBoom('Time Out (' + state.bombMax.toFixed(1) + 's)', '(no answer)');
+        }, 50);
+      }
+
+      function triggerBoom(reason, userRaw) {
+        if (state.exploding) return;
+        state.exploding = true; stopAllTimers(); state.bombDetonatedReason = reason; sfx.boom();
+        if (state.currentQ) state.missed.push({ question: state.currentQ, userAnswer: userRaw || '(no answer)' });
+        if (reason.indexOf('Time Out') === 0) state.total++;
+        const card = el('questionCard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        el('boomReason').textContent = reason; el('boomOverlay').classList.remove('hidden');
+        setTimeout(function () { el('boomOverlay').classList.add('hidden'); state.exploding = false; endGame(); }, 1050);
+      }
+
+      function startGame(retryList) {
+        unlockAudio();
+        const sel = state.selectedByPart[state.activePart];
+        if (!retryList && sel.size === 0) { el('setupWarning').classList.remove('hidden'); return; }
+        stopAllTimers();
+        state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0; state.total = 0; state.elapsed = 0;
+        state.waitingNext = false; state.pendingEnd = false; state.exploding = false; state.bombDetonatedReason = null;
+        state.missed = []; state.retryQueue = retryList ? retryList.slice() : null;
+        state.decks = {}; state.typeBag = []; state.lastType = null; state.completedSet = false; state.askedCount = 0; state.totalInSet = 0;
+
+        if (!retryList) {
+          Array.from(sel).forEach(function (qt) { state.decks[qt] = buildDeckForType(qt); state.totalInSet += state.decks[qt].length; });
+        }
+
+        state.timeLeft = state.mode === 'timed-60' ? 60 : 0;
+        el('bombHud').classList.toggle('hidden', state.mode !== 'bomb');
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →'; el('ruleToast').classList.add('hidden');
+        if (window.DSERewards) window.DSERewards.onGameStart({ mode: state.mode });
+        showView('gameView');
+        nextQuestion();
+
+        state.timerId = setInterval(function () {
+          state.elapsed++;
+          if (state.mode === 'timed-60' && !state.retryQueue && !state.waitingNext) {
+            state.timeLeft--;
+            if (state.timeLeft <= 0) {
+              state.timeLeft = 0;
+              state.pendingEnd = true;
+              clearInterval(state.timerId); state.timerId = null;
+              if (window.DSERewards) window.DSERewards.showToast("⏱ Time's up! Finish this last question.", 'shield');
+              updateHUD(); return;
+            }
+          }
+          updateHUD();
+        }, 1000);
+      }
+
+      function updateHUD() {
+        el('hudScore').textContent = state.score;
+        el('hudStreak').textContent = state.streak;
+        const acc = state.total === 0 ? 100 : Math.round((state.correct / state.total) * 100);
+        el('hudAccuracy').textContent = acc + '%';
+        const progEl = el('hudProgress'); progEl.classList.remove('danger');
+
+        if (state.retryQueue) { el('hudProgressLabel').textContent = 'Left'; progEl.textContent = state.retryQueue.length + 1; }
+        else if (state.mode === 'bomb') { el('hudProgressLabel').textContent = 'Defused'; progEl.textContent = state.correct; }
+        else if (state.mode === 'timed-60') { el('hudProgressLabel').textContent = 'Time'; progEl.textContent = state.timeLeft + 's'; if (state.timeLeft <= 10) progEl.classList.add('danger'); }
+        else if (state.mode === 'goal-15') { const target = Math.min(15, state.totalInSet || 15); el('hudProgressLabel').textContent = 'Goal'; progEl.textContent = state.correct + '/' + target; }
+        else { el('hudProgressLabel').textContent = 'Set'; progEl.textContent = state.askedCount + '/' + state.totalInSet; }
+
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        const combo = el('comboBadge');
+        if (mult > 1) { combo.textContent = '🔥 x' + mult + ' Combo'; combo.classList.remove('hidden'); }
+        else combo.classList.add('hidden');
+      }
+
+      function getRemainingTypes() {
+        return Object.keys(state.decks).filter(function (qt) { return state.decks[qt] && state.decks[qt].length > 0; });
+      }
+
+      function drawNextType(validTypes) {
+        if (validTypes.length === 1) return validTypes[0];
+        state.typeBag = state.typeBag.filter(function (t) { return validTypes.indexOf(t) !== -1; });
+        if (state.typeBag.length === 0) {
+          state.typeBag = shuffle(validTypes);
+          if (state.typeBag.length > 1 && state.typeBag[0] === state.lastType) {
+            const swapIdx = 1 + Math.floor(Math.random() * (state.typeBag.length - 1));
+            const tmp = state.typeBag[0]; state.typeBag[0] = state.typeBag[swapIdx]; state.typeBag[swapIdx] = tmp;
+          }
+        }
+        const t = state.typeBag.shift(); state.lastType = t; return t;
+      }
+
+      function nextQuestion() {
+        state.waitingNext = false; state.pendingEnd = false;
+        el('feedbackBox').classList.add('hidden'); el('feedbackBox').classList.remove('is-correct');
+        el('nextBtn').textContent = 'Next (Enter) →';
+
+        if (state.retryQueue) {
+          if (state.retryQueue.length === 0) { endGame(); return; }
+          state.currentQ = state.retryQueue.shift();
+        } else {
+          const rem = getRemainingTypes();
+          if (rem.length === 0) { state.completedSet = true; endGame(); return; }
+          const qt = drawNextType(rem);
+          state.currentQ = makeQuestion(qt, state.decks[qt].shift());
+          state.askedCount++;
+        }
+
+        const q = state.currentQ;
+        const badgeEl = el('questionBadge'); badgeEl.textContent = q.badge; badgeEl.className = 'q-action-pill ' + q.badgeCls;
+        el('questionFamily').textContent = q.scopeLabel;
+        el('promptLead').textContent = q.lead;
+
+        const pCard = el('promptCard'); pCard.className = 'prompt-card' + (q.compactCard ? ' compact' : '');
+        pCard.innerHTML = q.promptHTML; pCard.classList.remove('pop'); void pCard.offsetWidth; pCard.classList.add('pop');
+
+        el('mcArea').classList.add('hidden'); el('matchArea').classList.add('hidden'); el('orderArea').classList.add('hidden');
+        if (q.mechanic === 'match') { el('matchArea').classList.remove('hidden'); renderMatchBoard(q); }
+        else if (q.mechanic === 'order') { el('orderArea').classList.remove('hidden'); renderOrderDrill(q); }
+        else { el('mcArea').classList.remove('hidden'); renderMCChoices(q); }
+
+        if (state.mode === 'bomb') startBombCountdown(q.bombSec);
+        updateHUD();
+      }
+
+      function flashCard(type) {
+        const card = el('questionCard'); card.classList.remove('flash-green', 'flash-red', 'shake'); void card.offsetWidth;
+        if (type === 'green') card.classList.add('flash-green'); else card.classList.add('flash-red', 'shake');
+      }
+      function showRuleToast(text) { const toast = el('ruleToast'); toast.textContent = '✓ ' + text; toast.classList.remove('hidden'); }
+
+      function finishCorrect(q, bonusPoints, mcIdx) {
+        state.total++; state.correct++; state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        const mult = state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1);
+        state.score += (bonusPoints || 10) * mult;
+        flashCard('green');
+        if (window.DSERewards) window.DSERewards.onAnswer({ correct: true, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue });
+
+        if (state.mode === 'bomb') {
+          sfx.defuse();
+          if (q.instantRule) showRuleToast(q.instantRule); else el('ruleToast').classList.add('hidden');
+          nextQuestion(); return;
+        }
+
+        sfx.correct(state.streak); el('ruleToast').classList.add('hidden'); state.waitingNext = true;
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) { btn.disabled = true; if (q.choices[i].correct) btn.classList.add('correct'); });
+        }
+
+        const fb = el('feedbackBox'); fb.classList.add('is-correct');
+        let title = '✓ Correct!';
+        if (q.mechanic === 'match') title = '✓ Flawless match!';
+        else if (q.mechanic === 'order') title = '✓ Correct order!';
+        else if (q.mechanic === 'trap') title = '✓ Spot on!';
+
+        el('feedbackTitle').textContent = title;
+        el('feedbackLabel').textContent = q.subType === 'twocol' ? 'Confirmed 2-column split:' : (q.mechanic === 'order' ? 'Confirmed order:' : (q.mechanic === 'match' ? 'Matched pairs:' : 'Answer:'));
+        el('feedbackAnswer').innerHTML = (q.mechanic === 'order' || q.mechanic === 'match') ? '<div style="margin-top:6px;font-size:0.86rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        if (q.factHTML) el('feedbackFact').innerHTML = q.factHTML;
+        else el('feedbackFact').textContent = q.fact || q.instantRule || '';
+
+        const goalReached = state.mode === 'goal-15' && !state.retryQueue && state.correct >= Math.min(15, state.totalInSet || 15);
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        if (goalReached) state.pendingEnd = true;
+        el('nextBtn').textContent = (goalReached || setFinished || state.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function finishWrong(q, userDisplay, mcIdx) {
+        el('ruleToast').classList.add('hidden'); state.total++;
+        const rwWrong = window.DSERewards ? window.DSERewards.onAnswer({ correct: false, streak: state.streak, mode: state.mode, isRetry: !!state.retryQueue }) : null;
+        if (!rwWrong || !rwWrong.shieldUsed) state.streak = 0;
+
+        if (state.mode === 'bomb') {
+          if (typeof mcIdx === 'number') {
+            document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+              btn.disabled = true;
+              if (q.choices[i].correct) btn.classList.add('correct');
+              else if (i === mcIdx) btn.classList.add('wrong');
+            });
+          }
+          triggerBoom('Wrong Answer', userDisplay); return;
+        }
+
+        sfx.wrong(); flashCard('red'); state.missed.push({ question: q, userAnswer: userDisplay }); state.waitingNext = true;
+        if (typeof mcIdx === 'number') {
+          document.querySelectorAll('#mcArea .mc-btn').forEach(function (btn, i) {
+            btn.disabled = true;
+            if (q.choices[i].correct) btn.classList.add('correct');
+            else if (i === mcIdx) btn.classList.add('wrong');
+          });
+        }
+
+        const fb = el('feedbackBox'); fb.classList.remove('is-correct');
+        el('feedbackTitle').textContent = q.mechanic === 'trap' ? (q.choices[0].correct ? 'Actually, that statement is TRUE!' : 'You fell for the exam trap!') : 'Not quite';
+        el('feedbackLabel').textContent = q.subType === 'twocol' ? 'Correct 2-column split:' : (q.mechanic === 'order' ? 'Correct order:' : (q.mechanic === 'match' ? 'Correct pairs:' : 'Correct answer:'));
+        el('feedbackAnswer').innerHTML = (q.mechanic === 'order' || q.mechanic === 'match') ? '<div style="margin-top:6px;font-size:0.86rem;line-height:1.55;">' + q.answerHTML + '</div>' : q.answerHTML;
+        if (q.factHTML) el('feedbackFact').innerHTML = q.factHTML;
+        else el('feedbackFact').textContent = q.fact || '';
+        const setFinished = state.retryQueue ? state.retryQueue.length === 0 : getRemainingTypes().length === 0;
+        el('nextBtn').textContent = (setFinished || state.pendingEnd) ? 'Finish & Summary (Enter) →' : 'Next (Enter) →';
+        fb.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function renderMCChoices(q) {
+        const area = el('mcArea'); area.innerHTML = ''; area.classList.toggle('cols-3', !!q.cols3);
+        q.choices.forEach(function (choice, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'mc-btn' + (choice.clsExtra ? ' ' + choice.clsExtra : '');
+          const subHTML = choice.sub ? '<span class="mc-sub">' + escapeHTML(choice.sub) + '</span>' : '';
+          const labelHTML = choice.html ? choice.html : escapeHTML(choice.label);
+          btn.innerHTML = '<span class="mc-key">' + (idx + 1) + '</span><span>' + labelHTML + '</span>' + subHTML;
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            if (choice.correct) finishCorrect(q, 10, idx); else finishWrong(q, choice.label, idx);
+          });
+          area.appendChild(btn);
+        });
+      }
+
+      function renderMatchBoard(q) {
+        const board = q.board;
+        const leftItems = shuffle(board.pairs), rightItems = shuffle(board.pairs);
+        state.matchState = { selLeft: null, selRight: null, matched: {}, mistakes: 0 };
+        const wrap = el('matchArea');
+        wrap.innerHTML =
+          '<div class="match-board">' +
+            '<div class="match-col" id="matchLeftCol"><div class="match-col-head">' + escapeHTML(board.leftHead) + '</div></div>' +
+            '<div class="match-col" id="matchRightCol"><div class="match-col-head">' + escapeHTML(board.rightHead) + '</div></div>' +
+          '</div>';
+        const leftCol = el('matchLeftCol'), rightCol = el('matchRightCol');
+
+        function tryMatch() {
+          const ms = state.matchState;
+          if (!ms.selLeft || !ms.selRight) return;
+          const lBtn = ms.selLeft, rBtn = ms.selRight;
+          const lId = lBtn.getAttribute('data-id'), rId = rBtn.getAttribute('data-id');
+          ms.selLeft = null; ms.selRight = null; lBtn.classList.remove('selected'); rBtn.classList.remove('selected');
+
+          if (lId === rId) {
+            ms.matched[lId] = true; lBtn.classList.add('matched'); lBtn.disabled = true; rBtn.classList.add('matched'); rBtn.disabled = true;
+            sfx.pairOk();
+            if (Object.keys(ms.matched).length === board.pairs.length) {
+              giveUpMatchBtn.disabled = true;
+              if (ms.mistakes === 0) finishCorrect(q, 20);
+              else finishWrong(q, ms.mistakes + ' wrong match' + (ms.mistakes > 1 ? 'es' : ''), null);
+            }
+          } else {
+            ms.mistakes++; sfx.wrong(); lBtn.classList.add('wrong-flash'); rBtn.classList.add('wrong-flash');
+            setTimeout(function () { lBtn.classList.remove('wrong-flash'); rBtn.classList.remove('wrong-flash'); }, 340);
+            if (state.mode === 'bomb') triggerBoom('Wrong Match!', lBtn.textContent.trim() + ' ≠ ' + rBtn.textContent.trim());
+          }
+        }
+
+        leftItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.leftHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selLeft) state.matchState.selLeft.classList.remove('selected');
+            state.matchState.selLeft = btn; btn.classList.add('selected'); tryMatch();
+          });
+          leftCol.appendChild(btn);
+        });
+
+        rightItems.forEach(function (p) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'match-card'; btn.setAttribute('data-id', p.id);
+          btn.innerHTML = '<span class="match-text">' + p.rightHTML + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding || btn.disabled) return;
+            unlockAudio();
+            if (state.matchState.selRight) state.matchState.selRight.classList.remove('selected');
+            state.matchState.selRight = btn; btn.classList.add('selected'); tryMatch();
+          });
+          rightCol.appendChild(btn);
+        });
+
+        const mCtrl = document.createElement('div');
+        mCtrl.className = 'match-controls';
+        const giveUpMatchBtn = document.createElement('button');
+        giveUpMatchBtn.type = 'button';
+        giveUpMatchBtn.className = 'giveup-btn';
+        giveUpMatchBtn.textContent = '🏳️ Give up';
+        giveUpMatchBtn.addEventListener('click', function () {
+          if (state.waitingNext || state.exploding) return;
+          unlockAudio();
+          const palette = ['#22d3ee', '#facc15', '#a78bfa', '#34d399', '#fb923c', '#f472b6'];
+          const idToIdx = {};
+          board.pairs.forEach(function (p, idx) { idToIdx[p.id] = idx; });
+          wrap.querySelectorAll('.match-card').forEach(function (b) {
+            b.disabled = true;
+            b.classList.remove('selected', 'matched');
+            b.classList.add('revealed');
+            const idx = idToIdx[b.getAttribute('data-id')];
+            if (idx !== undefined && !b.querySelector('.match-reveal-num')) {
+              const col = palette[idx % palette.length];
+              b.style.borderColor = col;
+              const tag = document.createElement('span');
+              tag.className = 'match-reveal-num';
+              tag.style.background = col;
+              tag.textContent = String(idx + 1);
+              b.insertBefore(tag, b.firstChild);
+            }
+          });
+          giveUpMatchBtn.disabled = true;
+          finishWrong(q, 'Gave up', null);
+        });
+        mCtrl.appendChild(giveUpMatchBtn);
+        wrap.appendChild(mCtrl);
+      }
+
+      function renderTwoColDrill(q) {
+        const drill = q.drill;
+        const bankItems = shuffle(drill.items.slice());
+        const placed = {};
+        let revealed = false;
+
+        function drawTwoCol() {
+          const area = el('orderArea'); area.innerHTML = '';
+          const grid = document.createElement('div'); grid.className = 'twocol-grid';
+          const leftBox = document.createElement('div'); leftBox.className = 'twocol-col col-wet';
+          leftBox.innerHTML = '<div class="twocol-head">' + escapeHTML(drill.leftCol) + '</div>';
+          const rightBox = document.createElement('div'); rightBox.className = 'twocol-col col-emul';
+          rightBox.innerHTML = '<div class="twocol-head">' + escapeHTML(drill.rightCol) + '</div>';
+
+          let leftCount = 0, rightCount = 0;
+          drill.items.forEach(function (item) {
+            const side = placed[item.id];
+            if (!side) return;
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'twocol-placed' + (revealed ? (side === item.col ? ' slot-ok' : ' slot-bad') : '');
+            pill.textContent = item.text;
+            pill.disabled = state.waitingNext;
+            if (!state.waitingNext) {
+              pill.title = 'Click to remove';
+              pill.addEventListener('click', function () {
+                if (state.waitingNext || state.exploding) return;
+                delete placed[item.id];
+                drawTwoCol();
+              });
+            }
+            if (side === 'left') { leftBox.appendChild(pill); leftCount++; }
+            else { rightBox.appendChild(pill); rightCount++; }
+          });
+
+          if (leftCount === 0) { const e1 = document.createElement('div'); e1.className = 'twocol-empty'; e1.textContent = 'Assign statements below…'; leftBox.appendChild(e1); }
+          if (rightCount === 0) { const e2 = document.createElement('div'); e2.className = 'twocol-empty'; e2.textContent = 'Assign statements below…'; rightBox.appendChild(e2); }
+          grid.appendChild(leftBox); grid.appendChild(rightBox);
+
+          const bankDiv = document.createElement('div'); bankDiv.className = 'twocol-bank';
+          bankItems.forEach(function (item) {
+            const isAssigned = !!placed[item.id];
+            const row = document.createElement('div'); row.className = 'twocol-row' + (isAssigned ? ' assigned' : '');
+            const txt = document.createElement('div'); txt.className = 'twocol-row-txt'; txt.textContent = item.text;
+            const btns = document.createElement('div'); btns.className = 'twocol-btns';
+            const bWet = document.createElement('button'); bWet.type = 'button'; bWet.className = 'twocol-assign-btn wet-btn';
+            bWet.textContent = '→ Wetting'; bWet.disabled = isAssigned || state.waitingNext;
+            bWet.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; unlockAudio(); placed[item.id] = 'left'; drawTwoCol(); });
+            const bEmul = document.createElement('button'); bEmul.type = 'button'; bEmul.className = 'twocol-assign-btn emul-btn';
+            bEmul.textContent = '→ Emulsifying'; bEmul.disabled = isAssigned || state.waitingNext;
+            bEmul.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; unlockAudio(); placed[item.id] = 'right'; drawTwoCol(); });
+            btns.appendChild(bWet); btns.appendChild(bEmul);
+            row.appendChild(txt); row.appendChild(btns);
+            bankDiv.appendChild(row);
+          });
+
+          const ctrlDiv = document.createElement('div'); ctrlDiv.className = 'order-controls';
+          const giveUpBtn = document.createElement('button');
+          giveUpBtn.type = 'button'; giveUpBtn.className = 'giveup-btn'; giveUpBtn.textContent = '🏳️ Give up';
+          giveUpBtn.disabled = state.waitingNext;
+          giveUpBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            drill.items.forEach(function (item) { placed[item.id] = item.col; });
+            revealed = true;
+            finishWrong(q, 'Gave up', null);
+            drawTwoCol();
+          });
+
+          const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'mini-btn'; resetBtn.textContent = 'Reset';
+          resetBtn.disabled = Object.keys(placed).length === 0 || state.waitingNext;
+          resetBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            Object.keys(placed).forEach(function (k) { delete placed[k]; });
+            drawTwoCol();
+          });
+
+          const checkBtn = document.createElement('button'); checkBtn.type = 'button'; checkBtn.className = 'order-check-btn'; checkBtn.textContent = 'Check Columns ✓';
+          checkBtn.disabled = Object.keys(placed).length < drill.items.length || state.waitingNext;
+          checkBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            revealed = true;
+            const allOk = drill.items.every(function (item) { return placed[item.id] === item.col; });
+            if (allOk) finishCorrect(q, 20, null); else finishWrong(q, 'Incorrect column sort', null);
+            drawTwoCol();
+          });
+
+          ctrlDiv.appendChild(giveUpBtn); ctrlDiv.appendChild(resetBtn); ctrlDiv.appendChild(checkBtn);
+          area.appendChild(grid); area.appendChild(bankDiv); area.appendChild(ctrlDiv);
+        }
+        drawTwoCol();
+      }
+
+      function renderOrderDrill(q) {
+        if (q.subType === 'twocol') { renderTwoColDrill(q); return; }
+        const steps = q.drill.steps;
+        const shuffled = shuffle(steps.map(function (text, idx) { return { text: text, correctIdx: idx }; }));
+        state.orderState = { chosen: [], bank: shuffled };
+
+        function drawOrder() {
+          const area = el('orderArea'); area.innerHTML = '';
+          const slotsDiv = document.createElement('div'); slotsDiv.className = 'order-slots';
+          for (let i = 0; i < steps.length; i++) {
+            const slot = document.createElement('div');
+            const picked = state.orderState.chosen[i];
+            slot.className = 'order-slot' + (picked ? ' filled' : '');
+            slot.innerHTML = '<span class="slot-num">' + (i + 1) + '</span><span>' + (picked ? escapeHTML(picked.text) : 'Tap a step below…') + '</span>';
+            if (picked && !state.waitingNext) {
+              slot.title = 'Click to remove';
+              (function (pos) {
+                slot.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen.splice(pos, 1); drawOrder(); });
+              })(i);
+            }
+            slotsDiv.appendChild(slot);
+          }
+
+          const bankDiv = document.createElement('div'); bankDiv.className = 'order-bank';
+          state.orderState.bank.forEach(function (item) {
+            const used = state.orderState.chosen.indexOf(item) !== -1;
+            const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'order-chip';
+            chip.disabled = used || state.waitingNext; chip.textContent = item.text;
+            chip.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; unlockAudio(); state.orderState.chosen.push(item); drawOrder(); });
+            bankDiv.appendChild(chip);
+          });
+
+          const ctrlDiv = document.createElement('div'); ctrlDiv.className = 'order-controls';
+          const giveUpOrderBtn = document.createElement('button');
+          giveUpOrderBtn.type = 'button'; giveUpOrderBtn.className = 'giveup-btn'; giveUpOrderBtn.textContent = '🏳️ Give up';
+          giveUpOrderBtn.disabled = state.waitingNext;
+          giveUpOrderBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            steps.forEach(function (txt, idx) {
+              if (slotEls[idx]) {
+                slotEls[idx].className = 'order-slot filled slot-ok';
+                slotEls[idx].innerHTML = '<span class="slot-num">' + (idx + 1) + '</span><span>' + escapeHTML(txt) + '</span>';
+              }
+            });
+            checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true;
+            bankDiv.querySelectorAll('.order-chip').forEach(function (c) { c.disabled = true; });
+            finishWrong(q, 'Gave up', null);
+          });
+
+          const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'mini-btn'; resetBtn.textContent = 'Reset Order';
+          resetBtn.disabled = state.orderState.chosen.length === 0 || state.waitingNext;
+          resetBtn.addEventListener('click', function () { if (state.waitingNext || state.exploding) return; state.orderState.chosen = []; drawOrder(); });
+
+          const checkBtn = document.createElement('button'); checkBtn.type = 'button'; checkBtn.className = 'order-check-btn'; checkBtn.textContent = 'Check Order ✓';
+          checkBtn.disabled = state.orderState.chosen.length < steps.length || state.waitingNext;
+          checkBtn.addEventListener('click', function () {
+            if (state.waitingNext || state.exploding) return;
+            unlockAudio();
+            const isAllRight = state.orderState.chosen.every(function (item, i) { return item.correctIdx === i; });
+            const slotEls = slotsDiv.querySelectorAll('.order-slot');
+            if (isAllRight) {
+              state.orderState.chosen.forEach(function (_, i) { if (slotEls[i]) slotEls[i].classList.add('slot-ok'); });
+              checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true; finishCorrect(q, 20, null);
+            } else {
+              state.orderState.chosen.forEach(function (item, i) { if (slotEls[i]) slotEls[i].classList.add(item.correctIdx === i ? 'slot-ok' : 'slot-bad'); });
+              checkBtn.disabled = true; resetBtn.disabled = true; giveUpOrderBtn.disabled = true; finishWrong(q, 'Incorrect order', null);
+            }
+          });
+
+          ctrlDiv.appendChild(giveUpOrderBtn);
+          ctrlDiv.appendChild(resetBtn);
+          ctrlDiv.appendChild(checkBtn);
+          area.appendChild(slotsDiv); area.appendChild(bankDiv); area.appendChild(ctrlDiv);
+        }
+        drawOrder();
+      }
+
+      function endGame() {
+        stopAllTimers();
+        if (!state.bombDetonatedReason) sfx.finish();
+        const acc = state.total === 0 ? 0 : Math.round((state.correct / state.total) * 100);
+        const key = scoreKey(), prevBest = state.highScores[key] || 0;
+        let isNew = false;
+        if (state.score > prevBest && !state.retryQueue) {
+          state.highScores[key] = state.score; safeSet('cc4b_highscores_v1', JSON.stringify(state.highScores));
+          updateHighScoreBadge(); isNew = true;
+        }
+        el('newRecordTag').classList.toggle('hidden', !isNew);
+        const boomEnd = state.mode === 'bomb' && state.bombDetonatedReason;
+        el('boomTag').classList.toggle('hidden', !boomEnd);
+
+        if (boomEnd) {
+          el('boomTagText').textContent = state.bombDetonatedReason;
+          el('summaryTitle').textContent = 'Bomb Detonated!';
+          el('summarySubtitle').textContent = 'You defused ' + state.correct + ' bomb' + (state.correct === 1 ? '' : 's') + '.';
+          el('sumStat2Label').textContent = 'Defused'; el('sumAccuracy').textContent = state.correct;
+          el('playAgainBtn').textContent = 'Play Bomb Mode Again';
+        } else {
+          el('summaryTitle').textContent = state.completedSet ? 'All Cards Completed!' : 'Round Complete';
+          el('summarySubtitle').textContent = state.completedSet ? 'You finished every item in the selected set (' + state.totalInSet + ' total).' : 'Great Topic XI revision!';
+          el('sumStat2Label').textContent = 'Accuracy'; el('sumAccuracy').textContent = acc + '%';
+          el('playAgainBtn').textContent = 'Play Again';
+        }
+
+        el('sumScore').textContent = state.score; el('sumStreak').textContent = state.bestStreak;
+        el('sumTotal').textContent = state.total; el('missedCount').textContent = state.missed.length;
+
+        const tbody = el('missedTableBody'); tbody.innerHTML = '';
+        if (state.missed.length === 0) {
+          el('missedEmpty').classList.remove('hidden'); el('missedList').classList.add('hidden'); el('retryMissedBtn').classList.add('hidden');
+        } else {
+          el('missedEmpty').classList.add('hidden'); el('missedList').classList.remove('hidden'); el('retryMissedBtn').classList.remove('hidden');
+          state.missed.forEach(function (item) {
+            const tr = document.createElement('tr'), q = item.question;
+            tr.innerHTML = '<td>' + escapeHTML(q.badge) + '</td><td>' + escapeHTML(q.summaryPrompt) + '</td><td class="td-wrong">' + escapeHTML(item.userAnswer) + '</td><td class="td-right">' + q.answerHTML + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+        if (window.DSERewards) {
+          window.DSERewards.onGameEnd({
+            partId: state.activePart,
+            partLabel: state.activePart.toUpperCase(),
+            decks: Array.from(state.selectedByPart[state.activePart]),
+            mode: state.mode,
+            score: state.score,
+            correct: state.correct,
+            total: state.total,
+            bestStreak: state.bestStreak,
+            completedSet: state.completedSet,
+            isRetry: !!state.retryQueue,
+            boomEnd: !!boomEnd
+          });
+        }
+        showView('summaryView');
+      }
+
+      function advanceFromFeedback() {
+        if (!state.waitingNext) return;
+        if (state.pendingEnd) { state.pendingEnd = false; endGame(); return; }
+        nextQuestion();
+      }
+
+      el('startBtn').addEventListener('click', function () { startGame(null); });
+      el('nextBtn').addEventListener('click', advanceFromFeedback);
+      el('quitBtn').addEventListener('click', function () { stopAllTimers(); showView('setupView'); });
+      el('finishNowBtn').addEventListener('click', function () { endGame(); });
+      el('retryMissedBtn').addEventListener('click', function () { startGame(state.missed.map(function (m) { return m.question; })); });
+      el('playAgainBtn').addEventListener('click', function () { startGame(null); });
+      el('backSetupBtn').addEventListener('click', function () { renderSetup(); showView('setupView'); });
+
+      document.addEventListener('keydown', function (e) {
+        if (el('gameView').classList.contains('hidden') || state.exploding) return;
+        if (state.waitingNext && e.key === 'Enter') { e.preventDefault(); advanceFromFeedback(); return; }
+        const usingMC = !el('mcArea').classList.contains('hidden');
+        if (usingMC && !state.waitingNext && state.currentQ && state.currentQ.choices) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (!isNaN(idx) && idx >= 0 && idx < state.currentQ.choices.length) {
+            e.preventDefault(); unlockAudio();
+            const ch = state.currentQ.choices[idx];
+            if (ch.correct) finishCorrect(state.currentQ, 10, idx); else finishWrong(state.currentQ, ch.label, idx);
+          }
+        }
+      });
+
+      if (window.DSERewards) window.DSERewards.init({ appId: 'carbon-compounds', appTitle: 'Chemistry of Carbon Compounds (4B)' });
+      updateSoundIcons();
+      selectPart('part1');
+    });
+  </script>
+</body>
+</html>
