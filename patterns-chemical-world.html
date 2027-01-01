@@ -964,9 +964,9 @@
           summary: 'Vanadium ion colours (+2 → +5)',
           choices: [
             { label: 'Violet → Green → Blue → Yellow', html: sw('#8b5cf6') + 'Violet → ' + sw('#10b981') + 'Green → ' + sw('#38bdf8') + 'Blue → ' + sw('#facc15') + 'Yellow', correct: true },
-            { label: 'Yellow → Blue → Green → Violet', html: 'Yellow → Blue → Green → Violet' },
-            { label: 'Pink → Orange → Green → Purple', html: 'Pink → Orange → Green → Purple' },
-            { label: 'Green → Yellow → Orange → Blue', html: 'Green → Yellow → Orange → Blue' }
+            { label: 'Yellow → Blue → Green → Violet', html: sw('#facc15') + 'Yellow → ' + sw('#38bdf8') + 'Blue → ' + sw('#10b981') + 'Green → ' + sw('#8b5cf6') + 'Violet' },
+            { label: 'Pink → Orange → Green → Purple', html: sw('#f472b6') + 'Pink → ' + sw('#fb923c') + 'Orange → ' + sw('#10b981') + 'Green → ' + sw('#a855f7') + 'Purple' },
+            { label: 'Green → Yellow → Orange → Blue', html: sw('#10b981') + 'Green → ' + sw('#facc15') + 'Yellow → ' + sw('#fb923c') + 'Orange → ' + sw('#38bdf8') + 'Blue' }
           ],
           answerHTML: sw('#8b5cf6') + 'V<sup>2+</sup> Violet → ' + sw('#10b981') + 'V<sup>3+</sup> Green → ' + sw('#38bdf8') + 'VO<sup>2+</sup> Blue → ' + sw('#facc15') + 'VO<sub>2</sub><sup>+</sup> Yellow',
           fact: 'Memory trick: V-G-B-Y for +2, +3, +4, +5 ("Very Good Boys Yell": Violet → Green → Blue → Yellow)!'
@@ -976,9 +976,9 @@
           summary: 'Chromium aqueous ion colours',
           choices: [
             { label: 'Green, Yellow, Orange', html: sw('#10b981') + 'Green, ' + sw('#facc15') + 'Yellow, ' + sw('#fb923c') + 'Orange', correct: true },
-            { label: 'Orange, Green, Yellow', html: 'Orange, Green, Yellow' },
-            { label: 'Blue, Yellow, Purple', html: 'Blue, Yellow, Purple' },
-            { label: 'Yellow, Orange, Green', html: 'Yellow, Orange, Green' }
+            { label: 'Orange, Green, Yellow', html: sw('#fb923c') + 'Orange, ' + sw('#10b981') + 'Green, ' + sw('#facc15') + 'Yellow' },
+            { label: 'Blue, Yellow, Purple', html: sw('#38bdf8') + 'Blue, ' + sw('#facc15') + 'Yellow, ' + sw('#a855f7') + 'Purple' },
+            { label: 'Yellow, Orange, Green', html: sw('#facc15') + 'Yellow, ' + sw('#fb923c') + 'Orange, ' + sw('#10b981') + 'Green' }
           ],
           answerHTML: sw('#10b981') + 'Cr<sup>3+</sup> Green, ' + sw('#facc15') + 'CrO<sub>4</sub><sup>2−</sup> Yellow, ' + sw('#fb923c') + 'Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> Orange',
           fact: 'Notice both chromate (CrO₄²⁻, yellow) and dichromate (Cr₂O₇²⁻, orange) have Cr in the +6 oxidation state, while Cr³⁺ (+3) is green!'
@@ -988,9 +988,9 @@
           summary: 'Manganese aqueous ion colours',
           choices: [
             { label: 'Very pale pink, Green, Purple', html: sw('#fbcfe8') + 'Very pale pink, ' + sw('#10b981') + 'Green, ' + sw('#a855f7') + 'Purple', correct: true },
-            { label: 'Purple, Green, Very pale pink', html: 'Purple, Green, Very pale pink' },
-            { label: 'Yellow, Orange, Purple', html: 'Yellow, Orange, Purple' },
-            { label: 'Green, Blue, Violet', html: 'Green, Blue, Violet' }
+            { label: 'Purple, Green, Very pale pink', html: sw('#a855f7') + 'Purple, ' + sw('#10b981') + 'Green, ' + sw('#fbcfe8') + 'Very pale pink' },
+            { label: 'Yellow, Orange, Purple', html: sw('#facc15') + 'Yellow, ' + sw('#fb923c') + 'Orange, ' + sw('#a855f7') + 'Purple' },
+            { label: 'Green, Blue, Violet', html: sw('#10b981') + 'Green, ' + sw('#38bdf8') + 'Blue, ' + sw('#8b5cf6') + 'Violet' }
           ],
           answerHTML: sw('#fbcfe8') + 'Mn<sup>2+</sup> Very pale pink (+2), ' + sw('#10b981') + 'MnO<sub>4</sub><sup>2−</sup> Green (+6), ' + sw('#a855f7') + 'MnO<sub>4</sub><sup>−</sup> Purple (+7)',
           fact: 'Watch out for MnO₄²⁻ (manganate(VI), GREEN) vs MnO₄⁻ (permanganate / manganate(VII), PURPLE)! Mn²⁺ (+2) is very pale pink (almost colourless in dilute solution).'
@@ -1000,9 +1000,9 @@
           summary: 'Fe²⁺, Fe³⁺, Co²⁺ & Ni²⁺ ion colours',
           choices: [
             { label: 'Pale green, Yellow, Pink, Green', html: sw('#86efac') + 'Pale green, ' + sw('#fde047') + 'Yellow, ' + sw('#f472b6') + 'Pink, ' + sw('#22c55e') + 'Green', correct: true },
-            { label: 'Yellow, Pale green, Blue, Pink', html: 'Yellow, Pale green, Blue, Pink' },
-            { label: 'Blue, Yellow, Green, Pink', html: 'Blue, Yellow, Green, Pink' },
-            { label: 'Green, Purple, Yellow, Blue', html: 'Green, Purple, Yellow, Blue' }
+            { label: 'Yellow, Pale green, Blue, Pink', html: sw('#fde047') + 'Yellow, ' + sw('#86efac') + 'Pale green, ' + sw('#38bdf8') + 'Blue, ' + sw('#f472b6') + 'Pink' },
+            { label: 'Blue, Yellow, Green, Pink', html: sw('#38bdf8') + 'Blue, ' + sw('#fde047') + 'Yellow, ' + sw('#22c55e') + 'Green, ' + sw('#f472b6') + 'Pink' },
+            { label: 'Green, Purple, Yellow, Blue', html: sw('#22c55e') + 'Green, ' + sw('#a855f7') + 'Purple, ' + sw('#fde047') + 'Yellow, ' + sw('#38bdf8') + 'Blue' }
           ],
           answerHTML: sw('#86efac') + 'Fe<sup>2+</sup> Pale green, ' + sw('#fde047') + 'Fe<sup>3+</sup> Yellow, ' + sw('#f472b6') + 'Co<sup>2+</sup> Pink, ' + sw('#22c55e') + 'Ni<sup>2+</sup> Green',
           fact: 'Also remember Cu²⁺(aq) is blue and Ti³⁺(aq) is purple!'
