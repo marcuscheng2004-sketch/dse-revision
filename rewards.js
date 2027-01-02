@@ -716,21 +716,7 @@
       box.id = 'dseDisclaimer';
       box.className = 'dse-disclaimer';
       box.innerHTML =
-        '<strong>Disclaimer:</strong> Questions are generated based on the <strong>Aristo HKDSE Chemistry</strong> textbook and reviewed by Marcus. ';
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'dse-disclaimer-link';
-      btn.textContent = 'Ask me for anything else ↗';
-      btn.addEventListener('click', function () {
-        const email = getTeacherEmail();
-        const subj = '[HKDSE Chem] Question / Feedback' + (cfg.appTitle ? (' — ' + cfg.appTitle) : '');
-        const body = 'Hi Marcus,\n\nI have a question / suggestion regarding the HKDSE Chemistry revision app:\n\n';
-        const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email) +
-          '&su=' + encodeURIComponent(subj) +
-          '&body=' + encodeURIComponent(body);
-        try { if (typeof window.open === 'function') window.open(url, '_blank', 'noopener'); } catch (e) {}
-      });
-      box.appendChild(btn);
+        '<strong>Disclaimer:</strong> Questions are generated based on the <strong>Aristo HKDSE Chemistry</strong> textbook and reviewed by Marcus.';
       host.appendChild(box);
     } catch (e) {}
   }
